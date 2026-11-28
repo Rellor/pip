@@ -1,5 +1,6 @@
 // One-time changes Bas asks for. Each runs once, on Pip's next wake-up, and is remembered in s.changes,
 // so the live loop applies it itself (no need to pause him). Nothing is deleted: what goes, goes to s.archive.
+import { refitWardrobe } from './clothes.js';
 import { TOWN_X, PLOT, PAINT_WALLS } from './web/town.js';
 import { HELD } from './instruments.js';
 import { giveForAsk } from './gifts.js';
@@ -551,6 +552,13 @@ export const CHANGES = [
       if (!s.tools.some((t) => /watercolou?r paper/i.test(t.name))) s.tools.push({ id: `t${Date.parse(at).toString(36)}${s.tools.length}`, name: 'watercolor paper', kind: 'drawing supplies', source: 'given', at });
       if (ask) Object.assign(ask, { status: 'done', doneAt: at, given: ['watercolor paper'] });
       return 'Bas gave me the new watercolor paper I asked for: a fresh pad of thick white sheets. Now I can paint a new view.';
+    },
+  },
+  {
+    id: '2026-11-29 clothes that fit',
+    run(s) { // Bas: "overhaul the clothes so they actually shape correct, and move with his feet and arms"
+      const done = refitWardrobe(s.wardrobe ?? []);
+      return `My clothes fit me now. They used to be loose shapes hanging somewhere near me. Now a garment is shaped on my body by itself: a sweater follows my round body and its sleeves reach to my hands, boots sit on my feet and go where they go, a cape swings when I walk. I choose the garment, its colours, its pattern, and small things of my own to put on it. There are places for my head, face, neck, body, legs, back, hands and feet.${done.length ? ` What I had was fitted again: ${done.map((d) => `my ${d.name} is a ${d.garment.replace(/_/g, ' ')} now`).join(', ')}.` : ''}`;
     },
   },
   {

@@ -126,7 +126,7 @@ export function clothesNote(s, now = Date.now()) {
   const hasKit = (s.tools ?? []).some((t) => t.kind === 'sewing kit');
   const w = s.weather;
   const weather = w && w.temp <= 6 ? ` It is only ${Math.round(w.temp)}°C outside.` : '';
-  return `${wardrobe.length ? `I have ${wardrobe.length} clothes.` : 'I have never made clothes.'} My body has places for a hat, glasses, a scarf, a sweater or a cape.${weather} If something would really suit me or the things I love, I could make it. ${hasKit ? 'My sewing kit is in my inventory (make_clothes {name, slot, why, parts}).' : 'I would need a sewing kit first, and if I really want one I ask for it with asks_add.'} It is up to me, and not wanting clothes is fine too.`;
+  return `${wardrobe.length ? `I have ${wardrobe.length} clothes.` : 'I have never made clothes.'} My body has places for a hat, glasses, a scarf, a sweater, trousers, a cape, mittens and shoes.${weather} If something would really suit me or the things I love, I could make it. ${hasKit ? 'My sewing kit is in my inventory (make_clothes {name, slot, why, parts}).' : 'I would need a sewing kit first, and if I really want one I ask for it with asks_add.'} It is up to me, and not wanting clothes is fine too.`;
 }
 
 // ---- Photos. A picture, never an order: when his last photos were mostly of the same thing, he is shown it.

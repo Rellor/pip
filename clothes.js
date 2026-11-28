@@ -1,38 +1,63 @@
-// Clothes Pip can make and wear. Like his other things, they are plain data: a few simple shapes on a spot of his body.
-// The code checks everything: the spot, the size, how many he can have.
+// Clothes Pip can make and wear.
+// A piece of clothing is a garment that is shaped on his real body by the page (web/wear.js): a sweater follows his
+// egg-shaped body and its sleeves reach to his hands, boots are on his feet and go where they go. He chooses the
+// garment, its colours, its pattern, and up to six small things of his own to put on it (a bell, a badge, a feather).
+// The code checks everything: the place on his body, the garment, the colours, how many he can have.
 import { cleanParts } from './decor.js';
 import { isToday } from './days.js';
 
-export const MAX_CLOTHES = 12;
+export const MAX_CLOTHES = 24;
 export const MAX_CLOTHES_PER_DAY = 6;
-// Where on his body (x sideways, y up, z toward the front). `at` is where the middle of the clothes sits; a hat sits with its bottom there.
+export const MAX_EXTRAS = 6;
+// Where on his body, and what can be worn there.
 export const SLOTS = {
-  head: { label: 'on his head (a hat, a crown, a bow)', at: [0, 1.05, 0], bottom: true, lim: { w: 0.8, h: 0.7, d: 0.8 } },
-  face: { label: 'on his face (glasses, a mask)', at: [0, 0.78, 0.47], lim: { w: 0.6, h: 0.3, d: 0.25 } },
-  neck: { label: 'around his middle, low (a scarf, a bow tie)', at: [0, 0.4, 0], lim: { w: 1.1, h: 0.35, d: 1.05 } },
-  body: { label: 'around his body (a sweater, a vest, a coat)', at: [0, 0.62, 0], lim: { w: 1.15, h: 1.0, d: 1.05 } },
-  back: { label: 'on his back (a cape, a backpack, wings)', at: [0, 0.7, -0.55], lim: { w: 1.1, h: 1.1, d: 0.6 } },
+  head: { label: 'on his head', garments: ['beanie', 'cap', 'hat', 'top_hat', 'crown', 'party_hat', 'wizard_hat', 'bow', 'headband', 'earmuffs', 'flower'] },
+  face: { label: 'on his face', garments: ['glasses', 'sunglasses', 'monocle', 'mask', 'moustache'] },
+  neck: { label: 'round him, just under his face', garments: ['scarf', 'bow_tie', 'tie', 'necklace', 'bandana'] },
+  body: { label: 'round his body', garments: ['sweater', 't_shirt', 'vest', 'coat', 'apron'] },
+  legs: { label: 'round his lower half', garments: ['trousers', 'shorts', 'skirt'] },
+  back: { label: 'on his back', garments: ['cape', 'backpack', 'wings'] },
+  hands: { label: 'on both his hands', garments: ['mittens', 'gloves', 'bracelets'] },
+  feet: { label: 'on both his feet', garments: ['boots', 'shoes', 'socks', 'slippers', 'skates'] },
 };
+export const GARMENTS = Object.fromEntries(Object.entries(SLOTS).flatMap(([slot, v]) => v.garments.map((g) => [g, slot])));
+export const PATTERNS = ['plain', 'stripes', 'dots'];
+const SIDES = ['top', 'front', 'back', 'left', 'right'];
+// Words he may use for a garment, and the garment the game knows them as.
+const ALIASES = [
+  [/\b(bobble ?hat|woolly hat|wool(len)? (hat|cap)|knit(ted)? (hat|cap)|beanie|toque|nightcap)\b/, 'beanie'], [/\b(baseball cap|flat cap|cap)\b/, 'cap'], [/\b(top ?hat|cylinder hat)\b/, 'top_hat'], [/\b(crown|tiara)\b/, 'crown'], [/\bparty ?hat\b/, 'party_hat'], [/\b(wizard|witch|pointed|pointy) ?hat\b/, 'wizard_hat'],
+  [/\b(sun ?hat|straw hat|cowboy hat|bowler|fedora|helmet|hat)\b/, 'hat'], [/\b(hair ?bow|ribbon)\b/, 'bow'], [/\b(head ?band|hair ?band|bandeau|wreath)\b/, 'headband'], [/\b(ear ?muffs|headphones)\b/, 'earmuffs'], [/\bflower\b/, 'flower'],
+  [/\b(sun ?glasses|shades)\b/, 'sunglasses'], [/\bmonocle\b/, 'monocle'], [/\b(glasses|spectacles|goggles)\b/, 'glasses'], [/\b(eye ?mask|mask|blindfold)\b/, 'mask'], [/\b(moustache|mustache|beard)\b/, 'moustache'],
+  [/\b(scarf|shawl|muffler)\b/, 'scarf'], [/\bbow ?tie\b/, 'bow_tie'], [/\b(neck ?tie|tie)\b/, 'tie'], [/\b(necklace|pendant|medal|chain|pouch|amulet|locket)\b/, 'necklace'], [/\b(bandana|kerchief|neckerchief|bib)\b/, 'bandana'],
+  [/\b(sweater|jumper|pullover|hoodie|cardigan|jersey)\b/, 'sweater'], [/\b(t-?shirt|shirt|top|blouse)\b/, 't_shirt'], [/\b(vest|waistcoat|gilet)\b/, 'vest'], [/\b(coat|jacket|raincoat|parka|robe|overall|anorak)\b/, 'coat'], [/\b(apron|smock|pinafore)\b/, 'apron'],
+  [/\b(trousers|pants|jeans|leggings|dungarees)\b/, 'trousers'], [/\b(shorts|trunks)\b/, 'shorts'], [/\b(skirt|kilt|tutu|dress)\b/, 'skirt'],
+  [/\b(cape|cloak|mantle|blanket|poncho)\b/, 'cape'], [/\b(back ?pack|rucksack|satchel|knapsack|bag)\b/, 'backpack'], [/\bwings?\b/, 'wings'],
+  [/\b(mittens?|mitts?)\b/, 'mittens'], [/\bgloves?\b/, 'gloves'], [/\b(bracelets?|bangles?|wrist ?bands?|watch)\b/, 'bracelets'],
+  [/\b(ice ?)?skates?\b/, 'skates'], [/\b(boots?|wellies|wellingtons)\b/, 'boots'], [/\b(slippers?|clogs?)\b/, 'slippers'], [/\bsocks?\b/, 'socks'], [/\b(shoes?|sneakers|trainers|sandals)\b/, 'shoes'],
+];
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
-const r3 = (n) => Math.round(n * 1000) / 1000;
-
-// Moves the parts so the middle (or the bottom, for a hat) is at 0, and shrinks them when they are too big. Returns the scale.
-function fitWorn(parts, { w, h, d }, bottom) {
-  const min = [Infinity, Infinity, Infinity];
-  const max = [-Infinity, -Infinity, -Infinity];
-  for (const p of parts) {
-    const s = p.shape;
-    let e = s === 'box' || s === 'roundbox' ? p.size.map((v) => v / 2) : s === 'sphere' ? [p.size[0], p.size[0], p.size[0]] : s === 'cylinder' ? [Math.max(p.size[0], p.size[1]), p.size[2] / 2, Math.max(p.size[0], p.size[1])] : s === 'cone' ? [p.size[0], p.size[1] / 2, p.size[0]] : s === 'torus' ? [p.size[0] + p.size[1], p.size[0] + p.size[1], p.size[1]] : [p.size[0], p.size[1] / 2 + p.size[0], p.size[0]];
-    if (p.rot.some((r) => r)) e = e.map(() => Math.max(...e));
-    for (let i = 0; i < 3; i++) {
-      min[i] = Math.min(min[i], p.pos[i] - e[i]);
-      max[i] = Math.max(max[i], p.pos[i] + e[i]);
-    }
+const hex = (v) => (/^#[0-9a-f]{6}$/i.test(String(v ?? '').trim()) ? String(v).trim().toLowerCase() : /^#[0-9a-f]{3}$/i.test(String(v ?? '').trim()) ? `#${String(v).trim().slice(1).split('').map((x) => x + x).join('')}`.toLowerCase() : null);
+// The garment he means: the word itself when the game knows it, else what his words sound like (name and what he asked for).
+export function garmentOf(word, ...more) {
+  const w = str(word, 40).toLowerCase().replace(/[\s-]+/g, '_');
+  if (GARMENTS[w]) return w;
+  const text = [word, ...more].map((x) => str(x, 120).toLowerCase().replace(/_/g, ' ')).join(' | ');
+  for (const [re, g] of ALIASES) if (re.test(text)) return g;
+  return null;
+}
+// The small things of his own on a garment: a simple shape, small, on a side of it.
+function cleanExtras(list) {
+  const out = [];
+  for (const e of Array.isArray(list) ? list : []) {
+    if (!e || typeof e !== 'object') continue;
+    const p = cleanParts([{ shape: e.shape, size: Array.isArray(e.size) ? e.size : [e.size], pos: [0, 0, 0], color: e.color, glow: e.glow }])?.[0];
+    if (!p) continue;
+    const big = Math.max(...p.size.map(Number).filter(Number.isFinite), 0.01);
+    const k = Math.min(1, 0.2 / big); // never bigger than his hand
+    out.push({ shape: p.shape, size: p.size.map((v) => Math.round(Math.max(0.008, v * k) * 1000) / 1000), color: p.color, ...(p.glow ? { glow: true } : {}), on: SIDES.includes(e.on) ? e.on : 'top' });
+    if (out.length >= MAX_EXTRAS) break;
   }
-  const scale = Math.min(1, w / (max[0] - min[0]), h / (max[1] - min[1]), d / (max[2] - min[2]));
-  const c = [(min[0] + max[0]) / 2, bottom ? min[1] : (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
-  for (const p of parts) p.pos = [r3(p.pos[0] - c[0]), r3(p.pos[1] - c[1]), r3(p.pos[2] - c[2])];
-  return Math.floor(scale * 1000) / 1000;
+  return out;
 }
 
 const find = (wardrobe, name) => {
@@ -45,35 +70,64 @@ const find = (wardrobe, name) => {
 // Returns { entry } or { failed }. Changes `wardrobe`.
 export function makeClothes(wardrobe, details, atMs, now = Date.now()) {
   const d = details && typeof details === 'object' ? details : {};
-  const name = str(d.name, 60);
+  const name = str(d.name, 60).replace(/_/g, ' ');
   if (!name) return { failed: 'he did not give it a name' };
-  const slot = Object.hasOwn(SLOTS, d.slot) ? d.slot : null;
-  if (!slot) return { failed: `it needs a place on his body: ${Object.keys(SLOTS).join(', ')}` };
-  const parts = cleanParts(d.parts);
-  if (!parts) return { failed: 'the shapes did not work out' };
+  const garment = garmentOf(d.garment, name, d.what);
+  if (!garment) return { failed: `the game does not know that garment. I pick the one that comes closest: ${Object.entries(SLOTS).map(([slot, v]) => `${slot}: ${v.garments.join(', ')}`).join('; ')}. What makes it mine are its colours, its pattern and the small things I put on it` };
+  const slot = GARMENTS[garment];
   const old = wardrobe.find((x) => x.name.toLowerCase() === name.toLowerCase());
   if (!old && wardrobe.length >= MAX_CLOTHES) return { failed: 'his wardrobe is full' };
   if (wardrobe.filter((x) => isToday(x.madeAt || x.createdAt, now)).length >= MAX_CLOTHES_PER_DAY) return { failed: 'he has already made enough clothes for today' };
-  const S = SLOTS[slot];
-  const scale = fitWorn(parts, S.lim, S.bottom === true);
   const wear = d.wear !== false;
+  const color = hex(d.color) ?? '#c9744a';
   const entry = {
     id: old?.id ?? `c${now.toString(36)}${wardrobe.length}`,
     name,
     slot,
+    garment,
+    color,
+    ...(hex(d.color2) ? { color2: hex(d.color2) } : {}),
+    ...(hex(d.color3) ? { color3: hex(d.color3) } : {}),
+    pattern: PATTERNS.includes(d.pattern) ? d.pattern : 'plain',
+    ...(d.glow === true ? { glow: true } : {}),
+    extras: cleanExtras(d.extras),
     why: str(d.why, 200),
-    parts,
-    scale,
-    at: S.at,
     worn: wear || (old?.worn ?? false),
     wornAt: new Date(atMs + 6000).toISOString(),
     createdAt: old?.createdAt ?? new Date(now).toISOString(),
     madeAt: new Date(now).toISOString(),
   };
   if (entry.worn) for (const x of wardrobe) if (x.slot === slot && x.id !== entry.id) x.worn = false;
-  if (old) Object.assign(old, entry);
+  if (old) { for (const k of ['parts', 'scale', 'at', 'color2', 'color3', 'glow']) delete old[k]; Object.assign(old, entry); }
   else wardrobe.push(entry);
   return { entry: old ?? entry };
+}
+
+// Clothes from before (a few loose shapes in a box) become real garments: the garment its name sounds like, in the
+// colours it had. Returns what changed, in words. What no garment fits keeps its old shapes.
+export function refitWardrobe(wardrobe) {
+  const out = [];
+  for (const c of wardrobe ?? []) {
+    if (c.garment) continue;
+    const garment = garmentOf(null, c.name);
+    if (!garment) continue;
+    const colors = [...new Set((c.parts ?? []).map((p) => hex(p.color)).filter(Boolean))];
+    const was = c.slot;
+    c.garment = garment;
+    c.slot = GARMENTS[garment];
+    c.color = colors[0] ?? '#c9744a';
+    if (colors[1]) c.color2 = colors[1];
+    if (colors[2]) c.color3 = colors[2];
+    c.pattern = 'plain';
+    c.extras = [];
+    for (const k of ['parts', 'scale', 'at']) delete c[k];
+    c.madeAt = c.madeAt ?? c.createdAt;
+    c.refitAt = new Date().toISOString();
+    out.push({ name: c.name, garment, slot: c.slot, was });
+  }
+  // two things in one place: the newest stays on
+  for (const slot of Object.keys(SLOTS)) { const on = (wardrobe ?? []).filter((c) => c.worn && c.slot === slot); for (const c of on.slice(0, -1)) c.worn = false; }
+  return out;
 }
 
 // He puts something on (what he wore in that place before comes off).
@@ -97,3 +151,5 @@ export function takeOff(wardrobe, nameOrSlot) {
 }
 
 export const wornNow = (wardrobe) => wardrobe.filter((x) => x.worn);
+// For the maker: every garment, by its place on his body.
+export const garmentList = () => Object.entries(SLOTS).map(([slot, v]) => `- ${slot} (${v.label}): ${v.garments.join(', ')}`).join('\n');

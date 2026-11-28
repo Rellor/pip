@@ -74,7 +74,7 @@ import { grantInstruments, instrumentNeeds } from './instruments.js';
 import { moveMusicToStudio, moveMusicBack, keepWindowsClear, HAS_STUDIO } from './web/house.js';
 import { findPicture } from './found.js';
 import { cook, addIngredient, eatFromPantry, mealGain, hungerFirst, anyFood, PLAIN_GAIN } from './food.js';
-import { makeClothes, wear, takeOff, SLOTS } from './clothes.js';
+import { makeClothes, wear, takeOff, SLOTS, garmentList, MAX_EXTRAS } from './clothes.js';
 const MAX_APP_UPDATES_PER_DAY = 4;
 import { pictureType, pictureSize, ntfyPoll, isFromBas, ntfyText, downloadAttachment } from './inbox.js';
 import { refreshNews } from './news.js';
@@ -577,7 +577,7 @@ export function makerSpec(action) {
   }
   const want = SPEC_PICK[action] ?? [];
   const out = blocks.filter((b) => want.some((w) => b.startsWith(w)));
-  if (action === 'make_clothes') out.push(`Clothes are made of the same parts. slot is where I wear it: ${Object.keys(SLOTS).join(', ')}. They are sized to fit me by themselves.`);
+  if (action === 'make_clothes') return `MAKING CLOTHES\nMy body is an egg with ears, two loose hands and two loose feet. What I wear is a garment that is shaped on my body by itself: it fits, it stays on, and it moves with me (sleeves follow my hands, shoes go where my feet go, a cape swings when I walk). I do NOT build it from parts. I choose:\n- garment: one from this list (the place on my body comes with it). If what I want is not in it, I take the one that comes closest and make it mine with colours and small things.\n${garmentList()}\n- color, color2, color3: my own colours, as #rrggbb. They say most about it.\n- pattern: plain, stripes or dots.\n- extras: up to ${MAX_EXTRAS} small things of my own on it (a bell, a badge, a feather, a button, a little light): each one a simple shape (sphere, box, cylinder, cone or torus) no bigger than 0.2, with a colour, and the side it sits on: top, front, back, left or right. glow: true makes it shine.\nOne thing in each place: a new hat takes the place of the old one. Two feet get the same shoe, two hands the same mitten.`;
   return out.join('\n\n').trim();
 }
 
@@ -742,7 +742,7 @@ async function makeIt(s, soul, system, st) {
   try {
     const sk = skillOf(st.action, st.details);
     const lvl = sk ? level(s, sk) : 1;
-    const skill = sk ? `my ${sk} is level ${lvl} of 10. ${['decorate', 'change_thing', 'extend_thing', 'make_clothes'].includes(st.action) ? `At this level I can use up to ${maxParts(lvl)} parts.` : st.action === 'record_song' ? `At this level a song can be up to ${maxBars(lvl)} bars long.` : ''}` : '';
+    const skill = sk ? `my ${sk} is level ${lvl} of 10. ${['decorate', 'change_thing', 'extend_thing'].includes(st.action) ? `At this level I can use up to ${maxParts(lvl)} parts.` : st.action === 'record_song' ? `At this level a song can be up to ${maxBars(lvl)} bars long.` : ''}` : '';
     const old = st.action === 'record_song' && st.details?.revise ? [...s.studio.songs].reverse().find((x) => x.pattern && x.name.toLowerCase() === String(st.details.revise).toLowerCase()) : null;
     if (st.details?.revise && !old) throw new Error(`I have no song called "${st.details.revise}" to rewrite`);
     const current = old ? describePattern(old.pattern) : null;
@@ -2694,7 +2694,7 @@ async function wakeUp() {
     if (st.action === 'change_thing' && st.made?.entry) console.log(`      🔁 changed "${st.made.name}"${st.made.reshaped ? ' (new shape)' : ''}`);
     if (st.action === 'update_app' && st.made?.changed) console.log(`      💻 updated the app "${st.made.app.name}"`);
     if (st.made?.site) console.log(`      🌐 his website: "${st.made.site.title}", version ${st.made.site.v}`);
-    if (st.action === 'make_clothes' && st.made?.entry) console.log(`      👕 made "${st.made.entry.name}" (${st.made.entry.slot}, ${st.made.entry.parts.length} parts)${st.made.entry.worn ? ' and put it on' : ''}`);
+    if (st.action === 'make_clothes' && st.made?.entry) console.log(`      👕 made "${st.made.entry.name}" (${st.made.entry.garment}, ${st.made.entry.slot})${st.made.entry.worn ? ' and put it on' : ''}`);
     if (st.action === 'wear' && st.made?.name) console.log(`      👕 put on "${st.made.name}"`);
     if (st.action === 'take_off' && st.made?.name) console.log(`      👕 took off "${st.made.name}"`);
     if (st.made?.stored) console.log(`      📦 put "${st.made.stored}" in the chest`);

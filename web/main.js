@@ -6,6 +6,7 @@ import { makeProps } from './props.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { autoLampOn, lightAt, levelWord, isLamp, placeFor } from './lighting.js';
 import { isGreenhouse, plantState, slotSpot } from './gardening.js';
+import { dress, undress } from './wear.js';
 import { lampsOf, lampName, lampNow, PRESETS, LEVELS, timerWords, applyLight, fixedLamp } from './lights.js';
 import { buildHouse, LEFT_WINDOW, nextGoal, walkable, blockedInHouse, roomOf, FOCUS_X, ROOM_X, HAS_STUDIO } from './house.js';
 import { FURNITURE, MOVABLE, pivotOf, placeOf, turn, worldPoint, frontWorld, sideOfVector, SIDE_VECTORS, furnRects, isGone } from './furniture.js';
@@ -722,39 +723,29 @@ function popDecor(now) {
 }
 
 // Clothes Pip made: a few shapes on a spot of his body. They move with him.
-const clothesGroups = new Map();
-function buildClothes(c) {
-  const g = new THREE.Group();
-  for (const p of c.parts || []) {
-    const geo = SHAPE_GEO[p.shape];
-    if (!geo) continue;
-    const mesh = new THREE.Mesh(geo(p.size), new THREE.MeshStandardMaterial({ color: p.color, ...(ROUGH ? { map: grain('plain') } : {}), roughness: ROUGH ? 0.9 : 0.7, emissive: p.glow ? p.color : 0x000000, emissiveIntensity: p.glow ? 0.9 : 0 }));
-    mesh.position.set(...p.pos);
-    mesh.rotation.set(...p.rot.map((r) => (r * Math.PI) / 180));
-    mesh.castShadow = true;
-    g.add(mesh);
-  }
-  g.position.set(...c.at);
-  g.scale.setScalar(c.scale || 1);
-  return g;
-}
+// ---- His clothes (wear.js draws them on his real body: they follow the egg, and move with his hands and feet).
+const wearMat = (hex, o = {}) => new THREE.MeshStandardMaterial({ color: hex, ...(ROUGH ? { map: grain('plain') } : {}), roughness: o.metal ? 0.35 : ROUGH ? 0.9 : 0.75, metalness: o.metal ? 0.55 : 0, emissive: o.glow ? hex : 0x000000, emissiveIntensity: o.glow ? 0.9 : 0 });
+const WEAR_PLACE = { head: 'on his head', face: 'on his face', neck: 'round him, under his face', body: 'round his body', legs: 'round his lower half', back: 'on his back', hands: 'on his hands', feet: 'on his feet' };
+const wornNow = new Map(); // clothes id -> what dress() made
+let wearLift = 0; // how much higher he stands (on skates, on thick soles)
 function syncClothes(s) {
   const worn = (s?.wardrobe || []).filter((c) => c.worn && Date.parse(c.wornAt) <= Date.now());
   const rev = (c) => `${c.madeAt}|${c.wornAt}`;
-  for (const [id, g] of clothesGroups) {
+  for (const [id, w] of wornNow) {
     const c = worn.find((x) => x.id === id);
-    if (!c || g.userData.rev !== rev(c)) {
-      pip.body.remove(g);
-      clothesGroups.delete(id);
-    }
+    if (!c || w.rev !== rev(c)) { undress(w); wornNow.delete(id); }
   }
   for (const c of worn) {
-    if (clothesGroups.has(c.id)) continue;
-    const g = buildClothes(c);
-    g.userData.rev = rev(c);
-    pip.body.add(g);
-    clothesGroups.set(c.id, g);
+    if (wornNow.has(c.id)) continue;
+    try { const w = dress(THREE, pip, c, wearMat); w.rev = rev(c); wornNow.set(c.id, w); } catch (e) { console.warn('clothes', c.name, e); }
   }
+  wearLift = Math.max(0, ...[...wornNow.values()].map((w) => w.lift || 0));
+}
+// Every frame, after his pose is set: he stands a little higher on skates, and sleeves, capes and scarf ends follow him.
+function tickClothes(t, dt) {
+  if (!wornNow.size) return;
+  if (wearLift) { pip.body.position.y += wearLift; for (const l of [...pip.arms, ...pip.feet]) l.position.y += wearLift; }
+  for (const w of wornNow.values()) w.tick(t, dt);
 }
 
 // A small picture of Pip wearing one of his clothes (drawn once, then kept), for the log and the wardrobe.
@@ -775,13 +766,17 @@ function clothesThumb(c) {
     sun.position.set(2, 4, 5);
     sc.add(sun);
     const who = makePip();
-    who.body.add(buildClothes(c));
+    who.arms[0].position.set(-0.56, 0.5, 0.12); who.arms[1].position.set(0.56, 0.5, 0.12);
+    who.feet[0].position.set(-0.22, 0.1, 0); who.feet[1].position.set(0.22, 0.1, 0);
+    const w = dress(THREE, who, c, wearMat);
+    if (w.lift) { who.body.position.y += w.lift; for (const l of [...who.arms, ...who.feet]) l.position.y += w.lift; w.tick(0, 0); }
     sc.add(who.group);
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
     const close = c.slot === 'head' || c.slot === 'face';
+    const low = c.slot === 'feet' || c.slot === 'legs';
     const behind = c.slot === 'back';
-    cam.position.set(0, close ? 0.95 : 0.7, (behind ? -1 : 1) * (close ? 3.1 : 4.0));
-    cam.lookAt(0, close ? 0.85 : 0.5, 0);
+    cam.position.set(behind ? 1.6 : low ? 1.1 : 0.6, close ? 1.05 : low ? 0.5 : 0.8, (behind ? -1 : 1) * (close ? 3.0 : low ? 3.0 : 3.9));
+    cam.lookAt(0, close ? 0.95 : low ? 0.25 : 0.55, 0);
     thumbRenderer.render(sc, cam);
     url = thumbRenderer.domElement.toDataURL('image/png');
   } catch {}
@@ -2485,6 +2480,7 @@ function frame(now, dt) {
   arms[1].position.set(...ra);
   feet[0].position.set(...fl);
   feet[1].position.set(...fr);
+  tickClothes(t, dt);
 
   // --- page turns while reading or writing
   if (reading) {
@@ -5802,7 +5798,7 @@ function render(s) {
       const div = el('div', null, 'pic');
       const pic = clothesPic(c);
       if (pic) div.append(pic);
-      div.append(el('div', `${c.name}${c.why ? ` — ${c.why}` : ''}`, 'note'), el('p', `${({ head: 'on his head', face: 'on his face', neck: 'around his middle', body: 'around his body', back: 'on his back' })[c.slot] || 'on him'} · ${c.worn ? 'wearing it now' : 'in his wardrobe'}`, 'muted meta'));
+      div.append(el('div', `${c.name}${c.why ? ` — ${c.why}` : ''}`, 'note'), el('p', `${WEAR_PLACE[c.slot] || 'on him'}${c.garment ? ` · ${String(c.garment).replace(/_/g, ' ')}` : ''} · ${c.worn ? 'wearing it now' : 'in his wardrobe'}`, 'muted meta'));
       return div;
     })
     : empty('He has not made any clothes yet.'));
@@ -6459,6 +6455,34 @@ window.pipGroup = (id) => decorGroups.get(id); // for testing
 window.pipView = view; // for testing: where the walking viewer stands
 window.pipSound = () => (snd.ready ? { wind: +snd.wind.gain.value.toFixed(3), rain: +snd.rain.gain.value.toFixed(3), pip: +snd.pip.gain.value.toFixed(2), radio: +snd.radio.gain.value.toFixed(2), playing: radio.name } : null); // for testing: how loud the world is where you stand
 window.pipRadio = () => showInfo(radioSet.userData.info());
+window.pipWear = (list) => { const s = { wardrobe: list.map((c, i) => ({ id: `w${i}`, worn: true, wornAt: new Date(0).toISOString(), madeAt: String(Math.random()), ...c })) }; syncClothes(s); return [...wornNow.keys()]; }; // for testing: dress him in these clothes
+window.pipWearShot = (list, o = {}) => { // for testing: a picture of Pip by himself in these clothes (view: front, back, side or low; arms: where his hands are)
+  const size = o.size ?? 560;
+  thumbRenderer ??= new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  thumbRenderer.setPixelRatio(1); thumbRenderer.setSize(size, size); thumbRenderer.outputColorSpace = renderer.outputColorSpace;
+  const sc = new THREE.Scene();
+  sc.background = new THREE.Color(o.bg ?? 0xe9e2d6);
+  sc.add(new THREE.HemisphereLight(0xfff4e6, 0xb08a6a, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, o.view === 'back' ? -5 : 5); sc.add(sun);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40), new THREE.MeshStandardMaterial({ color: 0xd8cdbb })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.045; sc.add(floor);
+  const who = makePip();
+  const [la, ra] = o.arms ?? [[-0.56, 0.5, 0.12], [0.56, 0.5, 0.12]];
+  who.arms[0].position.set(...la); who.arms[1].position.set(...ra);
+  who.feet[0].position.set(-0.22, 0.1, 0); who.feet[1].position.set(0.22, 0.1, 0);
+  if (o.lean) who.body.rotation.set(...o.lean);
+  const worn = list.map((c) => dress(THREE, who, { id: 'x', ...c }, wearMat));
+  const lift = Math.max(0, ...worn.map((w) => w.lift || 0));
+  if (lift) { who.body.position.y += lift; for (const l of [...who.arms, ...who.feet]) l.position.y += lift; }
+  for (const w of worn) w.tick(o.t ?? 0, 0);
+  sc.add(who.group);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+  const v = { front: [0.9, 1.0, 3.9], back: [-1.3, 1.0, -3.8], side: [3.9, 0.9, 0.9], low: [1.0, 0.45, 2.6], top: [0.8, 2.3, 2.6], face: [0.5, 1.0, 2.6] }[o.view ?? 'front'];
+  cam.position.set(...v); cam.lookAt(0, o.view === 'low' ? 0.2 : o.view === 'face' ? 0.85 : 0.65, 0);
+  thumbRenderer.render(sc, cam);
+  const url = thumbRenderer.domElement.toDataURL('image/png');
+  thumbRenderer.setSize(320, 320);
+  return url;
+};
 window.pipWindow = () => showInfo(windowInfo()); // for testing: the card of his window (the weather)
 window.pipCard = (kind, key) => showInfo(worldCard(kind, key)); // for testing: the card of a place in his world
 window.pipPlaying = () => (playingId ? { id: playingId, at: playGroups.get(playingId).g.position.toArray().map((n) => Math.round(n * 10) / 10), pip: pip.group.position.toArray().map((n) => Math.round(n * 10) / 10) } : null); // for testing: where his plaything is right now
