@@ -8030,3 +8030,9 @@ My room is full, so I will move one of my things to the museum.
 - do (carry wooden birdhouse to my museum): Put the birdhouse in the museum
 - mood: calm
 
+## 28/11/2026, 15:58:06
+I finished my project and my room feels too full, so I want to take a moment to look at the notice board and then use my lamp.
+> I finished my project and my room feels too full, so I want to take a moment to look at the notice board and then use my lamp.
+- go_out: Let's see what is on the notice board today.
+- mood: calm
+
