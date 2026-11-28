@@ -82,7 +82,8 @@ export function findPlace(text) {
 export const hoursOf = () => [0, 24];
 export const dayIndexNL = (now = Date.now()) => new Date(new Date(now).toLocaleString('en-US', { timeZone: 'Europe/Amsterdam' })).getDay();
 export const openNow = () => true;
-export const isFrozen = (weather, now = Date.now()) => Number.isFinite(weather?.temp) && weather.temp <= 0 || /snow|ice|frost/.test(String(weather?.kind ?? ''));
+// (The pond grows ice in frost and loses it in thaw: weather.js keeps how much there is in weather.ice. From 0.6 it holds.)
+export const isFrozen = (weather, now = Date.now()) => (Number.isFinite(weather?.ice) ? weather.ice >= 0.6 : Number.isFinite(weather?.temp) && weather.temp <= 0 || /snow|ice|frost/.test(String(weather?.kind ?? '')));
 export const isWet = (weather) => /rain|drizzle|shower|storm|thunder/.test(String(weather?.kind ?? ''));
 export const isStorm = (weather) => /storm|thunder/.test(String(weather?.kind ?? '')) || (weather?.wind ?? 0) > 0.85;
 

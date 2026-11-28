@@ -89,6 +89,8 @@ import { showInMuseum, markForMuseum, carryToMuseum, museumLines, toMuseum } fro
 import { startSittings, buildOn, sittingLines } from './sittings.js';
 import { paceMin } from './pace.js';
 import { findMade, setView, takeApart, unviewed } from './views.js';
+import { ownWeatherNow, stepPond, codeWeather, weatherLines, weatherPrompt, weatherSchema, fakeWeather, iceWord } from './weather.js';
+import { cannotPlay } from './moves.js';
 import { nameDream, dreamStep, endDream, dreamLines } from './dream.js';
 import { makePlaything, findPlaything, playJob, playLines, playGame, noteArrival, nextArrival, arrived, madeToday, PLAYTHINGS_PER_DAY } from './play.js';
 import { askVisitors, closeQuestion, takeAnswer, takeShelf, readShelf, noteReply, visitorLine, guestLines, pieceWords, SHELF_KINDS } from './guests.js';
@@ -643,7 +645,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -1195,6 +1197,15 @@ function applyInnerLife(s, r, detail, replying = false) {
     if (d.failed) { ensurePlan(s); s.plan.lastFail = { at, why: `end_dream: ${d.failed}` }; }
     else { const said = d.dream.ended === 'reached' ? `I reached my big dream: ${d.dream.text}. ${d.dream.words}` : `I let my big dream go: ${d.dream.text}. ${d.dream.words}`; addMemory(s, said, 9, 'memory', at); happened(s, said); nudge(s, 'joy', d.dream.ended === 'reached' ? 2.5 : -0.3); console.log(`   🌠 ${said}`); }
   }
+  if (r.action === 'do' && r.as === 'code_weather') { // he writes the weather of his world (weather.js)
+    const w = r.details?.callFailed ? { failed: `I could not think it through just now (${r.details.callFailed}). I try again later` } : codeWeather(s, r.details);
+    if (w.failed) { ensurePlan(s); s.plan.lastFail = { at, why: `code_weather: ${w.failed}` }; console.log(`   ✋ no new weather: ${w.failed}`); }
+    else {
+      addMemory(s, w.said, 8, 'memory', at); happened(s, w.said); nudge(s, 'joy', 1); nudge(s, 'wonder', 1);
+      if (!w.real && ownWeatherNow(s)) stepPond(s);
+      console.log(`   🌦️  ${w.said}`);
+    }
+  }
   if (r.action === 'do' && r.as === 'take_apart') { // he takes one of his own things apart: it is gone, a record stays (views.js)
     const g = takeApart(s, r.details?.name, r.details?.why);
     if (g.failed) { ensurePlan(s); s.plan.lastFail = { at, why: `take_apart: ${g.failed}` }; console.log(`   ✋ not taken apart: ${g.failed}`); }
@@ -1513,8 +1524,19 @@ async function wakeUp() {
       images.push({ mime: p.mime || 'image/jpeg', data: (await readFile(`web/${p.image}`)).toString('base64') });
     } catch {}
   }
-  if (!process.env.PIP_FAKE && (!state.weather || Date.now() - Date.parse(state.weather.at) > 10 * 60_000)) {
+  // The weather: his own program when he wrote one (weather.js), else the real sky over the place where he lives.
+  if (!ownWeatherNow(state) && !process.env.PIP_FAKE && (!state.weather || state.weather.own || Date.now() - Date.parse(state.weather.at) > 10 * 60_000)) {
     try { state.weather = await fetchWeather(AbortSignal.timeout(8000)); } catch {} // the weather is nice to know, never a reason to fail a wake-up
+  }
+  { // the pond follows the cold: frost makes ice, thaw melts it
+    const pond = stepPond(state);
+    if (pond) {
+      const said = pond === 'froze' ? 'The pond has frozen over. The ice holds.' : 'The ice on the pond no longer holds. It is thawing.';
+      state.log.push({ at: new Date().toISOString(), action: 'happened', what: said, emoji: pond === 'froze' ? '🧊' : '💧' });
+      happened(state, said);
+      addMemory(state, said, 5, 'memory', new Date().toISOString());
+      console.log(`${pond === 'froze' ? '🧊' : '💧'} ${said}`);
+    }
   }
   const grew = growthNotes(state); // plants that grew since he last looked
   for (const n of grew) state.notes.push(n);
@@ -1866,7 +1888,7 @@ async function wakeUp() {
     if (st.action === 'buy') st.made = buy(state, st.details.item ?? st.details.name ?? st.details.what);
     if (st.action === 'buy' && st.made?.bought) gotWant(state, st.made.bought, 'got it myself at the store');
     if (st.action === 'buy' && st.made?.bought && i === steps.length - 1) startOuting(state, { errand: st.made.bought }, stepStart); // a quick walk to the corner shop and back (when nothing else is planned after it)
-    if (st.action === 'go_out' && st.as === 'play') { const p = findPlaything(state, st.details?.plaything) ?? (state.playthings ?? []).at(-1); if (p) st.details = { play: playJob(p) }; else st.made = { failed: 'I have nothing to go out with yet: I can build something (make_plaything) or put it on my wants list' }; } // out with something of his (play.js)
+    if (st.action === 'go_out' && st.as === 'play') { const p = findPlaything(state, st.details?.plaything) ?? (state.playthings ?? []).at(-1); if (p && cannotPlay(state, p)) st.made = { failed: `I cannot ${p.verb} my ${p.name} now: ${cannotPlay(state, p)}. ${/not frozen/.test(cannotPlay(state, p)) ? 'Ice needs a few hours of frost. The weather of my world is mine to write (code_weather)' : 'It needs open water'}`, hinted: true }; else if (p) st.details = { play: playJob(p) }; else st.made = { failed: 'I have nothing to go out with yet: I can build something (make_plaything) or put it on my wants list' }; } // out with something of his (play.js)
     if (st.action === 'go_out' && st.as === 'fetch_note') { const job = fetchJob(state); if (job) st.details = { ...st.details, job }; else st.made = { failed: 'no note lies there for me right now' }; } // he goes to get what someone left for him
     if (st.action === 'go_out' && st.as === 'shape_land') { const plan = planLand(state, st.details.land, stepStart); if (plan.failed) st.made = plan; else st.details = { ...st.details, job: plan.job }; } // he shapes the land: first see if it fits there
     if (st.action === 'go_out' && !st.made?.failed) st.made = startOuting(state, st.details, stepStart);
@@ -2276,6 +2298,12 @@ async function wakeUp() {
 
   // ask_for steps end up in the list of asks.
   const stepAsks = steps.filter((st) => st.action === 'ask_for').map((st) => ({ item: st.details.item, why: st.details.reason }));
+  if (steps[0].action === 'do' && steps[0].as === 'code_weather' && !steps[0].details?.real) { // the rules themselves: one call, with the game's help in it (weather.js)
+    try {
+      const reply = process.env.PIP_FAKE ? fakeWeather() : await askGemini(system, weatherPrompt({ soul, ask: steps[0].details.ask, why: steps[0].details.why, s: state }), 1, [], { schema: weatherSchema, maxTokens: THINK_ROOM + 900, group: 'big' });
+      Object.assign(steps[0].details, { name: reply?.name, rules: reply?.rules, thinks: reply?.thinks, why: steps[0].details.why || reply?.why });
+    } catch (e) { steps[0].details.callFailed = String(e.message).slice(0, 80); console.error('⚠️  weather:', e.message); }
+  }
   const sent = applyInnerLife(
     state,
     { ...answer, action: steps[0].action, as: steps[0].as, details: steps[0].details, asks_add: [...(Array.isArray(answer.asks_add) ? answer.asks_add : []), ...stepAsks] },

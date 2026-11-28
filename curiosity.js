@@ -177,7 +177,8 @@ const HOBBY_MOVES = [
   [/music|song|sing|flute|guitar|piano|violin|melod|compos|drum|band/, ['play_piano', 'record_song', 'compose']],
   [/draw|sketch|paint|watercolou?r|illustrat|comic|cartoon|portrait/, ['draw', 'paint_wall']],
   [/cook|bak(e|ing)|recipe|soup|bread|kitchen|food/, ['cook']],
-  [/cod(e|ing)|program|game|app\b|software|website|web ?design|pixel/, ['make_app', 'update_app', 'make_site', 'update_site']],
+  [/cod(e|ing)|program|game|app\b|software|website|web ?design|pixel/, ['make_app', 'update_app', 'make_site', 'update_site', 'code_weather']],
+  [/weather|meteorolog|climate|snow|frost|storms?\b|clouds?\b/, ['code_weather', 'go_out']],
   [/build|carpent|wood|sculpt|potter|clay|ceramic|craft|furniture|architect|model|invent|machine|clock|whittl|carv/, ['extend_thing', 'change_thing', 'build_outside', 'print_thing', 'decorate']], // (adding to a piece he has comes first; a new piece is the last way, and it can go to his museum)
   [/sew|knit|cloth|fashion|costume|hat\b|tailor|weav/, ['make_clothes']],
   [/danc|ballet|gymnast|juggl|acrobat/, ['make_move']],
