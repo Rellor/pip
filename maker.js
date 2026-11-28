@@ -13,7 +13,7 @@ export const FORMATS = {
   update_site: '{"change": "the one thing I did, in a few words", "edits": [{"find": "a piece of my page copied exactly (a few whole lines, so it is found only once)", "replace": "what comes there instead"}]}  (small edits: only what changes; or "html": the whole new page when I redo it)',
   record_song: '{"name": "...", "tempo": 90, "instruments": ["one of my instruments", "drums"], "form": ["A", "A", "B", "A"], "sections": [{"name": "A", "bars": [{"piano": "C4 E4 G4 E4", "guitar": "C3+E3+G3:4", "drums": "kick hat snare hat"}]}, {"name": "B", "bars": [...]}], "thinks": "what I honestly think of it now that it is made, in my own words (1 or 2 short sentences)"}',
   revise_song: '{"section": "the name of the ONE section I rewrite", "bars": [{"<instrument>": "..."}], "why": "what I changed and why"}',
-  make_clothes: '{"name": "...", "slot": "head, face, neck, body or back", "why": "...", "parts": [...], "thinks": "what I honestly think of it now that it is made, in my own words (1 or 2 short sentences)"}',
+  make_clothes: '{"name": "...", "garment": "one garment from the list", "color": "#rrggbb (the main colour)", "color2": "#rrggbb (hems, bands, the second colour of a pattern)", "color3": "#rrggbb (a small accent: a pompom, buttons, a sole)", "pattern": "plain, stripes or dots", "extras": [{"shape": "sphere", "size": [0.04], "color": "#rrggbb", "on": "top, front, back, left or right", "glow": false}], "why": "...", "thinks": "what I honestly think of it now that it is made, in my own words (1 or 2 short sentences)"}',
   make_move: '{"name": "...", "why": "...", "duration": 2, "frames": [{"at": 0, ...}, {"at": 0.5, ...}], "thinks": "what I honestly think of it now that it is made, in my own words (1 or 2 short sentences)"}',
   blueprint: '{"name": "...", "goal": "...", "research": "...", "mechanisms": [{"part": "...", "how": "...", "uses": "..."}], "tools": [...]}',
   add_use: '{"name": "the exact name of the thing", "use": {"label": "...", "text": "...", "effect": "joy"}}',
@@ -116,6 +116,6 @@ export function fakeMade(step) {
     update_site: { change: '(fake) a new line about today', edits: [{ find: '<h2>What I made lately</h2>', replace: '<p>Today I went outside. It was fine.</p><h2>What I made lately</h2>' }] },
     update_app: { name: step.details?.name, change: '(fake) a new button', html: '<!doctype html><title>x</title><p>Hello again</p><button>new</button>' },
     record_song: step.details?.revise ? { section: 'A', bars: [{ piano: 'E4 D4 C4:2' }], why: '(fake) a softer ending' } : { name, tempo: 90, instruments: ['voice', 'drums'], form: ['A', 'B', 'A'], sections: [{ name: 'A', bars: [{ voice: 'C4 E4 G4:2', drums: 'kick hat snare hat' }] }, { name: 'B', bars: [{ voice: 'F4 A4 C5:2' }] }] },
-    make_clothes: { name, slot: 'head', why: '(fake)', parts: box.slice(0, 1) },
+    make_clothes: { name, garment: /scarf/.test(name) ? 'scarf' : /boot|skate|shoe/.test(name) ? 'boots' : 'beanie', color: '#2f6f8f', color2: '#f4e3c8', pattern: 'stripes', extras: [{ shape: 'sphere', size: [0.04], color: '#e9b44c', on: 'top' }], why: '(fake)', thinks: '(fake) It fits. That is new.' },
   })[step.action] ?? {};
 }

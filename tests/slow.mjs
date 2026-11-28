@@ -26,9 +26,11 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.once('listening', r));
 const env = { ...process.env, GEMINI_API_KEY: 'test', GEMINI_API_BASE: `http://127.0.0.1:${server.address().port}`, GEMINI_LITE: 'lite-a,lite-b', GEMINI_BIG: 'big-a', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_OUT: '1', PIP_NIGHT: '0', PIP_NO_STORY: '1', PIP_MODEL_TIMEOUT_MS: '1500' };
 delete env.PIP_FAKE;
+const CHANGE_IDS = (await import('../changes.js')).CHANGES.map((c) => c.id);
 const prep = () => {
   const state = JSON.parse(fs.readFileSync(path.join(work, 'web/state.json'), 'utf8'));
   state.inbox = (state.inbox ?? []).map((m) => ({ ...m, read: true }));
+  state.changes = [...new Set([...(state.changes ?? []), ...CHANGE_IDS])]; // (a one-time change may bring a message from Bas: not in this test)
   state.plan = { ...(state.plan ?? {}), queue: [], decidedAt: null };
   state.intent = { day: new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Amsterdam' }), items: [] };
   state.lookBack = null;

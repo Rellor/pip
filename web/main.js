@@ -6,6 +6,7 @@ import { makeProps } from './props.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { autoLampOn, lightAt, levelWord, isLamp, placeFor } from './lighting.js';
 import { isGreenhouse, plantState, slotSpot } from './gardening.js';
+import { dress, undress } from './wear.js';
 import { lampsOf, lampName, lampNow, PRESETS, LEVELS, timerWords, applyLight, fixedLamp } from './lights.js';
 import { buildHouse, LEFT_WINDOW, nextGoal, walkable, blockedInHouse, roomOf, FOCUS_X, ROOM_X, HAS_STUDIO } from './house.js';
 import { FURNITURE, MOVABLE, pivotOf, placeOf, turn, worldPoint, frontWorld, sideOfVector, SIDE_VECTORS, furnRects, isGone } from './furniture.js';
@@ -722,39 +723,30 @@ function popDecor(now) {
 }
 
 // Clothes Pip made: a few shapes on a spot of his body. They move with him.
-const clothesGroups = new Map();
-function buildClothes(c) {
-  const g = new THREE.Group();
-  for (const p of c.parts || []) {
-    const geo = SHAPE_GEO[p.shape];
-    if (!geo) continue;
-    const mesh = new THREE.Mesh(geo(p.size), new THREE.MeshStandardMaterial({ color: p.color, ...(ROUGH ? { map: grain('plain') } : {}), roughness: ROUGH ? 0.9 : 0.7, emissive: p.glow ? p.color : 0x000000, emissiveIntensity: p.glow ? 0.9 : 0 }));
-    mesh.position.set(...p.pos);
-    mesh.rotation.set(...p.rot.map((r) => (r * Math.PI) / 180));
-    mesh.castShadow = true;
-    g.add(mesh);
-  }
-  g.position.set(...c.at);
-  g.scale.setScalar(c.scale || 1);
-  return g;
-}
+// ---- His clothes (wear.js draws them on his real body: they follow the egg, and move with his hands and feet).
+const wearMat = (hex, o = {}) => new THREE.MeshStandardMaterial({ color: hex, ...(ROUGH ? { map: grain('plain') } : {}), roughness: o.metal ? 0.35 : ROUGH ? 0.9 : 0.75, metalness: o.metal ? 0.55 : 0, emissive: o.glow ? hex : 0x000000, emissiveIntensity: o.glow ? 0.9 : 0 });
+const WEAR_PLACE = { head: 'on his head', face: 'on his face', neck: 'round him, under his face', body: 'round his body', legs: 'round his lower half', back: 'on his back', hands: 'on his hands', feet: 'on his feet' };
+const wornNow = new Map(); // clothes id -> what dress() made
+let wearLift = 0; // how much higher he stands (on skates, on thick soles)
 function syncClothes(s) {
   const worn = (s?.wardrobe || []).filter((c) => c.worn && Date.parse(c.wornAt) <= Date.now());
   const rev = (c) => `${c.madeAt}|${c.wornAt}`;
-  for (const [id, g] of clothesGroups) {
+  for (const [id, w] of wornNow) {
+    if (id === '_skates') continue; // (put on by the skating itself: playSkates)
     const c = worn.find((x) => x.id === id);
-    if (!c || g.userData.rev !== rev(c)) {
-      pip.body.remove(g);
-      clothesGroups.delete(id);
-    }
+    if (!c || w.rev !== rev(c)) { undress(w); wornNow.delete(id); }
   }
   for (const c of worn) {
-    if (clothesGroups.has(c.id)) continue;
-    const g = buildClothes(c);
-    g.userData.rev = rev(c);
-    pip.body.add(g);
-    clothesGroups.set(c.id, g);
+    if (wornNow.has(c.id)) continue;
+    try { const w = dress(THREE, pip, c, wearMat); w.rev = rev(c); w.slot = c.slot; wornNow.set(c.id, w); } catch (e) { console.warn('clothes', c.name, e); }
   }
+  wearLift = Math.max(0, ...[...wornNow.values()].map((w) => w.lift || 0));
+}
+// Every frame, after his pose is set: he stands a little higher on skates, and sleeves, capes and scarf ends follow him.
+function tickClothes(t, dt) {
+  if (!wornNow.size) return;
+  if (wearLift) { pip.body.position.y += wearLift; for (const l of [...pip.arms, ...pip.feet]) l.position.y += wearLift; }
+  for (const w of wornNow.values()) w.tick(t, dt);
 }
 
 // A small picture of Pip wearing one of his clothes (drawn once, then kept), for the log and the wardrobe.
@@ -775,13 +767,17 @@ function clothesThumb(c) {
     sun.position.set(2, 4, 5);
     sc.add(sun);
     const who = makePip();
-    who.body.add(buildClothes(c));
+    who.arms[0].position.set(-0.56, 0.5, 0.12); who.arms[1].position.set(0.56, 0.5, 0.12);
+    who.feet[0].position.set(-0.22, 0.1, 0); who.feet[1].position.set(0.22, 0.1, 0);
+    const w = dress(THREE, who, c, wearMat);
+    if (w.lift) { who.body.position.y += w.lift; for (const l of [...who.arms, ...who.feet]) l.position.y += w.lift; w.tick(0, 0); }
     sc.add(who.group);
     const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
     const close = c.slot === 'head' || c.slot === 'face';
+    const low = c.slot === 'feet' || c.slot === 'legs';
     const behind = c.slot === 'back';
-    cam.position.set(0, close ? 0.95 : 0.7, (behind ? -1 : 1) * (close ? 3.1 : 4.0));
-    cam.lookAt(0, close ? 0.85 : 0.5, 0);
+    cam.position.set(behind ? 1.6 : low ? 1.1 : 0.6, close ? 1.05 : low ? 0.5 : 0.8, (behind ? -1 : 1) * (close ? 3.0 : low ? 3.0 : 3.9));
+    cam.lookAt(0, close ? 0.95 : low ? 0.25 : 0.55, 0);
     thumbRenderer.render(sc, cam);
     url = thumbRenderer.domElement.toDataURL('image/png');
   } catch {}
@@ -2485,6 +2481,7 @@ function frame(now, dt) {
   arms[1].position.set(...ra);
   feet[0].position.set(...fl);
   feet[1].position.set(...fr);
+  tickClothes(t, dt);
 
   // --- page turns while reading or writing
   if (reading) {
@@ -2764,13 +2761,25 @@ function syncPlay(s) {
 // Where a round goes at each place: [centre x, centre z, how wide, how deep] (metres in the village).
 const ROUNDS = { square: [(SQUARE.x0 + SQUARE.x1) / 2, (SQUARE.z0 + SQUARE.z1) / 2, 14, 9], pond: [POND.x, POND.z, POND.rx + 6.5, POND.rz + 6.5], field: [(PLOT.x0 + PLOT.x1) / 2, (PLOT.z0 + PLOT.z1) / 2, 14, 13], stone: [-54, -16, 7, 7], doorstep: [0, 3.2, 5, 1.2] };
 let playingId = null;
+// While he skates, the skates he built are on his feet: a pair of skate boots in the colour of his own (wear.js).
+function playSkates(job) {
+  const has = wornNow.has('_skates');
+  if (!job) { if (has) { undress(wornNow.get('_skates')); wornNow.delete('_skates'); wearLift = Math.max(0, ...[...wornNow.values()].map((w) => w.lift || 0)); } return; }
+  if (has || [...wornNow.values()].some((w) => w.slot === 'feet')) return; // (he already wears something on his feet)
+  const p = (lastState?.playthings ?? []).find((x) => x.id === job.id);
+  const colors = [...new Set((p?.parts ?? []).map((x) => x.color).filter((c) => /^#[0-9a-f]{6}$/i.test(c)))];
+  const w = dress(THREE, pip, { id: '_skates', slot: 'feet', garment: 'skates', color: colors[0] ?? '#f4f4f4', color2: colors[1] ?? '#3b2f2a' }, wearMat);
+  w.rev = 'play'; w.slot = 'feet';
+  wornNow.set('_skates', w);
+  wearLift = Math.max(wearLift, w.lift || 0);
+}
 function updatePlay(now) {
   const w = lastState?.where;
   const job = w?.play && !portalOn ? w.play : null;
   const t0 = job ? Date.parse(w.arriveAt) : 0;
   const on = job && Date.now() >= t0 + 20_000 && Date.now() < Date.parse(w.leaveAt) && !w.cut && playGroups.has(job.id) && farFrom(TOWN_FOR[w.place]?.[0] ?? 'square') < 40;
   if (!on) {
-    if (playingId) { const pg = playGroups.get(playingId); if (pg) { pg.g.position.set(...pg.home); pg.g.rotation.set(0, 0, 0); } playingId = null; }
+    if (playingId) { const pg = playGroups.get(playingId); if (pg) { pg.g.position.set(...pg.home); pg.g.rotation.set(0, 0, 0); pg.g.visible = true; } pip.group.rotation.z = 0; playSkates(null); playingId = null; }
     return;
   }
   playingId = job.id;
@@ -2781,7 +2790,16 @@ function updatePlay(now) {
   const me = pip.group;
   const ground = (x, z) => townGround(TOWN_X + x, z);
   const put = (o, x, y, z, face) => { o.position.set(x, y, z); o.rotation.y = face; };
-  if (job.motion === 'ride') { // round and round, with him on it
+  if (job.motion === 'ride' && /skat/i.test(`${job.name} ${job.verb}`) && job.place === 'pond') { // on the ice: long curves over the pond, on his skates
+    const a = t * 0.3;
+    const x = POND.x + Math.sin(a) * POND.rx * 0.7, z = POND.z + Math.sin(a * 2) * POND.rz * 0.5;
+    const vx = Math.cos(a) * POND.rx * 0.7, vz = 2 * Math.cos(a * 2) * POND.rz * 0.5;
+    const face = Math.atan2(vx, vz);
+    playSkates(job); // his skates are on his feet now (not lying beside him)
+    pg.g.visible = false;
+    me.position.set(TOWN_X + x, 0.07, z); me.rotation.y = face;
+    me.rotation.z = Math.sin(a * 2) * 0.12; // he leans into the curve
+  } else if (job.motion === 'ride') { // round and round, with him on it
     const a = (t * 3.0) / ((rx + rz) / 2);
     const x = cx + Math.cos(a) * rx, z = cz + Math.sin(a) * rz;
     const face = Math.atan2(-Math.sin(a) * rx, Math.cos(a) * rz);
@@ -2920,6 +2938,26 @@ function computerInfo() {
   ];
   return { title: 'His computer', icon: '💻', subtitle: 'On his desk', sections, actions: apps.map((a) => ({ icon: '▶', text: `Open ${a.name}`, run: () => openApp(a) })) };
 }
+// The pond in a few words, from how much ice it has (weather.js keeps it; the same words Pip reads).
+const pondWord = (s) => { const ice = s?.weather?.ice ?? s?.pond?.ice; return Number.isFinite(ice) ? (ice >= 0.6 ? 'the ice holds' : ice >= 0.25 ? 'thin ice, it does not hold yet' : ice > 0.02 ? 'a skin of ice at the edges' : 'open water') : ''; };
+// His own weather program, for a card: its name, why, every rule in plain words, and what he thinks of it.
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEATHER_WORDS = { clear: '☀️ clear', cloudy: '☁️ cloudy', rain: '🌧️ rain', snow: '❄️ snow', fog: '🌫️ fog', storm: '⛈️ a storm' };
+function ruleWords(r) {
+  const months = r.months ? `In ${r.months.map((m) => MONTH_NAMES[m - 1]).join(', ')}` : 'All year';
+  const hours = r.hours ? `, from ${r.hours[0]}:00 to ${r.hours[1]}:00` : '';
+  const temp = r.temp ? `, ${r.temp[0] === r.temp[1] ? `${r.temp[0]}°` : `${r.temp[0]} to ${r.temp[1]}°`}` : '';
+  return `${months}${hours}: ${WEATHER_WORDS[r.weather] ?? r.weather}${temp}${r.chance < 100 ? `, ${r.chance} times out of 100` : ', always'}`;
+}
+function weatherSections(s) {
+  const w = s?.myWeather;
+  if (!w) return [];
+  return [
+    { heading: `His weather program: “${w.name}” (version ${w.version}, ${when(w.changedAt ?? w.madeAt)})`, lines: ['His world reads these rules from the top, every three hours. The first one that fits and comes up makes the weather.', ...w.rules.map((r, i) => `${i + 1}. ${ruleWords(r)}${r.note ? ` (${r.note})` : ''}`), 'When no rule comes up, the day is like the season.'] },
+    ...(w.why ? [{ heading: 'Why he wrote it like this', quote: w.why }] : []),
+    ...(w.thinks ? [{ heading: 'What he thinks of it', quote: w.thinks }] : []),
+  ];
+}
 function windowInfo() {
   const s = lastState || {};
   const lvl = lightAt(s, 0.3, -4.4, Date.now(), { hour: forceLook.hour, weather: { kind: forceLook.weather || land.state.weather, cloud: land.state.cloud } });
@@ -2928,8 +2966,9 @@ function windowInfo() {
   return {
     title: 'The window', icon: '🪟', subtitle: 'What Pip sees of the world',
     sections: [
-      { lines: ['The sky, the weather and the light out there follow the real time where Pip lives.'] },
-      { heading: 'Now', chips: [wx, s.weather?.temp != null ? `🌡️ ${Math.round(s.weather.temp)}°C` : '', `💡 ${levelWord(lvl.level)} by the window`].filter(Boolean) },
+      { lines: [s.myWeather ? `Pip wrote the weather of his world himself. The light follows the real time where he lives.` : 'The sky, the weather and the light out there follow the real time where Pip lives. He can write his own weather when he wants to.'] },
+      { heading: 'Now', chips: [wx, s.weather?.temp != null ? `🌡️ ${Math.round(s.weather.temp)}°C` : '', `💡 ${levelWord(lvl.level)} by the window`, pondWord(s) ? `🦆 pond: ${pondWord(s)}` : ''].filter(Boolean) },
+      ...weatherSections(s),
       ...(shots ? [{ heading: 'His photos', chips: [`📷 ${shots} of the view`] }] : []),
     ],
   };
@@ -5139,7 +5178,7 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs = {}, text = null) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
 let arcKey = '';
 // What he had just done at a point on the mood chart, in a few plain words (the move he chose: arc.js keeps it as "did").
-const DID_WORDS = { walk_to: 'walking somewhere', decorate: 'making something', draw: 'drawing', record_song: 'recording a song', revise_song: 'working on a song', make_app: 'making a program', update_app: 'working on a program', make_clothes: 'sewing', change_thing: 'changing something he made', extend_thing: 'adding to something he made', play_piano: 'playing music', search_web: 'looking something up', browse: 'wandering the web', read_book: 'reading', find_picture: 'looking for a picture', water: 'watering his plants', harvest: 'harvesting', plant: 'planting', eat: 'eating', cook: 'cooking', rest: 'resting', do: 'doing something small', phone: 'on his phone', use: 'using something he made', take_photo: 'taking a photo', place_picture: 'hanging a picture', move_thing: 'moving something', remove_decoration: 'putting something away', take_out: 'taking something out', take_tool: 'picking up a tool', wear: 'getting dressed', write_diary: 'writing in his diary', tell: 'writing to Bas', answer_visitor: 'answering a visitor', buy: 'getting something at the shop', check_board: 'reading the notice board', fetch_note: 'fetching a note', shape_land: 'shaping the land', paint_wall: 'painting a wall outside', print_thing: 'printing something', go_out: 'going outside', want: 'wishing for something', drop_want: 'letting a wish go', ask_visitors: 'asking visitors a question', read_shelf: 'reading what visitors sent', build_on: 'building on a big thing', dream: 'naming his big dream', dream_step: 'a step towards his dream', end_dream: 'letting a dream go', take_apart: 'taking something apart', quiet: 'quiet time', make_plaything: 'making something to play with', play: 'playing outside', play_game: 'playing a game', show_in_museum: 'carrying something to his museum', start_hobby: 'starting a hobby', make_site: 'making his website', update_site: 'working on his website', build_outside: 'building outside', work_on_project: 'working on his project', plan_project: 'planning a project', judge_project: 'looking back at a project', start_project: 'starting a project' };
+const DID_WORDS = { walk_to: 'walking somewhere', code_weather: 'writing his own weather', decorate: 'making something', draw: 'drawing', record_song: 'recording a song', revise_song: 'working on a song', make_app: 'making a program', update_app: 'working on a program', make_clothes: 'sewing', change_thing: 'changing something he made', extend_thing: 'adding to something he made', play_piano: 'playing music', search_web: 'looking something up', browse: 'wandering the web', read_book: 'reading', find_picture: 'looking for a picture', water: 'watering his plants', harvest: 'harvesting', plant: 'planting', eat: 'eating', cook: 'cooking', rest: 'resting', do: 'doing something small', phone: 'on his phone', use: 'using something he made', take_photo: 'taking a photo', place_picture: 'hanging a picture', move_thing: 'moving something', remove_decoration: 'putting something away', take_out: 'taking something out', take_tool: 'picking up a tool', wear: 'getting dressed', write_diary: 'writing in his diary', tell: 'writing to Bas', answer_visitor: 'answering a visitor', buy: 'getting something at the shop', check_board: 'reading the notice board', fetch_note: 'fetching a note', shape_land: 'shaping the land', paint_wall: 'painting a wall outside', print_thing: 'printing something', go_out: 'going outside', want: 'wishing for something', drop_want: 'letting a wish go', ask_visitors: 'asking visitors a question', read_shelf: 'reading what visitors sent', build_on: 'building on a big thing', dream: 'naming his big dream', dream_step: 'a step towards his dream', end_dream: 'letting a dream go', take_apart: 'taking something apart', quiet: 'quiet time', make_plaything: 'making something to play with', play: 'playing outside', play_game: 'playing a game', show_in_museum: 'carrying something to his museum', start_hobby: 'starting a hobby', make_site: 'making his website', update_site: 'working on his website', build_outside: 'building outside', work_on_project: 'working on his project', plan_project: 'planning a project', judge_project: 'looking back at a project', start_project: 'starting a project' };
 function didWords(p) {
   if (p.asleep) return 'going to sleep';
   if (p.out) return p.place ? `outside: ${String(p.place).replace(/_/g, ' ')}` : 'outside';
@@ -5505,7 +5544,14 @@ function renderSince(s) {
   box.replaceChildren(x, el('h3', `Since you were here (${ago} ago)`), ul);
   box.hidden = false;
 }
+// The weather on the page: Pip's own (from his state) when he wrote one, else the real sky (outside.js fetches it).
+function syncWeather(s) {
+  const w = s?.weather;
+  if (w?.own) Object.assign(land.state, { own: true, weather: w.kind, cloud: w.cloud ?? 0.5, wind: w.wind ?? 0.3, temp: w.temp });
+  else if (land.state.own) { land.state.own = false; land.loadWeather?.(); }
+}
 function render(s) {
+  syncWeather(s);
   renderSince(s);
   renderPhone(s);
   syncPrints(s);
@@ -5766,7 +5812,7 @@ function render(s) {
       const div = el('div', null, 'pic');
       const pic = clothesPic(c);
       if (pic) div.append(pic);
-      div.append(el('div', `${c.name}${c.why ? ` — ${c.why}` : ''}`, 'note'), el('p', `${({ head: 'on his head', face: 'on his face', neck: 'around his middle', body: 'around his body', back: 'on his back' })[c.slot] || 'on him'} · ${c.worn ? 'wearing it now' : 'in his wardrobe'}`, 'muted meta'));
+      div.append(el('div', `${c.name}${c.why ? ` — ${c.why}` : ''}`, 'note'), el('p', `${WEAR_PLACE[c.slot] || 'on him'}${c.garment ? ` · ${String(c.garment).replace(/_/g, ' ')}` : ''} · ${c.worn ? 'wearing it now' : 'in his wardrobe'}`, 'muted meta'));
       return div;
     })
     : empty('He has not made any clothes yet.'));
@@ -6197,6 +6243,7 @@ function worldCard(kind, key) {
   if (wall) { const on = (s.gallery ?? []).filter((a) => a.wall === wall.key); so.push(on.length ? `On it: ${on.slice(-4).map((a) => `“${a.name}”`).join(', ')}.` : 'Nothing is painted on it yet.'); }
   if (key === 'back' || BUILDINGS.some((b) => b.key === key)) { const on = (s.gallery ?? []).filter((a) => a.wall === `back_${key}`); if (on.length) so.push(`Painted on its back wall: ${on.slice(-3).map((a) => `“${a.name}”`).join(', ')}.`); }
   if (key === 'board') { const notes = (s.board ?? []).filter((n) => Date.now() - Date.parse(n.at) < 3 * 86_400_000).slice(-3).reverse(); if (notes.length) sections.push({ heading: 'Pinned on it now', lines: notes.map((n) => `📌 ${n.text}${n.seen ? '' : ' (Pip has not read this one yet)'}`) }); else so.push('Nothing is pinned on it right now.'); }
+  if (key === 'pond' && pondWord(s)) so.push(`Now: ${pondWord(s)}.${s.myWeather ? ` It follows the weather Pip wrote himself (“${s.myWeather.name}”).` : ' It follows the cold: a few hours of frost and the ice holds.'}${(s.playthings ?? []).some((p) => /skat/i.test(`${p.name} ${p.verb}`)) ? ' His skates only work on ice that holds.' : ''}`);
   if (key === 'cafe') so.push(s.site ? `🌐 His own website, “${s.site.title}”, is at version ${s.site.v}. Last worked on ${ago(s.site.updatedAt)}.` : 'He has no website of his own yet. He can make one here.');
   if (key === 'cafe') { const face = { love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }; const reads = [...(s.log ?? [])].reverse().filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed && (e.query || e.opened?.title || e.topic)).slice(0, 4); if (reads.length) so.push(...reads.map((e) => `${e.action === 'search_web' ? '🔎' : '📖'} ${e.query || e.opened?.title || e.topic}${e.opinion ? ` ${face[e.opinion.how] ?? ''} “${e.opinion.says}”` : ''}`)); else so.push('He has not looked anything up yet.'); }
   if (key === 'land') { const l = s.land ?? []; so.push(l.length ? `He made ${l.filter((x) => x.kind !== 'hole').length} hill${l.filter((x) => x.kind !== 'hole').length === 1 ? '' : 's'} and ${l.filter((x) => x.kind === 'hole').length} hole${l.filter((x) => x.kind === 'hole').length === 1 ? '' : 's'}: ${l.slice(-4).map((x) => x.name).join(', ')}.` : 'He has not shaped the land yet. It is all flat.'); }
@@ -6422,6 +6469,35 @@ window.pipGroup = (id) => decorGroups.get(id); // for testing
 window.pipView = view; // for testing: where the walking viewer stands
 window.pipSound = () => (snd.ready ? { wind: +snd.wind.gain.value.toFixed(3), rain: +snd.rain.gain.value.toFixed(3), pip: +snd.pip.gain.value.toFixed(2), radio: +snd.radio.gain.value.toFixed(2), playing: radio.name } : null); // for testing: how loud the world is where you stand
 window.pipRadio = () => showInfo(radioSet.userData.info());
+window.pipWear = (list) => { const s = { wardrobe: list.map((c, i) => ({ id: `w${i}`, worn: true, wornAt: new Date(0).toISOString(), madeAt: String(Math.random()), ...c })) }; syncClothes(s); return [...wornNow.keys()]; }; // for testing: dress him in these clothes
+window.pipWearShot = (list, o = {}) => { // for testing: a picture of Pip by himself in these clothes (view: front, back, side or low; arms: where his hands are)
+  const size = o.size ?? 560;
+  thumbRenderer ??= new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  thumbRenderer.setPixelRatio(1); thumbRenderer.setSize(size, size); thumbRenderer.outputColorSpace = renderer.outputColorSpace;
+  const sc = new THREE.Scene();
+  sc.background = new THREE.Color(o.bg ?? 0xe9e2d6);
+  sc.add(new THREE.HemisphereLight(0xfff4e6, 0xb08a6a, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(2, 4, o.view === 'back' ? -5 : 5); sc.add(sun);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(1.6, 40), new THREE.MeshStandardMaterial({ color: 0xd8cdbb })); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.045; sc.add(floor);
+  const who = makePip();
+  const [la, ra] = o.arms ?? [[-0.56, 0.5, 0.12], [0.56, 0.5, 0.12]];
+  who.arms[0].position.set(...la); who.arms[1].position.set(...ra);
+  who.feet[0].position.set(-0.22, 0.1, 0); who.feet[1].position.set(0.22, 0.1, 0);
+  if (o.lean) who.body.rotation.set(...o.lean);
+  const worn = list.map((c) => dress(THREE, who, { id: 'x', ...c }, wearMat));
+  const lift = Math.max(0, ...worn.map((w) => w.lift || 0));
+  if (lift) { who.body.position.y += lift; for (const l of [...who.arms, ...who.feet]) l.position.y += lift; }
+  for (const w of worn) w.tick(o.t ?? 0, 0);
+  sc.add(who.group);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 30);
+  const v = { front: [0.9, 1.0, 3.9], back: [-1.3, 1.0, -3.8], side: [3.9, 0.9, 0.9], low: [1.0, 0.45, 2.6], top: [0.8, 2.3, 2.6], face: [0.5, 1.0, 2.6] }[o.view ?? 'front'];
+  cam.position.set(...v); cam.lookAt(0, o.view === 'low' ? 0.2 : o.view === 'face' ? 0.85 : 0.65, 0);
+  thumbRenderer.render(sc, cam);
+  const url = thumbRenderer.domElement.toDataURL('image/png');
+  thumbRenderer.setSize(320, 320);
+  return url;
+};
+window.pipWindow = () => showInfo(windowInfo()); // for testing: the card of his window (the weather)
 window.pipCard = (kind, key) => showInfo(worldCard(kind, key)); // for testing: the card of a place in his world
 window.pipPlaying = () => (playingId ? { id: playingId, at: playGroups.get(playingId).g.position.toArray().map((n) => Math.round(n * 10) / 10), pip: pip.group.position.toArray().map((n) => Math.round(n * 10) / 10) } : null); // for testing: where his plaything is right now
 window.pipLook = () => { const f = lookingAt(); return f ? { kind: f.kind, label: f.label, far: f.hit ? Math.round(howFar(f.hit) * 10) / 10 : null } : null; }; // for testing: what the F prompt would say right now

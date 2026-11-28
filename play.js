@@ -94,6 +94,12 @@ const STORY = {
     ['I practised with my {name} until it looked easy. It is not easy. It only looks it now.', 'My {name} did everything I asked today. Somebody clapped, or a door banged. I took it as clapping.'],
   ],
 };
+// On the ice (his skates, when the pond holds).
+const SKATING = [
+  ['I tied on my {name} and stepped onto the ice. My feet went two ways at once. I got up five times, which is one more than I fell.', 'First time on the ice with my {name}. I held on to nothing, because there is nothing. The ice creaked and held.'],
+  ['I skated on the pond with my {name}. Straight goes. Stopping is still done by falling over.', 'Round the pond on my {name}, close to the reeds. I can hear the ice sing under me now.'],
+  ['I skated long slow rounds on the pond with my {name}, hands on my back. The blades write on the ice and I can read it afterwards.', 'On my {name} over the whole pond, one long curve after another. The ducks watched from the bank and said nothing.'],
+];
 const PLACE_WORDS = { square: 'the square', pond: 'the pond', field: 'my field', stone: 'the grass by the green stone', doorstep: 'the path in front of my door' };
 // The outing is over: he did it. Returns what happened in his words and what it does to him (world.js applies it).
 export function playDone(s, job, rnd = Math.random, { wet = false, frozen = false } = {}) {
@@ -101,7 +107,8 @@ export function playDone(s, job, rnd = Math.random, { wet = false, frozen = fals
   const goes = p?.goes ?? 0;
   const band = goes === 0 ? 0 : goes < 6 ? 1 : 2;
   const lines = STORY[job?.motion] ?? STORY.hold;
-  let did = lines[band][Math.floor(rnd() * lines[band].length) % lines[band].length].replace(/\{name\}/g, job?.name ?? 'thing').replace(/\{place\}/g, PLACE_WORDS[job?.place] ?? 'the square');
+  const skating = /skat/i.test(`${job?.name ?? ''} ${job?.verb ?? ''}`) && frozen;
+  let did = (skating ? SKATING : lines)[band][Math.floor(rnd() * lines[band].length) % lines[band].length].replace(/\{name\}/g, job?.name ?? 'thing').replace(/\{place\}/g, PLACE_WORDS[job?.place] ?? 'the square');
   if (job?.motion === 'float' && frozen) did = `The pond was frozen, so my ${job.name} did not float: it slid. I pushed it over the ice and ran after it. That works too.`;
   else if (wet) did += ' It rained the whole time. I did it anyway.';
   if (p) { p.goes = goes + 1; p.lastAt = new Date().toISOString(); }

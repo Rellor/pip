@@ -397,6 +397,7 @@ export function createOutside(THREE, { ref = 1, turn = 0, state: shared = null }
   // --- the weather and the time
   const state = shared ?? { hour: null, weather: 'clear', cloud: 0.25, wind: 0.3, flash: 0 };
   async function loadWeather() {
+    if (state.own) return; // Pip wrote the weather of his world himself: the page gets it from his state (main.js)
     try {
       const w = await fetchWeather();
       Object.assign(state, { weather: w.kind, cloud: w.cloud, wind: w.wind, temp: w.temp });
@@ -546,5 +547,5 @@ export function createOutside(THREE, { ref = 1, turn = 0, state: shared = null }
     if (state.flash > 0) hz.lerp(C('#ffffff'), state.flash * 0.5);
   }
 
-  return { root, mask, update, state };
+  return { root, mask, update, state, loadWeather };
 }
