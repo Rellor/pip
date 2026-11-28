@@ -8145,3 +8145,9 @@ I finished my project and want to look into something else now, maybe a little c
 - read_book (how to build a little ticking clock): Let's look up how to build a clock.
 - mood: content
 
+## 28/11/2026, 19:12:14
+My room feels too full, and I have made enough for today. I want to rest and let my hands be quiet.
+> My room feels too full, and I have made enough for today. I want to rest and let my hands be quiet.
+- do (sitting quietly by the window without making anything): I will take some quiet time to sit and do nothing on purpose.
+- mood: content
+
