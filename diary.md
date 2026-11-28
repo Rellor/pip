@@ -8024,3 +8024,9 @@ I want to start a new project to keep my hands busy now that the night sky simul
 - do (plan my new project: Build a little ticking clock): Start a new coding project for a tiny clock.
 - mood: calm
 
+## 28/11/2026, 15:49:58
+My room is full, so I will move one of my things to the museum.
+> My room is full, so I will move one of my things to the museum.
+- do (carry wooden birdhouse to my museum): Put the birdhouse in the museum
+- mood: calm
+
