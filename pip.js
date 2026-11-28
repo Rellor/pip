@@ -2603,7 +2603,7 @@ async function wakeUp() {
     new_idea: answer.new_idea ?? null,
     found: brief(steps[0].found),
   };
-  const privateTick = unread.length > 0; // he read Bas's private messages: what he thought and wrote this time stays private too
+  const privateTick = unread.some((m) => m.private); // he read a private message from Bas: what he thought and wrote this time stays private too (a message that is not private, like a question the game asks in Bas's name, hides nothing)
   if (privateTick) {
     const since = (x) => Date.parse(x.at) >= startedAt - 1000;
     for (const t of state.thoughts.filter(since)) sealFields(t, ['text', 'short', 'inner', 'detail']);
