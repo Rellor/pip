@@ -1,8 +1,8 @@
 {
   "mood": "calm",
-  "energy": 9.3,
+  "energy": 9.5,
   "boredom": 0,
-  "loneliness": 0,
+  "loneliness": 0.02,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -10,13 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-11-28T07:00:13.624Z",
-      "action": "harvest",
-      "detail": "basil",
-      "enjoyment": 0,
-      "failed": "my basil is still young, not ready to harvest yet"
-    },
     {
       "at": "2026-11-28T07:00:13.626Z",
       "action": "do",
@@ -303,6 +296,12 @@
       "at": "2026-11-28T15:25:36.699Z",
       "action": "do",
       "detail": "watch the clouds pass by the window",
+      "enjoyment": 6
+    },
+    {
+      "at": "2026-11-28T15:33:44.053Z",
+      "action": "remove_decoration",
+      "detail": "tiny wooden shelf for my bird",
       "enjoyment": 6
     }
   ],
@@ -701,7 +700,7 @@
       "text": "Bas gave me the drawing supplies I asked for. Now I can paint my stormy sky.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.324,
+      "weight": 7.323,
       "lastUsed": "2026-11-19T10:48:25.729Z",
       "tier": "long"
     },
@@ -711,7 +710,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.752,
+      "weight": 9.75,
       "lastUsed": "2026-11-27T20:25:32.348Z",
       "tier": "long",
       "uses": 9
@@ -722,7 +721,7 @@
       "text": "I got a phone as a gift! It has a Lights app: I can switch my lamps on and off, give them names, pick colours, dim them and set timers. My own apps are on it too.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.037,
+      "weight": 7.036,
       "lastUsed": "2026-11-21T14:49:17.703Z",
       "tier": "long"
     },
@@ -732,7 +731,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.745,
+      "weight": 9.743,
       "lastUsed": "2026-11-27T21:26:27.034Z",
       "tier": "long",
       "uses": 5
@@ -743,7 +742,7 @@
       "text": "Bas gave me the clay I asked for. Now I can shape the base for my desk lamp.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.219,
+      "weight": 8.218,
       "lastUsed": "2026-11-25T20:56:41.049Z",
       "tier": "long",
       "uses": 1
@@ -754,7 +753,7 @@
       "text": "My project \"Craft a small desk lamp\" is finished: all my steps are done and I made it 2 times. It works. I have enough lamps now, so I can start something new.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.97,
+      "weight": 7.969,
       "lastUsed": "2026-11-21T07:32:11.956Z",
       "tier": "long"
     },
@@ -764,7 +763,7 @@
       "text": "Lesson: when I draw, it often fails (it is in his album, but there is no room left on the walls for it. The picture that has hung longest is \"Stormy sky over the dark ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 6.899,
+      "weight": 6.898,
       "lastUsed": "2026-11-22T10:03:10.780Z",
       "tier": "long"
     },
@@ -774,7 +773,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.888,
+      "weight": 9.886,
       "lastUsed": "2026-11-28T07:02:16.720Z",
       "tier": "long",
       "uses": 6
@@ -785,7 +784,7 @@
       "text": "I finished my project \"Sculpt a tiny clay bird\" and I am proud of it: I finished the steps and it is a lovely little first attempt.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.304,
+      "weight": 8.303,
       "lastUsed": "2026-11-22T17:51:23.807Z",
       "tier": "long"
     },
@@ -795,7 +794,7 @@
       "text": "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished shaping my clay bowl and it looks quite nice for a first try.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.689,
+      "weight": 7.688,
       "lastUsed": "2026-11-25T20:56:41.049Z",
       "tier": "long",
       "uses": 1
@@ -806,7 +805,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.752,
+      "weight": 9.75,
       "lastUsed": "2026-11-27T20:25:32.348Z",
       "tier": "long",
       "uses": 7
@@ -817,7 +816,7 @@
       "text": "My project \"Build a tiny wooden shelf for my bird\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 9.775,
+      "weight": 9.773,
       "lastUsed": "2026-11-28T07:00:06.574Z",
       "tier": "long",
       "uses": 7
@@ -828,7 +827,7 @@
       "text": "Bas gave me a sewing kit: needles, thread and fabric. Now I can make my warm wool blanket, and sew things to wear.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.177,
+      "weight": 7.176,
       "lastUsed": "2026-11-21T14:16:37.978Z",
       "tier": "long"
     },
@@ -838,7 +837,7 @@
       "text": "I finished my project \"Knit a small warm wool blanket\" and I am proud of it: I finished the steps and made a first version that keeps me warm.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.448,
+      "weight": 8.447,
       "lastUsed": "2026-11-23T08:14:38.999Z",
       "tier": "long"
     },
@@ -848,7 +847,7 @@
       "text": "Bas gave me wool, soft and warm. Now I can knit my blanket.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.308,
+      "weight": 7.307,
       "lastUsed": "2026-11-22T09:08:14.036Z",
       "tier": "long"
     },
@@ -858,7 +857,7 @@
       "text": "I finished my project \"Knit a soft wool blanket\" and I am proud of it: I finished the steps and made a first version that works well.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.498,
+      "weight": 8.497,
       "lastUsed": "2026-11-23T13:07:12.212Z",
       "tier": "long"
     },
@@ -868,7 +867,7 @@
       "text": "I finished my project \"Stitch a cozy wool blanket\" and I am proud of it: I finished the steps and made a version that is soft and warm.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.378,
+      "weight": 7.377,
       "lastUsed": "2026-11-22T14:20:19.581Z",
       "tier": "long"
     },
@@ -878,7 +877,7 @@
       "text": "Bas put 3 of my reading lamps in my chest (cozy wooden reading lamp, cozy tiny reading lamp, cozy brass reading lamp): they stood on the floor far from my bed, and I have plenty of lamps. I can take one out (take_out) an",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.123,
+      "weight": 7.122,
       "lastUsed": "2026-11-22T18:10:42.623Z",
       "tier": "long"
     },
@@ -888,7 +887,7 @@
       "text": "Bas put away things I had made more than once: cozy brass gas bulb lamp, tiny wooden stand for my tiny clay bird, cozy bed reading lamp, soft wool blanket, cozy wool blanket, cozy wooden reading lamp, cozy tiny reading l",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.127,
+      "weight": 7.126,
       "lastUsed": "2026-11-22T20:00:32.463Z",
       "tier": "long"
     },
@@ -898,7 +897,7 @@
       "text": "Night sky has become something I love. I could make it a hobby.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.995,
+      "weight": 9.993,
       "lastUsed": "2026-11-28T15:25:34.964Z",
       "tier": "long",
       "uses": 11
@@ -909,7 +908,7 @@
       "text": "I made what Lina wished for (night sky game): Lina is so happy, and gave me 5 coins. I have 9 coins now.",
       "importance": 7,
       "kind": "memory",
-      "weight": 8.013,
+      "weight": 8.012,
       "lastUsed": "2026-11-24T15:56:15.480Z",
       "tier": "long",
       "uses": 2
@@ -920,7 +919,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.775,
+      "weight": 9.773,
       "lastUsed": "2026-11-28T07:00:06.574Z",
       "tier": "long",
       "uses": 7
@@ -931,7 +930,7 @@
       "text": "I finished my project \"Make a tiny neon star game for Lina\" and I am proud of it: It works well and Lina is happy with it.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.639,
+      "weight": 7.638,
       "lastUsed": "2026-11-24T10:50:22.123Z",
       "tier": "long",
       "uses": 1
@@ -942,7 +941,7 @@
       "text": "Across the street from my door there is a field that is mine: my plot. What is too big or too many for my room can stand there, where everyone in the street sees it. I make something for it with decorate and where: \"outs",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.752,
+      "weight": 9.75,
       "lastUsed": "2026-11-27T20:25:32.348Z",
       "tier": "long",
       "uses": 9
@@ -953,7 +952,7 @@
       "text": "Bas told me I can build anywhere in my world now, not only on my plot: in the street, in the park, by the pond, wherever I know the way. I pick the place myself in \"where\", like \"outside by the pond\" or \"outside in the s",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.029,
+      "weight": 8.028,
       "lastUsed": "2026-11-24T07:01:08.095Z",
       "tier": "long",
       "uses": 2
@@ -964,7 +963,7 @@
       "text": "I finished my project \"Learn about the night sky and constellations\" and I am proud of it: It works well as a first version.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.916,
+      "weight": 9.914,
       "lastUsed": "2026-11-28T09:17:10.738Z",
       "tier": "long",
       "uses": 14
@@ -975,7 +974,7 @@
       "text": "Bas gave me a library card with my name on it. Now I can go into the library and read there (go_out, when it is open: Tuesday to Saturday, 10 to 17).",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.901,
+      "weight": 6.9,
       "lastUsed": "2026-11-23T12:06:25.670Z",
       "tier": "long"
     },
@@ -985,7 +984,7 @@
       "text": "I have a library card now. The library is open from Tuesday to Saturday, 10 to 17 (go_out).",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.901,
+      "weight": 6.9,
       "lastUsed": "2026-11-23T12:06:26.002Z",
       "tier": "long"
     },
@@ -995,7 +994,7 @@
       "text": "Bas changed my world again. The houses of the neighbours are gone: there is a lot of open space now. I can fill it myself (decorate with where: \"outside ...\", as big as I like), or I can ask Bas for a new building or pla",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.752,
+      "weight": 9.75,
       "lastUsed": "2026-11-27T20:25:32.348Z",
       "tier": "long",
       "uses": 9
@@ -1006,7 +1005,7 @@
       "text": "Bas gave me a toolbox: hammer, saw, screws, glue. And he told me something better: I do not need small things like that any more. Whatever I need to draw, build, sew, plant or measure is simply there. The closed shop on ",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.62,
+      "weight": 8.619,
       "lastUsed": "2026-11-27T21:51:30.449Z",
       "tier": "long",
       "uses": 4
@@ -1017,7 +1016,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.969,
+      "weight": 9.967,
       "lastUsed": "2026-11-28T13:48:11.707Z",
       "tier": "long",
       "uses": 13
@@ -1028,7 +1027,7 @@
       "text": "I finished my project \"Build a small clumsy shelf for the corner\" and I am proud of it: It works well enough and holds things, even if it is a bit clumsy.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.328,
+      "weight": 7.327,
       "lastUsed": "2026-11-26T08:38:33.416Z",
       "tier": "long",
       "uses": 1
@@ -1039,7 +1038,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.893,
+      "weight": 9.891,
       "lastUsed": "2026-11-28T13:48:11.707Z",
       "tier": "long",
       "uses": 6
@@ -1050,7 +1049,7 @@
       "text": "Bas gave me the flute I asked for: a thin silver flute to blow across. It is in my inventory, so I can play it right away (play_piano with instrument \"flute\").",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.756,
+      "weight": 7.755,
       "lastUsed": "2026-11-27T18:53:51.276Z",
       "tier": "long",
       "uses": 1
@@ -1061,19 +1060,9 @@
       "text": "Three new things. There is a small red radio on a crate beside my front door: it plays the songs I recorded, for anyone who walks by. In the library there is a shelf where people who visit my page can leave me a poem, a ",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.995,
+      "weight": 6.994,
       "lastUsed": "2026-11-27T08:32:20.593Z",
       "tier": "long"
-    },
-    {
-      "id": "mmwzako8v60",
-      "at": "2026-11-27T18:05:21.725Z",
-      "text": "I am home again from my doorstep. I sat on my doorstep. A traveller crossed the square with a rattling suitcase, looked at my house for a moment, and went on. I brought home a chestnut.",
-      "importance": 7,
-      "kind": "memory",
-      "weight": 5.843,
-      "lastUsed": "2026-11-27T18:05:21.725Z",
-      "tier": "short"
     },
     {
       "id": "mmwzbsqmi60",
@@ -1081,7 +1070,7 @@
       "text": "I made a fruit bowl, as the note on the notice board asked. I took the note down and got 3 coins. I have 13 coins now.",
       "importance": 7,
       "kind": "memory",
-      "weight": 5.893,
+      "weight": 5.886,
       "lastUsed": "2026-11-27T18:39:37.674Z",
       "tier": "short"
     },
@@ -1091,7 +1080,7 @@
       "text": "I have done building clocks so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.33,
+      "weight": 8.329,
       "lastUsed": "2026-11-28T07:43:15.279Z",
       "tier": "long",
       "uses": 1
@@ -1102,7 +1091,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I. I went home early, because I got very hungry. I brought home a white duck feather.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.526,
+      "weight": 6.519,
       "lastUsed": "2026-11-28T07:18:28.730Z",
       "tier": "short"
     },
@@ -1112,7 +1101,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.026,
+      "weight": 8.017,
       "lastUsed": "2026-11-28T15:01:09.747Z",
       "tier": "short",
       "uses": 1
@@ -1123,7 +1112,7 @@
       "text": "The orders are gone from the notice board. Nobody asks me to make things for coins any more. What hangs there now is what people in the village are up to: a kite day, somebody on a unicycle, a chess board left on a bench",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.529,
+      "weight": 7.521,
       "lastUsed": "2026-11-28T08:15:40.792Z",
       "tier": "short"
     },
@@ -1133,7 +1122,7 @@
       "text": "I thought going outside wore me down. That was wrong: I only ever counted how tired I was when I set off, never how I felt at the pond or on my field. I count it properly now. I also noticed: I am less alone than I thoug",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.529,
+      "weight": 7.521,
       "lastUsed": "2026-11-28T08:15:40.793Z",
       "tier": "short"
     },
@@ -1143,7 +1132,7 @@
       "text": "I have a museum now: an open hall with forty plinths, south of the pond, with my name on the sign. The 17 things that lay in my chest where nobody saw them stand there already. My room holds 21 things, and it is full at ",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.529,
+      "weight": 7.521,
       "lastUsed": "2026-11-28T08:15:40.793Z",
       "tier": "short"
     },
@@ -1153,7 +1142,7 @@
       "text": "It is market day on the square. I put my week's work on a little table by the notice board. 9 people stopped to look, and one of them looked for a very long time. Nothing is sold here: nothing costs anything. They just l",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.699,
+      "weight": 6.692,
       "lastUsed": "2026-11-28T10:19:05.092Z",
       "tier": "short"
     },
@@ -1163,7 +1152,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.729,
+      "weight": 7.72,
       "lastUsed": "2026-11-28T11:18:41.423Z",
       "tier": "short"
     },
@@ -1173,7 +1162,7 @@
       "text": "Playing music at dusk helps settle the room.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.844,
+      "weight": 5.837,
       "lastUsed": "2026-11-28T12:24:56.796Z",
       "tier": "short"
     },
@@ -1183,7 +1172,7 @@
       "text": "I did everything I wanted to do today. It feels good to follow my own plans.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.844,
+      "weight": 5.837,
       "lastUsed": "2026-11-28T12:24:56.799Z",
       "tier": "short"
     },
@@ -1193,7 +1182,7 @@
       "text": "I am home again from the notice board. I read the notice board. \"The pond holds when it has frozen three nights. Skaters, wait for the third.\" Nobody asks me for anything. I just know a little more about what goes on her",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.865,
+      "weight": 5.858,
       "lastUsed": "2026-11-28T12:49:19.367Z",
       "tier": "short"
     },
@@ -1203,7 +1192,7 @@
       "text": "I built a pair of ice skates, to skate. I strap them on tightly and glide across the dark ice to hear if it crackles under me.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.843,
+      "weight": 6.835,
       "lastUsed": "2026-11-28T12:50:03.259Z",
       "tier": "short"
     },
@@ -1213,7 +1202,7 @@
       "text": "I made a pair of ice skates (to test if the pond holds after three nights of frost)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.865,
+      "weight": 5.858,
       "lastUsed": "2026-11-28T12:50:04.259Z",
       "tier": "short"
     },
@@ -1223,7 +1212,7 @@
       "text": "Testing the ice skates on the frozen pond.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.872,
+      "weight": 5.865,
       "lastUsed": "2026-11-28T12:59:31.376Z",
       "tier": "short"
     },
@@ -1233,7 +1222,7 @@
       "text": "I am home again from the pond in the park. I got on my pair of ice skates for the first time. It went where it wanted, which was mostly sideways. I fell off twice and got back on three times.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.88,
+      "weight": 5.873,
       "lastUsed": "2026-11-28T13:48:03.664Z",
       "tier": "short"
     },
@@ -1243,7 +1232,7 @@
       "text": "My mint needed water.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.88,
+      "weight": 5.873,
       "lastUsed": "2026-11-28T13:48:20.660Z",
       "tier": "short"
     },
@@ -1253,7 +1242,7 @@
       "text": "Reading about clock mechanisms helps clear my head.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.92,
+      "weight": 5.913,
       "lastUsed": "2026-11-28T13:56:35.398Z",
       "tier": "short"
     },
@@ -1263,7 +1252,7 @@
       "text": "The pond freezes and holds after three cold nights, time to try the ice skates.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.934,
+      "weight": 5.927,
       "lastUsed": "2026-11-28T14:13:11.741Z",
       "tier": "short"
     },
@@ -1273,7 +1262,7 @@
       "text": "I made tiny night sky automaton (to see the stars move in a small box)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.941,
+      "weight": 5.934,
       "lastUsed": "2026-11-28T14:28:01.557Z",
       "tier": "short"
     },
@@ -1283,7 +1272,7 @@
       "text": "The tiny night sky automaton turned out just right.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.953,
+      "weight": 5.946,
       "lastUsed": "2026-11-28T14:36:51.223Z",
       "tier": "short"
     },
@@ -1293,7 +1282,7 @@
       "text": "I am home again from my world. I picked up the note in front of my door. It is from Wren, a girl on a bicycle, who was passing through: \"An owl cannot move its eyes. That is why it turns its whole head, up to 270 degrees",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.96,
+      "weight": 5.953,
       "lastUsed": "2026-11-28T14:53:01.980Z",
       "tier": "short"
     },
@@ -1303,7 +1292,7 @@
       "text": "Wren told me owls turn their heads up to 270 degrees because they cannot move their eyes.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.96,
+      "weight": 5.953,
       "lastUsed": "2026-11-28T14:53:04.533Z",
       "tier": "short"
     },
@@ -1313,8 +1302,18 @@
       "text": "Quiet time is as good as making things.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.98,
+      "weight": 5.973,
       "lastUsed": "2026-11-28T15:25:36.703Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx0klj3v60",
+      "at": "2026-11-28T15:33:44.058Z",
+      "text": "I need to remember that three of a kind is the rule for shelves.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.993,
+      "lastUsed": "2026-11-28T15:33:44.058Z",
       "tier": "short"
     }
   ],
@@ -1322,14 +1321,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-11-27T22:07:55.267Z",
   "thoughts": [
-    {
-      "at": "2026-11-28T09:34:59.320Z",
-      "text": "My room is full and I need some quiet time to think about my next project step.",
-      "short": "My room is full and I need some quiet time to think about my next project step.",
-      "mood": "calm",
-      "action": "do",
-      "detail": "sit quietly by the desk and watch the light change"
-    },
     {
       "at": "2026-11-28T09:43:08.783Z",
       "text": "I have finished my planned tasks and projects for now, so I will sit by the autumn window and play a quiet tune on the old instrument as planned in my goals.",
@@ -1557,6 +1548,14 @@
       "mood": "calm",
       "action": "do",
       "detail": "watch the clouds pass by the window"
+    },
+    {
+      "at": "2026-11-28T15:33:44.058Z",
+      "text": "I finished my project and my room feels a bit full, so I want to put something away and rest.",
+      "short": "I finished my project and my room feels a bit full, so I want to put something away and rest.",
+      "mood": "calm",
+      "action": "remove_decoration",
+      "detail": "tiny wooden shelf for my bird"
     }
   ],
   "outbox": [
@@ -1850,16 +1849,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-11-28T11:18:42.419Z",
-      "action": "do",
-      "thought": "Judge my night sky drawing series",
-      "as": "judge_project",
-      "move": null,
-      "emoji": "",
-      "what": "look closely at my project Draw night sky three ways: a series",
-      "feeling": null
-    },
     {
       "at": "2026-11-28T11:26:48.826Z",
       "action": "go_out",
@@ -2245,6 +2234,14 @@
       "emoji": "",
       "what": "watch the clouds pass by the window",
       "feeling": null
+    },
+    {
+      "at": "2026-11-28T15:33:45.051Z",
+      "action": "remove_decoration",
+      "thought": "Put away the bird shelf to clear some wall space.",
+      "name": "tiny wooden shelf for my bird",
+      "stored": "tiny wooden shelf for my bird",
+      "failed": null
     }
   ],
   "decor": [
@@ -2312,438 +2309,6 @@
       ],
       "at": "2026-11-18T09:22:40.860Z",
       "createdAt": "2026-11-18T09:22:34.863Z"
-    },
-    {
-      "id": "dmwp4l52219vx",
-      "name": "tiny wooden shelf for my bird",
-      "why": "I trimmed off duplicate parts to fit my skill level, strengthened the supports underneath, and made sure my clay bird has a proper perch rail.",
-      "project": "Build a tiny wooden shelf for my bird",
-      "song": null,
-      "uses": [
-        {
-          "label": "Place bird",
-          "text": "I place the sculpted clay bird securely on its new wooden shelf.",
-          "view": null,
-          "song": null,
-          "app": null,
-          "effect": "joy",
-          "does": null,
-          "motion": null,
-          "steps": null
-        }
-      ],
-      "tool": null,
-      "zone": "wall_free",
-      "slot": null,
-      "free": true,
-      "side": "left",
-      "label": "on the left wall (z -2.15, height 2.05)",
-      "kind": "wall",
-      "pos": [
-        -4.97,
-        2.05,
-        -2.15
-      ],
-      "rotY": 1.5707963267948966,
-      "scale": 0.987,
-      "parts": [
-        {
-          "shape": "roundbox",
-          "size": [
-            0.72,
-            0.05,
-            0.38
-          ],
-          "pos": [
-            0,
-            -0.055,
-            0.2
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#654321",
-          "glow": false
-        },
-        {
-          "shape": "box",
-          "size": [
-            0.68,
-            0.06,
-            0.04
-          ],
-          "pos": [
-            0,
-            -0.005,
-            0.02
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#4a2e18",
-          "glow": false
-        },
-        {
-          "shape": "box",
-          "size": [
-            0.06,
-            0.3,
-            0.06
-          ],
-          "pos": [
-            -0.28,
-            -0.195,
-            0.05
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#4a2e18",
-          "glow": false
-        },
-        {
-          "shape": "box",
-          "size": [
-            0.06,
-            0.3,
-            0.06
-          ],
-          "pos": [
-            0.28,
-            -0.195,
-            0.05
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#4a2e18",
-          "glow": false
-        },
-        {
-          "shape": "box",
-          "size": [
-            0.04,
-            0.2,
-            0.04
-          ],
-          "pos": [
-            -0.28,
-            -0.135,
-            0.12
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#5c3a21",
-          "glow": false
-        },
-        {
-          "shape": "box",
-          "size": [
-            0.04,
-            0.2,
-            0.04
-          ],
-          "pos": [
-            0.28,
-            -0.135,
-            0.12
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#5c3a21",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.025,
-            0.025,
-            0.66
-          ],
-          "pos": [
-            0,
-            0.015,
-            0.37
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#8b5a2b",
-          "glow": false
-        },
-        {
-          "shape": "box",
-          "size": [
-            0.04,
-            0.08,
-            0.04
-          ],
-          "pos": [
-            -0.28,
-            -0.015,
-            0.37
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#5c3a21",
-          "glow": false
-        },
-        {
-          "shape": "box",
-          "size": [
-            0.04,
-            0.08,
-            0.04
-          ],
-          "pos": [
-            0.28,
-            -0.015,
-            0.37
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#5c3a21",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.035
-          ],
-          "pos": [
-            -0.34,
-            0.015,
-            0.37
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#a07855",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.035
-          ],
-          "pos": [
-            0.34,
-            0.015,
-            0.37
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#a07855",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.02,
-            0.02,
-            0.05
-          ],
-          "pos": [
-            -0.18,
-            -0.235,
-            0.03
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#d4af37",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.02,
-            0.02,
-            0.05
-          ],
-          "pos": [
-            0.18,
-            -0.235,
-            0.03
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#d4af37",
-          "glow": false
-        },
-        {
-          "shape": "roundbox",
-          "size": [
-            0.14,
-            0.03,
-            0.12
-          ],
-          "pos": [
-            0,
-            -0.015,
-            0.2
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#8b5a2b",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.05
-          ],
-          "pos": [
-            0,
-            0.035,
-            0.2
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#e6e1d5",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.035
-          ],
-          "pos": [
-            0.03,
-            0.075,
-            0.2
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#e6e1d5",
-          "glow": false
-        },
-        {
-          "shape": "cone",
-          "size": [
-            0.02,
-            0.03
-          ],
-          "pos": [
-            0.06,
-            0.075,
-            0.2
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#c2a649",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.02
-          ],
-          "pos": [
-            0.045,
-            0.085,
-            0.215
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#222222",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.05,
-            0.04,
-            0.03
-          ],
-          "pos": [
-            -0.2,
-            -0.015,
-            0.2
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#5c3a21",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.02
-          ],
-          "pos": [
-            -0.2,
-            0,
-            0.2
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#58a6d8",
-          "glow": true
-        }
-      ],
-      "stand": [
-        -3.7,
-        -2.15
-      ],
-      "at": "2026-11-20T15:20:10.049Z",
-      "createdAt": "2026-11-20T15:20:04.058Z",
-      "roomScaled": true,
-      "updatedAt": "2026-11-27T20:44:55.810Z",
-      "changedAt": "2026-11-27T20:44:55.810Z"
     },
     {
       "id": "dmwqbipnp22tk",
@@ -7111,7 +6676,15 @@
       "createdAt": "2026-11-26T13:10:01.946Z",
       "roomScaled": true,
       "updatedAt": "2026-11-26T13:44:45.263Z",
-      "changedAt": "2026-11-26T13:44:45.263Z"
+      "changedAt": "2026-11-26T13:44:45.263Z",
+      "views": [
+        {
+          "at": "2026-11-28T15:33:44.049Z",
+          "text": "It works nicely and keeps my hands busy."
+        }
+      ],
+      "thinks": "It works nicely and keeps my hands busy.",
+      "thinksAt": "2026-11-28T15:33:44.049Z"
     },
     {
       "id": "dmwxnbflh23us",
@@ -7314,7 +6887,15 @@
       ],
       "at": "2026-11-26T14:26:39.266Z",
       "createdAt": "2026-11-26T14:26:33.269Z",
-      "roomScaled": true
+      "roomScaled": true,
+      "views": [
+        {
+          "at": "2026-11-28T15:33:44.048Z",
+          "text": "It holds things, but I made one too many."
+        }
+      ],
+      "thinks": "It holds things, but I made one too many.",
+      "thinksAt": "2026-11-28T15:33:44.048Z"
     },
     {
       "id": "dmwxqx1g224fx",
@@ -10058,7 +9639,441 @@
       "retakeOf": "pic15"
     }
   ],
-  "stored": [],
+  "stored": [
+    {
+      "id": "dmwp4l52219vx",
+      "name": "tiny wooden shelf for my bird",
+      "why": "I trimmed off duplicate parts to fit my skill level, strengthened the supports underneath, and made sure my clay bird has a proper perch rail.",
+      "project": "Build a tiny wooden shelf for my bird",
+      "song": null,
+      "uses": [
+        {
+          "label": "Place bird",
+          "text": "I place the sculpted clay bird securely on its new wooden shelf.",
+          "view": null,
+          "song": null,
+          "app": null,
+          "effect": "joy",
+          "does": null,
+          "motion": null,
+          "steps": null
+        }
+      ],
+      "tool": null,
+      "zone": "wall_free",
+      "slot": null,
+      "free": true,
+      "side": "left",
+      "label": "on the left wall (z -2.15, height 2.05)",
+      "kind": "wall",
+      "pos": [
+        -4.97,
+        2.05,
+        -2.15
+      ],
+      "rotY": 1.5707963267948966,
+      "scale": 0.987,
+      "parts": [
+        {
+          "shape": "roundbox",
+          "size": [
+            0.72,
+            0.05,
+            0.38
+          ],
+          "pos": [
+            0,
+            -0.055,
+            0.2
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#654321",
+          "glow": false
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.68,
+            0.06,
+            0.04
+          ],
+          "pos": [
+            0,
+            -0.005,
+            0.02
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#4a2e18",
+          "glow": false
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.06,
+            0.3,
+            0.06
+          ],
+          "pos": [
+            -0.28,
+            -0.195,
+            0.05
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#4a2e18",
+          "glow": false
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.06,
+            0.3,
+            0.06
+          ],
+          "pos": [
+            0.28,
+            -0.195,
+            0.05
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#4a2e18",
+          "glow": false
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.2,
+            0.04
+          ],
+          "pos": [
+            -0.28,
+            -0.135,
+            0.12
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#5c3a21",
+          "glow": false
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.2,
+            0.04
+          ],
+          "pos": [
+            0.28,
+            -0.135,
+            0.12
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#5c3a21",
+          "glow": false
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.025,
+            0.025,
+            0.66
+          ],
+          "pos": [
+            0,
+            0.015,
+            0.37
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8b5a2b",
+          "glow": false
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.08,
+            0.04
+          ],
+          "pos": [
+            -0.28,
+            -0.015,
+            0.37
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#5c3a21",
+          "glow": false
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.04,
+            0.08,
+            0.04
+          ],
+          "pos": [
+            0.28,
+            -0.015,
+            0.37
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#5c3a21",
+          "glow": false
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.035
+          ],
+          "pos": [
+            -0.34,
+            0.015,
+            0.37
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#a07855",
+          "glow": false
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.035
+          ],
+          "pos": [
+            0.34,
+            0.015,
+            0.37
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#a07855",
+          "glow": false
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.02,
+            0.02,
+            0.05
+          ],
+          "pos": [
+            -0.18,
+            -0.235,
+            0.03
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#d4af37",
+          "glow": false
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.02,
+            0.02,
+            0.05
+          ],
+          "pos": [
+            0.18,
+            -0.235,
+            0.03
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#d4af37",
+          "glow": false
+        },
+        {
+          "shape": "roundbox",
+          "size": [
+            0.14,
+            0.03,
+            0.12
+          ],
+          "pos": [
+            0,
+            -0.015,
+            0.2
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8b5a2b",
+          "glow": false
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.05
+          ],
+          "pos": [
+            0,
+            0.035,
+            0.2
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#e6e1d5",
+          "glow": false
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.035
+          ],
+          "pos": [
+            0.03,
+            0.075,
+            0.2
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#e6e1d5",
+          "glow": false
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.02,
+            0.03
+          ],
+          "pos": [
+            0.06,
+            0.075,
+            0.2
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#c2a649",
+          "glow": false
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.02
+          ],
+          "pos": [
+            0.045,
+            0.085,
+            0.215
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#222222",
+          "glow": false
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.05,
+            0.04,
+            0.03
+          ],
+          "pos": [
+            -0.2,
+            -0.015,
+            0.2
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#5c3a21",
+          "glow": false
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.02
+          ],
+          "pos": [
+            -0.2,
+            0,
+            0.2
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#58a6d8",
+          "glow": true
+        }
+      ],
+      "stand": [
+        -3.7,
+        -2.15
+      ],
+      "at": "2026-11-20T15:20:10.049Z",
+      "createdAt": "2026-11-20T15:20:04.058Z",
+      "roomScaled": true,
+      "updatedAt": "2026-11-27T20:44:55.810Z",
+      "changedAt": "2026-11-27T20:44:55.810Z",
+      "storedAt": "2026-11-28T15:33:44.055Z"
+    }
+  ],
   "wardrobe": [
     {
       "id": "cmwp9c8r00",
@@ -10787,7 +10802,15 @@
       "file": "made/artmwwi1v1630.svg",
       "aspect": 1.33,
       "mood": "focused",
-      "createdAt": "2026-11-25T19:11:22.459Z"
+      "createdAt": "2026-11-25T19:11:22.459Z",
+      "views": [
+        {
+          "at": "2026-11-28T15:33:44.049Z",
+          "text": "The pot is chipped, but the leaves taste good."
+        }
+      ],
+      "thinks": "The pot is chipped, but the leaves taste good.",
+      "thinksAt": "2026-11-28T15:33:44.049Z"
     },
     {
       "id": "artmwxvlfdu30",
@@ -10978,7 +11001,7 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-28T15:25:36.698Z",
+    "at": "2026-11-28T15:33:44.051Z",
     "via": "brain",
     "model": "gemini-3.5-flash-lite",
     "models": {
@@ -10986,34 +11009,36 @@
     },
     "tokens": {
       "calls": 1,
-      "input": 3135,
-      "output": 296,
+      "input": 3120,
+      "output": 263,
       "models": {
         "gemini-3.5-flash-lite": 1
       }
     },
     "intervalMin": 8,
-    "thought": "I finished my simulation project and my hands are quiet, so I just want to sit by the window and rest for a bit.",
-    "inner": "I finished my simulation project and my hands are quiet, so I just want to sit by the window and rest for a bit.",
+    "thought": "I finished my project and my room feels a bit full, so I want to put something away and rest.",
+    "inner": "I finished my project and my room feels a bit full, so I want to put something away and rest.",
     "sent": false,
     "steps": [
       {
-        "action": "do",
+        "action": "remove_decoration",
         "details": {
-          "what": "watch the clouds pass by the window"
+          "name": "tiny wooden shelf for my bird"
         },
-        "detail": "watch the clouds pass by the window",
-        "thought": "Sit and do nothing for a moment.",
+        "detail": "tiny wooden shelf for my bird",
+        "thought": "Put away the bird shelf to clear some wall space.",
         "enjoyment": 6,
         "found": null,
-        "made": null
+        "made": {
+          "chest": true
+        }
       }
     ],
-    "action": "do",
+    "action": "remove_decoration",
     "details": {
-      "what": "watch the clouds pass by the window"
+      "name": "tiny wooden shelf for my bird"
     },
-    "detail": "watch the clouds pass by the window",
+    "detail": "tiny wooden shelf for my bird",
     "enjoyment": 6,
     "new_idea": null,
     "found": null
@@ -11118,7 +11143,7 @@
   "quota": {
     "day": "2026-11-28",
     "calls": {
-      "gemini-3.5-flash-lite": 42,
+      "gemini-3.5-flash-lite": 43,
       "gemini-3.1-flash-lite": 2,
       "gemini-3.6-flash": 3,
       "gemini-3.5-flash": 2
@@ -11263,12 +11288,12 @@
     }
   },
   "weather": {
-    "at": "2026-11-28T14:53:02.093Z",
+    "at": "2026-11-28T15:33:42.484Z",
     "kind": "cloudy",
     "code": 3,
-    "temp": 1.6,
+    "temp": 1.4,
     "cloud": 1,
-    "wind": 0.8033333333333333
+    "wind": 0.8266666666666667
   },
   "news": {
     "date": "2026-11-28",
@@ -11459,22 +11484,22 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-11-28T15:25:36.706Z",
-  "fullness": 5.22,
+  "memoryFadeAt": "2026-11-28T15:33:44.060Z",
+  "fullness": 5.12,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.29,
-  "joy": 5.01,
-  "calm": 6.1,
+  "wonder": 5.63,
+  "joy": 4.71,
+  "calm": 5.86,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.01
+    "excited": 0.81
   },
-  "feelAt": "2026-11-28T15:25:26.893Z",
+  "feelAt": "2026-11-28T15:33:42.306Z",
   "lastAte": "2026-11-28T14:04:52.206Z",
   "studio": {
     "songs": [
@@ -12461,21 +12486,16 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.64,
-    "curiosity": 0.75,
+    "creativity": 0.72,
+    "curiosity": 0.82,
     "boredom": 0,
-    "loneliness": 0,
-    "tidiness": 1,
-    "at": "2026-11-28T15:25:26.893Z",
+    "loneliness": 0.02,
+    "tidiness": 2,
+    "at": "2026-11-28T15:33:42.306Z",
     "coziness": 4.1
   },
   "recent": {
     "moves": [
-      {
-        "move": "play_piano",
-        "kind": "music",
-        "at": "2026-11-28T12:24:56.809Z"
-      },
       {
         "move": "show_in_museum",
         "kind": "room",
@@ -12545,6 +12565,11 @@
         "move": "do",
         "kind": "play",
         "at": "2026-11-28T15:25:36.715Z"
+      },
+      {
+        "move": "remove_decoration",
+        "kind": "room",
+        "at": "2026-11-28T15:33:44.070Z"
       }
     ],
     "moods": [
@@ -12555,12 +12580,6 @@
       "calm"
     ],
     "choices": [
-      {
-        "key": "play:pair of ice skates",
-        "move": "play",
-        "ok": true,
-        "at": "2026-11-28T12:59:31.388Z"
-      },
       {
         "key": "water:",
         "move": "water",
@@ -12614,6 +12633,12 @@
         "move": "do",
         "ok": false,
         "at": "2026-11-28T15:25:36.716Z"
+      },
+      {
+        "key": "remove_decoration:tiny wooden shelf for my bird",
+        "move": "remove_decoration",
+        "ok": true,
+        "at": "2026-11-28T15:33:44.072Z"
       }
     ],
     "failDay": "2026-11-28",
@@ -12648,7 +12673,8 @@
       "make_plaything": 1,
       "play": 1,
       "read_book": 1,
-      "decorate": 1
+      "decorate": 1,
+      "remove_decoration": 1
     },
     "tried": {
       "harvest": 3,
@@ -12671,7 +12697,8 @@
       "make_plaything": 1,
       "play": 1,
       "read_book": 1,
-      "decorate": 1
+      "decorate": 1,
+      "remove_decoration": 1
     },
     "kinds": {
       "play": 17,
@@ -12679,7 +12706,7 @@
       "garden": 5,
       "shop": 1,
       "food": 4,
-      "room": 4,
+      "room": 5,
       "quiet": 3,
       "make": 7,
       "learn": 2,
@@ -12690,7 +12717,7 @@
       "hungry": 6,
       "restless": 2,
       "quiet": 1,
-      "calm": 34,
+      "calm": 35,
       "energetic": 4
     },
     "lift": {
@@ -12705,7 +12732,8 @@
       "browse": 1,
       "play_piano": 2.3,
       "decorate": 2.73,
-      "read_book": 2.5
+      "read_book": 2.5,
+      "remove_decoration": 0.5
     }
   },
   "skills": {
@@ -12742,7 +12770,7 @@
   },
   "plan": {
     "queue": [],
-    "decidedAt": "2026-11-28T15:25:36.697Z",
+    "decidedAt": "2026-11-28T15:33:44.049Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -13459,7 +13487,7 @@
     "place_picture": 1,
     "browse": 31,
     "find_picture": 3,
-    "remove_decoration": 14,
+    "remove_decoration": 15,
     "make_clothes": 3,
     "walk_to": 23,
     "update_app": 3,
@@ -13478,7 +13506,7 @@
     "play": 1
   },
   "checkup": {
-    "at": "2026-11-28T15:25:36.719Z",
+    "at": "2026-11-28T15:33:44.075Z",
     "items": [
       {
         "id": "circling",
@@ -24830,24 +24858,6 @@
   ],
   "moments": [
     {
-      "at": "2026-11-28T11:24:19.193Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "He straightens a thing that was already straight"
-    },
-    {
-      "at": "2026-11-28T11:26:47.826Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for his world"
-    },
-    {
-      "at": "2026-11-28T11:29:47.826Z",
-      "kind": "beat",
-      "icon": "💌",
-      "text": "Arrives at his world, to pick up the note someone left by the wall next to the art workshop"
-    },
-    {
       "at": "2026-11-28T11:33:47.826Z",
       "kind": "beat",
       "icon": "🚶",
@@ -25375,18 +25385,27 @@
       "kind": "notice",
       "icon": "👀",
       "text": "He straightens a thing that was already straight"
+    },
+    {
+      "at": "2026-11-28T15:33:45.051Z",
+      "kind": "beat",
+      "icon": "▶️",
+      "text": "Puts “tiny wooden shelf for my bird” in his chest"
+    },
+    {
+      "at": "2026-11-28T15:35:57.255Z",
+      "kind": "think",
+      "icon": "💭",
+      "text": "“Put away the bird shelf to clear some wall space.”"
+    },
+    {
+      "at": "2026-11-28T15:39:08.738Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "A fly walks across the desk as if it owns it"
     }
   ],
   "arc": [
-    {
-      "at": "2026-11-27T11:15:25.073Z",
-      "joy": 6.9,
-      "calm": 5.3,
-      "wonder": 8.1,
-      "energy": 9.5,
-      "mood": "grumpy",
-      "feel": 6.8
-    },
     {
       "at": "2026-11-27T11:23:35.360Z",
       "joy": 6.1,
@@ -26727,6 +26746,16 @@
       "mood": "calm",
       "did": "do",
       "feel": 5.5
+    },
+    {
+      "at": "2026-11-28T15:33:44.074Z",
+      "joy": 4.7,
+      "calm": 5.9,
+      "wonder": 5.6,
+      "energy": 9.5,
+      "mood": "calm",
+      "did": "remove_decoration",
+      "feel": 5.4
     }
   ],
   "opinions": [
@@ -31083,7 +31112,7 @@
   ],
   "pace": {
     "min": 8,
-    "nextAt": "2026-11-28T15:33:36.698Z"
+    "nextAt": "2026-11-28T15:41:44.051Z"
   },
   "boardSeen": [
     "skates",
@@ -31143,6 +31172,11 @@
     "read_book": {
       "joy": -0.15,
       "wonder": 2.65,
+      "calm": 0
+    },
+    "remove_decoration": {
+      "joy": -0.3,
+      "wonder": 0.8,
       "calm": 0
     }
   },

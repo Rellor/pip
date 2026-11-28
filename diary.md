@@ -8012,3 +8012,9 @@ I finished my simulation project and my hands are quiet, so I just want to sit b
 - do (watch the clouds pass by the window): Sit and do nothing for a moment.
 - mood: calm
 
+## 28/11/2026, 15:33:44
+I finished my project and my room feels a bit full, so I want to put something away and rest.
+> I finished my project and my room feels a bit full, so I want to put something away and rest.
+- remove_decoration (tiny wooden shelf for my bird): Put away the bird shelf to clear some wall space.
+- mood: calm
+
