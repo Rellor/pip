@@ -8084,3 +8084,9 @@ My room feels a bit too full, and I want to spend some quiet time browsing the w
 - browse: Let's see what is on the web today.
 - mood: calm
 
+## 28/11/2026, 17:54:37
+My room feels too full, so I want to have a quiet moment and just listen to the house.
+> My room feels too full, so I want to have a quiet moment and just listen to the house.
+- do (by the autumn window): Sit quietly and notice the house
+- mood: calm
+
