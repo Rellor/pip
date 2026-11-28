@@ -1,5 +1,5 @@
 {
-  "mood": "content",
+  "mood": "sleepy",
   "energy": 9.5,
   "boredom": 6.66,
   "loneliness": 0.14,
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-11-28T14:04:52.203Z",
-      "action": "eat",
-      "detail": "eggs",
-      "enjoyment": 6
-    },
     {
       "at": "2026-11-28T14:13:11.738Z",
       "action": "do",
@@ -306,6 +300,12 @@
       "action": "browse",
       "detail": "",
       "enjoyment": 6
+    },
+    {
+      "at": "2026-11-28T22:07:50.603Z",
+      "action": "rest",
+      "detail": "sleeping through the night",
+      "enjoyment": 8
     }
   ],
   "notes": [
@@ -719,16 +719,6 @@
       "uses": 9
     },
     {
-      "id": "mmwkf9ba160",
-      "at": "2026-11-17T08:19:57.144Z",
-      "text": "I got a phone as a gift! It has a Lights app: I can switch my lamps on and off, give them names, pick colours, dim them and set timers. My own apps are on it too.",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.986,
-      "lastUsed": "2026-11-21T14:49:17.703Z",
-      "tier": "long"
-    },
-    {
       "id": "mmwkvlcy360",
       "at": "2026-11-17T15:57:13.035Z",
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
@@ -758,16 +748,6 @@
       "kind": "memory",
       "weight": 7.916,
       "lastUsed": "2026-11-21T07:32:11.956Z",
-      "tier": "long"
-    },
-    {
-      "id": "mmwm2t98a60",
-      "at": "2026-11-18T12:07:04.954Z",
-      "text": "Lesson: when I draw, it often fails (it is in his album, but there is no room left on the walls for it. The picture that has hung longest is \"Stormy sky over the dark ). I check that first.",
-      "importance": 7,
-      "kind": "lesson",
-      "weight": 6.849,
-      "lastUsed": "2026-11-22T10:03:10.780Z",
       "tier": "long"
     },
     {
@@ -875,16 +855,6 @@
       "tier": "long"
     },
     {
-      "id": "mmwrqxu8i60",
-      "at": "2026-11-22T11:21:20.466Z",
-      "text": "Bas put 3 of my reading lamps in my chest (cozy wooden reading lamp, cozy tiny reading lamp, cozy brass reading lamp): they stood on the floor far from my bed, and I have plenty of lamps. I can take one out (take_out) an",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 7.071,
-      "lastUsed": "2026-11-22T18:10:42.623Z",
-      "tier": "long"
-    },
-    {
       "id": "mmwrr8bhr60",
       "at": "2026-11-22T11:29:29.391Z",
       "text": "Bas put away things I had made more than once: cozy brass gas bulb lamp, tiny wooden stand for my tiny clay bird, cozy bed reading lamp, soft wool blanket, cozy wool blanket, cozy wooden reading lamp, cozy tiny reading l",
@@ -972,26 +942,6 @@
       "uses": 15
     },
     {
-      "id": "mmwt7zo9360",
-      "at": "2026-11-23T12:06:25.670Z",
-      "text": "Bas gave me a library card with my name on it. Now I can go into the library and read there (go_out, when it is open: Tuesday to Saturday, 10 to 17).",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.851,
-      "lastUsed": "2026-11-23T12:06:25.670Z",
-      "tier": "long"
-    },
-    {
-      "id": "mmwt7zoia60",
-      "at": "2026-11-23T12:06:26.002Z",
-      "text": "I have a library card now. The library is open from Tuesday to Saturday, 10 to 17 (go_out).",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.851,
-      "lastUsed": "2026-11-23T12:06:26.002Z",
-      "tier": "long"
-    },
-    {
       "id": "mmwt9ae4b60",
       "at": "2026-11-23T12:42:45.370Z",
       "text": "Bas changed my world again. The houses of the neighbours are gone: there is a lot of open space now. I can fill it myself (decorate with where: \"outside ...\", as big as I like), or I can ask Bas for a new building or pla",
@@ -1058,16 +1008,6 @@
       "uses": 1
     },
     {
-      "id": "mmwyq3rle60",
-      "at": "2026-11-27T08:32:20.593Z",
-      "text": "Three new things. There is a small red radio on a crate beside my front door: it plays the songs I recorded, for anyone who walks by. In the library there is a shelf where people who visit my page can leave me a poem, a ",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.945,
-      "lastUsed": "2026-11-27T08:32:20.593Z",
-      "tier": "long"
-    },
-    {
       "id": "mmwziy7fx60",
       "at": "2026-11-27T21:59:50.061Z",
       "text": "I have done building clocks so often that I am good at it now.",
@@ -1096,8 +1036,9 @@
       "kind": "memory",
       "weight": 7.596,
       "lastUsed": "2026-11-28T15:01:09.747Z",
-      "tier": "short",
-      "uses": 1
+      "tier": "long",
+      "uses": 1,
+      "keptAt": "2026-11-28T22:10:22.953Z"
     },
     {
       "id": "mmx04y6t460",
@@ -1107,7 +1048,8 @@
       "kind": "memory",
       "weight": 7.138,
       "lastUsed": "2026-11-28T08:15:40.792Z",
-      "tier": "short"
+      "tier": "long",
+      "keptAt": "2026-11-28T22:10:22.953Z"
     },
     {
       "id": "mmx04y6t560",
@@ -1148,8 +1090,9 @@
       "kind": "memory",
       "weight": 7.795,
       "lastUsed": "2026-11-28T17:29:58.433Z",
-      "tier": "short",
-      "uses": 1
+      "tier": "long",
+      "uses": 1,
+      "keptAt": "2026-11-28T22:10:22.953Z"
     },
     {
       "id": "mmx0er1bz60",
@@ -1219,7 +1162,8 @@
       "kind": "memory",
       "weight": 7.841,
       "lastUsed": "2026-11-28T20:01:01.931Z",
-      "tier": "short"
+      "tier": "long",
+      "keptAt": "2026-11-28T22:10:22.953Z"
     },
     {
       "id": "mmx0u5a0c60",
@@ -1229,7 +1173,8 @@
       "kind": "memory",
       "weight": 7.841,
       "lastUsed": "2026-11-28T20:01:01.931Z",
-      "tier": "short"
+      "tier": "long",
+      "keptAt": "2026-11-28T22:10:22.953Z"
     },
     {
       "id": "mmx0uq18460",
@@ -1251,7 +1196,8 @@
       "lastUsed": "2026-11-28T20:20:58.140Z",
       "private": true,
       "enc": "v1.bSWp0_KcGiOqLUDU.6FiZflYkFtaXHEfLz4VXoQ.Rxn2Zp0JpAqawsB00f16Pt7XvgJuaDg_GJmxTzllzO5WMPgUgVih4aiCRhX1ZRsWk851__e1KvqSy-S24VKsu4tEF59vuDDcP2TXRV5TMZVDkzb8JPn2rkQrjDxGz30SuzvWwYaoRqneIM8-udSSHo_iE2c-6DnhHei4TjePYoFkH1DzVN-MD3lywQC-r5AACCHugyiCtpiVuqe8i1HkPWTAab-U3s9ZOGdbO4Tz2PPfHHap7OvnkP1As2DsqzEowq1ooPpdpPPTVb45yW_d79cns4GI3A6daKZPJg3U",
-      "tier": "short"
+      "tier": "long",
+      "keptAt": "2026-11-28T22:10:22.953Z"
     },
     {
       "id": "mmx0uux0j60",
@@ -1328,7 +1274,7 @@
   ],
   "reflections": [],
   "lastReflectAt": null,
-  "storyAt": "2026-11-27T22:07:55.267Z",
+  "storyAt": "2026-11-28T22:10:22.952Z",
   "thoughts": [
     {
       "at": "2026-11-28T17:38:13.019Z",
@@ -10190,10 +10136,6 @@
   "favorites": [],
   "dreams": [
     {
-      "at": "2026-11-17T22:08:14.615Z",
-      "text": "He dreamt of building a tiny wooden house that could fit inside a teacup, lit by a warm and flickering fire."
-    },
-    {
       "at": "2026-11-18T22:04:39.754Z",
       "text": "I dreamed I was weaving the night sky into a warm wool blanket that I could fold and put in my pocket."
     },
@@ -10228,6 +10170,10 @@
     {
       "at": "2026-11-27T22:07:55.267Z",
       "text": "He dreamed of building a massive wooden tower that kept shrinking until it fit neatly inside his pocket, only to turn into a restless piano key."
+    },
+    {
+      "at": "2026-11-28T22:10:22.952Z",
+      "text": "He dreams of a vast clock made entirely of glass that ticks backwards until the stars fall into his soup."
     }
   ],
   "rituals": [],
@@ -10816,41 +10762,15 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-28T21:59:46.239Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 3
-    },
-    "tokens": {
-      "calls": 3,
-      "input": 10755,
-      "output": 9320,
-      "models": {
-        "gemini-3.5-flash-lite": 3
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I finished my goals for today, played my music, and now I just want to browse the web for a little while before resting.",
-    "inner": "I finished my goals for today, played my music, and now I just want to browse the web for a little while before resting.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "browse",
-        "details": {},
-        "detail": "",
-        "thought": "Let's see what is on the web.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "browse",
+    "at": "2026-11-28T22:07:50.603Z",
+    "thought": "It is late. Good night...",
+    "action": "rest",
     "details": {},
-    "detail": "",
-    "enjoyment": 6,
+    "detail": "sleeping through the night",
+    "enjoyment": 8,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "sleeping": true
   },
   "furniture": {
     "plant": {
@@ -10954,7 +10874,7 @@
   "quota": {
     "day": "2026-11-28",
     "calls": {
-      "gemini-3.5-flash-lite": 88,
+      "gemini-3.5-flash-lite": 89,
       "gemini-3.1-flash-lite": 2,
       "gemini-3.6-flash": 3,
       "gemini-3.5-flash": 2,
@@ -11091,13 +11011,14 @@
     ],
     "slow": {
       "gemini-3.5-flash-lite": 1795857638165,
-      "gemini-3.8-flash": 1795861811265,
+      "gemini-3.8-flash": 1795905020606,
       "gemini-3.6-flash": 1795877163245,
       "gemini-3.5-flash": 1795898386844
     },
     "busy": {
       "gemini-3.8-flash": 5,
-      "gemini-3.6-flash": 2
+      "gemini-3.6-flash": 3,
+      "gemini-3.5-flash": 1
     }
   },
   "weather": {
@@ -13025,7 +12946,68 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmwm2t98a60",
+      "at": "2026-11-18T12:07:04.954Z",
+      "text": "Lesson: when I draw, it often fails (it is in his album, but there is no room left on the walls for it. The picture that has hung longest is \"Stormy sky over the dark ). I check that first.",
+      "importance": 7,
+      "kind": "lesson",
+      "weight": 6.849,
+      "lastUsed": "2026-11-22T10:03:10.780Z",
+      "tier": "long"
+    },
+    {
+      "id": "mmwt7zo9360",
+      "at": "2026-11-23T12:06:25.670Z",
+      "text": "Bas gave me a library card with my name on it. Now I can go into the library and read there (go_out, when it is open: Tuesday to Saturday, 10 to 17).",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.851,
+      "lastUsed": "2026-11-23T12:06:25.670Z",
+      "tier": "long"
+    },
+    {
+      "id": "mmwt7zoia60",
+      "at": "2026-11-23T12:06:26.002Z",
+      "text": "I have a library card now. The library is open from Tuesday to Saturday, 10 to 17 (go_out).",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.851,
+      "lastUsed": "2026-11-23T12:06:26.002Z",
+      "tier": "long"
+    },
+    {
+      "id": "mmwyq3rle60",
+      "at": "2026-11-27T08:32:20.593Z",
+      "text": "Three new things. There is a small red radio on a crate beside my front door: it plays the songs I recorded, for anyone who walks by. In the library there is a shelf where people who visit my page can leave me a poem, a ",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.945,
+      "lastUsed": "2026-11-27T08:32:20.593Z",
+      "tier": "long"
+    },
+    {
+      "id": "mmwkf9ba160",
+      "at": "2026-11-17T08:19:57.144Z",
+      "text": "I got a phone as a gift! It has a Lights app: I can switch my lamps on and off, give them names, pick colours, dim them and set timers. My own apps are on it too.",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.986,
+      "lastUsed": "2026-11-21T14:49:17.703Z",
+      "tier": "long"
+    },
+    {
+      "id": "mmwrqxu8i60",
+      "at": "2026-11-22T11:21:20.466Z",
+      "text": "Bas put 3 of my reading lamps in my chest (cozy wooden reading lamp, cozy tiny reading lamp, cozy brass reading lamp): they stood on the floor far from my bed, and I have plenty of lamps. I can take one out (take_out) an",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 7.071,
+      "lastUsed": "2026-11-22T18:10:42.623Z",
+      "tier": "long"
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -13329,6 +13311,32 @@
       ],
       "mood": "focused",
       "unfinished": []
+    },
+    {
+      "day": "2026-11-28",
+      "lifted": [
+        "go_out",
+        "do",
+        "read_book"
+      ],
+      "lowered": [
+        "rest",
+        "harvest"
+      ],
+      "most": [
+        "do",
+        "go_out",
+        "water"
+      ],
+      "kinds": [
+        "play",
+        "make"
+      ],
+      "mood": "calm",
+      "unfinished": [
+        "Build a little simulation of night sky: something that moves by itself",
+        "Build a little ticking clock"
+      ]
     }
   ],
   "soulLines": [
@@ -13336,7 +13344,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "most:do",
       "addedAt": "2026-11-20T22:00:07.967Z",
-      "lastSeen": "2026-11-27T22:07:55.264Z"
+      "lastSeen": "2026-11-28T22:10:22.947Z"
     },
     {
       "text": "He makes things with his own hands and feels better when he changes them.",
@@ -13360,19 +13368,25 @@
       "text": "He spends half his time playing around just to see what happens.",
       "key": "kind:play",
       "addedAt": "2026-11-25T22:02:30.784Z",
-      "lastSeen": "2026-11-27T22:07:55.264Z"
+      "lastSeen": "2026-11-28T22:10:22.947Z"
     },
     {
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "lifted:do",
       "addedAt": "2026-11-26T22:05:32.954Z",
-      "lastSeen": "2026-11-27T22:07:55.264Z"
+      "lastSeen": "2026-11-28T22:10:22.947Z"
     },
     {
       "text": "He makes things with his own hands because sitting still bores him to death.",
       "key": "kind:make",
       "addedAt": "2026-11-27T22:07:55.264Z",
-      "lastSeen": "2026-11-27T22:07:55.264Z"
+      "lastSeen": "2026-11-28T22:10:22.947Z"
+    },
+    {
+      "text": "He searches the web because he has nothing better to do.",
+      "key": "most:search_web",
+      "addedAt": "2026-11-28T22:10:22.947Z",
+      "lastSeen": "2026-11-28T22:10:22.947Z"
     }
   ],
   "ever": {
@@ -24344,6 +24358,48 @@
       "text": "Mo told me there is a library ten minutes from here, with more books than I can count.",
       "fadedAt": "2026-11-27T22:07:55.267Z",
       "touches": 0
+    },
+    {
+      "id": "mmwm2t98a60",
+      "at": "2026-11-18T12:07:04.954Z",
+      "text": "Lesson: when I draw, it often fails (it is in his album, but there is no room left on…",
+      "fadedAt": "2026-11-28T22:10:22.953Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwt7zo9360",
+      "at": "2026-11-23T12:06:25.670Z",
+      "text": "Bas gave me a library card with my name on it.",
+      "fadedAt": "2026-11-28T22:10:22.953Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwt7zoia60",
+      "at": "2026-11-23T12:06:26.002Z",
+      "text": "I have a library card now.",
+      "fadedAt": "2026-11-28T22:10:22.953Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwyq3rle60",
+      "at": "2026-11-27T08:32:20.593Z",
+      "text": "Three new things.",
+      "fadedAt": "2026-11-28T22:10:22.953Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwkf9ba160",
+      "at": "2026-11-17T08:19:57.144Z",
+      "text": "I got a phone as a gift!",
+      "fadedAt": "2026-11-28T22:10:22.953Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwrqxu8i60",
+      "at": "2026-11-22T11:21:20.466Z",
+      "text": "Bas put 3 of my reading lamps in my chest (cozy wooden reading lamp, cozy tiny reading…",
+      "fadedAt": "2026-11-28T22:10:22.953Z",
+      "touches": 0
     }
   ],
   "drops": [
@@ -24756,7 +24812,7 @@
       "lifts": true,
       "days": 12,
       "of": 12,
-      "text": "Making things lifts me"
+      "text": "Making things wakes me up"
     },
     {
       "action": "move_thing",
@@ -24770,32 +24826,47 @@
       "lifts": true,
       "days": 5,
       "of": 5,
-      "text": "Drawing lifts me"
+      "text": "Drawing wakes me up"
     },
     {
       "action": "search_web",
       "lifts": true,
       "days": 4,
       "of": 4,
-      "text": "Looking things up lifts me"
+      "text": "Looking things up wakes me up"
     },
     {
       "action": "change_thing",
       "lifts": true,
       "days": 3,
       "of": 3,
-      "text": "Change thing lifts me"
+      "text": "Changing something I made lifts me"
+    },
+    {
+      "action": "read_book",
+      "lifts": true,
+      "days": 3,
+      "of": 3,
+      "text": "Reading wakes me up"
     }
   ],
   "nightly": {
-    "at": "2026-11-27T22:07:54.173Z",
+    "at": "2026-11-28T22:07:50.603Z",
     "kept": [
-      "I have done building clocks so often that I am good at it now.",
-      "Three new things. There is a small red radio on a crate beside my front door: it plays the songs I recorded, for anyone who walks by. In the library there is a shelf where people who visit my page can leave me a poem, a "
+      "My clothes fit me now. They used to be loose shapes hanging somewhere near me. Now a garment is shaped on my body by itself: a sweater follows my round body and its sleeves reach to my hands, boots sit on my feet and go ",
+      "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f",
+      "(private)",
+      "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
+      "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
+      "The orders are gone from the notice board. Nobody asks me to make things for coins any more. What hangs there now is what people in the village are up to: a kite day, somebody on a unicycle, a chess board left on a bench"
     ],
     "faded": [
-      "Bas changed my world. There are bare walls out there now that I may paint on, and the back walls of the houses too: with paint_wall I paint something big on a wall, and I need no paper or supplies for it. There is a prin",
-      "Mo told me there is a library ten minutes from here, with more books than I can count. To go in I need a library card. I can ask Bas for one (ask_for)."
+      "Lesson: when I draw, it often fails (it is in his album, but there is no room left on the walls for it. The picture that has hung longest is \"Stormy sky over the dark ). I check that first.",
+      "Bas gave me a library card with my name on it. Now I can go into the library and read there (go_out, when it is open: Tuesday to Saturday, 10 to 17).",
+      "I have a library card now. The library is open from Tuesday to Saturday, 10 to 17 (go_out).",
+      "Three new things. There is a small red radio on a crate beside my front door: it plays the songs I recorded, for anyone who walks by. In the library there is a shelf where people who visit my page can leave me a poem, a ",
+      "I got a phone as a gift! It has a Lights app: I can switch my lamps on and off, give them names, pick colours, dim them and set timers. My own apps are on it too.",
+      "Bas put 3 of my reading lamps in my chest (cozy wooden reading lamp, cozy tiny reading lamp, cozy brass reading lamp): they stood on the floor far from my bed, and I have plenty of lamps. I can take one out (take_out) an"
     ]
   },
   "bought": [
@@ -24835,72 +24906,6 @@
     }
   ],
   "moments": [
-    {
-      "at": "2026-11-28T18:29:23.933Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Dust turns in the light from the window"
-    },
-    {
-      "at": "2026-11-28T18:31:21.587Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Sit by the window and watch the clouds move"
-    },
-    {
-      "at": "2026-11-28T18:33:33.791Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Just sit and do nothing.”"
-    },
-    {
-      "at": "2026-11-28T18:36:42.196Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The lamp hums, very quietly"
-    },
-    {
-      "at": "2026-11-28T18:39:33.159Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Eats eggs"
-    },
-    {
-      "at": "2026-11-28T18:41:45.363Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“I need to eat something.”"
-    },
-    {
-      "at": "2026-11-28T18:45:29.049Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "One star, then two"
-    },
-    {
-      "at": "2026-11-28T18:47:57.313Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Walks to the computer"
-    },
-    {
-      "at": "2026-11-28T18:50:09.517Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Answer Old Bert's note”"
-    },
-    {
-      "at": "2026-11-28T18:53:34.331Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "He straightens a thing that was already straight"
-    },
-    {
-      "at": "2026-11-28T18:56:03.031Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Play my game Night Sky"
-    },
     {
       "at": "2026-11-28T18:58:15.235Z",
       "kind": "think",
@@ -25379,18 +25384,85 @@
       "kind": "beat",
       "icon": "🚶",
       "text": "Walks back home"
+    },
+    {
+      "at": "2026-11-28T22:07:50.603Z",
+      "kind": "beat",
+      "icon": "🌙",
+      "text": "Turns off the light"
+    },
+    {
+      "at": "2026-11-28T22:11:50.603Z",
+      "kind": "beat",
+      "icon": "💤",
+      "text": "Falls asleep",
+      "far": true
+    },
+    {
+      "at": "2026-11-28T22:52:56.360Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Dreams something, and frowns at it",
+      "far": true
+    },
+    {
+      "at": "2026-11-28T23:35:47.428Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "The house ticks as it cools",
+      "far": true
+    },
+    {
+      "at": "2026-11-29T00:24:26.670Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Sleeps on",
+      "far": true
+    },
+    {
+      "at": "2026-11-29T01:05:24.694Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Breathes slowly",
+      "far": true
+    },
+    {
+      "at": "2026-11-29T02:18:25.503Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Turns over",
+      "far": true
+    },
+    {
+      "at": "2026-11-29T03:00:12.709Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Pulls the blanket over one ear",
+      "far": true
+    },
+    {
+      "at": "2026-11-29T04:17:40.253Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "One foot sticks out of the bed",
+      "far": true
+    },
+    {
+      "at": "2026-11-29T05:18:39.948Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Mumbles a word nobody knows",
+      "far": true
+    },
+    {
+      "at": "2026-11-29T06:42:47.642Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Somewhere far off, a train",
+      "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-11-27T18:31:03.804Z",
-      "joy": 4.6,
-      "calm": 5.4,
-      "wonder": 5.3,
-      "energy": 9.5,
-      "mood": "focused",
-      "feel": 5.1
-    },
     {
       "at": "2026-11-27T18:39:37.676Z",
       "joy": 5.6,
@@ -26777,6 +26849,16 @@
       "energy": 9.5,
       "mood": "content",
       "did": "browse",
+      "feel": 3.7
+    },
+    {
+      "at": "2026-11-28T22:07:50.603Z",
+      "joy": 3.7,
+      "calm": 5.2,
+      "wonder": 2.2,
+      "energy": 9.5,
+      "mood": "sleepy",
+      "asleep": true,
       "feel": 3.7
     }
   ],
