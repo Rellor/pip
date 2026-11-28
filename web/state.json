@@ -2,7 +2,7 @@
   "mood": "content",
   "energy": 10,
   "boredom": 0,
-  "loneliness": 0.08,
+  "loneliness": 0.1,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -1160,26 +1160,6 @@
       "tier": "short"
     },
     {
-      "id": "mmx0or0fd60",
-      "at": "2026-11-28T17:29:58.247Z",
-      "text": "I am home again from the pond in the park. Round the pond on my pair of ice skates. The straight bits go well now. The turns have opinions.",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 5.845,
-      "lastUsed": "2026-11-28T17:29:58.247Z",
-      "tier": "short"
-    },
-    {
-      "id": "mmx0or7cq60",
-      "at": "2026-11-28T17:30:07.226Z",
-      "text": "My mint is in flower.",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 5.845,
-      "lastUsed": "2026-11-28T17:30:07.226Z",
-      "tier": "short"
-    },
-    {
       "id": "mmx0px9bp60",
       "at": "2026-11-28T18:02:49.333Z",
       "text": "I enjoy playing quiet tunes when the day winds down.",
@@ -1317,6 +1297,26 @@
       "kind": "memory",
       "weight": 5.993,
       "lastUsed": "2026-11-28T19:36:49.602Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx0u5a0b60",
+      "at": "2026-11-28T20:01:01.931Z",
+      "text": "My clothes fit me now. They used to be loose shapes hanging somewhere near me. Now a garment is shaped on my body by itself: a sweater follows my round body and its sleeves reach to my hands, boots sit on my feet and go ",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 8,
+      "lastUsed": "2026-11-28T20:01:01.931Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx0u5a0c60",
+      "at": "2026-11-28T20:01:01.931Z",
+      "text": "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 8,
+      "lastUsed": "2026-11-28T20:01:01.931Z",
       "tier": "short"
     }
   ],
@@ -1727,6 +1727,12 @@
       "private": true,
       "readAt": "2026-11-23T11:58:20.608Z",
       "enc": "v1._kT17B1IX8jgjKuH.oCkDuPtEbuUyY6YkgBI2GA.djt_vbci9Raq0paKIoW47wOhxrUVFs1C63FtvQ49GRKfHsG4OLo9Veg0iCc0XA"
+    },
+    {
+      "id": "weather-mx0u5a09",
+      "at": "2026-11-28T20:01:01.929Z",
+      "text": "I have a question for you. You made ice skates, but your pond has no ice. From now on the weather of your world can be yours: you can write it yourself, as a small program of rules for when it rains, snows, storms or freezes (code_weather). The pond follows the cold: a few hours of frost and the ice holds, a thaw and it melts again. How do you want your weather to be? Tell me, and write it. The game works out what your rules give the coming days and tells you. If you want something the rules cannot do, say so and I build it in.",
+      "read": false
     }
   ],
   "asks": [
@@ -10013,345 +10019,50 @@
       "name": "warm wool cap",
       "slot": "head",
       "why": "i am knitting the first version of the small warm wool blanket and wanted a matching cap to keep cozy while working late",
-      "parts": [
-        {
-          "shape": "roundbox",
-          "size": [
-            0.35,
-            0.25,
-            0.35
-          ],
-          "pos": [
-            0,
-            0.125,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#d4a373",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.06
-          ],
-          "pos": [
-            0,
-            0.375,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#fefae0",
-          "glow": false
-        }
-      ],
-      "scale": 1,
-      "at": [
-        0,
-        1.05,
-        0
-      ],
       "worn": true,
       "wornAt": "2026-11-20T17:33:13.016Z",
       "createdAt": "2026-11-20T17:33:07.020Z",
-      "madeAt": "2026-11-20T17:33:07.020Z"
+      "madeAt": "2026-11-20T17:33:07.020Z",
+      "garment": "beanie",
+      "color": "#d4a373",
+      "color2": "#fefae0",
+      "pattern": "plain",
+      "extras": [],
+      "refitAt": "2026-11-28T20:01:01.929Z"
     },
     {
       "id": "cmwpgo4711",
       "name": "warm wool blanket",
-      "slot": "body",
+      "slot": "back",
       "why": "to stay cozy while reading in bed",
-      "parts": [
-        {
-          "shape": "roundbox",
-          "size": [
-            0.8,
-            0.08,
-            0.7
-          ],
-          "pos": [
-            0,
-            -0.015,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#d4a373",
-          "glow": false
-        },
-        {
-          "shape": "roundbox",
-          "size": [
-            0.75,
-            0.04,
-            0.65
-          ],
-          "pos": [
-            0,
-            0.035,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#faedcd",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.04,
-            0.04,
-            0.1
-          ],
-          "pos": [
-            -0.3,
-            0.005,
-            0.3
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#ccd5ae",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.04,
-            0.04,
-            0.1
-          ],
-          "pos": [
-            -0.1,
-            0.005,
-            0.3
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#e9edc9",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.04,
-            0.04,
-            0.1
-          ],
-          "pos": [
-            0.1,
-            0.005,
-            0.3
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#ccd5ae",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.04,
-            0.04,
-            0.1
-          ],
-          "pos": [
-            0.3,
-            0.005,
-            0.3
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#e9edc9",
-          "glow": false
-        }
-      ],
-      "scale": 1,
-      "at": [
-        0,
-        0.62,
-        0
-      ],
       "worn": true,
       "wornAt": "2026-11-20T20:58:24.299Z",
       "createdAt": "2026-11-20T20:58:18.301Z",
-      "madeAt": "2026-11-20T20:58:18.301Z"
+      "madeAt": "2026-11-20T20:58:18.301Z",
+      "garment": "cape",
+      "color": "#d4a373",
+      "color2": "#faedcd",
+      "color3": "#ccd5ae",
+      "pattern": "plain",
+      "extras": [],
+      "refitAt": "2026-11-28T20:01:01.930Z"
     },
     {
       "id": "cmwq2qhfo2",
       "name": "tiny fabric pouch",
       "slot": "neck",
       "why": "to carry little seeds and treasures from my plants while I walk around my room",
-      "parts": [
-        {
-          "shape": "roundbox",
-          "size": [
-            0.22,
-            0.25,
-            0.12
-          ],
-          "pos": [
-            0,
-            -0.165,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#dda15e",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.11,
-            0.11,
-            0.04
-          ],
-          "pos": [
-            0,
-            0.085,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#bc6c25",
-          "glow": false
-        },
-        {
-          "shape": "torus",
-          "size": [
-            0.09,
-            0.02
-          ],
-          "pos": [
-            0,
-            0.085,
-            0
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#fefae0",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.02
-          ],
-          "pos": [
-            -0.05,
-            -0.065,
-            0.065
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#606c38",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.02
-          ],
-          "pos": [
-            0.05,
-            -0.035,
-            0.065
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#283618",
-          "glow": false
-        },
-        {
-          "shape": "sphere",
-          "size": [
-            0.02
-          ],
-          "pos": [
-            0,
-            -0.115,
-            0.065
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#dda15e",
-          "glow": false
-        },
-        {
-          "shape": "cylinder",
-          "size": [
-            0.02,
-            0.02,
-            0.35
-          ],
-          "pos": [
-            0,
-            0.115,
-            -0.05
-          ],
-          "rot": [
-            0,
-            0,
-            0
-          ],
-          "color": "#bc6c25",
-          "glow": false
-        }
-      ],
-      "scale": 0.603,
-      "at": [
-        0,
-        0.4,
-        0
-      ],
       "worn": true,
       "wornAt": "2026-11-21T07:16:06.322Z",
       "createdAt": "2026-11-21T07:16:00.324Z",
-      "madeAt": "2026-11-21T07:16:00.324Z"
+      "madeAt": "2026-11-21T07:16:00.324Z",
+      "garment": "necklace",
+      "color": "#dda15e",
+      "color2": "#bc6c25",
+      "color3": "#fefae0",
+      "pattern": "plain",
+      "extras": [],
+      "refitAt": "2026-11-28T20:01:01.931Z"
     }
   ],
   "pantry": [
@@ -11082,7 +10793,7 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-28T19:52:57.887Z",
+    "at": "2026-11-28T20:01:02.140Z",
     "via": "outside",
     "thought": "I am at my field: I walk around my field and pick a spot to build on.",
     "action": "go_out",
@@ -11194,7 +10905,9 @@
     "2026-11-28 no money, and my house is my workshop",
     "2026-11-28 nobody orders anything",
     "2026-11-28 what things do to me",
-    "2026-11-27 a museum"
+    "2026-11-27 a museum",
+    "2026-11-29 clothes that fit",
+    "2026-11-29 the weather can be mine"
   ],
   "quota": {
     "day": "2026-11-28",
@@ -11543,21 +11256,21 @@
     ]
   },
   "memoryFadeAt": "2026-11-28T19:36:49.604Z",
-  "fullness": 4.51,
+  "fullness": 4.42,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.08,
-  "joy": 4.68,
-  "calm": 5.26,
+  "wonder": 4.66,
+  "joy": 4.78,
+  "calm": 5.2,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.04
+    "excited": 0.02
   },
-  "feelAt": "2026-11-28T19:52:57.874Z",
+  "feelAt": "2026-11-28T20:01:02.130Z",
   "lastAte": "2026-11-28T18:39:32.162Z",
   "studio": {
     "songs": [
@@ -12588,12 +12301,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 1.4,
-    "curiosity": 0.28,
+    "creativity": 1.48,
+    "curiosity": 0.35,
     "boredom": 0,
-    "loneliness": 0.08,
+    "loneliness": 0.1,
     "tidiness": 2.8,
-    "at": "2026-11-28T19:52:57.874Z",
+    "at": "2026-11-28T20:01:02.130Z",
     "coziness": 5.6
   },
   "recent": {
@@ -13253,7 +12966,28 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmx0or0fd60",
+      "at": "2026-11-28T17:29:58.247Z",
+      "text": "I am home again from the pond in the park. Round the pond on my pair of ice skates. The straight bits go well now. The turns have opinions.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.845,
+      "lastUsed": "2026-11-28T17:29:58.247Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx0or7cq60",
+      "at": "2026-11-28T17:30:07.226Z",
+      "text": "My mint is in flower.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.845,
+      "lastUsed": "2026-11-28T17:30:07.226Z",
+      "tier": "short"
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -25653,16 +25387,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-27T16:13:05.487Z",
-      "joy": 5,
-      "calm": 5.1,
-      "wonder": 4.3,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "feel": 4.8
-    },
-    {
       "at": "2026-11-27T16:21:34.224Z",
       "joy": 6,
       "calm": 5.5,
@@ -27035,6 +26759,17 @@
       "out": true,
       "place": "field",
       "feel": 5
+    },
+    {
+      "at": "2026-11-28T20:01:02.140Z",
+      "joy": 4.8,
+      "calm": 5.2,
+      "wonder": 4.7,
+      "energy": 10,
+      "mood": "content",
+      "out": true,
+      "place": "field",
+      "feel": 4.9
     }
   ],
   "opinions": [
@@ -31968,5 +31703,9 @@
       "best": 29,
       "lastAt": "2026-11-28T18:56:02.035Z"
     }
+  },
+  "pond": {
+    "ice": 0,
+    "at": "2026-11-28T20:01:01.929Z"
   }
 }
