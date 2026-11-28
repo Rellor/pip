@@ -1,8 +1,8 @@
 {
   "mood": "content",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.04,
+  "loneliness": 0.06,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -11082,49 +11082,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-28T19:36:49.598Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 2
-    },
-    "tokens": {
-      "calls": 2,
-      "input": 6712,
-      "output": 5283,
-      "models": {
-        "gemini-3.5-flash-lite": 2
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My room is full and my hands are quiet after a busy day. I want to spend some quiet time outside by the field.",
-    "inner": "My room is full and my hands are quiet after a busy day. I want to spend some quiet time outside by the field.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "my field",
-          "what": "walk around my field and watch the clouds",
-          "name": "walk around my field and watch the clouds"
-        },
-        "detail": "my field",
-        "thought": "Go outside to my field for a quiet walk.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-11-28T19:44:53.715Z",
+    "via": "outside",
+    "thought": "I am at my field: I walk around my field and pick a spot to build on.",
     "action": "go_out",
     "details": {
-      "place": "my field",
-      "what": "walk around my field and watch the clouds",
-      "name": "walk around my field and watch the clouds"
+      "place": "field"
     },
-    "detail": "my field",
-    "enjoyment": 6,
+    "detail": "I am at my field: I walk around my field and pick a spot to build on.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "field",
+      "phase": "there",
+      "back": "2026-11-28T20:12:49.598Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -11570,21 +11543,21 @@
     ]
   },
   "memoryFadeAt": "2026-11-28T19:36:49.604Z",
-  "fullness": 4.7,
+  "fullness": 4.6,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 6.25,
-  "joy": 4.34,
-  "calm": 5.42,
+  "wonder": 5.6,
+  "joy": 4.54,
+  "calm": 5.33,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.1
+    "excited": 0.06
   },
-  "feelAt": "2026-11-28T19:36:35.246Z",
+  "feelAt": "2026-11-28T19:44:53.703Z",
   "lastAte": "2026-11-28T18:39:32.162Z",
   "studio": {
     "songs": [
@@ -12615,12 +12588,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 1.24,
-    "curiosity": 0.14,
+    "creativity": 1.32,
+    "curiosity": 0.21,
     "boredom": 0,
-    "loneliness": 0.04,
+    "loneliness": 0.06,
     "tidiness": 2.8,
-    "at": "2026-11-28T19:36:35.246Z",
+    "at": "2026-11-28T19:44:53.703Z",
     "coziness": 5.6
   },
   "recent": {
@@ -25680,16 +25653,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-27T15:56:56.058Z",
-      "joy": 4.9,
-      "calm": 5.2,
-      "wonder": 5,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "feel": 5
-    },
-    {
       "at": "2026-11-27T16:05:00.752Z",
       "joy": 5,
       "calm": 5.2,
@@ -27060,6 +27023,17 @@
       "mood": "content",
       "did": "go_out",
       "feel": 5.3
+    },
+    {
+      "at": "2026-11-28T19:44:53.715Z",
+      "joy": 4.5,
+      "calm": 5.3,
+      "wonder": 5.6,
+      "energy": 10,
+      "mood": "content",
+      "out": true,
+      "place": "field",
+      "feel": 5.1
     }
   ],
   "opinions": [
