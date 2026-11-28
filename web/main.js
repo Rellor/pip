@@ -732,12 +732,13 @@ function syncClothes(s) {
   const worn = (s?.wardrobe || []).filter((c) => c.worn && Date.parse(c.wornAt) <= Date.now());
   const rev = (c) => `${c.madeAt}|${c.wornAt}`;
   for (const [id, w] of wornNow) {
+    if (id === '_skates') continue; // (put on by the skating itself: playSkates)
     const c = worn.find((x) => x.id === id);
     if (!c || w.rev !== rev(c)) { undress(w); wornNow.delete(id); }
   }
   for (const c of worn) {
     if (wornNow.has(c.id)) continue;
-    try { const w = dress(THREE, pip, c, wearMat); w.rev = rev(c); wornNow.set(c.id, w); } catch (e) { console.warn('clothes', c.name, e); }
+    try { const w = dress(THREE, pip, c, wearMat); w.rev = rev(c); w.slot = c.slot; wornNow.set(c.id, w); } catch (e) { console.warn('clothes', c.name, e); }
   }
   wearLift = Math.max(0, ...[...wornNow.values()].map((w) => w.lift || 0));
 }
@@ -2760,13 +2761,25 @@ function syncPlay(s) {
 // Where a round goes at each place: [centre x, centre z, how wide, how deep] (metres in the village).
 const ROUNDS = { square: [(SQUARE.x0 + SQUARE.x1) / 2, (SQUARE.z0 + SQUARE.z1) / 2, 14, 9], pond: [POND.x, POND.z, POND.rx + 6.5, POND.rz + 6.5], field: [(PLOT.x0 + PLOT.x1) / 2, (PLOT.z0 + PLOT.z1) / 2, 14, 13], stone: [-54, -16, 7, 7], doorstep: [0, 3.2, 5, 1.2] };
 let playingId = null;
+// While he skates, the skates he built are on his feet: a pair of skate boots in the colour of his own (wear.js).
+function playSkates(job) {
+  const has = wornNow.has('_skates');
+  if (!job) { if (has) { undress(wornNow.get('_skates')); wornNow.delete('_skates'); wearLift = Math.max(0, ...[...wornNow.values()].map((w) => w.lift || 0)); } return; }
+  if (has || [...wornNow.values()].some((w) => w.slot === 'feet')) return; // (he already wears something on his feet)
+  const p = (lastState?.playthings ?? []).find((x) => x.id === job.id);
+  const colors = [...new Set((p?.parts ?? []).map((x) => x.color).filter((c) => /^#[0-9a-f]{6}$/i.test(c)))];
+  const w = dress(THREE, pip, { id: '_skates', slot: 'feet', garment: 'skates', color: colors[0] ?? '#f4f4f4', color2: colors[1] ?? '#3b2f2a' }, wearMat);
+  w.rev = 'play'; w.slot = 'feet';
+  wornNow.set('_skates', w);
+  wearLift = Math.max(wearLift, w.lift || 0);
+}
 function updatePlay(now) {
   const w = lastState?.where;
   const job = w?.play && !portalOn ? w.play : null;
   const t0 = job ? Date.parse(w.arriveAt) : 0;
   const on = job && Date.now() >= t0 + 20_000 && Date.now() < Date.parse(w.leaveAt) && !w.cut && playGroups.has(job.id) && farFrom(TOWN_FOR[w.place]?.[0] ?? 'square') < 40;
   if (!on) {
-    if (playingId) { const pg = playGroups.get(playingId); if (pg) { pg.g.position.set(...pg.home); pg.g.rotation.set(0, 0, 0); } pip.group.rotation.z = 0; playingId = null; }
+    if (playingId) { const pg = playGroups.get(playingId); if (pg) { pg.g.position.set(...pg.home); pg.g.rotation.set(0, 0, 0); pg.g.visible = true; } pip.group.rotation.z = 0; playSkates(null); playingId = null; }
     return;
   }
   playingId = job.id;
@@ -2782,8 +2795,9 @@ function updatePlay(now) {
     const x = POND.x + Math.sin(a) * POND.rx * 0.7, z = POND.z + Math.sin(a * 2) * POND.rz * 0.5;
     const vx = Math.cos(a) * POND.rx * 0.7, vz = 2 * Math.cos(a * 2) * POND.rz * 0.5;
     const face = Math.atan2(vx, vz);
-    put(pg.g, x, 0.08, z, face);
-    me.position.set(TOWN_X + x, 0.08 + Math.min(0.22, pg.tall * 0.5), z); me.rotation.y = face;
+    playSkates(job); // his skates are on his feet now (not lying beside him)
+    pg.g.visible = false;
+    me.position.set(TOWN_X + x, 0.07, z); me.rotation.y = face;
     me.rotation.z = Math.sin(a * 2) * 0.12; // he leans into the curve
   } else if (job.motion === 'ride') { // round and round, with him on it
     const a = (t * 3.0) / ((rx + rz) / 2);
