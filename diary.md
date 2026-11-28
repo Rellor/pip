@@ -8109,3 +8109,9 @@ I want to fetch the note left outside my door to see what it is about.
 - go_out: Go pick up the note outside my door.
 - mood: curious
 
+## 28/11/2026, 18:23:14
+My room has too many things standing around, so I want to put away something I do not need.
+> My room has too many things standing around, so I want to put away something I do not need.
+- remove_decoration (constellation star globe): Putting away the constellation star globe to clear some floor space.
+- mood: curious
+
