@@ -2770,7 +2770,7 @@ function updatePlay(now) {
   const t0 = job ? Date.parse(w.arriveAt) : 0;
   const on = job && Date.now() >= t0 + 20_000 && Date.now() < Date.parse(w.leaveAt) && !w.cut && playGroups.has(job.id) && farFrom(TOWN_FOR[w.place]?.[0] ?? 'square') < 40;
   if (!on) {
-    if (playingId) { const pg = playGroups.get(playingId); if (pg) { pg.g.position.set(...pg.home); pg.g.rotation.set(0, 0, 0); } playingId = null; }
+    if (playingId) { const pg = playGroups.get(playingId); if (pg) { pg.g.position.set(...pg.home); pg.g.rotation.set(0, 0, 0); } pip.group.rotation.z = 0; playingId = null; }
     return;
   }
   playingId = job.id;
@@ -2781,7 +2781,15 @@ function updatePlay(now) {
   const me = pip.group;
   const ground = (x, z) => townGround(TOWN_X + x, z);
   const put = (o, x, y, z, face) => { o.position.set(x, y, z); o.rotation.y = face; };
-  if (job.motion === 'ride') { // round and round, with him on it
+  if (job.motion === 'ride' && /skat/i.test(`${job.name} ${job.verb}`) && job.place === 'pond') { // on the ice: long curves over the pond, on his skates
+    const a = t * 0.3;
+    const x = POND.x + Math.sin(a) * POND.rx * 0.7, z = POND.z + Math.sin(a * 2) * POND.rz * 0.5;
+    const vx = Math.cos(a) * POND.rx * 0.7, vz = 2 * Math.cos(a * 2) * POND.rz * 0.5;
+    const face = Math.atan2(vx, vz);
+    put(pg.g, x, 0.08, z, face);
+    me.position.set(TOWN_X + x, 0.08 + Math.min(0.22, pg.tall * 0.5), z); me.rotation.y = face;
+    me.rotation.z = Math.sin(a * 2) * 0.12; // he leans into the curve
+  } else if (job.motion === 'ride') { // round and round, with him on it
     const a = (t * 3.0) / ((rx + rz) / 2);
     const x = cx + Math.cos(a) * rx, z = cz + Math.sin(a) * rz;
     const face = Math.atan2(-Math.sin(a) * rx, Math.cos(a) * rz);
@@ -2920,6 +2928,26 @@ function computerInfo() {
   ];
   return { title: 'His computer', icon: '💻', subtitle: 'On his desk', sections, actions: apps.map((a) => ({ icon: '▶', text: `Open ${a.name}`, run: () => openApp(a) })) };
 }
+// The pond in a few words, from how much ice it has (weather.js keeps it; the same words Pip reads).
+const pondWord = (s) => { const ice = s?.weather?.ice ?? s?.pond?.ice; return Number.isFinite(ice) ? (ice >= 0.6 ? 'the ice holds' : ice >= 0.25 ? 'thin ice, it does not hold yet' : ice > 0.02 ? 'a skin of ice at the edges' : 'open water') : ''; };
+// His own weather program, for a card: its name, why, every rule in plain words, and what he thinks of it.
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WEATHER_WORDS = { clear: '☀️ clear', cloudy: '☁️ cloudy', rain: '🌧️ rain', snow: '❄️ snow', fog: '🌫️ fog', storm: '⛈️ a storm' };
+function ruleWords(r) {
+  const months = r.months ? `In ${r.months.map((m) => MONTH_NAMES[m - 1]).join(', ')}` : 'All year';
+  const hours = r.hours ? `, from ${r.hours[0]}:00 to ${r.hours[1]}:00` : '';
+  const temp = r.temp ? `, ${r.temp[0] === r.temp[1] ? `${r.temp[0]}°` : `${r.temp[0]} to ${r.temp[1]}°`}` : '';
+  return `${months}${hours}: ${WEATHER_WORDS[r.weather] ?? r.weather}${temp}${r.chance < 100 ? `, ${r.chance} times out of 100` : ', always'}`;
+}
+function weatherSections(s) {
+  const w = s?.myWeather;
+  if (!w) return [];
+  return [
+    { heading: `His weather program: “${w.name}” (version ${w.version}, ${when(w.changedAt ?? w.madeAt)})`, lines: ['His world reads these rules from the top, every three hours. The first one that fits and comes up makes the weather.', ...w.rules.map((r, i) => `${i + 1}. ${ruleWords(r)}${r.note ? ` (${r.note})` : ''}`), 'When no rule comes up, the day is like the season.'] },
+    ...(w.why ? [{ heading: 'Why he wrote it like this', quote: w.why }] : []),
+    ...(w.thinks ? [{ heading: 'What he thinks of it', quote: w.thinks }] : []),
+  ];
+}
 function windowInfo() {
   const s = lastState || {};
   const lvl = lightAt(s, 0.3, -4.4, Date.now(), { hour: forceLook.hour, weather: { kind: forceLook.weather || land.state.weather, cloud: land.state.cloud } });
@@ -2928,8 +2956,9 @@ function windowInfo() {
   return {
     title: 'The window', icon: '🪟', subtitle: 'What Pip sees of the world',
     sections: [
-      { lines: ['The sky, the weather and the light out there follow the real time where Pip lives.'] },
-      { heading: 'Now', chips: [wx, s.weather?.temp != null ? `🌡️ ${Math.round(s.weather.temp)}°C` : '', `💡 ${levelWord(lvl.level)} by the window`].filter(Boolean) },
+      { lines: [s.myWeather ? `Pip wrote the weather of his world himself. The light follows the real time where he lives.` : 'The sky, the weather and the light out there follow the real time where Pip lives. He can write his own weather when he wants to.'] },
+      { heading: 'Now', chips: [wx, s.weather?.temp != null ? `🌡️ ${Math.round(s.weather.temp)}°C` : '', `💡 ${levelWord(lvl.level)} by the window`, pondWord(s) ? `🦆 pond: ${pondWord(s)}` : ''].filter(Boolean) },
+      ...weatherSections(s),
       ...(shots ? [{ heading: 'His photos', chips: [`📷 ${shots} of the view`] }] : []),
     ],
   };
@@ -5505,7 +5534,14 @@ function renderSince(s) {
   box.replaceChildren(x, el('h3', `Since you were here (${ago} ago)`), ul);
   box.hidden = false;
 }
+// The weather on the page: Pip's own (from his state) when he wrote one, else the real sky (outside.js fetches it).
+function syncWeather(s) {
+  const w = s?.weather;
+  if (w?.own) Object.assign(land.state, { own: true, weather: w.kind, cloud: w.cloud ?? 0.5, wind: w.wind ?? 0.3, temp: w.temp });
+  else if (land.state.own) { land.state.own = false; land.loadWeather?.(); }
+}
 function render(s) {
+  syncWeather(s);
   renderSince(s);
   renderPhone(s);
   syncPrints(s);
@@ -6197,6 +6233,7 @@ function worldCard(kind, key) {
   if (wall) { const on = (s.gallery ?? []).filter((a) => a.wall === wall.key); so.push(on.length ? `On it: ${on.slice(-4).map((a) => `“${a.name}”`).join(', ')}.` : 'Nothing is painted on it yet.'); }
   if (key === 'back' || BUILDINGS.some((b) => b.key === key)) { const on = (s.gallery ?? []).filter((a) => a.wall === `back_${key}`); if (on.length) so.push(`Painted on its back wall: ${on.slice(-3).map((a) => `“${a.name}”`).join(', ')}.`); }
   if (key === 'board') { const notes = (s.board ?? []).filter((n) => Date.now() - Date.parse(n.at) < 3 * 86_400_000).slice(-3).reverse(); if (notes.length) sections.push({ heading: 'Pinned on it now', lines: notes.map((n) => `📌 ${n.text}${n.seen ? '' : ' (Pip has not read this one yet)'}`) }); else so.push('Nothing is pinned on it right now.'); }
+  if (key === 'pond' && pondWord(s)) so.push(`Now: ${pondWord(s)}.${s.myWeather ? ` It follows the weather Pip wrote himself (“${s.myWeather.name}”).` : ' It follows the cold: a few hours of frost and the ice holds.'}${(s.playthings ?? []).some((p) => /skat/i.test(`${p.name} ${p.verb}`)) ? ' His skates only work on ice that holds.' : ''}`);
   if (key === 'cafe') so.push(s.site ? `🌐 His own website, “${s.site.title}”, is at version ${s.site.v}. Last worked on ${ago(s.site.updatedAt)}.` : 'He has no website of his own yet. He can make one here.');
   if (key === 'cafe') { const face = { love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }; const reads = [...(s.log ?? [])].reverse().filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed && (e.query || e.opened?.title || e.topic)).slice(0, 4); if (reads.length) so.push(...reads.map((e) => `${e.action === 'search_web' ? '🔎' : '📖'} ${e.query || e.opened?.title || e.topic}${e.opinion ? ` ${face[e.opinion.how] ?? ''} “${e.opinion.says}”` : ''}`)); else so.push('He has not looked anything up yet.'); }
   if (key === 'land') { const l = s.land ?? []; so.push(l.length ? `He made ${l.filter((x) => x.kind !== 'hole').length} hill${l.filter((x) => x.kind !== 'hole').length === 1 ? '' : 's'} and ${l.filter((x) => x.kind === 'hole').length} hole${l.filter((x) => x.kind === 'hole').length === 1 ? '' : 's'}: ${l.slice(-4).map((x) => x.name).join(', ')}.` : 'He has not shaped the land yet. It is all flat.'); }
@@ -6422,6 +6459,7 @@ window.pipGroup = (id) => decorGroups.get(id); // for testing
 window.pipView = view; // for testing: where the walking viewer stands
 window.pipSound = () => (snd.ready ? { wind: +snd.wind.gain.value.toFixed(3), rain: +snd.rain.gain.value.toFixed(3), pip: +snd.pip.gain.value.toFixed(2), radio: +snd.radio.gain.value.toFixed(2), playing: radio.name } : null); // for testing: how loud the world is where you stand
 window.pipRadio = () => showInfo(radioSet.userData.info());
+window.pipWindow = () => showInfo(windowInfo()); // for testing: the card of his window (the weather)
 window.pipCard = (kind, key) => showInfo(worldCard(kind, key)); // for testing: the card of a place in his world
 window.pipPlaying = () => (playingId ? { id: playingId, at: playGroups.get(playingId).g.position.toArray().map((n) => Math.round(n * 10) / 10), pip: pip.group.position.toArray().map((n) => Math.round(n * 10) / 10) } : null); // for testing: where his plaything is right now
 window.pipLook = () => { const f = lookingAt(); return f ? { kind: f.kind, label: f.label, far: f.hit ? Math.round(howFar(f.hit) * 10) / 10 : null } : null; }; // for testing: what the F prompt would say right now

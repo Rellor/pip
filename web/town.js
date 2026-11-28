@@ -703,7 +703,7 @@ export function buildTown(THREE) {
     const dark = h < se.sunrise - 0.4 || h > se.sunset + 0.3;
     const dusk = dark || h > se.sunset - 0.9;
     const away = Boolean(s?.where && s.where.place !== 'home' && now >= Date.parse(s.where.leftAt));
-    const key = `${Math.floor(h * 4)}${dark}${dusk}${away}${shopOpen(now)}${snowy()}${(s?.visitors ?? []).filter((v) => v.npc && !v.answer).length}${new Date(now).getDay()}${insideNow}`;
+    const key = `${Math.floor(h * 4)}${dark}${dusk}${away}${shopOpen(now)}${snowy()}${Math.round((s?.weather?.ice ?? -1) * 10)}${s?.weather?.kind ?? ''}${(s?.visitors ?? []).filter((v) => v.npc && !v.answer).length}${new Date(now).getDay()}${insideNow}`;
     if (key === said && !shaped) return;
     said = key;
     fogColor = paintSky(h);
@@ -720,9 +720,14 @@ export function buildTown(THREE) {
     // keeps some of its own colour (more by day, less at night, a little blue in the dark).
     for (const l of suns) { l.intensity = insideNow ? 0 : dark ? 0.4 : dusk ? 1.2 : 2.1; l.color.set(dark ? 0x8fa3e0 : dusk ? 0xffc79a : 0xfff4e2); }
     stoneLight.intensity = insideNow ? 0 : dark ? 30 : dusk ? 14 : 0;
-    frozenNow = Number.isFinite(state.weather?.temp) ? state.weather.temp <= 0 : false; // the pond freezes in real frost
-    water.color.set(frozenNow ? 0xe1f1f8 : dark ? 0x3b5a92 : 0x7fc4e8);
-    water.emissive.set(frozenNow ? 0x9fc4d6 : 0x2a6f95);
+    // the pond grows ice in frost and loses it in thaw (weather.js keeps how much: from 0.6 it holds; an old state only has the temperature)
+    const ice = Number.isFinite(state.weather?.ice) ? state.weather.ice : Number.isFinite(state.weather?.temp) && state.weather.temp <= 0 ? 1 : 0;
+    frozenNow = ice >= 0.6;
+    const thin = !frozenNow && ice >= 0.25; // a pale skin on the water
+    water.color.set(frozenNow ? (dark ? 0x9db9d6 : 0xbfe0f2) : dark ? 0x3b5a92 : 0x7fc4e8); // ice is pale blue, so it reads as ice also when snow lies around it
+    if (thin) water.color.lerp(new THREE.Color(0xd5ebf6), 0.45);
+    water.emissive.set(frozenNow ? 0x7fb2cc : 0x2a6f95);
+    water.roughness = frozenNow ? 0.12 : 0.25;
     // (seen from inside his home the world's own lights are off, or they would shine into his room: then it glows more by itself)
     const glowLevel = insideNow ? (dark ? 0.3 : dusk ? 0.6 : 0.85) : dark ? 0.2 : dusk ? 0.18 : 0.13;
     for (const m of mats) { m.emissive.copy(m.color).multiplyScalar(glowLevel); if (dark) m.emissive.lerp(nightBlue, 0.35); }
