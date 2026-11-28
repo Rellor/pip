@@ -8066,3 +8066,9 @@ I am full of energy and my room feels too crowded, so I will go out for a while 
 - go_out: Go skating on the pond
 - mood: grumpy
 
+## 28/11/2026, 17:30:07
+My mint is in flower and my room feels too full, so I want to step outside and harvest it before doing anything else.
+> My mint is in flower and my room feels too full, so I want to step outside and harvest it before doing anything else.
+- harvest (mint): Harvest the blooming mint.
+- mood: grumpy
+
