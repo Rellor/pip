@@ -8502,3 +8502,9 @@ I have done enough for today and my room is full, so I will sit quietly and let 
 - do (sitting by the window with no music or tasks): just sitting quietly
 - mood: calm
 
+## 29/11/2026, 14:38:25
+I have been busy enough today and want some quiet time outside by the green stone.
+> I have been busy enough today and want some quiet time outside by the green stone.
+- go_out (the green stone): Go outside to the green stone for a bit of quiet.
+- mood: calm
+
