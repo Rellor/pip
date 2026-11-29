@@ -1,8 +1,8 @@
 {
   "mood": "calm",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.08,
+  "loneliness": 0.1,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -11727,57 +11727,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-29T21:37:06.290Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3544,
-      "output": 301,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I finished what I planned for today and my hands are quiet, so I want to play a quiet tune on my instrument.",
-    "inner": "I finished what I planned for today and my hands are quiet, so I want to play a quiet tune on my instrument.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "play": {
-            "id": "plmx0er1bv",
-            "name": "pair of ice skates",
-            "verb": "skate",
-            "motion": "ride",
-            "place": "pond",
-            "words": "skate my pair of ice skates"
-          }
-        },
-        "thought": "play my instrument",
-        "enjoyment": 9,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-11-29T21:45:11.073Z",
+    "via": "outside",
+    "thought": "I am walking home from the pond in the park (it got late).",
     "action": "go_out",
     "details": {
-      "play": {
-        "id": "plmx0er1bv",
-        "name": "pair of ice skates",
-        "verb": "skate",
-        "motion": "ride",
-        "place": "pond",
-        "words": "skate my pair of ice skates"
-      }
+      "place": "pond"
     },
-    "enjoyment": 9,
+    "detail": "I am walking home from the pond in the park (it got late).",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "back",
+      "back": "2026-11-29T21:53:11.072Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12239,21 +12204,21 @@
     ]
   },
   "memoryFadeAt": "2026-11-29T21:37:06.299Z",
-  "fullness": 3.38,
+  "fullness": 3.28,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.83,
-  "joy": 5.03,
-  "calm": 5.57,
+  "wonder": 5.26,
+  "joy": 5.02,
+  "calm": 5.44,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 1.9
+    "excited": 1.14
   },
-  "feelAt": "2026-11-29T21:37:04.416Z",
+  "feelAt": "2026-11-29T21:45:11.058Z",
   "lastAte": "2026-11-29T12:47:05.996Z",
   "studio": {
     "songs": [
@@ -13292,12 +13257,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.08,
-    "curiosity": 0.26,
+    "creativity": 0.16,
+    "curiosity": 0.33,
     "boredom": 0,
-    "loneliness": 0.08,
+    "loneliness": 0.1,
     "tidiness": 1,
-    "at": "2026-11-29T21:37:04.416Z",
+    "at": "2026-11-29T21:45:11.058Z",
     "coziness": 4.7
   },
   "recent": {
@@ -24128,8 +24093,8 @@
     "words": "skate my pair of ice skates",
     "leftAt": "2026-11-29T21:37:06.290Z",
     "arriveAt": "2026-11-29T21:45:06.290Z",
-    "leaveAt": "2026-11-29T21:51:06.290Z",
-    "homeAt": "2026-11-29T21:59:06.290Z",
+    "leaveAt": "2026-11-29T21:45:11.072Z",
+    "homeAt": "2026-11-29T21:53:11.072Z",
     "play": {
       "id": "plmx0er1bv",
       "name": "pair of ice skates",
@@ -24137,7 +24102,9 @@
       "motion": "ride",
       "place": "pond",
       "words": "skate my pair of ice skates"
-    }
+    },
+    "cut": "it got late",
+    "reached": true
   },
   "finds": [
     {
@@ -26999,17 +26966,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-28T18:15:01.074Z",
-      "joy": 4.1,
-      "calm": 5.8,
-      "wonder": 5.4,
-      "energy": 9.7,
-      "mood": "curious",
-      "out": true,
-      "place": "drops",
-      "feel": 5.1
-    },
-    {
       "at": "2026-11-28T18:23:14.503Z",
       "joy": 3.9,
       "calm": 5.6,
@@ -28425,6 +28381,17 @@
       "mood": "calm",
       "did": "play",
       "feel": 5.5
+    },
+    {
+      "at": "2026-11-29T21:45:11.073Z",
+      "joy": 5,
+      "calm": 5.4,
+      "wonder": 5.3,
+      "energy": 10,
+      "mood": "calm",
+      "out": true,
+      "place": "pond",
+      "feel": 5.2
     }
   ],
   "opinions": [
