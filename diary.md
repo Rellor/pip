@@ -8477,3 +8477,10 @@ I finished my goals and my hands are quiet, so I will take some time to browse t
 - browse: Let's see what is out there on the web.
 - mood: calm
 
+## 29/11/2026, 14:11:58
+My basil is ready and my hands want to do something simple before I rest.
+> My basil is ready and my hands want to do something simple before I rest.
+- harvest (basil): Harvest the basil since it is fully grown.
+- do (tell my plant what went wrong and how it felt): That did not work out. I shake it off and tell my plant what went wrong and how it felt.
+- mood: calm
+
