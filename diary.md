@@ -8508,3 +8508,9 @@ I have been busy enough today and want some quiet time outside by the green ston
 - go_out (the green stone): Go outside to the green stone for a bit of quiet.
 - mood: calm
 
+## 29/11/2026, 15:25:28
+My basil is ready, so I will harvest it first, then water my mint.
+> My basil is ready, so I will harvest it first, then water my mint.
+- harvest (basil): Harvest my ready basil
+- mood: calm
+
