@@ -37,7 +37,7 @@ import { headRests as resting } from './models.js';
 import { canStartHobby, hobbyIdeas } from './curiosity.js';
 
 export const MIN_MOVES = 6;
-export const MAX_MOVES = 12; // (he has more ways to spend a day now: a wider menu, so looking things up and reading do not fall off it)
+export const MAX_MOVES = 14; // (he has more ways to spend a day now: a wider menu, so looking things up and reading do not fall off it)
 export const ASKS_PER_DAY = 2;
 export const WANTS_MAX = 5; // wants on his list at one time
 const openWants = (s) => (s.asks ?? []).filter((a) => a.status === 'open');
@@ -118,6 +118,8 @@ export function askReason(s, now = Date.now()) {
   return null;
 }
 
+// What he may do all day long if he likes: these never drop off his list for having been done a lot.
+const FREE = ['eat', 'rest', 'water', 'harvest', 'go_out', 'quiet', 'play', 'play_game', 'play_piano', 'read_book', 'check_board'];
 // What he can go out with right now: skates need ice that holds, a boat needs open water (weather.js).
 export const cannotPlay = (s, p) => (needsIce(p) && !iceHolds(s) ? `the pond is not frozen: ${iceWord(s.pond?.ice ?? 0)}` : needsWater(p) && iceHolds(s) ? 'the pond is frozen over' : null);
 const playable = (s) => playthings(s).filter((p) => !cannotPlay(s, p));
@@ -207,7 +209,7 @@ export const MOVES = [
   // while it was only a way to use "decorate").
   { name: 'build_outside', maker: true, line: (s) => `build something big out in my world, for everyone to see${outsideThings(s) ? '' : ' (nothing of mine stands there yet)'}. It can be bigger than a house: {what, why, where: "on my field" or a place like "by the pond", metres: its longest side}`, when: (s, n) => !process.env.PIP_NO_OUT && left(s, 'build_outside', n) > 0 && !headRests(s, n) && (s.energy ?? 10) > 3, score: (s) => itch(s, 0.5, 3.5) + (outsideThings(s) ? 0 : 0.9) },
   // --- projects ---
-  { name: 'dream', line: () => 'wish for something new in my world that is too big to make myself: a building that does something, a place, an animal (Bas might build it for real): {what, where, why}', when: (s, n) => daysSince(s.bigDreamAt, n) >= 3 && s.body.creativity >= 6, score: () => 0.8 },
+  { name: 'wish_world', line: () => 'wish for something new in my world that is too big to make myself: a building that does something, a place, an animal (Bas might build it for real): {what, where, why}', when: (s, n) => daysSince(s.bigDreamAt, n) >= 3 && s.body.creativity >= 6, score: () => 0.8 },
   { name: 'work_on_project', line: (s) => `work on my project: the game does its next step the right way (${workable(s).slice(0, 2).map((p) => `"${p.title.slice(0, 40)}", next: ${p.steps.find((x) => !x.done).text.slice(0, workable(s).length > 1 ? 26 : 40)}`).join('; ')}): {title}`, when: (s) => workable(s).length > 0, score: (s) => itch(s, 0.6, 6) },
   { name: 'plan_project', line: (s) => `plan my project ${names(unplanned(s).map((p) => p.title))} in 3 to 5 small steps I can really do with my moves: {title, steps: [3 to 5 short steps]}`, when: (s) => unplanned(s).length > 0, score: () => 4 },
   { name: 'judge_project', line: (s) => `look at my project (${names(working(s).filter((p) => (p.versions ?? []).length).slice(0, 2).map((p) => (p.title.length > 34 ? `${p.title.slice(0, 32)}…` : p.title)))}) and say if I am proud of it. Good enough is fine: a first version that works is done: {title, proud: "yes" or "no", why}`, when: (s) => working(s).some((p) => (p.versions ?? []).length && (p.steps ?? []).filter((x) => !x.done).length <= (p.steps ?? []).length / 2), score: (s) => Math.min(5, 0.6 + Math.max(0, ...working(s).map((p) => (p.versions ?? []).length)) * 0.9 + (working(s).some((p) => (p.steps ?? []).length && p.steps.every((x) => x.done)) ? 3 : 0)) },
@@ -235,8 +237,12 @@ export function availableMoves(s, { now = Date.now(), random = Math.random } = {
     let score = m.score(s, now);
     if (need) { scored.push({ m, score: score + 3 }); continue; }
     if (process.env.PIP_FAKE_MOVE === m.name) score = 99; // tests: the move a test wants is always among the offered ones
-    score *= 0.5 ** recent.filter((x) => x === m.name).length;
-    if ((s.today?.done?.[m.name] ?? 0) >= 4 && !['eat', 'rest', 'water', 'harvest'].includes(m.name)) score *= 0.2;
+    // Doing the same thing again and again makes it less inviting. But what he is free to do all day if he likes (going
+    // out, quiet time, music, playing) only gets a little less so: it never drops off his list. When it did, he said he
+    // "walked to the pond" in a free step and never left his room.
+    const free = FREE.includes(m.name);
+    score *= (free ? 0.85 : 0.5) ** recent.filter((x) => x === m.name).length;
+    if ((s.today?.done?.[m.name] ?? 0) >= 4 && !free) score *= 0.2;
     score *= 0.8 ** recentKinds.filter((k) => k === kindOf(m.name)).length;
     score *= noveltyBoost(s, m.name); // something he has never (or hardly) done is more inviting
     if ((s.curious?.interests ?? []).some((i) => i.own && (i.moves ?? []).includes(m.name))) score *= 1.5; // a way to do a hobby of his own idea
@@ -245,7 +251,7 @@ export function availableMoves(s, { now = Date.now(), random = Math.random } = {
   }
   scored.sort((a, b) => b.score - a.score);
   const pick = scored.slice(0, MAX_MOVES);
-  const MUST = ['do', 'tell', 'want', ...(s.fullness <= 4 ? ['eat'] : [])]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry
+  const MUST = ['do', 'tell', 'want', 'go_out', 'quiet', ...(s.fullness <= 4 ? ['eat'] : [])]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry
   for (const must of MUST) {
     const hit = scored.find((x) => x.m.name === must);
     if (!hit || pick.includes(hit)) continue;

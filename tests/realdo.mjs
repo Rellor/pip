@@ -34,11 +34,26 @@ ok('"play a quiet song on my flute" as a free do really plays the flute');
 
 // ---- going out
 const out = one('walk to the pond and sit');
-assert.deepEqual([out.action, out.details.place], ['go_out', 'walk to the pond and sit']);
+assert.deepEqual([out.action, out.details.place, out.details.what], ['go_out', 'pond', 'walk to the pond and sit']);
 assert.equal(one('go outside for a bit').action, 'go_out');
 assert.equal(one('walk three slow rounds through my room').action, 'do', 'a walk in his room is not going out');
 assert.equal(one('walk to the pond and sit', { has, canGo: false }).action, 'do');
+// what happened live: going out had dropped off his list, and he "walked to the pond" six times in a free step
+assert.deepEqual([one('walk to the pond and look at the thin ice').action, one('walk to the pond and look at the thin ice').details.place], ['go_out', 'pond']);
+assert.equal(one('walk down to the pond to check the thin ice').details.place, 'pond');
+assert.equal(one('step outside for some fresh air').details.place, 'doorstep');
+assert.equal(one('walk to the library', { has, canGo: (key) => key !== 'library' }).action, 'do', 'not to a place he cannot go to now');
+assert.equal(one('walk to the pond', { has, canGo: (key) => key === 'pond' }).action, 'go_out');
 ok('"walk to the pond" as a free do really goes out');
+
+// ---- a tune on "my instrument", and sitting still
+assert.deepEqual([one('play a quiet tune on my instrument').action, one('play a quiet tune on my instrument').details.instrument], ['play_piano', 'guitar']);
+assert.equal(one('Play a quiet melody on my instrument.', { has: ['voice'] }).details.instrument, 'voice');
+assert.deepEqual([one('sit by the window and watch the cold light fade').action, one('sit by the window and watch the cold light fade').as], ['do', 'quiet']);
+assert.equal(one('watch the frost on the glass').as, 'quiet');
+assert.equal(one('lie on the floor and look at the ceiling').as, 'quiet');
+assert.equal(one('put my desk in order, one thing at a time').as, undefined, 'tidying is not quiet time');
+ok('a tune on "my instrument" is really played, and sitting still counts as quiet time');
 
 // ---- a note on the board is done by the thing itself, not by a thing that only talks about it
 {

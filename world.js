@@ -66,8 +66,16 @@ export function goOptions(s, now = Date.now()) {
 // The words of the go_out move (short: the brain reads this every time).
 export function goLine(s, now = Date.now()) {
   const say = (list) => list.map((o) => `${o.name} (${o.walk} min: ${o.words.slice(0, o.walk >= 5 ? 3 : 1).join(', ')})`).join('; ');
-  const all = goOptions(s, now).slice(0, 3);
-  return say(all).length <= 170 ? say(all) : say(all.slice(0, 2)).slice(0, 170);
+  const every = goOptions(s, now);
+  // Every place is named (he went "to the pond" in a free step because the pond was not on the list), and the line stays
+  // short: the one or two most inviting places with what he can do there, the rest by name only.
+  for (const n of [2, 1, 0]) {
+    const shown = every.slice(0, n);
+    const rest = every.slice(n).map((o) => o.name.replace(/ in the park$/, ''));
+    const text = `${say(shown)}${rest.length ? `${shown.length ? '; also: ' : ''}${rest.join(', ')}` : ''}`;
+    if (text.length <= 175 || n === 0) return text.slice(0, 175);
+  }
+  return '';
 }
 // How long he has been inside: the hours since he last came home from a real outing (not an errand). Never out: two days.
 export function hoursInside(s, now = Date.now()) {
@@ -184,7 +192,7 @@ export function finishOuting(s, now = Date.now()) {
     o.saw = `${p.name}, with my eyes closed`;
     up(s, 'energy', wet ? 2 : 3.5); up(s, 'calm', 1); up(s, 'boredom', -0.5);
   } else if (w.play) { // he was out with something of his (play.js tells how it went: it depends on how often he has done it)
-    const r = playDone(s, w.play, rnd, { wet, frozen });
+    const r = playDone(s, w.play, rnd, { wet, frozen, now });
     o.did = r.did; o.saw = r.saw; o.played = { name: w.play.name, verb: w.play.verb, goes: r.goes, first: r.first, ...(r.better ? { better: r.better } : {}) };
     if (r.better) { up(s, 'joy', 1); up(s, 'wonder', 0.5); } // getting better at something is a joy of its own
     up(s, 'joy', r.first ? 1.6 : 1.2); up(s, 'calm', 0.4); up(s, 'wonder', r.first ? 1 : 0.3); up(s, 'boredom', -3); up(s, 'energy', -1.2); up(s, 'creativity', -1.5); // (it lets something out, like making does, and nothing is left standing)

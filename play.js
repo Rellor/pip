@@ -102,7 +102,7 @@ const SKATING = [
 ];
 const PLACE_WORDS = { square: 'the square', pond: 'the pond', field: 'my field', stone: 'the grass by the green stone', doorstep: 'the path in front of my door' };
 // The outing is over: he did it. Returns what happened in his words and what it does to him (world.js applies it).
-export function playDone(s, job, rnd = Math.random, { wet = false, frozen = false } = {}) {
+export function playDone(s, job, rnd = Math.random, { wet = false, frozen = false, now = Date.now() } = {}) {
   const p = playthings(s).find((x) => x.id === job?.id) ?? null;
   const goes = p?.goes ?? 0;
   const band = goes === 0 ? 0 : goes < 6 ? 1 : 2;
@@ -111,7 +111,7 @@ export function playDone(s, job, rnd = Math.random, { wet = false, frozen = fals
   let did = (skating ? SKATING : lines)[band][Math.floor(rnd() * lines[band].length) % lines[band].length].replace(/\{name\}/g, job?.name ?? 'thing').replace(/\{place\}/g, PLACE_WORDS[job?.place] ?? 'the square');
   if (job?.motion === 'float' && frozen) did = `The pond was frozen, so my ${job.name} did not float: it slid. I pushed it over the ice and ran after it. That works too.`;
   else if (wet) did += ' It rained the whole time. I did it anyway.';
-  if (p) { p.goes = goes + 1; p.lastAt = new Date().toISOString(); }
+  if (p) { p.goes = goes + 1; p.lastAt = new Date(now).toISOString(); }
   const better = p && levelOf({ goes }) !== levelOf(p) && goes > 0 ? levelOf(p) : null; // he crossed into a new level: he notices that he got better
   if (better) did += better === 'a master' ? ' I think I have it now. Really have it.' : ` I am ${better} now. I can tell.`;
   return { did, first: goes === 0, goes: goes + 1, better, saw: `${PLACE_WORDS[job?.place] ?? 'outside'} with my ${job?.name ?? 'thing'}` };

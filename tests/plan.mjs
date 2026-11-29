@@ -173,3 +173,36 @@ ok('a drawing and a thing with the same name each keep their own view');
   assert.deepEqual(toAnswer({ moves: [{ move: 'quiet', details: {} }], reason: 'r', mood: 'calm', own_views: [{ name: 'Clock', says: 'The gears are wrong. I like it anyway.' }, { name: 'x', says: 'no' }] }).own_views, [{ name: 'Clock', says: 'The gears are wrong. I like it anyway.' }]);
 }
 ok('what he thinks of a thing comes with the making; older things he catches up on, three at a time');
+
+// ---- what he is free to do all day stays on his list: going out and quiet time never drop off it
+{
+  const { availableMoves, byName: bn } = await import('../moves.js');
+  const { goLine } = await import('../world.js');
+  const { checkup } = await import('../checkup.js');
+  const busy = fresh({ recent: { moves: Array.from({ length: 12 }, (_, i) => ({ move: i % 2 ? 'go_out' : 'quiet', kind: i % 2 ? 'out' : 'quiet' })), moods: [] }, today: { done: { go_out: 6, quiet: 7, do: 3 } }, weather: { kind: 'clear', temp: 8 } });
+  for (let i = 0; i < 25; i++) { const names = availableMoves(busy, { now: now + i }).map((m) => m.name); assert.ok(names.includes('go_out') && names.includes('quiet'), names.join()); }
+  assert.ok(['pond', 'field', 'square', 'library', 'museum', 'green stone', 'doorstep'].every((w) => goLine(busy, now).includes(w)) && goLine(busy, now).length <= 175, goLine(busy, now)); // every place he can go to is named, in a short line
+  // wanting quiet all evening is no circle, and quiet time is no pretending
+  const calm = fresh({ thoughts: Array.from({ length: 14 }, (_, i) => ({ at: new Date(now - (14 - i) * 600_000).toISOString(), text: ['My hands are quiet and I have made enough for today.', 'A quiet evening. The pond can wait.', 'I want a quiet walk before dark.', 'Quiet is what I am after, not another shelf.'][i % 4], action: 'do' })), today: { done: { do: 14, eat: 2, quiet: 14 } }, log: Array.from({ length: 14 }, (_, i) => ({ at: new Date(now - (14 - i) * 600_000).toISOString(), action: 'do', as: 'quiet', what: 'sit by the window' })) });
+  const items = Object.fromEntries(checkup(calm, {}, now).items.map((x) => [x.id, x.ok]));
+  assert.equal(items.circling, true);
+  assert.equal(items.pretend, true);
+}
+ok('going out and quiet time never drop off his list; choosing quiet is no error');
+
+// ---- his big dream and a wish for his world are two moves with two names (they shared one, and his dream became a wish)
+{
+  const names = (await import('../moves.js')).MOVES.map((m) => m.name);
+  assert.equal(names.filter((n) => n === 'dream').length, 1);
+  assert.ok(names.includes('wish_world'));
+  const big = toAnswer({ moves: [{ move: 'dream', details: { what: 'Build a mechanical room that mirrors the real night sky', why: 'I want to bring the stars down where I can watch them move.' } }], reason: 'r', mood: 'calm' });
+  assert.deepEqual([big.steps[0].as, big.steps[0].details.dream, big.asks_add.length], ['dream', 'Build a mechanical room that mirrors the real night sky', 0]);
+  const wish = toAnswer({ moves: [{ move: 'wish_world', details: { what: 'a lighthouse', why: 'to see far' } }], reason: 'r', mood: 'calm' });
+  assert.deepEqual([wish.steps[0].as, wish.asks_add[0].item], ['wish_world', 'Dream: a lighthouse']);
+  const { CHANGES } = await import('../changes.js');
+  const s = { asks: [{ id: 'a1', item: 'Dream: Build a mechanical room that mirrors the real night sky', why: 'I want to bring the stars down where I can watch them move day and night.', since: '2026-11-29T19:48:16.773Z', status: 'open', big: true }] };
+  assert.match(CHANGES.find((c) => c.id === '2026-11-30 the dream I named is my dream').run(s, '2026-11-30T08:00:00Z'), /my one big dream, and now it is/);
+  assert.equal(s.bigDream.text, 'Build a mechanical room that mirrors the real night sky');
+  assert.equal(s.asks[0].status, 'open', 'the wish stays');
+}
+ok('his big dream and a wish for his world no longer share a name; the dream he named is his dream');

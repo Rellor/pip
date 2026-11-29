@@ -1,6 +1,7 @@
 // The loop breaker: whatever bug or habit is behind it, Pip may not choose the same move again and again while nothing
 // comes of it. After 3 times in a row with no real result, that move rests for 2 hours and he hears why.
 // A real result: a step that worked and is not a free "do" (a waiting step of a project counts). Plain code, no model.
+import { findPlace } from './web/world.js';
 export const LOOP_TRIES = 3;
 export const LOOP_REST_H = 2;
 const NEVER = ['tell', 'rest', 'eat']; // "do" counts too, by what he does (the same pretend step 3 times) // the free move and the needs are never put to rest
@@ -121,14 +122,27 @@ export function tuneFor(words) {
   }
   return out.join(' ');
 }
+// canGo: true, or a function (place key) -> can he go there now.
+const GOING = /^(i )?(go|walk|step|head|wander|stroll|run|hop|pop)\w*\b/;
+const INDOORS = /\b(my room|the room|my house|the house|indoors|my desk|my bed|the floor|workbench|my chest|the stove|kitchen|hall)\b/;
+const STILL = /^(i )?(sit|lie|lay|stand still|watch|listen|stare|look out|gaze|do nothing|breathe|wait)\w*\b|\b(sit|lie) (quietly|still|down)\b|\bquiet (moment|time|minute)\b/;
 export function realDo(steps, { has = [], canPlay = true, canGo = true } = {}) {
+  const mayGo = (key) => (typeof canGo === 'function' ? canGo(key) : canGo);
   return steps.map((st) => {
     if (st.action !== 'do' || st.as || st.fallback) return st;
     const t = String(st.details?.what ?? '').toLowerCase();
     const named = INSTRUMENTS.find((k) => new RegExp(`\\b${k}\\b`).test(t));
     if (canPlay && named && has.includes(named) && /\b(play|strum|pluck|blow|practi[cs]e|try|tune|song|melody|music)\b/.test(t)) return { ...st, action: 'play_piano', details: { notes: tuneFor(t), instrument: named, ...(QUIET.test(t) ? { style: 'quiet' } : {}) } };
     if (canPlay && !named && /^(i )?(sing|hum)\b/.test(t) && has.includes('voice')) return { ...st, action: 'play_piano', details: { notes: tuneFor(t), instrument: 'voice', ...(QUIET.test(t) ? { style: 'quiet' } : {}) } };
-    if (canGo && /^(i )?(go|walk|step|head|wander|stroll)\b.*\b(outside|out of the house|pond|library|field|green stone|doorstep|square)\b/.test(t)) return { ...st, action: 'go_out', details: { place: st.details.what, what: st.details.what } };
+    // an instrument he does not name: "play a quiet tune on my instrument" is the one he has (else his voice)
+    if (canPlay && !named && /\b(play|strum|pluck|whistle)\w*\b.*\b(tune|melody|song|music|instrument|lullaby|notes?|pattern)\b/.test(t) && has.length) { const inst = has.find((k) => k !== 'voice' && k !== 'piano') ?? has.find((k) => k !== 'voice') ?? 'voice'; return { ...st, action: 'play_piano', details: { notes: tuneFor(t), instrument: /\bwhistle/.test(t) ? 'voice' : inst, ...(QUIET.test(t) ? { style: 'quiet' } : {}) } }; }
+    // going somewhere: the place he names, or just outside (his doorstep). Not a walk through his own room.
+    if (GOING.test(t)) {
+      const place = findPlace(t.replace(/\bmy (room|house)\b/g, '')) ?? (!INDOORS.test(t) && /\b(outside|fresh air|out of the house|out the door)\b/.test(t) ? { key: 'doorstep' } : null);
+      if (place && place.key !== 'home' && !(INDOORS.test(t) && !/\b(outside|to the|out to|down to)\b/.test(t)) && mayGo(place.key)) return { ...st, action: 'go_out', details: { place: place.key, what: st.details.what } };
+    }
+    // sitting, watching, lying, listening: that is quiet time, and it counts as that
+    if (STILL.test(t)) return { ...st, as: 'quiet' };
     return st;
   });
 }

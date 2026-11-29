@@ -1579,7 +1579,7 @@ async function wakeUp() {
       const reply = process.env.PIP_FAKE ? fakeReply(offered) : await askGemini(system, prompt, 2, images, { schema: brainSchema(offered.map((m) => m.name)), maxTokens: THINK_ROOM + 800, think: 'low', ...(unread.length ? { group: 'big', reply: true } : {}) }); // answering Bas: the big model
       answer = toAnswer(reply, offered.map((m) => m.name));
       answer.steps = projectSteps(state, realProjectWork(state, answer.steps)); // pretending to do a project step ("do: sculpt the body") becomes the real step
-      answer.steps = realDo(answer.steps, { has: instruments(state), canPlay: offered.some((m) => m.name === 'play_piano'), canGo: offered.some((m) => m.name === 'go_out') }); // and a "do" that is really playing his flute or going out is done for real (loops.js)
+      answer.steps = realDo(answer.steps, { has: instruments(state), canPlay: instruments(state).length > 0, canGo: (place) => !process.env.PIP_NO_OUT && !state.where && Boolean(canGo(state, place).ok) }); // (what he CAN do, not only what was on his list: when going out had dropped off the list he "walked to the pond" in a free step, six times, and never left his room) // and a "do" that is really playing his flute or going out is done for real (loops.js)
       answer.steps = hungerFirst(state, dropRestingDo(state, answer.steps), offered);
       choice = choiceOf(reply); // for the loop breaker
       via = 'brain';
@@ -2603,7 +2603,7 @@ async function wakeUp() {
     new_idea: answer.new_idea ?? null,
     found: brief(steps[0].found),
   };
-  const privateTick = unread.length > 0; // he read Bas's private messages: what he thought and wrote this time stays private too
+  const privateTick = unread.some((m) => m.private); // he read a private message from Bas: what he thought and wrote this time stays private too (a message that is not private, like a question the game asks in Bas's name, hides nothing)
   if (privateTick) {
     const since = (x) => Date.parse(x.at) >= startedAt - 1000;
     for (const t of state.thoughts.filter(since)) sealFields(t, ['text', 'short', 'inner', 'detail']);

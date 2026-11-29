@@ -70,7 +70,7 @@ ok('asks: a project that needs a tool, after research; hunger is no reason to as
 });
 
 ok('dreams become big asks; judging a project is passed on', () => {
-  const a = toAnswer({ moves: [{ move: 'dream', details: { what: 'a synth machine', why: 'to make huge sounds' } }, { move: 'judge_project', details: { title: 'Bird house', proud: 'no', why: 'crooked roof' } }] }, ['dream', 'judge_project']);
+  const a = toAnswer({ moves: [{ move: 'wish_world', details: { what: 'a synth machine', why: 'to make huge sounds' } }, { move: 'judge_project', details: { title: 'Bird house', proud: 'no', why: 'crooked roof' } }] }, ['wish_world', 'judge_project']);
   assert.equal(a.asks_add[0].big, true);
   assert.match(a.asks_add[0].item, /^Dream: a synth machine/);
   assert.deepEqual(a.project_judged, { title: 'Bird house', proud: false, why: 'crooked roof' });

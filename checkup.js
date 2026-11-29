@@ -20,6 +20,7 @@ const COMMON = new Set('that this with have want just then from what will some t
 const plainReason = (t) => String(t ?? '').replace(/[:\s]*[\[{][\s\S]*$/, '').replace(/\s+/g, ' ').trim().slice(0, 160) || 'it did not work';
 export const words = (t) => [...new Set(String(t ?? '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 4 && !COMMON.has(w)))];
 
+const CALM_WORDS = new Set(['quiet', 'quietly', 'rest', 'calm', 'still', 'today', 'goals', 'finished', 'hands', 'enough', 'outside', 'while', 'want', 'made', 'making']);
 export function checkup(s, health = {}, now = Date.now()) {
   const out = [];
   const add = (id, ok, label, text, more = {}) => out.push({ id, ok, label, text, ...(ok ? {} : more) });
@@ -31,7 +32,7 @@ export function checkup(s, health = {}, now = Date.now()) {
   let circle = null;
   if (thoughts.length >= 10) {
     const count = {};
-    for (const t of thoughts) for (const w of words(t.text)) count[w] = (count[w] ?? 0) + 1;
+    for (const t of thoughts) for (const w of new Set(words(t.text))) if (!CALM_WORDS.has(w)) count[w] = (count[w] ?? 0) + 1; // (wanting quiet all evening is a choice, not a circle)
     const top = Object.entries(count).filter(([, n]) => n >= Math.max(8, thoughts.length * 0.6)).sort((a, b) => b[1] - a[1]).slice(0, 3);
     if (top.length) circle = { w: top.map(([w]) => `"${w}"`).join(', '), n: top[0][1] };
   }
