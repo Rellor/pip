@@ -1,8 +1,8 @@
 {
   "mood": "rested",
-  "energy": 8.5,
-  "boredom": 3.76,
-  "loneliness": 0.45,
+  "energy": 9.78,
+  "boredom": 1.71,
+  "loneliness": 0.48,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -10779,55 +10779,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-29T07:04:29.080Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.6-flash": 1,
-      "gemini-3.5-flash-lite": 1
-    },
-    "modelNotes": [
-      "gemini-3.6-flash answered (gemini-3.8-flash was busy or capped)"
-    ],
-    "fallback": true,
-    "tokens": {
-      "calls": 2,
-      "input": 4952,
-      "output": 1082,
-      "models": {
-        "gemini-3.6-flash": 1,
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My legs want out after being inside for 11 hours, so I am going outside for a walk.",
-    "inner": "My legs want out after being inside for 11 hours, so I am going outside for a walk.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the square",
-          "what": "walk round the square",
-          "name": "walk round the square"
-        },
-        "detail": "the square",
-        "thought": "Walking out to the square to get some fresh air.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-11-29T07:12:33.231Z",
+    "via": "outside",
+    "thought": "I am at the square: I walk round the square.",
     "action": "go_out",
     "details": {
-      "place": "the square",
-      "what": "walk round the square",
-      "name": "walk round the square"
+      "place": "square"
     },
-    "detail": "the square",
-    "enjoyment": 6,
+    "detail": "I am at the square: I walk round the square.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "square",
+      "phase": "there",
+      "back": "2026-11-29T07:18:29.080Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -11281,21 +11248,21 @@
     ]
   },
   "memoryFadeAt": "2026-11-29T07:04:29.086Z",
-  "fullness": 3.37,
+  "fullness": 3.24,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 3.16,
-  "joy": 4.279999999999999,
-  "calm": 7.3,
+  "wonder": 3.13,
+  "joy": 4.5,
+  "calm": 6.79,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 1.29
+    "excited": 0.77
   },
-  "feelAt": "2026-11-29T07:01:51.703Z",
+  "feelAt": "2026-11-29T07:12:33.219Z",
   "lastAte": "2026-11-28T20:46:17.685Z",
   "studio": {
     "songs": [
@@ -12334,12 +12301,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 2.6,
-    "curiosity": 1.5,
-    "boredom": 1.76,
-    "loneliness": 0.45,
+    "creativity": 2.71,
+    "curiosity": 1.59,
+    "boredom": 1.71,
+    "loneliness": 0.48,
     "tidiness": 2.8,
-    "at": "2026-11-29T07:01:51.703Z",
+    "at": "2026-11-29T07:12:33.219Z",
     "coziness": 5
   },
   "recent": {
@@ -25349,15 +25316,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-27T18:45:46.805Z",
-      "joy": 5.2,
-      "calm": 5.6,
-      "wonder": 5.8,
-      "energy": 9.5,
-      "mood": "focused",
-      "feel": 5.5
-    },
-    {
       "at": "2026-11-27T18:53:59.773Z",
       "joy": 5.2,
       "calm": 5.7,
@@ -26746,6 +26704,17 @@
       "mood": "rested",
       "did": "go_out",
       "feel": 4.9
+    },
+    {
+      "at": "2026-11-29T07:12:33.231Z",
+      "joy": 4.5,
+      "calm": 6.8,
+      "wonder": 3.1,
+      "energy": 9.8,
+      "mood": "rested",
+      "out": true,
+      "place": "square",
+      "feel": 4.8
     }
   ],
   "opinions": [
