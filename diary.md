@@ -8453,3 +8453,9 @@ I want to answer Tomás's note about perspective and then eat some mint.
 - eat (mint): Eat some mint
 - mood: calm
 
+## 29/11/2026, 12:55:12
+I have finished my goals for today and my room feels a bit full, so I will take a quiet moment by the window.
+> I have finished my goals for today and my room feels a bit full, so I will take a quiet moment by the window.
+- do (by the window): sit quietly and watch the evening light
+- mood: calm
+
