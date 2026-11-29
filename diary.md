@@ -8695,3 +8695,9 @@ I have finished my goals and want to take a break with some quiet time and watch
 - do (watch the frost on the window): Sit and do nothing for a bit.
 - mood: calm
 
+## 29/11/2026, 20:18:29
+I have been staring at clocks and goals all day, so I want to sit back and do something completely different outside.
+> I have been staring at clocks and goals all day, so I want to sit back and do something completely different outside.
+- decorate (simple paper and balsa model plane): I will go out to the field and build a simple model plane to see how it flies.
+- mood: restless
+
