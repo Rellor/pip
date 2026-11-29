@@ -181,7 +181,7 @@ ok('what he thinks of a thing comes with the making; older things he catches up 
   const { checkup } = await import('../checkup.js');
   const busy = fresh({ recent: { moves: Array.from({ length: 12 }, (_, i) => ({ move: i % 2 ? 'go_out' : 'quiet', kind: i % 2 ? 'out' : 'quiet' })), moods: [] }, today: { done: { go_out: 6, quiet: 7, do: 3 } }, weather: { kind: 'clear', temp: 8 } });
   for (let i = 0; i < 25; i++) { const names = availableMoves(busy, { now: now + i }).map((m) => m.name); assert.ok(names.includes('go_out') && names.includes('quiet'), names.join()); }
-  assert.match(goLine(busy, now), /or anywhere else I can walk to: .*(the pond|my field|the square)/, 'every place he can go to is named');
+  assert.ok(['pond', 'field', 'square', 'library', 'museum', 'green stone', 'doorstep'].every((w) => goLine(busy, now).includes(w)) && goLine(busy, now).length <= 175, goLine(busy, now)); // every place he can go to is named, in a short line
   // wanting quiet all evening is no circle, and quiet time is no pretending
   const calm = fresh({ thoughts: Array.from({ length: 14 }, (_, i) => ({ at: new Date(now - (14 - i) * 600_000).toISOString(), text: ['My hands are quiet and I have made enough for today.', 'A quiet evening. The pond can wait.', 'I want a quiet walk before dark.', 'Quiet is what I am after, not another shelf.'][i % 4], action: 'do' })), today: { done: { do: 14, eat: 2, quiet: 14 } }, log: Array.from({ length: 14 }, (_, i) => ({ at: new Date(now - (14 - i) * 600_000).toISOString(), action: 'do', as: 'quiet', what: 'sit by the window' })) });
   const items = Object.fromEntries(checkup(calm, {}, now).items.map((x) => [x.id, x.ok]));

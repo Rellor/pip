@@ -39,7 +39,7 @@ ok('a small world of named places; he can say a place in his own words');
 const s = fresh();
 assert.deepEqual(unlockedKeys(s), PLACES.map((p) => p.key), 'every place is open to him');
 assert.deepEqual(goOptions(s, noon).map((o) => o.key).sort(), ['doorstep', 'field', 'library', 'museum', 'pond', 'square', 'stone']);
-assert.ok(goLine(s, noon).length <= 300 && ['doorstep', 'square', 'field', 'museum', 'pond', 'library', 'green stone'].every((w) => goLine(s, noon).includes(w)), goLine(s, noon)); // short, and every place is named (he could not choose the pond when it was not on the line)
+assert.ok(goLine(s, noon).length <= 175 && ['doorstep', 'square', 'field', 'museum', 'pond', 'library', 'green stone'].every((w) => goLine(s, noon).includes(w)), goLine(s, noon)); // short, and every place is named (he could not choose the pond when it was not on the line)
 for (const [who, t] of [[fresh(), noon + 10 * 60 * MIN], [fresh({ energy: 2 }), noon], [fresh({ fullness: 2 }), noon], [fresh({ weather: { kind: 'storm', temp: -4 } }), noon + 7 * 60 * MIN], [fresh({ weather: { kind: 'rain', temp: 9 } }), noon]]) {
   for (const p of PLACES.filter((x) => x.key !== 'home')) assert.equal(canGo(who, p.key, t).ok, true, p.key);
 }
@@ -162,7 +162,7 @@ delete live.recent; delete live.today; delete live.tired; delete live.resting; d
 Object.assign(live, { energy: 8, fullness: 8, outings: [], weather: { kind: 'clear', temp: 8, cloud: 0.1 } }); // (his real outings of today would keep him in at the hour this test asks about)
 tickBody(live);
 const line = availableMoves(live, { now: noon, random: () => 0.99 }).find((m) => m.name === 'go_out')?.line ?? '';
-assert.ok(line.length > 60 && line.length < 320 && /\{place, what\}$/.test(line) && /the pond/.test(line), line); // (every place is named, so it is a little longer)
+assert.ok(line.length > 60 && line.length < 240 && /\{place, what\}$/.test(line) && /the pond/.test(line), line); // (every place is named, so it is a little longer)
 ok('going out is one of his moves, with a short line that names where he can go');
 {
   live.outings = [];

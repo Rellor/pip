@@ -67,10 +67,15 @@ export function goOptions(s, now = Date.now()) {
 export function goLine(s, now = Date.now()) {
   const say = (list) => list.map((o) => `${o.name} (${o.walk} min: ${o.words.slice(0, o.walk >= 5 ? 3 : 1).join(', ')})`).join('; ');
   const every = goOptions(s, now);
-  const all = every.slice(0, 3);
-  const shown = say(all).length <= 170 ? all : all.slice(0, 2);
-  const rest = every.filter((o) => !shown.includes(o)).map((o) => o.name);
-  return `${say(shown).slice(0, 170)}${rest.length ? `; or anywhere else I can walk to: ${rest.join(', ')}` : ''}`; // (every place is named: he went "to the pond" in a free step because the pond was not on the list)
+  // Every place is named (he went "to the pond" in a free step because the pond was not on the list), and the line stays
+  // short: the one or two most inviting places with what he can do there, the rest by name only.
+  for (const n of [2, 1, 0]) {
+    const shown = every.slice(0, n);
+    const rest = every.slice(n).map((o) => o.name.replace(/ in the park$/, ''));
+    const text = `${say(shown)}${rest.length ? `${shown.length ? '; also: ' : ''}${rest.join(', ')}` : ''}`;
+    if (text.length <= 175 || n === 0) return text.slice(0, 175);
+  }
+  return '';
 }
 // How long he has been inside: the hours since he last came home from a real outing (not an errand). Never out: two days.
 export function hoursInside(s, now = Date.now()) {
