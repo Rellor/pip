@@ -173,3 +173,19 @@ ok('a drawing and a thing with the same name each keep their own view');
   assert.deepEqual(toAnswer({ moves: [{ move: 'quiet', details: {} }], reason: 'r', mood: 'calm', own_views: [{ name: 'Clock', says: 'The gears are wrong. I like it anyway.' }, { name: 'x', says: 'no' }] }).own_views, [{ name: 'Clock', says: 'The gears are wrong. I like it anyway.' }]);
 }
 ok('what he thinks of a thing comes with the making; older things he catches up on, three at a time');
+
+// ---- what he is free to do all day stays on his list: going out and quiet time never drop off it
+{
+  const { availableMoves, byName: bn } = await import('../moves.js');
+  const { goLine } = await import('../world.js');
+  const { checkup } = await import('../checkup.js');
+  const busy = fresh({ recent: { moves: Array.from({ length: 12 }, (_, i) => ({ move: i % 2 ? 'go_out' : 'quiet', kind: i % 2 ? 'out' : 'quiet' })), moods: [] }, today: { done: { go_out: 6, quiet: 7, do: 3 } }, weather: { kind: 'clear', temp: 8 } });
+  for (let i = 0; i < 25; i++) { const names = availableMoves(busy, { now: now + i }).map((m) => m.name); assert.ok(names.includes('go_out') && names.includes('quiet'), names.join()); }
+  assert.match(goLine(busy, now), /or anywhere else I can walk to: .*(the pond|my field|the square)/, 'every place he can go to is named');
+  // wanting quiet all evening is no circle, and quiet time is no pretending
+  const calm = fresh({ thoughts: Array.from({ length: 14 }, (_, i) => ({ at: new Date(now - (14 - i) * 600_000).toISOString(), text: ['My hands are quiet and I have made enough for today.', 'A quiet evening. The pond can wait.', 'I want a quiet walk before dark.', 'Quiet is what I am after, not another shelf.'][i % 4], action: 'do' })), today: { done: { do: 14, eat: 2, quiet: 14 } }, log: Array.from({ length: 14 }, (_, i) => ({ at: new Date(now - (14 - i) * 600_000).toISOString(), action: 'do', as: 'quiet', what: 'sit by the window' })) });
+  const items = Object.fromEntries(checkup(calm, {}, now).items.map((x) => [x.id, x.ok]));
+  assert.equal(items.circling, true);
+  assert.equal(items.pretend, true);
+}
+ok('going out and quiet time never drop off his list; choosing quiet is no error');
