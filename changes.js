@@ -1,6 +1,7 @@
 // One-time changes Bas asks for. Each runs once, on Pip's next wake-up, and is remembered in s.changes,
 // so the live loop applies it itself (no need to pause him). Nothing is deleted: what goes, goes to s.archive.
 import { refitWardrobe } from './clothes.js';
+import { nameDream } from './dream.js';
 import { TOWN_X, PLOT, PAINT_WALLS } from './web/town.js';
 import { HELD } from './instruments.js';
 import { giveForAsk } from './gifts.js';
@@ -552,6 +553,15 @@ export const CHANGES = [
       if (!s.tools.some((t) => /watercolou?r paper/i.test(t.name))) s.tools.push({ id: `t${Date.parse(at).toString(36)}${s.tools.length}`, name: 'watercolor paper', kind: 'drawing supplies', source: 'given', at });
       if (ask) Object.assign(ask, { status: 'done', doneAt: at, given: ['watercolor paper'] });
       return 'Bas gave me the new watercolor paper I asked for: a fresh pad of thick white sheets. Now I can paint a new view.';
+    },
+  },
+  {
+    id: '2026-11-30 the dream I named is my dream',
+    run(s, at) { // he named his big dream ("a mechanical room that mirrors the real night sky"), and a mix-up of two moves with one name filed it as a wish for Bas. It becomes what he meant: his one big dream. The wish stays too.
+      const ask = [...(s.asks ?? [])].reverse().find((a) => a.status === 'open' && a.big && /^Dream:/i.test(a.item ?? '') && Date.parse(a.since ?? 0) > Date.parse('2026-11-28T08:00:00Z'));
+      if (!ask || s.bigDream) return null;
+      const d = nameDream(s, String(ask.item).replace(/^Dream:\s*/i, ''), ask.why || 'I said it myself, and I meant it', Date.parse(ask.since) || Date.parse(at));
+      return d.dream ? `What I said about ${d.dream.text.replace(/^./, (c) => c.toLowerCase())} was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.` : null;
     },
   },
   {

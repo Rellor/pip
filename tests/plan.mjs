@@ -189,3 +189,20 @@ ok('what he thinks of a thing comes with the making; older things he catches up 
   assert.equal(items.pretend, true);
 }
 ok('going out and quiet time never drop off his list; choosing quiet is no error');
+
+// ---- his big dream and a wish for his world are two moves with two names (they shared one, and his dream became a wish)
+{
+  const names = (await import('../moves.js')).MOVES.map((m) => m.name);
+  assert.equal(names.filter((n) => n === 'dream').length, 1);
+  assert.ok(names.includes('wish_world'));
+  const big = toAnswer({ moves: [{ move: 'dream', details: { what: 'Build a mechanical room that mirrors the real night sky', why: 'I want to bring the stars down where I can watch them move.' } }], reason: 'r', mood: 'calm' });
+  assert.deepEqual([big.steps[0].as, big.steps[0].details.dream, big.asks_add.length], ['dream', 'Build a mechanical room that mirrors the real night sky', 0]);
+  const wish = toAnswer({ moves: [{ move: 'wish_world', details: { what: 'a lighthouse', why: 'to see far' } }], reason: 'r', mood: 'calm' });
+  assert.deepEqual([wish.steps[0].as, wish.asks_add[0].item], ['wish_world', 'Dream: a lighthouse']);
+  const { CHANGES } = await import('../changes.js');
+  const s = { asks: [{ id: 'a1', item: 'Dream: Build a mechanical room that mirrors the real night sky', why: 'I want to bring the stars down where I can watch them move day and night.', since: '2026-11-29T19:48:16.773Z', status: 'open', big: true }] };
+  assert.match(CHANGES.find((c) => c.id === '2026-11-30 the dream I named is my dream').run(s, '2026-11-30T08:00:00Z'), /my one big dream, and now it is/);
+  assert.equal(s.bigDream.text, 'Build a mechanical room that mirrors the real night sky');
+  assert.equal(s.asks[0].status, 'open', 'the wish stays');
+}
+ok('his big dream and a wish for his world no longer share a name; the dream he named is his dream');

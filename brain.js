@@ -148,9 +148,9 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
       steps.push({ action: 'decorate', as: 'build_outside', details: { what: clip(d.what ?? d.name, 140), why: clip(d.why, 200), ...(d.project ? { project: d.project } : {}), where: `outside ${where}`, ...(Number(d.metres) > 0 ? { metres: Number(d.metres) } : { metres: 4 }) }, thought, enjoyment: 7, needs: '', make: true });
       continue;
     }
-    if (name === 'dream') {
+    if (name === 'wish_world') { // (it was called "dream" too, like his one big dream: so the dream he named was filed as a wish, and never became his dream)
       if (clip(d.what, 140)) answer.asks_add.push({ item: `Dream: ${clip(d.what, 130)}${clip(d.where, 60) ? ` (${clip(d.where, 60)})` : ''}`.slice(0, 160), why: clip(d.why, 200), big: true });
-      steps.push({ action: 'do', as: 'dream', details: { what: `dream about ${clip(d.what, 100)}` }, thought, enjoyment: 7 });
+      steps.push({ action: 'do', as: 'wish_world', details: { what: `wish for ${clip(d.what, 100)}` }, thought, enjoyment: 7 });
       continue;
     }
     if (name === 'do' && Array.isArray(d.steps) && d.steps.length && /\bplan\b/i.test(String(d.what ?? ''))) { // planning written as a free step, with the steps: it is the plan
