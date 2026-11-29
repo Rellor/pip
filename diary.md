@@ -8380,3 +8380,9 @@ I finished my goals for today and want to check out my spark topic.
 - do (read more about Gelechia griseaella): look at my spark topic
 - mood: calm
 
+## 29/11/2026, 11:04:37
+My hands are full of projects, so I will judge the night sky simulation and then eat something simple.
+> My hands are full of projects, so I will judge the night sky simulation and then eat something simple.
+- do (look closely at my project Build a little simulation of night sky: something that moves): Let's finish judging the simulation project since it is done.
+- mood: calm
+
