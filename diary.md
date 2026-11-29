@@ -8440,3 +8440,9 @@ My piano try failed because I need it in my inventory. Someone gave me a thin si
 - do (stomp around the room once, then laugh at myself): That did not work out. I shake it off and stomp around the room once, then laugh at myself.
 - mood: calm
 
+## 29/11/2026, 12:30:55
+I have done enough for today and my hands are quiet, so I will fetch the note left by the art workshop.
+> I have done enough for today and my hands are quiet, so I will fetch the note left by the art workshop.
+- go_out: Go pick up the note left by the wall next to the art workshop.
+- mood: calm
+
