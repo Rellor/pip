@@ -1,8 +1,8 @@
 {
   "mood": "focused",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.9,
+  "loneliness": 0.92,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -11744,53 +11744,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-30T09:13:50.072Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "walk to the pond to get the note",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "job": {
-            "place": "drops",
-            "kind": "fetch",
-            "words": "pick up the note someone left by the pond",
-            "drop": "ttpb2er",
-            "spot": "drop_pond",
-            "name": "a note from Fenna"
-          }
-        },
-        "thought": "walk to the pond to get the note",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-11-30T09:21:53.810Z",
+    "via": "outside",
+    "thought": "I am walking home from my world.",
     "action": "go_out",
     "details": {
-      "job": {
-        "place": "drops",
-        "kind": "fetch",
-        "words": "pick up the note someone left by the pond",
-        "drop": "ttpb2er",
-        "spot": "drop_pond",
-        "name": "a note from Fenna"
-      }
+      "place": "drops"
     },
-    "enjoyment": 6,
+    "detail": "I am walking home from my world.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "drops",
+      "phase": "back",
+      "back": "2026-11-30T09:23:50.072Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12239,21 +12208,21 @@
     ]
   },
   "memoryFadeAt": "2026-11-30T09:13:50.079Z",
-  "fullness": 4.51,
+  "fullness": 4.42,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 1.74,
-  "joy": 4.61,
-  "calm": 6.45,
+  "wonder": 1.99,
+  "joy": 4.73,
+  "calm": 6.13,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.03
+    "excited": 0.02
   },
-  "feelAt": "2026-11-30T09:13:50.010Z",
+  "feelAt": "2026-11-30T09:21:53.795Z",
   "lastAte": "2026-11-30T07:50:56.254Z",
   "studio": {
     "songs": [
@@ -13292,12 +13261,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.2,
-    "curiosity": 3.02,
+    "creativity": 0.28,
+    "curiosity": 3.09,
     "boredom": 0,
-    "loneliness": 0.9,
+    "loneliness": 0.92,
     "tidiness": 1,
-    "at": "2026-11-30T09:13:50.010Z",
+    "at": "2026-11-30T09:21:53.795Z",
     "coziness": 4.1
   },
   "recent": {
@@ -27000,16 +26969,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-28T20:46:17.697Z",
-      "joy": 5.6,
-      "calm": 6.1,
-      "wonder": 5.7,
-      "energy": 9.5,
-      "mood": "content",
-      "did": "eat",
-      "feel": 5.8
-    },
-    {
       "at": "2026-11-28T20:54:28.127Z",
       "joy": 5.1,
       "calm": 6.1,
@@ -28427,6 +28386,17 @@
       "energy": 9.5,
       "mood": "focused",
       "did": "fetch_note",
+      "feel": 4.3
+    },
+    {
+      "at": "2026-11-30T09:21:53.810Z",
+      "joy": 4.7,
+      "calm": 6.1,
+      "wonder": 2,
+      "energy": 10,
+      "mood": "focused",
+      "out": true,
+      "place": "drops",
       "feel": 4.3
     }
   ],
