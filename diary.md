@@ -9048,3 +9048,9 @@ I want to go outside to check on the pond ice and the winter air since I am full
 - go_out (the pond): Go out to the pond to see the ice.
 - mood: energetic
 
+## 30/11/2026, 21:35:03
+My basil is ready and my room feels too full, so I will harvest first and then take a quiet moment.
+> My basil is ready and my room feels too full, so I will harvest first and then take a quiet moment.
+- harvest (basil): Harvest the ripe basil
+- mood: energetic
+
