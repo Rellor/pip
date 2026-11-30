@@ -1,8 +1,8 @@
 {
   "mood": "energetic",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.17,
+  "loneliness": 0.19,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -11847,49 +11847,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-11-30T21:48:13.749Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3604,
-      "output": 322,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 12,
-    "thought": "I want to go outside for a quiet walk to the green stone now that the tasks are done.",
-    "inner": "I want to go outside for a quiet walk to the green stone now that the tasks are done.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the green stone",
-          "what": "checking the grass and the frost on the stone",
-          "name": "checking the grass and the frost on the stone"
-        },
-        "detail": "the green stone",
-        "thought": "Walking out to the green stone.",
-        "enjoyment": 4,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-11-30T21:56:18.398Z",
+    "via": "outside",
+    "thought": "I am walking home from the green stone (it got late).",
     "action": "go_out",
     "details": {
-      "place": "the green stone",
-      "what": "checking the grass and the frost on the stone",
-      "name": "checking the grass and the frost on the stone"
+      "place": "stone"
     },
-    "detail": "the green stone",
-    "enjoyment": 4,
+    "detail": "I am walking home from the green stone (it got late).",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "stone",
+      "phase": "back",
+      "back": "2026-11-30T22:04:23.045Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12351,21 +12324,21 @@
     ]
   },
   "memoryFadeAt": "2026-11-30T21:48:13.754Z",
-  "fullness": 2.99,
+  "fullness": 2.89,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.91,
-  "joy": 4.2,
-  "calm": 6.84,
+  "wonder": 4.53,
+  "joy": 4.44,
+  "calm": 6.44,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.29
+    "excited": 0.17
   },
-  "feelAt": "2026-11-30T21:48:11.979Z",
+  "feelAt": "2026-11-30T21:56:18.389Z",
   "lastAte": "2026-11-30T18:44:09.353Z",
   "studio": {
     "songs": [
@@ -13404,12 +13377,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 3.74,
-    "curiosity": 9.48,
+    "creativity": 3.82,
+    "curiosity": 9.55,
     "boredom": 0,
-    "loneliness": 0.17,
+    "loneliness": 0.19,
     "tidiness": 1,
-    "at": "2026-11-30T21:48:11.979Z",
+    "at": "2026-11-30T21:56:18.389Z",
     "coziness": 4.7
   },
   "recent": {
@@ -24301,8 +24274,10 @@
     "words": "listen if it hums",
     "leftAt": "2026-11-30T21:48:13.749Z",
     "arriveAt": "2026-11-30T22:00:13.749Z",
-    "leaveAt": "2026-11-30T22:06:13.749Z",
-    "homeAt": "2026-11-30T22:18:13.749Z"
+    "leaveAt": "2026-11-30T21:56:18.397Z",
+    "homeAt": "2026-11-30T22:04:23.045Z",
+    "cut": "it got late",
+    "reached": false
   },
   "finds": [
     {
@@ -27268,17 +27243,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-29T17:48:56.951Z",
-      "joy": 4.7,
-      "calm": 5.3,
-      "wonder": 4.6,
-      "energy": 10,
-      "mood": "calm",
-      "out": true,
-      "place": "field",
-      "feel": 4.9
-    },
-    {
       "at": "2026-11-29T17:57:03.693Z",
       "joy": 5.2,
       "calm": 7.1,
@@ -28724,6 +28688,17 @@
       "mood": "energetic",
       "did": "go_out",
       "feel": 5.3
+    },
+    {
+      "at": "2026-11-30T21:56:18.398Z",
+      "joy": 4.4,
+      "calm": 6.4,
+      "wonder": 4.5,
+      "energy": 10,
+      "mood": "energetic",
+      "out": true,
+      "place": "stone",
+      "feel": 5.1
     }
   ],
   "opinions": [
