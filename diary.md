@@ -8990,3 +8990,9 @@ I have been indoors long enough today and the night air is calling me. I want to
 - go_out (my doorstep): Go outside to the doorstep to look at the night sky.
 - mood: calm
 
+## 30/11/2026, 16:48:58
+I want to answer Tomás's note about petrichor because it is a nice word for something common.
+> I want to answer Tomás's note about petrichor because it is a nice word for something common.
+- walk_to (computer): Answer the traveller note
+- mood: calm
+
