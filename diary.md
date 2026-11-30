@@ -8768,3 +8768,9 @@ I am done for today and want to rest in the quiet room.
 ## 29/11/2026, 22:03:04
 Good night. Pip went to sleep.
 
+## 30/11/2026, 07:02:49
+I have been inside for nine hours and my room feels too full. I want to go outside to stretch my legs and check on the green stone.
+> I have been inside for nine hours and my room feels too full. I want to go outside to stretch my legs and check on the green stone.
+- go_out (the green stone): I need to get outside and stretch my legs.
+- mood: rested
+
