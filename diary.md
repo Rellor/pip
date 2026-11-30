@@ -8774,3 +8774,9 @@ I have been inside for nine hours and my room feels too full. I want to go outsi
 - go_out (the green stone): I need to get outside and stretch my legs.
 - mood: rested
 
+## 30/11/2026, 07:50:56
+I am hungry and my field needs tending, so I will eat and then check the soil.
+> I am hungry and my field needs tending, so I will eat and then check the soil.
+- eat (basil): Eat some basil.
+- mood: hungry
+
