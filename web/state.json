@@ -1,5 +1,5 @@
 {
-  "mood": "thoughtful",
+  "mood": "sleepy",
   "energy": 10,
   "boredom": 0,
   "loneliness": 0.83,
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-11-30T16:57:06.202Z",
-      "action": "go_out",
-      "detail": "the green stone",
-      "enjoyment": 6
-    },
     {
       "at": "2026-11-30T17:37:33.775Z",
       "action": "go_out",
@@ -309,6 +303,12 @@
       "action": "do",
       "detail": "by the window",
       "enjoyment": 7
+    },
+    {
+      "at": "2026-12-01T22:04:00.588Z",
+      "action": "rest",
+      "detail": "sleeping through the night",
+      "enjoyment": 8
     }
   ],
   "notes": [
@@ -344,7 +344,7 @@
     "Read about Loop (music): In music, a loop is a repeating section of sound material. Short sections,  such as one or two bars of music can be repeated to create ostinato patterns. Longer sections can also be repeated: for example, a player might loop what they play on an entire verse of a song in order to then play along with it, accompanying themselves.\n …"
   ],
   "requests": [],
-  "story": "Pip spent the day outside because sitting inside annoyed him. He walked until his legs ached and poked at things in the dirt. He stuck drawings on his walls so they stopped looking empty. Shifting boxes around was pointless and made him grumpy. He read about clock gears on the web to see how they fit together. He tried to assemble a small mechanism, but it stuck and looked ugly. Now the workshop is dark and cold. He wrote his diary entry and left the messy parts right on the bench.",
+  "story": "Pip spent the day outside because staying indoors made him restless. He walked through the village and poked at weeds in the mud. He left the heavy crates where they were because shifting them around annoyed him. Later he read about clockwork gears and tried to hammer two scraps together. They jammed tight and looked like junk on his workbench. He did not bother cleaning up the mess. The workshop grew cold and quiet after dark. He wrote a line in his diary and crawled into his corner to sleep.",
   "wants": [],
   "questions": [],
   "fulfilled": [],
@@ -818,16 +818,6 @@
       "tier": "long"
     },
     {
-      "id": "mmwqnbhp360",
-      "at": "2026-11-21T16:52:12.758Z",
-      "text": "I finished my project \"Stitch a cozy wool blanket\" and I am proud of it: I finished the steps and made a version that is soft and warm.",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.702,
-      "lastUsed": "2026-11-22T14:20:19.581Z",
-      "tier": "long"
-    },
-    {
       "id": "mmwrrthyk60",
       "at": "2026-11-22T11:45:57.548Z",
       "text": "Night sky has become something I love. I could make it a hobby.",
@@ -936,17 +926,6 @@
       "lastUsed": "2026-12-01T19:08:10.659Z",
       "tier": "long",
       "uses": 20
-    },
-    {
-      "id": "mmww4gtx460",
-      "at": "2026-11-25T12:51:06.231Z",
-      "text": "I finished my project \"Build a small clumsy shelf for the corner\" and I am proud of it: It works well enough and holds things, even if it is a bit clumsy.",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.655,
-      "lastUsed": "2026-11-26T08:38:33.416Z",
-      "tier": "long",
-      "uses": 1
     },
     {
       "id": "mmwxinkj960",
@@ -1203,8 +1182,9 @@
       "kind": "memory",
       "weight": 6.972,
       "lastUsed": "2026-12-01T20:28:59.726Z",
-      "tier": "short",
-      "uses": 1
+      "tier": "long",
+      "uses": 1,
+      "keptAt": "2026-12-01T22:05:20.490Z"
     },
     {
       "id": "mmx4r0l6160",
@@ -1327,7 +1307,8 @@
       "lastUsed": "2026-12-01T21:39:59.681Z",
       "private": true,
       "enc": "v1.v-B2cjZNMBOMEtnj.SuOaZPyoGr-OyMD5YnFacg.91SB0q8Z1tTmvRPBo3rFimNsHXv_GoSSCRwIH07wcIs",
-      "tier": "short"
+      "tier": "long",
+      "keptAt": "2026-12-01T22:05:20.490Z"
     },
     {
       "id": "mmx58igi260",
@@ -1342,7 +1323,7 @@
   ],
   "reflections": [],
   "lastReflectAt": null,
-  "storyAt": "2026-11-30T22:04:59.741Z",
+  "storyAt": "2026-12-01T22:05:20.490Z",
   "thoughts": [
     {
       "at": "2026-12-01T09:49:30.293Z",
@@ -11538,10 +11519,6 @@
   "favorites": [],
   "dreams": [
     {
-      "at": "2026-11-20T22:00:07.969Z",
-      "text": "He dreams of a vast library where every book is a tiny seed waiting to grow into a new song."
-    },
-    {
       "at": "2026-11-21T22:06:26.534Z",
       "text": "He dreams of a vast workshop where every wooden toy he touches springs to life and dances under the starlight."
     },
@@ -11576,6 +11553,10 @@
     {
       "at": "2026-11-30T22:04:59.741Z",
       "text": "He wants to build a giant wooden clockwork machine that ticks so loud it shakes the dust off the rafters."
+    },
+    {
+      "at": "2026-12-01T22:05:20.490Z",
+      "text": "A brass gear rolled across the grass and fell into a ditch. Pip sat on the rim to see how deep the hole went."
     }
   ],
   "rituals": [],
@@ -12202,47 +12183,15 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-01T21:59:22.255Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3509,
-      "output": 122,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I am full of energy and want to sit quietly by the window to listen to the house.",
-    "inner": "I am full of energy and want to sit quietly by the window to listen to the house.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "do",
-        "details": {
-          "what": "by the window",
-          "where": "by the window"
-        },
-        "detail": "by the window",
-        "thought": "Sit quietly by the window",
-        "enjoyment": 7,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "do",
-    "details": {
-      "what": "by the window",
-      "where": "by the window"
-    },
-    "detail": "by the window",
-    "enjoyment": 7,
+    "at": "2026-12-01T22:04:00.588Z",
+    "thought": "It is late. Good night...",
+    "action": "rest",
+    "details": {},
+    "detail": "sleeping through the night",
+    "enjoyment": 8,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "sleeping": true
   },
   "furniture": {
     "plant": {
@@ -12348,7 +12297,8 @@
     "day": "2026-12-01",
     "calls": {
       "gemini-3.5-flash-lite": 34,
-      "gemini-3.6-flash": 1
+      "gemini-3.6-flash": 1,
+      "gemini-3.8-flash": 1
     },
     "out": {},
     "history": [
@@ -14464,7 +14414,29 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmww4gtx460",
+      "at": "2026-11-25T12:51:06.231Z",
+      "text": "I finished my project \"Build a small clumsy shelf for the corner\" and I am proud of it: It works well enough and holds things, even if it is a bit clumsy.",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.655,
+      "lastUsed": "2026-11-26T08:38:33.416Z",
+      "tier": "long",
+      "uses": 1
+    },
+    {
+      "id": "mmwqnbhp360",
+      "at": "2026-11-21T16:52:12.758Z",
+      "text": "I finished my project \"Stitch a cozy wool blanket\" and I am proud of it: I finished the steps and made a version that is soft and warm.",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.702,
+      "lastUsed": "2026-11-22T14:20:19.581Z",
+      "tier": "long"
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -14838,6 +14810,26 @@
       ],
       "mood": "calm",
       "unfinished": []
+    },
+    {
+      "day": "2026-12-01",
+      "lifted": [
+        "go_out",
+        "do",
+        "read_book"
+      ],
+      "lowered": [],
+      "most": [
+        "go_out",
+        "quiet",
+        "do"
+      ],
+      "kinds": [
+        "outside",
+        "quiet"
+      ],
+      "mood": "focused",
+      "unfinished": []
     }
   ],
   "soulLines": [
@@ -14845,7 +14837,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "most:do",
       "addedAt": "2026-11-20T22:00:07.967Z",
-      "lastSeen": "2026-11-30T22:04:59.740Z"
+      "lastSeen": "2026-12-01T22:05:20.488Z"
     },
     {
       "text": "He makes things with his own hands and feels better when he changes them.",
@@ -14875,7 +14867,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "lifted:do",
       "addedAt": "2026-11-26T22:05:32.954Z",
-      "lastSeen": "2026-11-30T22:04:59.740Z"
+      "lastSeen": "2026-12-01T22:05:20.488Z"
     },
     {
       "text": "He makes things with his own hands because sitting still bores him to death.",
@@ -26397,6 +26389,20 @@
       "text": "Bas gave me the drawing supplies I asked for.",
       "fadedAt": "2026-11-30T22:04:59.741Z",
       "touches": 0
+    },
+    {
+      "id": "mmww4gtx460",
+      "at": "2026-11-25T12:51:06.231Z",
+      "text": "I finished my project \"Build a small clumsy shelf for the corner\" and I am proud of it:…",
+      "fadedAt": "2026-12-01T22:05:20.490Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwqnbhp360",
+      "at": "2026-11-21T16:52:12.758Z",
+      "text": "I finished my project \"Stitch a cozy wool blanket\" and I am proud of it: I finished the…",
+      "fadedAt": "2026-12-01T22:05:20.490Z",
+      "touches": 0
     }
   ],
   "drops": [
@@ -27027,8 +27033,8 @@
     {
       "action": "do",
       "lifts": true,
-      "days": 10,
-      "of": 14,
+      "days": 11,
+      "of": 15,
       "text": "Small things around the house settles me"
     },
     {
@@ -27053,38 +27059,36 @@
       "text": "Looking things up wakes me up"
     },
     {
-      "action": "change_thing",
-      "lifts": true,
-      "days": 3,
-      "of": 3,
-      "text": "Changing something I made wakes me up"
-    },
-    {
       "action": "read_book",
       "lifts": true,
-      "days": 3,
-      "of": 3,
+      "days": 4,
+      "of": 4,
       "text": "Reading wakes me up"
     },
     {
       "action": "go_out",
       "lifts": true,
+      "days": 4,
+      "of": 4,
+      "text": "Going outside settles me"
+    },
+    {
+      "action": "change_thing",
+      "lifts": true,
       "days": 3,
       "of": 3,
-      "text": "Going outside settles me"
+      "text": "Changing something I made wakes me up"
     }
   ],
   "nightly": {
-    "at": "2026-11-30T22:04:23.297Z",
+    "at": "2026-12-01T22:04:00.588Z",
     "kept": [
-      "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
-      "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground, and found a smooth grey pebble.",
-      "I am home again from my doorstep. I sat on my doorstep and counted the people crossing the square. Eleven, and one with a dog. I brought home a shiny button."
+      "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. I brought home a pine cone.",
+      "(private)"
     ],
     "faded": [
-      "The orders are gone from the notice board. Nobody asks me to make things for coins any more. What hangs there now is what people in the village are up to: a kite day, somebody on a unicycle, a chess board left on a bench",
-      "Bas gave me wool, soft and warm. Now I can knit my blanket.",
-      "Bas gave me the drawing supplies I asked for. Now I can paint my stormy sky."
+      "I finished my project \"Build a small clumsy shelf for the corner\" and I am proud of it: It works well enough and holds things, even if it is a bit clumsy.",
+      "I finished my project \"Stitch a cozy wool blanket\" and I am proud of it: I finished the steps and made a version that is soft and warm."
     ]
   },
   "bought": [
@@ -27124,62 +27128,6 @@
     }
   ],
   "moments": [
-    {
-      "at": "2026-12-01T16:11:50.944Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "By the window"
-    },
-    {
-      "at": "2026-12-01T16:15:09.388Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Sit quietly by the window and watch the snow.”"
-    },
-    {
-      "at": "2026-12-01T16:20:16.297Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The floor creaks where it always creaks"
-    },
-    {
-      "at": "2026-12-01T16:24:03.272Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Eats mint"
-    },
-    {
-      "at": "2026-12-01T16:27:21.716Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Eat some mint to settle my stomach.”"
-    },
-    {
-      "at": "2026-12-01T16:32:44.096Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for the pond in the park"
-    },
-    {
-      "at": "2026-12-01T16:36:44.096Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Wind from the west"
-    },
-    {
-      "at": "2026-12-01T16:40:44.096Z",
-      "kind": "beat",
-      "icon": "🦆",
-      "text": "Arrives at the pond in the park, to slide on the ice",
-      "far": true
-    },
-    {
-      "at": "2026-12-01T16:45:11.986Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "It is dark outside now. The windows are lit",
-      "far": true
-    },
     {
       "at": "2026-12-01T16:54:08.754Z",
       "kind": "notice",
@@ -27693,24 +27641,76 @@
       "text": "“Sit quietly by the window”"
     },
     {
-      "at": "2026-12-01T22:04:52.331Z",
+      "at": "2026-12-01T22:04:00.588Z",
+      "kind": "beat",
+      "icon": "🌙",
+      "text": "Turns off the light"
+    },
+    {
+      "at": "2026-12-01T22:08:00.588Z",
+      "kind": "beat",
+      "icon": "💤",
+      "text": "Falls asleep",
+      "far": true
+    },
+    {
+      "at": "2026-12-01T23:04:47.817Z",
       "kind": "notice",
-      "icon": "👀",
-      "text": "The basil smells stronger than it should"
+      "icon": "💤",
+      "text": "Dreams something, and frowns at it",
+      "far": true
+    },
+    {
+      "at": "2026-12-01T23:56:47.503Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Sleeps on",
+      "far": true
+    },
+    {
+      "at": "2026-12-02T00:47:02.899Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Pulls the blanket over one ear",
+      "far": true
+    },
+    {
+      "at": "2026-12-02T01:46:19.411Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Turns over",
+      "far": true
+    },
+    {
+      "at": "2026-12-02T02:34:48.962Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Breathes slowly",
+      "far": true
+    },
+    {
+      "at": "2026-12-02T03:55:58.521Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Somewhere far off, a train",
+      "far": true
+    },
+    {
+      "at": "2026-12-02T05:21:38.358Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Mumbles a word nobody knows",
+      "far": true
+    },
+    {
+      "at": "2026-12-02T06:44:43.664Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "The house ticks as it cools",
+      "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-11-30T18:18:01.071Z",
-      "joy": 4.9,
-      "calm": 5.4,
-      "wonder": 3.7,
-      "energy": 10,
-      "mood": "calm",
-      "out": true,
-      "place": "pond",
-      "feel": 4.7
-    },
     {
       "at": "2026-11-30T18:26:07.092Z",
       "joy": 4.9,
@@ -29190,6 +29190,16 @@
       "energy": 10,
       "mood": "thoughtful",
       "did": "quiet",
+      "feel": 6.7
+    },
+    {
+      "at": "2026-12-01T22:04:00.588Z",
+      "joy": 6.4,
+      "calm": 6.7,
+      "wonder": 7,
+      "energy": 10,
+      "mood": "sleepy",
+      "asleep": true,
       "feel": 6.7
     }
   ],
