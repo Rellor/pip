@@ -1,8 +1,8 @@
 {
   "mood": "focused",
-  "energy": 9.17,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.83,
+  "loneliness": 0.85,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -11863,45 +11863,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-01T08:23:02.052Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "Go outside to the pond for some fresh air.",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the pond",
-          "what": "Look at the ice and listen to the cold.",
-          "name": "Look at the ice and listen to the cold."
-        },
-        "detail": "the pond",
-        "thought": "Go outside to the pond for some fresh air.",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-01T08:31:07.262Z",
+    "via": "outside",
+    "thought": "I am at the pond in the park: I slide on the ice.",
     "action": "go_out",
     "details": {
-      "place": "the pond",
-      "what": "Look at the ice and listen to the cold.",
-      "name": "Look at the ice and listen to the cold."
+      "place": "pond"
     },
-    "detail": "the pond",
-    "enjoyment": 3,
+    "detail": "I am at the pond in the park: I slide on the ice.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "there",
+      "back": "2026-12-01T09:28:02.052Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12357,21 +12334,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-01T08:23:02.058Z",
-  "fullness": 2.57,
+  "fullness": 2.47,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.62,
-  "joy": 6.22,
-  "calm": 6.52,
+  "wonder": 4.3,
+  "joy": 5.85,
+  "calm": 6.19,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-01T08:23:02.015Z",
+  "feelAt": "2026-12-01T08:31:07.250Z",
   "lastAte": "2026-12-01T07:10:12.849Z",
   "studio": {
     "songs": [
@@ -13410,12 +13387,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 2.37,
+    "creativity": 2.45,
     "curiosity": 10,
     "boredom": 0,
-    "loneliness": 0.83,
+    "loneliness": 0.85,
     "tidiness": 1,
-    "at": "2026-12-01T08:23:02.015Z",
+    "at": "2026-12-01T08:31:07.250Z",
     "coziness": 4.1
   },
   "recent": {
@@ -27336,16 +27313,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-29T19:23:49.443Z",
-      "joy": 3.7,
-      "calm": 5.4,
-      "wonder": 6.2,
-      "energy": 9.2,
-      "mood": "focused",
-      "did": "search_web",
-      "feel": 5.1
-    },
-    {
       "at": "2026-11-29T19:32:02.253Z",
       "joy": 3.9,
       "calm": 5.3,
@@ -28799,6 +28766,17 @@
       "mood": "focused",
       "did": "go_out",
       "feel": 5.8
+    },
+    {
+      "at": "2026-12-01T08:31:07.262Z",
+      "joy": 5.9,
+      "calm": 6.2,
+      "wonder": 4.3,
+      "energy": 10,
+      "mood": "focused",
+      "out": true,
+      "place": "pond",
+      "feel": 5.5
     }
   ],
   "opinions": [
