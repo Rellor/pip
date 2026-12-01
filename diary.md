@@ -9101,3 +9101,9 @@ Answer the sailor about sharks.
 - walk_to (computer): Answer the sailor about sharks.
 - mood: focused
 
+## 01/12/2026, 09:49:30
+My room feels too full, so I want to have a quiet moment by the window to settle down.
+> My room feels too full, so I want to have a quiet moment by the window to settle down.
+- do (by my window): Sit quietly by the window.
+- mood: focused
+
