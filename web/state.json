@@ -1,8 +1,8 @@
 {
   "mood": "thoughtful",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 1.14,
+  "loneliness": 1.16,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -1790,6 +1790,15 @@
       "private": true,
       "readAt": "2026-11-29T18:15:58.950Z",
       "enc": "v1.DfuUqs8tNE8A84kG.4U1BaMFuKdjiWLxHVtThLQ.7sLVxzkuOGjAhBUcexRsWJbmJn0xyX-aRSMo-Qh4qhzymjq7COmIcr2DtiyUjaz-7-mVefR-RrDKOhGB0qlC1oSxkwHBUc1vgAvpTqHlJNooayleEDvc8TkQxNRJmdxRJ70McJ7J6bgXETMgZqSBPFp-xmpxqHTZIHB4_e7j0S6K4jw8bK-9rxGloF7p9WdlRmp27N2h_QJXERO8ipTIRJ5KMT1zZPhH_UmkTc17vCdM4WPlwSt7PjKEQiGDZy75OZH9Z9BPZ_wKUcZRJt5OnFpZ4rSAEqaQ89qSdkRPfEV3R67XJIPkky7-pcges1KMynVoZ5MKQ_etVDKGqpeGmoD_W3AU4j5VcgpsxQJsYAUFpDlv-mbD_ohFjMMMt1Q4bQA4yrckwoXAZ6mVJVy3QR8i1mN5dkOWq_kLv5nuccCsPNImCaOg3e5K5F-Zi44AuWB29skNE1GaQ21BAFkWkeGdFHOQTsUkekYH6ophGaTIV2AuEtHp01iG6bJOe3o3Gvf4X_BJ83Cv-fzIOQqpe-9oLMo--GNVv0BtlhtNWwxIyEXwv1UobVe9d_nsOsKPH-KdFiFFmU___oLUeBb_se-EHl9ytEWNVWsSwfXgR5CoMYdl-mrcbXuHL5CIl6Zm7ytgm3zAOEf-x1H8Tv4wLzhyppeURYEmWdXgm0CbnqzN7mmKJFSRi8l3mZP1onnmCx6zAfbJTOHFQ7cNBsQXdO468ifdyQkyzpi46s7sTgxP51OgiTKPWUCXAWdSgaRkp_HSlGETfaLOqWW0Hyq7Evdzvl4IX-btJLQTY_3aOUUv73fkF5Acxwt7s5gsbQvnOKi3y9APauivuFcHCctSXfD8akscSfHMhbbOk9_agIYw4Uo9FXCGy97vPY5N85k"
+    },
+    {
+      "id": "mx5646eb-47890f",
+      "at": "2026-12-01T20:47:10.691Z",
+      "text": "(private)",
+      "read": false,
+      "picture": null,
+      "private": true,
+      "enc": "v1.Vg_xB0qC7rqaLYkp.TGClAL8jhWjvnfYG-dPrvw.AiI2K_8wMGcT6loc1rElIOprsr3I9Za-IDa_0459I9AH4ff5ikui9M89e7nTMYPtqeeVEOCrlNHg3oZfVqQYmshfj-d57UOAq58-gWq6rPU5oMo8"
     }
   ],
   "asks": [
@@ -12193,62 +12202,26 @@
       "thinksAt": "2026-11-28T14:13:11.735Z"
     }
   ],
-  "ntfySince": "QY2FDPVnS8TT",
+  "ntfySince": "pM7zTYyZrOyF",
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-01T20:42:11.446Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3512,
-      "output": 303,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 12,
-    "thought": "I want to answer Wren's note about hummingbirds because it is an interesting fact, and then go outside for some fresh air.",
-    "inner": "I want to answer Wren's note about hummingbirds because it is an interesting fact, and then go outside for some fresh air.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "walk_to",
-        "details": {
-          "object": "computer"
-        },
-        "detail": "computer",
-        "thought": "Answer the traveller note",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      },
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the pond",
-          "what": "look at the ice",
-          "name": "look at the ice"
-        },
-        "detail": "the pond",
-        "thought": "Go outside to the pond",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "walk_to",
+    "at": "2026-12-01T20:50:15.795Z",
+    "via": "outside",
+    "thought": "I am walking to the pond in the park.",
+    "action": "go_out",
     "details": {
-      "object": "computer"
+      "place": "pond"
     },
-    "detail": "computer",
-    "enjoyment": 6,
+    "detail": "I am walking to the pond in the park.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "going",
+      "back": "2026-12-01T21:32:35.446Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12712,21 +12685,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-01T20:42:11.455Z",
-  "fullness": 3.85,
+  "fullness": 3.75,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.1,
-  "joy": 3.96,
-  "calm": 7.1,
+  "wonder": 3.88,
+  "joy": 4.27,
+  "calm": 6.64,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-01T20:42:09.504Z",
+  "feelAt": "2026-12-01T20:50:15.779Z",
   "lastAte": "2026-12-01T20:29:01.288Z",
   "studio": {
     "songs": [
@@ -13765,12 +13738,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 5.7,
+    "creativity": 5.78,
     "curiosity": 10,
     "boredom": 0,
-    "loneliness": 1.14,
+    "loneliness": 1.16,
     "tidiness": 1,
-    "at": "2026-12-01T20:42:09.504Z",
+    "at": "2026-12-01T20:50:15.779Z",
     "coziness": 4.7
   },
   "recent": {
@@ -27741,16 +27714,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-30T16:57:06.211Z",
-      "joy": 4.7,
-      "calm": 6.6,
-      "wonder": 4.1,
-      "energy": 9.5,
-      "mood": "calm",
-      "did": "go_out",
-      "feel": 5.1
-    },
-    {
       "at": "2026-11-30T17:05:11.624Z",
       "joy": 4.8,
       "calm": 6.3,
@@ -29234,6 +29197,17 @@
       "mood": "thoughtful",
       "did": "go_out",
       "feel": 5.1
+    },
+    {
+      "at": "2026-12-01T20:50:15.795Z",
+      "joy": 4.3,
+      "calm": 6.6,
+      "wonder": 3.9,
+      "energy": 10,
+      "mood": "thoughtful",
+      "out": true,
+      "place": "pond",
+      "feel": 4.9
     }
   ],
   "opinions": [
