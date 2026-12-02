@@ -44,7 +44,7 @@ export const PLACES = [
   {
     key: 'planetarium', name: 'the planetarium', title: 'The planetarium', emoji: '🔭', walk: 10, stay: [25, 45], hours: 'light', at: [70, 118],
     blurb: 'A round room with a dome, past the internet café, north-west of the pond. The dome shows the real stars above his world as they stand right now, day and night. In the middle stands his star machine.',
-    things: [{ key: 'watch', words: 'sit under the dome and watch the real stars turn', match: /watch|sit\b|lie\b|lying|turn|rest|quiet|look up|stare/ }, { key: 'find', words: 'find one star I do not know yet and learn its name', match: /find|name|learn|which|new|know|constellation/ }, { key: 'gear', words: 'work on my star machine: fit one more gear', match: /gear|machine|work|build|fit|wind|oil|fix|mechan|cog|wheel/ }],
+    things: [{ key: 'watch', words: 'sit under the dome and watch the real stars turn', match: /watch|sit\b|lie\b|lying|turn|rest|quiet|look up|stare/ }, { key: 'find', words: 'find a star that is new to me and learn its name', match: /find|name|learn|which|new|know|constellation/ }, { key: 'gear', words: 'work on my star machine: fit one more gear', match: /gear|machine|work|build|fit|wind|oil|fix|mechan|cog|wheel/ }],
   },
   {
     key: 'museum', name: 'my museum', title: 'His museum', emoji: '🏛️', walk: 7, stay: [15, 25], hours: 'light', at: [150, 200],
