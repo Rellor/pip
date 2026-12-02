@@ -1,8 +1,8 @@
 {
   "mood": "curious",
-  "energy": 9.38,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.11,
+  "loneliness": 0.13,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12200,45 +12200,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-02T09:16:54.631Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "Go to the library to read about how stars move.",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the library",
-          "what": "read about how stars move",
-          "name": "read about how stars move"
-        },
-        "detail": "the library",
-        "thought": "Go to the library to read about how stars move.",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-02T09:25:00.077Z",
+    "via": "outside",
+    "thought": "I am walking to the library.",
     "action": "go_out",
     "details": {
-      "place": "the library",
-      "what": "read about how stars move",
-      "name": "read about how stars move"
+      "place": "library"
     },
-    "detail": "the library",
-    "enjoyment": 3,
+    "detail": "I am walking to the library.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "library",
+      "phase": "going",
+      "back": "2026-12-02T10:08:54.631Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12698,21 +12675,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-02T09:16:54.636Z",
-  "fullness": 4.83,
+  "fullness": 4.73,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.74,
-  "joy": 4.35,
-  "calm": 6.42,
+  "wonder": 4.39,
+  "joy": 4.55,
+  "calm": 6.11,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-02T09:16:54.595Z",
+  "feelAt": "2026-12-02T09:25:00.065Z",
   "lastAte": "2026-12-02T09:08:49.344Z",
   "studio": {
     "songs": [
@@ -13751,12 +13728,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 9.61,
-    "curiosity": 9.76,
+    "creativity": 9.69,
+    "curiosity": 9.83,
     "boredom": 0,
-    "loneliness": 0.11,
+    "loneliness": 0.13,
     "tidiness": 1,
-    "at": "2026-12-02T09:16:54.595Z",
+    "at": "2026-12-02T09:25:00.065Z",
     "coziness": 4.1
   },
   "recent": {
@@ -27740,17 +27717,6 @@
   ],
   "arc": [
     {
-      "at": "2026-11-30T20:46:22.506Z",
-      "joy": 4.7,
-      "calm": 6.4,
-      "wonder": 4.3,
-      "energy": 10,
-      "mood": "energetic",
-      "out": true,
-      "place": "pond",
-      "feel": 5.1
-    },
-    {
       "at": "2026-11-30T20:54:26.806Z",
       "joy": 4.8,
       "calm": 6.1,
@@ -29231,6 +29197,17 @@
       "mood": "curious",
       "did": "go_out",
       "feel": 5.2
+    },
+    {
+      "at": "2026-12-02T09:25:00.077Z",
+      "joy": 4.6,
+      "calm": 6.1,
+      "wonder": 4.4,
+      "energy": 10,
+      "mood": "curious",
+      "out": true,
+      "place": "library",
+      "feel": 5
     }
   ],
   "opinions": [
