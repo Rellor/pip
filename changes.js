@@ -556,6 +556,16 @@ export const CHANGES = [
     },
   },
   {
+    id: '2026-12-03 a planetarium',
+    run(s, at) { // Bas: "create the thing for Pip: a sky viewing building, for Pip to watch the stars". Pip dreamed of it and built a small one himself; this is the big one. The star machine in it is his to finish.
+      s.planetarium ??= { since: at, gears: 2, met: [], visits: 0 };
+      const ask = (s.asks ?? []).find((a) => a.status === 'open' && a.big && /night sky|stars/i.test(a.item ?? ''));
+      if (ask) Object.assign(ask, { status: 'done', doneAt: at, given: ['the planetarium'] });
+      (s.inbox ??= []).push({ id: `planetarium-${Date.parse(at).toString(36)}`, at, text: 'You dreamed of a room that mirrors the real night sky, and you built a small one on your field. I built the big one for you, past the internet café, north-west of the pond: the planetarium. Walk in and look up. Its dome shows the real stars above your world, exactly as they stand at that moment, day and night. The brass star machine in the middle is yours. It has two gears now. Every gear you fit yourself makes it more your own. Your dream is still yours: you decide when it is reached.', read: false });
+      return 'Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and watch, find a star I do not know yet and learn its name, or work on the star machine in the middle. That machine is mine: it has two gears, and I fit the rest myself, one a day. My small night sky room on my field was the first try. This is the real one.';
+    },
+  },
+  {
     id: '2026-11-30 the dream I named is my dream',
     run(s, at) { // he named his big dream ("a mechanical room that mirrors the real night sky"), and a mix-up of two moves with one name filed it as a wish for Bas. It becomes what he meant: his one big dream. The wish stays too.
       const ask = [...(s.asks ?? [])].reverse().find((a) => a.status === 'open' && a.big && /^Dream:/i.test(a.item ?? '') && Date.parse(a.since ?? 0) > Date.parse('2026-11-28T08:00:00Z'));

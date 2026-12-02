@@ -42,6 +42,11 @@ export const PLACES = [
     things: [{ key: 'sit', words: 'sit by the green stone', match: /sit|rest|look|watch|view/ }, { key: 'listen', words: 'listen if it hums', match: /listen|hum|ear|hear|sound/ }],
   },
   {
+    key: 'planetarium', name: 'the planetarium', title: 'The planetarium', emoji: '🔭', walk: 10, stay: [25, 45], hours: 'light', at: [70, 118],
+    blurb: 'A round room with a dome, past the internet café, north-west of the pond. The dome shows the real stars above his world as they stand right now, day and night. In the middle stands his star machine.',
+    things: [{ key: 'watch', words: 'sit under the dome and watch the real stars turn', match: /watch|sit\b|lie\b|lying|turn|rest|quiet|look up|stare/ }, { key: 'find', words: 'find one star I do not know yet and learn its name', match: /find|name|learn|which|new|know|constellation/ }, { key: 'gear', words: 'work on my star machine: fit one more gear', match: /gear|machine|work|build|fit|wind|oil|fix|mechan|cog|wheel/ }],
+  },
+  {
     key: 'museum', name: 'my museum', title: 'His museum', emoji: '🏛️', walk: 7, stay: [15, 25], hours: 'light', at: [150, 200],
     blurb: 'An open hall with plinths, south of the pond. The things he made stand here for everyone to see.',
     things: [{ key: 'walk', words: 'walk past my things and look at them', match: /walk|look|see|visit|round|past/ }, { key: 'dust', words: 'dust the plinths and set things straight', match: /dust|clean|straight|tidy|polish|care/ }],

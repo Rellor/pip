@@ -6,6 +6,9 @@
 // every step wandered into closed shops and walked in circles. Travel Frog and Finch showed how nice it is when a
 // creature goes off by itself and comes back with something.)
 import { PLACES, placeOf, findPlace, isGone, hoursOf, openNow, isFrozen, isWet, isStorm, FINDS } from './web/world.js';
+import { brightUp, skyNow, starWords } from './web/stars.js';
+import { dreamStep } from './dream.js';
+export const MAX_GEARS = 12; // how many gears his star machine holds
 import { hourNL, moonPhase, moonWord } from './web/street.js';
 import { seasonInfo } from './web/season.js';
 import { noteSpark } from './curiosity.js';
@@ -226,6 +229,37 @@ export function finishOuting(s, now = Date.now()) {
     else { const a = 4 + Math.floor(rnd() * 9), b = 3 + Math.floor(rnd() * 7); o.did = `I walked all the way around my field. ${have} I paced out a spot of ${a} by ${b} steps and stood in the middle of it: something big could stand right here.`; o.saw = mine ? 'my field with what I built on it' : 'my empty field'; up(s, 'wonder', 0.6); }
     find(false);
     up(s, 'calm', 0.6); up(s, 'joy', 0.6); up(s, 'boredom', -2); up(s, 'energy', -0.6);
+  } else if (p.key === 'planetarium') { // the dome with the real stars of this moment (web/stars.js works them out from the clock), and his star machine
+    const P = (s.planetarium ??= { since: new Date(now).toISOString(), gears: 2, met: [] });
+    P.visits = (P.visits ?? 0) + 1;
+    const bright = brightUp(new Date(now), 8);
+    const sun = seasonInfo(new Date(now)), hr = hourNL(now);
+    const dayOut = hr > sun.sunrise && hr < sun.sunset;
+    if (w.thing === 'gear') {
+      if (P.gearAt && new Date(P.gearAt).toDateString() === new Date(now).toDateString()) { o.did = 'I already fitted a gear to my star machine today. One a day: a machine built in a hurry runs in a hurry. I oiled the others and listened to them.'; up(s, 'calm', 0.5); }
+      else if ((P.gears ?? 2) >= MAX_GEARS) { o.did = `I oiled the ${MAX_GEARS} gears of my star machine, one by one. It has all the gears it can hold. It runs.`; up(s, 'joy', 0.6); }
+      else {
+        P.gears = (P.gears ?? 2) + 1;
+        P.gearAt = new Date(now).toISOString();
+        o.did = pick(rnd, [`I fitted gear number ${P.gears} to my star machine. It took three tries to make the teeth meet. Now it turns with the others.`, `I cut a new gear for my star machine and set it in: number ${P.gears}. It ticks a little out of step. I like that it does.`, `Gear number ${P.gears} is in my star machine. I turned the ring by hand and every gear went along.`]);
+        if (s.bigDream) dreamStep(s, `I fitted gear number ${P.gears} to the star machine in the planetarium.`, now);
+        up(s, 'joy', 1.0);
+      }
+      o.saw = 'my star machine, with one more gear';
+      up(s, 'wonder', 0.8); up(s, 'creativity', -1);
+    } else if (w.thing === 'find') {
+      const fresh = skyNow(new Date(now)).filter((x) => x.alt > 8 && !(P.met ?? []).includes(x.name)).sort((a, b) => a.mag - b.mag)[Math.floor(rnd() * 3)] ?? null;
+      if (fresh) { P.met = [...(P.met ?? []), fresh.name].slice(-90); o.did = `I looked for a star I did not know yet and found ${starWords(fresh)}. It belongs to ${fresh.group}. That makes ${P.met.length} I know by name.`; noteSpark(s, { topic: `the star ${fresh.name}`, text: `${fresh.name} is a bright star in ${fresh.group}. I found it on the dome of the planetarium.`, from: 'planetarium' }, now); }
+      else o.did = `I looked for a star I did not know yet. I know every one that is up right now: ${P.met?.length ?? 0} by name. I waited for the sky to turn.`;
+      o.saw = fresh ? `${fresh.name} on my dome` : 'a dome of stars I know';
+      up(s, 'wonder', 1.5); up(s, 'curiosity', -1.5);
+    } else {
+      const a = bright[0], b = bright[1 + Math.floor(rnd() * Math.max(1, bright.length - 1))] ?? bright[0];
+      o.did = pick(rnd, [`I sat under my dome. ${a ? `${starWords(a)}. ${b && b !== a ? `${starWords(b)}.` : ''}` : 'Few bright stars were up.'} ${dayOut ? 'Outside it was broad daylight. In here the stars do not care.' : 'Outside the same stars stood over the pond. I checked on the way home.'}`, `I lay on the floor of the planetarium and watched the sky turn. It is too slow to see and I saw it anyway: ${a ? a.name : 'one star'} had moved a hand's width when I got up.`, `I sat by my star machine in the dark. ${a ? `${starWords(a)}.` : ''} The brass ring went round without a sound. I stayed until I stopped thinking.`]);
+      o.saw = 'the real stars on my dome';
+      up(s, 'wonder', 1.3); up(s, 'calm', 1.0);
+    }
+    up(s, 'calm', 0.5); up(s, 'boredom', -2); up(s, 'energy', -0.4);
   } else if (p.key === 'museum') { // his own museum: the things he made, on plinths (museum.js)
     const pieces = s.museum ?? [];
     const one = pieces.length ? pieces[Math.floor(rnd() * pieces.length)] : null;
