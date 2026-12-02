@@ -1,8 +1,8 @@
 {
   "mood": "focused",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.49,
+  "loneliness": 0.51,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12024,49 +12024,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-02T18:40:57.469Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3676,
-      "output": 238,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 12,
-    "thought": "I want to go outside to the library to read about how stars move, since night sky has been on my mind.",
-    "inner": "I want to go outside to the library to read about how stars move, since night sky has been on my mind.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the library",
-          "what": "walk to the library to read about the stars",
-          "name": "walk to the library to read about the stars"
-        },
-        "detail": "the library",
-        "thought": "Going to the library.",
-        "enjoyment": 5.5,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-02T18:49:01.920Z",
+    "via": "outside",
+    "thought": "I am walking to the library.",
     "action": "go_out",
     "details": {
-      "place": "the library",
-      "what": "walk to the library to read about the stars",
-      "name": "walk to the library to read about the stars"
+      "place": "library"
     },
-    "detail": "the library",
-    "enjoyment": 5.5,
+    "detail": "I am walking to the library.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "library",
+      "phase": "going",
+      "back": "2026-12-02T19:34:57.469Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12536,21 +12509,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-02T18:40:57.474Z",
-  "fullness": 4.07,
+  "fullness": 3.97,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.12,
-  "joy": 4.76,
-  "calm": 6.79,
+  "wonder": 4.7,
+  "joy": 4.83,
+  "calm": 6.4,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.17
+    "excited": 0.1
   },
-  "feelAt": "2026-12-02T18:40:55.989Z",
+  "feelAt": "2026-12-02T18:49:01.910Z",
   "lastAte": "2026-12-02T17:49:58.708Z",
   "studio": {
     "songs": [
@@ -13589,12 +13562,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 5.01,
-    "curiosity": 8.26,
+    "creativity": 5.09,
+    "curiosity": 8.33,
     "boredom": 0,
-    "loneliness": 0.49,
+    "loneliness": 0.51,
     "tidiness": 1,
-    "at": "2026-12-02T18:40:55.989Z",
+    "at": "2026-12-02T18:49:01.910Z",
     "coziness": 4.7
   },
   "recent": {
@@ -27510,16 +27483,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-01T14:53:44.080Z",
-      "joy": 4.9,
-      "calm": 6.8,
-      "wonder": 4.1,
-      "energy": 8.7,
-      "mood": "energetic",
-      "did": "go_out",
-      "feel": 5.3
-    },
-    {
       "at": "2026-12-01T15:01:48.974Z",
       "joy": 4.9,
       "calm": 6.4,
@@ -28994,6 +28957,17 @@
       "mood": "focused",
       "did": "go_out",
       "feel": 5.6
+    },
+    {
+      "at": "2026-12-02T18:49:01.920Z",
+      "joy": 4.8,
+      "calm": 6.4,
+      "wonder": 4.7,
+      "energy": 10,
+      "mood": "focused",
+      "out": true,
+      "place": "library",
+      "feel": 5.3
     }
   ],
   "opinions": [
