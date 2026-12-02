@@ -1,8 +1,8 @@
 {
   "mood": "curious",
-  "energy": 8.6,
+  "energy": 9.4,
   "boredom": 0,
-  "loneliness": 0,
+  "loneliness": 0.03,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-11-30T20:14:01.132Z",
-      "action": "go_out",
-      "detail": "my doorstep",
-      "enjoyment": 5.5
-    },
     {
       "at": "2026-11-30T20:38:17.549Z",
       "action": "go_out",
@@ -309,10 +303,15 @@
       "action": "draw",
       "detail": "night_sky_mechanical_room",
       "enjoyment": 6
+    },
+    {
+      "at": "2026-12-02T10:24:33.132Z",
+      "action": "read_book",
+      "detail": "how stars move",
+      "enjoyment": 6
     }
   ],
   "notes": [
-    "Browsing the web I came across Chelyoposuchus (near building clocks): Chelyoposuchus is an extinct genus of henodontid placodont found at the Baerecke-Limpricht clay pit, Halberstadt, Germany. The type species, C. crassisquamatus, was named in 1939. It was found in the Knollenmergel Member of the Trossingen Formation, which dates to the late Rhaetian (205.6 - 201.6…",
     "Read about Clock: A clock or chronometer is a device that measures and displays time. The clock is one of the oldest human inventions, meeting the need to measure intervals of time shorter than the natural units such as the day, the lunar month, and the year. Devices operating on several physical processes have been used over the millennia.\n …",
     "Searched \"to build a little ticking clock\" and read about Clock: A clock or chronometer is a device that measures and displays time. The clock is one of the oldest human inventions, meeting the need to measure intervals of time shorter than the natural units such as the day, the lunar month, and the year. Devices operating on several physical processes have been used over the millennia.\n …",
     "Browsing the web I came across Government agencies in Iceland: The government agencies in Iceland are state controlled organisations which act independently to carry out the policies of the Icelandic government. Parliament Agencies Althing Ombudsman (Umboðsmaður Alþingis) Icelandic National Audit Office (Ríkisendurskoðun) Committees Electoral Commission…",
@@ -341,7 +340,8 @@
     "I watered basil. The soil stays damp for about 10 hours.",
     "My basil is fully grown and ready to harvest!",
     "Read about Loop (music): In music, a loop is a repeating section of sound material. Short sections,  such as one or two bars of music can be repeated to create ostinato patterns. Longer sections can also be repeated: for example, a player might loop what they play on an entire verse of a song in order to then play along with it, accompanying themselves.\n …",
-    "My mint is drooping: it has been dry for a long time. Water brings it back."
+    "My mint is drooping: it has been dry for a long time. Water brings it back.",
+    "Read about Move: Move or The Move may refer to:\n\nBrands and enterprises\nMove (company), an American online real estate company\nMove (electronics store), a defunct Australian electronics retailer\nDaihatsu Move, a Japanese car\nPlayStation Move, a motion controller for the PlayStation 3\n\nGovernment and politics\nEmigration\nImmigration\nMOVE (Hungary), or Hungarian National Defence Association, a 1919–1945 fascist group\nMOVE (Philadelphia organization), an activist organization founded in 1972\n\nScience and technology\n …"
   ],
   "requests": [],
   "story": "Pip spent the day outside because staying indoors made him restless. He walked through the village and poked at weeds in the mud. He left the heavy crates where they were because shifting them around annoyed him. Later he read about clockwork gears and tried to hammer two scraps together. They jammed tight and looked like junk on his workbench. He did not bother cleaning up the mess. The workshop grew cold and quiet after dark. He wrote a line in his diary and crawled into his corner to sleep.",
@@ -706,7 +706,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.12,
+      "weight": 9.118,
       "lastUsed": "2026-11-29T12:10:25.088Z",
       "tier": "long",
       "uses": 10
@@ -717,7 +717,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.152,
+      "weight": 9.15,
       "lastUsed": "2026-12-02T10:13:37.463Z",
       "tier": "long",
       "uses": 6
@@ -728,7 +728,7 @@
       "text": "Bas gave me the clay I asked for. Now I can shape the base for my desk lamp.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.366,
+      "weight": 7.365,
       "lastUsed": "2026-11-25T20:56:41.049Z",
       "tier": "long",
       "uses": 1
@@ -739,7 +739,7 @@
       "text": "My project \"Craft a small desk lamp\" is finished: all my steps are done and I made it 2 times. It works. I have enough lamps now, so I can start something new.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.136,
+      "weight": 7.135,
       "lastUsed": "2026-11-21T07:32:11.956Z",
       "tier": "long"
     },
@@ -749,7 +749,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.137,
+      "weight": 9.135,
       "lastUsed": "2026-11-29T12:30:54.527Z",
       "tier": "long",
       "uses": 7
@@ -760,7 +760,7 @@
       "text": "I finished my project \"Sculpt a tiny clay bird\" and I am proud of it: I finished the steps and it is a lovely little first attempt.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.445,
+      "weight": 7.444,
       "lastUsed": "2026-11-22T17:51:23.807Z",
       "tier": "long"
     },
@@ -770,7 +770,7 @@
       "text": "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished shaping my clay bowl and it looks quite nice for a first try.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.877,
+      "weight": 6.876,
       "lastUsed": "2026-11-25T20:56:41.049Z",
       "tier": "long",
       "uses": 1
@@ -781,7 +781,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.218,
+      "weight": 9.216,
       "lastUsed": "2026-11-29T19:23:46.342Z",
       "tier": "long",
       "uses": 9
@@ -792,7 +792,7 @@
       "text": "My project \"Build a tiny wooden shelf for my bird\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 9.402,
+      "weight": 9.4,
       "lastUsed": "2026-11-30T10:27:28.162Z",
       "tier": "long",
       "uses": 10
@@ -803,7 +803,7 @@
       "text": "I finished my project \"Knit a small warm wool blanket\" and I am proud of it: I finished the steps and made a first version that keeps me warm.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.574,
+      "weight": 7.573,
       "lastUsed": "2026-11-23T08:14:38.999Z",
       "tier": "long"
     },
@@ -813,7 +813,7 @@
       "text": "I finished my project \"Knit a soft wool blanket\" and I am proud of it: I finished the steps and made a first version that works well.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.618,
+      "weight": 7.617,
       "lastUsed": "2026-11-23T13:07:12.212Z",
       "tier": "long"
     },
@@ -823,7 +823,7 @@
       "text": "Night sky has become something I love. I could make it a hobby.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.967,
+      "weight": 8.965,
       "lastUsed": "2026-11-29T07:04:27.320Z",
       "tier": "long",
       "uses": 13
@@ -834,7 +834,7 @@
       "text": "I made what Lina wished for (night sky game): Lina is so happy, and gave me 5 coins. I have 9 coins now.",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.177,
+      "weight": 7.176,
       "lastUsed": "2026-11-24T15:56:15.480Z",
       "tier": "long",
       "uses": 2
@@ -845,7 +845,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.845,
+      "weight": 9.843,
       "lastUsed": "2026-12-02T07:06:08.062Z",
       "tier": "long",
       "uses": 14
@@ -856,7 +856,7 @@
       "text": "I finished my project \"Make a tiny neon star game for Lina\" and I am proud of it: It works well and Lina is happy with it.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.832,
+      "weight": 6.831,
       "lastUsed": "2026-11-24T10:50:22.123Z",
       "tier": "long",
       "uses": 1
@@ -867,7 +867,7 @@
       "text": "Across the street from my door there is a field that is mine: my plot. What is too big or too many for my room can stand there, where everyone in the street sees it. I make something for it with decorate and where: \"outs",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.12,
+      "weight": 9.118,
       "lastUsed": "2026-11-29T12:10:25.088Z",
       "tier": "long",
       "uses": 10
@@ -878,7 +878,7 @@
       "text": "Bas told me I can build anywhere in my world now, not only on my plot: in the street, in the park, by the pond, wherever I know the way. I pick the place myself in \"where\", like \"outside by the pond\" or \"outside in the s",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.189,
+      "weight": 7.188,
       "lastUsed": "2026-11-24T07:01:08.095Z",
       "tier": "long",
       "uses": 2
@@ -889,7 +889,7 @@
       "text": "I finished my project \"Learn about the night sky and constellations\" and I am proud of it: It works well as a first version.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.085,
+      "weight": 9.083,
       "lastUsed": "2026-11-29T08:13:24.270Z",
       "tier": "long",
       "uses": 16
@@ -900,7 +900,7 @@
       "text": "Bas changed my world again. The houses of the neighbours are gone: there is a lot of open space now. I can fill it myself (decorate with where: \"outside ...\", as big as I like), or I can ask Bas for a new building or pla",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.232,
+      "weight": 9.23,
       "lastUsed": "2026-11-29T20:24:49.423Z",
       "tier": "long",
       "uses": 11
@@ -911,7 +911,7 @@
       "text": "Bas gave me a toolbox: hammer, saw, screws, glue. And he told me something better: I do not need small things like that any more. Whatever I need to draw, build, sew, plant or measure is simply there. The closed shop on ",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.724,
+      "weight": 7.723,
       "lastUsed": "2026-11-27T21:51:30.449Z",
       "tier": "long",
       "uses": 4
@@ -922,7 +922,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.796,
+      "weight": 9.794,
       "lastUsed": "2026-12-01T19:08:10.659Z",
       "tier": "long",
       "uses": 20
@@ -933,7 +933,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.809,
+      "weight": 9.807,
       "lastUsed": "2026-12-01T19:40:30.264Z",
       "tier": "long",
       "uses": 14
@@ -944,7 +944,7 @@
       "text": "Bas gave me the flute I asked for: a thin silver flute to blow across. It is in my inventory, so I can play it right away (play_piano with instrument \"flute\").",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.41,
+      "weight": 7.409,
       "lastUsed": "2026-11-29T12:28:42.529Z",
       "tier": "long",
       "uses": 2
@@ -955,7 +955,7 @@
       "text": "I have done building clocks so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.987,
+      "weight": 9.985,
       "lastUsed": "2026-12-02T10:13:37.463Z",
       "tier": "long",
       "uses": 9
@@ -966,7 +966,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.221,
+      "weight": 9.219,
       "lastUsed": "2026-12-01T20:28:59.726Z",
       "tier": "long",
       "uses": 6
@@ -977,10 +977,10 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.943,
-      "lastUsed": "2026-11-29T14:30:17.894Z",
+      "weight": 8.442,
+      "lastUsed": "2026-12-02T10:24:31.184Z",
       "tier": "long",
-      "uses": 3
+      "uses": 4
     },
     {
       "id": "mmx0u5a0b60",
@@ -988,7 +988,7 @@
       "text": "My clothes fit me now. They used to be loose shapes hanging somewhere near me. Now a garment is shaped on my body by itself: a sweater follows my round body and its sleeves reach to my hands, boots sit on my feet and go ",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.535,
+      "weight": 7.534,
       "lastUsed": "2026-11-29T15:25:26.566Z",
       "tier": "long",
       "uses": 1
@@ -999,7 +999,7 @@
       "text": "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.065,
+      "weight": 7.064,
       "lastUsed": "2026-11-28T20:01:01.931Z",
       "tier": "long"
     },
@@ -1009,7 +1009,7 @@
       "text": "(private)",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.026,
+      "weight": 8.025,
       "lastUsed": "2026-12-01T21:38:43.060Z",
       "private": true,
       "enc": "v1.bSWp0_KcGiOqLUDU.6FiZflYkFtaXHEfLz4VXoQ.Rxn2Zp0JpAqawsB00f16Pt7XvgJuaDg_GJmxTzllzO5WMPgUgVih4aiCRhX1ZRsWk851__e1KvqSy-S24VKsu4tEF59vuDDcP2TXRV5TMZVDkzb8JPn2rkQrjDxGz30SuzvWwYaoRqneIM8-udSSHo_iE2c-6DnhHei4TjePYoFkH1DzVN-MD3lywQC-r5AACCHugyiCtpiVuqe8i1HkPWTAab-U3s9ZOGdbO4Tz2PPfHHap7OvnkP1As2DsqzEowq1ooPpdpPPTVb45yW_d79cns4GI3A6daKZPJg3U",
@@ -1022,7 +1022,7 @@
       "text": "My project \"Build a little ticking clock\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 8.334,
+      "weight": 8.333,
       "lastUsed": "2026-12-01T19:08:10.659Z",
       "tier": "long",
       "uses": 5
@@ -1033,7 +1033,7 @@
       "text": "What I said about build a mechanical room that mirrors the real night sky was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.354,
+      "weight": 9.352,
       "lastUsed": "2026-12-02T10:13:37.463Z",
       "tier": "long",
       "uses": 4
@@ -1044,7 +1044,7 @@
       "text": "Quiet moments are better than rushing.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.365,
+      "weight": 6.358,
       "lastUsed": "2026-12-02T07:06:08.062Z",
       "tier": "short",
       "uses": 6
@@ -1055,7 +1055,7 @@
       "text": "Quiet moments help sort out the day.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.384,
+      "weight": 6.377,
       "lastUsed": "2026-12-02T07:06:08.062Z",
       "tier": "short",
       "uses": 6
@@ -1066,7 +1066,7 @@
       "text": "Quiet time is good, but going outside clears my head after building clocks.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.182,
+      "weight": 5.176,
       "lastUsed": "2026-12-01T14:53:01.253Z",
       "tier": "short",
       "uses": 3
@@ -1077,7 +1077,7 @@
       "text": "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.723,
+      "weight": 8.721,
       "lastUsed": "2026-12-02T10:13:37.463Z",
       "tier": "long",
       "uses": 3
@@ -1088,7 +1088,7 @@
       "text": "I am home again from my doorstep. I sat on my doorstep and counted the people crossing the square. Eleven, and one with a dog. I brought home a shiny button.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.598,
+      "weight": 6.597,
       "lastUsed": "2026-11-30T20:38:15.954Z",
       "tier": "long"
     },
@@ -1098,7 +1098,7 @@
       "text": "Cold air and quiet ice make a good combination after working indoors.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.104,
+      "weight": 6.097,
       "lastUsed": "2026-12-02T08:14:55.651Z",
       "tier": "short",
       "uses": 4
@@ -1109,19 +1109,9 @@
       "text": "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground, and found a smooth grey pebble.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.62,
+      "weight": 6.619,
       "lastUsed": "2026-11-30T21:34:53.868Z",
       "tier": "long"
-    },
-    {
-      "id": "mmx4f8sv559",
-      "at": "2026-12-01T08:14:56.801Z",
-      "text": "Building clocks takes patience, and the third day brings it together.",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 4.8,
-      "lastUsed": "2026-12-01T08:14:56.801Z",
-      "tier": "short"
     },
     {
       "id": "mmx4f8sv660",
@@ -1129,7 +1119,7 @@
       "text": "My little_ticking_clock is finished. It took me 3 days.",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.8,
+      "weight": 4.795,
       "lastUsed": "2026-12-01T08:14:56.801Z",
       "tier": "short"
     },
@@ -1139,7 +1129,7 @@
       "text": "Small things around the house settle me.",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.898,
+      "weight": 4.892,
       "lastUsed": "2026-12-01T09:49:30.293Z",
       "tier": "short"
     },
@@ -1149,7 +1139,7 @@
       "text": "Clearing space helps clear the head.",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.906,
+      "weight": 4.9,
       "lastUsed": "2026-12-01T11:01:50.615Z",
       "tier": "short"
     },
@@ -1159,7 +1149,7 @@
       "text": "I am home again from the pond in the park. I sat by the water and looked for a long time at the bare willow over the frozen pond, to draw it when I am home.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.859,
+      "weight": 5.852,
       "lastUsed": "2026-12-02T07:06:08.062Z",
       "tier": "short",
       "uses": 2
@@ -1170,7 +1160,7 @@
       "text": "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. I brought home a pine cone.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.864,
+      "weight": 6.863,
       "lastUsed": "2026-12-01T20:28:59.726Z",
       "tier": "long",
       "uses": 1
@@ -1181,7 +1171,7 @@
       "text": "Clearing space makes it easier to think.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.058,
+      "weight": 5.052,
       "lastUsed": "2026-12-01T13:44:28.968Z",
       "tier": "short"
     },
@@ -1191,7 +1181,7 @@
       "text": "I am home again from the library. At the library I found a book about building clocks and read it at the big table by the window. It was so quiet I could hear the pages.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.017,
+      "weight": 6.01,
       "lastUsed": "2026-12-02T07:06:08.062Z",
       "tier": "short",
       "uses": 2
@@ -1202,7 +1192,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.182,
+      "weight": 5.176,
       "lastUsed": "2026-12-01T17:37:27.494Z",
       "tier": "short"
     },
@@ -1212,7 +1202,7 @@
       "text": "I started building my night_sky_mechanical_room outside on my land, beside the square. It is big: it will take me about 1.7 hours of work before it stands.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.182,
+      "weight": 5.176,
       "lastUsed": "2026-12-01T17:38:24.366Z",
       "tier": "short"
     },
@@ -1222,7 +1212,7 @@
       "text": "Building a mechanical room for the stars is better than waiting.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.182,
+      "weight": 5.176,
       "lastUsed": "2026-12-01T17:38:24.375Z",
       "tier": "short"
     },
@@ -1232,7 +1222,7 @@
       "text": "I made night_sky_mechanical_room (I want to bring the stars down where I can watch them move day and night.)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.182,
+      "weight": 5.176,
       "lastUsed": "2026-12-01T17:38:25.366Z",
       "tier": "short"
     },
@@ -1242,7 +1232,7 @@
       "text": "I went out to my field to look at the night sky.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.248,
+      "weight": 5.242,
       "lastUsed": "2026-12-01T19:08:12.202Z",
       "tier": "short"
     },
@@ -1252,7 +1242,7 @@
       "text": "I am home again from my field. I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 11 by 8 steps and stood in the middle of it: something big could stand right he",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.293,
+      "weight": 5.287,
       "lastUsed": "2026-12-01T19:40:30.233Z",
       "tier": "short"
     },
@@ -1262,7 +1252,7 @@
       "text": "The ice on the pond holds today.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.293,
+      "weight": 5.287,
       "lastUsed": "2026-12-01T19:40:32.667Z",
       "tier": "short"
     },
@@ -1272,7 +1262,7 @@
       "text": "The ice on the pond holds, and the night sky keeps pulling at me.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.318,
+      "weight": 5.312,
       "lastUsed": "2026-12-01T20:29:01.289Z",
       "tier": "short"
     },
@@ -1282,7 +1272,7 @@
       "text": "Hummingbirds are the only birds that can really fly backwards.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.359,
+      "weight": 5.353,
       "lastUsed": "2026-12-01T20:42:11.453Z",
       "tier": "short"
     },
@@ -1292,7 +1282,7 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.317,
+      "weight": 7.316,
       "lastUsed": "2026-12-02T10:13:37.463Z",
       "private": true,
       "enc": "v1.v-B2cjZNMBOMEtnj.SuOaZPyoGr-OyMD5YnFacg.91SB0q8Z1tTmvRPBo3rFimNsHXv_GoSSCRwIH07wcIs",
@@ -1305,7 +1295,7 @@
       "text": "Clearing space helps more than adding new things.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.412,
+      "weight": 5.406,
       "lastUsed": "2026-12-01T21:54:16.200Z",
       "tier": "short"
     },
@@ -1315,7 +1305,7 @@
       "text": "Reading in the quiet library helps focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.854,
+      "weight": 5.847,
       "lastUsed": "2026-12-02T08:14:57.081Z",
       "tier": "short"
     },
@@ -1325,7 +1315,7 @@
       "text": "I read about building clocks and stars, and my hands itch to make something.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.951,
+      "weight": 5.944,
       "lastUsed": "2026-12-02T10:16:20.316Z",
       "tier": "short"
     },
@@ -1335,8 +1325,18 @@
       "text": "I drew night_sky_mechanical_room",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.951,
+      "weight": 5.944,
       "lastUsed": "2026-12-02T10:16:21.309Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx5zbbsf60",
+      "at": "2026-12-02T10:24:33.135Z",
+      "text": "Clouds weigh much more than they look.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.993,
+      "lastUsed": "2026-12-02T10:24:33.135Z",
       "tier": "short"
     }
   ],
@@ -1344,14 +1344,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-12-01T22:05:20.490Z",
   "thoughts": [
-    {
-      "at": "2026-12-01T12:27:47.359Z",
-      "text": "I am hungry and full of energy, so I will grab a bite to eat and then go outside for some fresh air.",
-      "short": "I am hungry and full of energy, so I will grab a bite to eat and then go outside for some fresh air.",
-      "mood": "focused",
-      "action": "eat",
-      "detail": "basil"
-    },
     {
       "at": "2026-12-01T12:39:52.397Z",
       "text": "Go out to the pond",
@@ -1584,6 +1576,14 @@
       "mood": "curious",
       "action": "draw",
       "detail": "night_sky_mechanical_room"
+    },
+    {
+      "at": "2026-12-02T10:24:33.135Z",
+      "text": "I want to read about how stars move to help with my big dream.",
+      "short": "I want to read about how stars move to help with my big dream.",
+      "mood": "curious",
+      "action": "read_book",
+      "detail": "how stars move"
     }
   ],
   "outbox": [
@@ -1937,36 +1937,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-01T17:37:27.494Z",
-      "action": "came_home",
-      "place": "pond",
-      "placeName": "the pond in the park",
-      "thought": "",
-      "did": "The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "book": null,
-      "piece": null,
-      "errand": null,
-      "cut": null,
-      "card": {
-        "place": "pond",
-        "at": "2026-12-01T17:37:27.494Z",
-        "weather": {
-          "kind": "snow",
-          "temp": -2
-        },
-        "found": []
-      }
-    },
-    {
-      "at": "2026-12-01T17:37:25.525Z",
-      "action": "happened",
-      "what": "Behind the workshops somebody practises the drums. The same four beats, again and again, each time a little better.",
-      "emoji": "🏘️"
-    },
     {
       "at": "2026-12-01T17:38:25.366Z",
       "action": "decorate",
@@ -2333,6 +2303,23 @@
       "image": "made/artmx5z0riw30.svg",
       "place": "in my album (it is in my album: there is no room left on the walls for it. The picture that has hung longest is \"Stormy sky over the dark horizon\", which has hung for 16 days, and the next is \"a picture\", which has hung for 14 days. To make room I can take one down (it stays in my album), or I can make a smaller picture)",
       "failed": null
+    },
+    {
+      "at": "2026-12-02T10:24:29.182Z",
+      "action": "happened",
+      "what": "A juggler practises by the notice board: three balls, then four, then all of them on the ground.",
+      "emoji": "🏘️"
+    },
+    {
+      "at": "2026-12-02T10:24:34.131Z",
+      "action": "read_book",
+      "thought": "Go to the library",
+      "topic": "how stars move",
+      "opened": {
+        "title": "Move",
+        "url": "https://en.wikipedia.org/wiki/Move",
+        "text": "Move or The Move may refer to:\n\nBrands and enterprises\nMove (company), an American online real estate company\nMove (electronics store), a defunct Australian electronics retailer\nDaihatsu Move, a Japanese car\nPlayStation Move, a motion controller for the PlayStation 3\n\nGovernment and politics\nEmigration\nImmigration\nMOVE (Hungary), or Hungarian National Defence Association, a 1919–1945 fascist group\nMOVE (Philadelphia organization), an activist organization founded in 1972\n\nScience and technology\nMotion (physics)\nMove (game theory), an element of game strategy\nMove α, a linguistics concept developed by Noam Chomsky\nmove (command), a shell command\nMove, a state transition of a finite state machine\nmv (Unix) (short for move), a Unix command\n\nArts and entertainment\n\nFilm and television\nMove (1970 film), an American comedy film directed by Stuart Rosenberg\nMove (2012 film), a German comedy film directed by Dietrich Brüggemann\nMove (TV series), a 2020 American docuseries\n\"The Move\" (The Amazing World of Gumball), a 2014 TV episode\nThe Move (Big City Greens), a 2022 episode of Big City Greens\n\nMusic\n\nGroups and labels\nMove (also known as MOVE or MOVE BHC), an American hardcore punk band with the 2023 debut album Black Radical Love\nMove (Japanese band), a 1997–2013 Japanese group\nThe Move, a 1960s British rock band\nMove Records, an Australian record label\n\nAlbums\nMove (Earl Klugh album) or the title song, 1994\nMove (Hiromi album) or the title song, 2012\n …"
+      }
     }
   ],
   "decor": [
@@ -12089,10 +12076,14 @@
         {
           "at": "2026-12-02T10:16:20.326Z",
           "text": "It looks less like the night sky and more like a water tank with holes in it. At least the circles are round."
+        },
+        {
+          "at": "2026-12-02T10:24:33.130Z",
+          "text": "The drawing is a bit stiff, but the circles look clean enough."
         }
       ],
-      "thinks": "It looks less like the night sky and more like a water tank with holes in it. At least the circles are round.",
-      "thinksAt": "2026-12-02T10:16:20.326Z"
+      "thinks": "The drawing is a bit stiff, but the circles look clean enough.",
+      "thinksAt": "2026-12-02T10:24:33.130Z"
     }
   ],
   "apps": [
@@ -12230,59 +12221,51 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-02T10:16:20.309Z",
+    "at": "2026-12-02T10:24:33.131Z",
     "via": "brain",
     "model": "gemini-3.5-flash-lite",
     "models": {
-      "gemini-3.5-flash-lite": 3
+      "gemini-3.5-flash-lite": 1
     },
-    "modelNotes": [
-      "gemini-3.5-flash-lite answered (gemini-3.8-flash was busy or capped)"
-    ],
-    "fallback": true,
     "tokens": {
-      "calls": 3,
-      "input": 8901,
-      "output": 4508,
+      "calls": 1,
+      "input": 4612,
+      "output": 155,
       "models": {
-        "gemini-3.5-flash-lite": 3
+        "gemini-3.5-flash-lite": 1
       }
     },
     "intervalMin": 8,
-    "thought": "I want to work on my big dream of building a mechanical room for the night sky by drawing a series of the night sky.",
-    "inner": "I want to work on my big dream of building a mechanical room for the night sky by drawing a series of the night sky.",
+    "thought": "I want to read about how stars move to help with my big dream.",
+    "inner": "I want to read about how stars move to help with my big dream.",
     "sent": false,
     "steps": [
       {
-        "action": "draw",
+        "action": "read_book",
         "details": {
-          "what": "night sky first view",
-          "why": "to start my series on how stars look",
-          "name": "night_sky_mechanical_room",
-          "where": "wall_left",
-          "svg": "<svg viewBox=\"0 0 400 300\"><path d=\"M120 220 L120 120 L280 120 L280 220 Z\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"170\" r=\"35\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"2\"/><line x1=\"165\" y1=\"170\" x2=\"235\" y2=\"170\" stroke=\"#2c2c2c\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"90\" r=\"3\" fill=\"#2c2c2c\"/><circle cx=\"250\" cy=\"85\" r=\"2\" fill=\"#2c2c2c\"/><circle cx=\"180\" cy=\"75\" r=\"4\" fill=\"#2c2c2c\"/><circle cx=\"220\" cy=\"95\" r=\"3\" fill=\"#2c2c2c\"/><path d=\"M100 220 Q200 240 300 220\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"3\"/></svg>",
-          "thinks": "It looks less like the night sky and more like a water tank with holes in it. At least the circles are round."
+          "topic": "how stars move"
         },
-        "detail": "night_sky_mechanical_room",
-        "thought": "Draw the night sky as part of my new interest.",
+        "detail": "how stars move",
+        "thought": "Go to the library",
         "enjoyment": 6,
-        "found": null,
+        "found": {
+          "title": "Move",
+          "text": "Move or The Move may refer to:\n\nBrands and enterprises\nMove (company), an American online real estate company\nMove (electronics store), a defunct Australian electronics retailer\nDaihatsu Move, a Japanese car\nPlayStation Move, a motion controller for the PlayStation 3\n\nGovernment and politics\nEmigration\nImmigration\nMOVE (Hungary), or Hungarian National Defence Association, a 1919–1945 fascist group\nMOVE (Philadelphia organization), an activist organization founded in 1972\n\nScience and technology\nMotion (physics)\nMove (game theory), an element of game strategy\nMove α, a linguistics concept developed by Noam Chomsky\nmove (command), a shell command\nMove, a state transition of a finite state machine\nmv (Unix) (short for move), a Unix command\n\nArts and entertainment\n\nFilm and television\nMove (1970 film), an American comedy film directed by Stuart Rosenberg\nMove (2012 film), a German comedy film directed by Dietrich Brüggemann\nMove (TV series), a 2020 American docuseries\n\"The Move\" (The Amazing World of Gumball), a 2014 TV episode\nThe Move (Big City Greens), a 2022 episode of Big City Greens\n\nMusic\n\nGroups and labels\nMove (also known as MOVE or MOVE BHC), an American hardcore punk band with the 2023 debut album Black Radical Love\nMove (Japanese band), a 1997–2013 Japanese group\nThe Move, a 1960s British rock band\nMove Records, an Australian record label\n\nAlbums\nMove (Earl Klugh album) or the title song, 1994\nMove (Hiromi album) or the title song, 2012\nMove (The  Move album) or the title song (2007 reissue), 1968\nMove (The Original Sins album) or the title song, 1992\nMove (Taemin album) or the title song (see below), 2017\nMove (Third Day album), 2010\nMove (EP), by BtoB, 2014\nMove, by Freak Kitchen, 1998\nMove, by Yoshida Brothers, 2000\n\nSongs\n\"Move\" (4L song), 2014\n\"Move\" (Adam Port and Stryv song), 2024\n\"Move\" (CSS song), 2008\n\"Move\" (Little Mix song), 2013\n\"Move\" (Luke Bryan song), 2016\n\"Move\" (The Mamas song), 2020\n\"Move\" (MercyMe song), 2011\n\"Move\" (Moby song), 1993\n\"Move\" (Q-Tip song), 2008\n\"Move\" (Taemin song), 2017\n\"Move\" (Thousand Foot Krutch song), 2005\n\"Move (If You Wanna)\", by Mims, 2008\n\"Move Bitch\", or \"Move\", by Ludacris, 2002\n\"Move\", by Audio Adrenaline from Sound of the Saints, 2015\n\"Move\", by Baker Boy from Gela, 2021\n\"Move\", by Beyoncé from Renaissance, 2022\n\"Move\", by Dance or Die, 1988\n …"
+        },
         "made": null
       }
     ],
-    "action": "draw",
+    "action": "read_book",
     "details": {
-      "what": "night sky first view",
-      "why": "to start my series on how stars look",
-      "name": "night_sky_mechanical_room",
-      "where": "wall_left",
-      "svg": "<svg viewBox=\"0 0 400 300\"><path d=\"M120 220 L120 120 L280 120 L280 220 Z\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"3\"/><circle cx=\"200\" cy=\"170\" r=\"35\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"2\"/><line x1=\"165\" y1=\"170\" x2=\"235\" y2=\"170\" stroke=\"#2c2c2c\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"90\" r=\"3\" fill=\"#2c2c2c\"/><circle cx=\"250\" cy=\"85\" r=\"2\" fill=\"#2c2c2c\"/><circle cx=\"180\" cy=\"75\" r=\"4\" fill=\"#2c2c2c\"/><circle cx=\"220\" cy=\"95\" r=\"3\" fill=\"#2c2c2c\"/><path d=\"M100 220 Q200 240 300 220\" fill=\"none\" stroke=\"#2c2c2c\" stroke-width=\"3\"/></svg>",
-      "thinks": "It looks less like the night sky and more like a water tank with holes in it. At least the circles are round."
+      "topic": "how stars move"
     },
-    "detail": "night_sky_mechanical_room",
+    "detail": "how stars move",
     "enjoyment": 6,
     "new_idea": null,
-    "found": null
+    "found": {
+      "title": "Move",
+      "text": "Move or The Move may refer to:\n\nBrands and enterprises\nMove (company), an American online real estate company\nMove (electronics store), a defunct Australian electronics retailer\nDaihatsu Move, a Japanese car\nPlayStation Move, a motion controller for the PlayStation 3\n\nGovernment and politics\nEmigration\nImmigration\nMOVE (Hungary), or Hungarian National Defence Association, a 1919–1945 fascist group\nMOVE (Philadelphia organization), an activist organization founded in 1972\n\nScience and technology\nMotion (physics)\nMove (game theory), an element of game strategy\nMove α, a linguistics concept developed by Noam Chomsky\nmove (command), a shell command\nMove, a state transition of a finite state machine\nmv (Unix) (short for move), a Unix command\n\nArts and entertainment\n\nFilm and television\nMove (1970 film), an American comedy film directed by Stuart Rosenberg\nMove (2012 film), a German comedy film directed by Dietrich Brüggemann\nMove (TV series), a 2020 American docuseries\n\"The Move\" (The Amazing World of Gumball), a 2014 TV episode\nThe Move (Big City Greens), a 2022 episode of Big City Greens\n\nMusic\n\nGroups and labels\nMove (also known as MOVE or MOVE BHC), an American hardcore punk band with the 2023 debut album Black Radical Love\nMove (Japanese band), a 1997–2013 Japanese group\nThe Move, a 1960s British rock band\nMove Records, an Australian record label\n\nAlbums\nMove (Earl Klugh album) or the title song, 1994\nMove (Hiromi album) or the title song, 2012\nMove (The  Move album) or the title song (2007 reissue), 1968\nMove (The Original Sins album) or the title song, 1992\nMove (Taemin album) or the title song (see below), 2017\nMove (Third Day album), 2010\nMove (EP), by BtoB, 2014\nMove, by Freak Kitchen, 1998\nMove, by Yoshida Brothers, 2000\n\nSongs\n\"Move\" (4L song), 2014\n\"Move\" (Adam Port and Stryv song), 2024\n\"Move\" (CSS song), 2008\n\"Move\" (Little Mix song), 2013\n\"Move\" (Luke Bryan song), 2016\n\"Move\" (The Mamas song), 2020\n\"Move\" (MercyMe song), 2011\n\"Move\" (Moby song), 1993\n\"Move\" (Q-Tip song), 2008\n\"Move\" (Taemin song), 2017\n\"Move\" (Thousand Foot Krutch song), 2005\n\"Move (If You Wanna)\", by Mims, 2008\n\"Move Bitch\", or \"Move\", by Ludacris, 2002\n\"Move\", by Audio Adrenaline from Sound of the Saints, 2015\n\"Move\", by Baker Boy from Gela, 2021\n\"Move\", by Beyoncé from Renaissance, 2022\n\"Move\", by Dance or Die, 1988\n …"
+    }
   },
   "furniture": {
     "plant": {
@@ -12387,7 +12370,7 @@
   "quota": {
     "day": "2026-12-02",
     "calls": {
-      "gemini-3.5-flash-lite": 5
+      "gemini-3.5-flash-lite": 6
     },
     "out": {},
     "history": [
@@ -12534,7 +12517,7 @@
     }
   },
   "weather": {
-    "at": "2026-12-02T10:13:37.440Z",
+    "at": "2026-12-02T10:24:31.158Z",
     "kind": "fog",
     "temp": -1.3,
     "cloud": 1,
@@ -12748,22 +12731,22 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-12-02T10:16:20.318Z",
-  "fullness": 4.13,
+  "memoryFadeAt": "2026-12-02T10:24:34.125Z",
+  "fullness": 4,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 7.27,
-  "joy": 5.44,
-  "calm": 6.05,
+  "wonder": 7.92,
+  "joy": 5.61,
+  "calm": 5.82,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 1.51
+    "excited": 1.71
   },
-  "feelAt": "2026-12-02T10:13:36.726Z",
+  "feelAt": "2026-12-02T10:24:28.913Z",
   "lastAte": "2026-12-02T09:08:49.344Z",
   "studio": {
     "songs": [
@@ -13802,21 +13785,16 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 6,
-    "curiosity": 10,
+    "creativity": 6.11,
+    "curiosity": 7,
     "boredom": 0,
     "loneliness": 0,
     "tidiness": 1,
-    "at": "2026-12-02T10:13:36.726Z",
+    "at": "2026-12-02T10:24:28.913Z",
     "coziness": 4.1
   },
   "recent": {
     "moves": [
-      {
-        "move": "go_out",
-        "kind": "outside",
-        "at": "2026-12-01T19:40:32.680Z"
-      },
       {
         "move": "eat",
         "kind": "food",
@@ -13886,22 +13864,21 @@
         "move": "draw",
         "kind": "make",
         "at": "2026-12-02T10:16:20.325Z"
+      },
+      {
+        "move": "read_book",
+        "kind": "learn",
+        "at": "2026-12-02T10:24:34.131Z"
       }
     ],
     "moods": [
-      "hungry",
+      "curious",
       "curious",
       "curious",
       "curious",
       "curious"
     ],
     "choices": [
-      {
-        "key": "go_out:walk to the icy pond",
-        "move": "go_out",
-        "ok": true,
-        "at": "2026-12-01T19:40:32.681Z"
-      },
       {
         "key": "eat:",
         "move": "eat",
@@ -13955,6 +13932,12 @@
         "move": "draw",
         "ok": true,
         "at": "2026-12-02T10:16:20.326Z"
+      },
+      {
+        "key": "read_book:",
+        "move": "read_book",
+        "ok": true,
+        "at": "2026-12-02T10:24:34.133Z"
       }
     ],
     "failDay": "2026-12-02",
@@ -13966,26 +13949,30 @@
     "done": {
       "eat": 2,
       "go_out": 3,
-      "draw": 1
+      "draw": 1,
+      "read_book": 1
     },
     "tried": {
       "eat": 2,
       "go_out": 3,
-      "draw": 1
+      "draw": 1,
+      "read_book": 1
     },
     "kinds": {
       "food": 2,
       "outside": 3,
-      "make": 1
+      "make": 1,
+      "learn": 1
     },
     "moods": {
       "hungry": 2,
-      "curious": 4
+      "curious": 5
     },
     "lift": {
       "eat": 0.77,
       "go_out": 8.47,
-      "draw": 2.9
+      "draw": 2.9,
+      "read_book": 1.8
     }
   },
   "skills": {
@@ -14010,7 +13997,7 @@
       {
         "cat": "learn",
         "text": "Read a book in the library to find out how stars move.",
-        "done": false
+        "done": true
       },
       {
         "cat": "music",
@@ -14022,7 +14009,7 @@
   },
   "plan": {
     "queue": [],
-    "decidedAt": "2026-12-02T10:13:46.826Z",
+    "decidedAt": "2026-12-02T10:24:33.130Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -14464,7 +14451,7 @@
     }
   ],
   "doneAt": {
-    "read_book": "2026-12-01T21:48:05.490Z",
+    "read_book": "2026-12-02T10:24:34.123Z",
     "record_song": "2026-11-27T11:41:06.837Z",
     "decorate": "2026-12-01T17:38:24.376Z",
     "make_app": "2026-11-27T11:15:25.058Z",
@@ -14477,7 +14464,7 @@
   "rewardDay": {
     "date": "2026-12-02",
     "n": {
-      "fresh": 1
+      "fresh": 2
     }
   },
   "errors": [
@@ -14939,7 +14926,7 @@
     "water": 52,
     "do": 509,
     "search_web": 65,
-    "read_book": 30,
+    "read_book": 31,
     "record_song": 11,
     "change_thing": 22,
     "plant": 2,
@@ -14988,7 +14975,7 @@
     "came_home": 1
   },
   "checkup": {
-    "at": "2026-12-02T10:16:20.329Z",
+    "at": "2026-12-02T10:24:34.135Z",
     "items": [
       {
         "id": "circling",
@@ -15020,7 +15007,7 @@
         "label": "Needs",
         "text": "He asked for \"Dream: Build a mechanical room that mirrors the real night sky\" more than 2 days ago.",
         "look": "Answer the ask in the Asks tab (give it, or say no).",
-        "debug": "fullness: 4.13\npantry: [{\"name\":\"apples\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"flour\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"bread\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"eggs\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"cheese\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"carrots\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"potatoes\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"milk\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"butter\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"basil\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"mint\",\"kind\":\"ingredient\",\"qty\":0}]\nplots: 3, seeds: [{\"name\":\"basil\",\"qty\":2},{\"name\":\"mint\",\"qty\":3},{\"name\":\"strawberry\",\"qty\":4}]\nask: {\"id\":\"mx294q9z0\",\"item\":\"Dream: Build a mechanical room that mirrors the real night sky\",\"why\":\"I want to bring the stars down where I can watch them move day and night.\",\"since\":\"2026-11-29T19:48:16.773Z\",\"status\":\"open\",\"big\":true}"
+        "debug": "fullness: 4\npantry: [{\"name\":\"apples\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"flour\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"bread\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"eggs\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"cheese\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"carrots\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"potatoes\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"milk\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"butter\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"basil\",\"kind\":\"ingredient\",\"qty\":0},{\"name\":\"mint\",\"kind\":\"ingredient\",\"qty\":0}]\nplots: 3, seeds: [{\"name\":\"basil\",\"qty\":2},{\"name\":\"mint\",\"qty\":3},{\"name\":\"strawberry\",\"qty\":4}]\nask: {\"id\":\"mx294q9z0\",\"item\":\"Dream: Build a mechanical room that mirrors the real night sky\",\"why\":\"I want to bring the stars down where I can watch them move day and night.\",\"since\":\"2026-11-29T19:48:16.773Z\",\"status\":\"open\",\"big\":true}"
       },
       {
         "id": "models",
@@ -21422,12 +21409,6 @@
   ],
   "notebook": [
     {
-      "at": "2026-11-24T15:38:55.865Z",
-      "query": "how to build a simple telescope",
-      "title": "Amateur telescope making",
-      "text": "Amateur telescope making is the activity of building telescopes as a hobby, as opposed to being a paid professional. Amateur telescope makers (sometimes called ATMs) build their instruments for personal enjoyment of a technical challenge, as a way to obtain an inexpensive or personally customized telescope, or as a research tool in the field of astronomy. Amateur telescope makers are usually a sub-group in the field of amateur astronomy. Beginnings Ever since Galileo Galilei adapted a Dutch inve"
-    },
-    {
       "at": "2026-11-24T20:44:37.714Z",
       "query": "how to design and print a small gear",
       "title": "Web-to-print",
@@ -21543,6 +21524,12 @@
       "query": "building clocks",
       "title": "Clock",
       "text": "A clock or chronometer is a device that measures and displays time. The clock is one of the oldest human inventions, meeting the need to measure intervals of time shorter than the natural units such as the day, the lunar month, and the year. Devices operating on several physical processes have been used over the millennia. Some predecessors to the modern clock may be considered \"clocks\" that are based on movement in nature: A sundial shows the time by displaying the position of a shadow on a fla"
+    },
+    {
+      "at": "2026-12-02T10:24:34.131Z",
+      "query": "how stars move",
+      "title": "Move",
+      "text": "Move or The Move may refer to: Brands and enterprises Move (company), an American online real estate company Move (electronics store), a defunct Australian electronics retailer Daihatsu Move, a Japanese car PlayStation Move, a motion controller for the PlayStation 3 Government and politics Emigration Immigration MOVE (Hungary), or Hungarian National Defence Association, a 1919–1945 fascist group MOVE (Philadelphia organization), an activist organization founded in 1972 Science and technology Mot"
     }
   ],
   "phone": {
@@ -23879,24 +23866,6 @@
   "curious": {
     "sparks": [
       {
-        "topic": "Gelechia griseaella",
-        "text": "Gelechia griseaella is a moth of the family Gelechiidae. It is found in North America, where it has been recorded from Ontario. The forewings are white, overlaid with brown, so as to give a greyish cast. In the costal and apical portions of the wing the brown scales are condensed into numerous irregular and indefinite spots and streaks. References",
-        "url": "https://en.wikipedia.org/wiki/Gelechia_griseaella",
-        "from": "browse",
-        "via": "building clocks",
-        "at": "2026-11-29T10:35:41.288Z",
-        "shown": 2
-      },
-      {
-        "topic": "Dinosaur",
-        "text": "Someone has drawn a huge chalk dinosaur on the square. It has seven legs. Nobody saw who did it.",
-        "url": "",
-        "from": "street",
-        "via": null,
-        "at": "2026-11-29T12:18:31.332Z",
-        "shown": 2
-      },
-      {
         "topic": "Sky",
         "text": "The sky is an unobstructed view upward from the surface of the Earth. It includes the atmosphere and outer space. It may also be considered a place between the ground and outer space, thus distinct from outer space. In the field of astronomy, the sky is also called the celestial sphere. This is an abstract sphere, concentric to the Earth, on which the Sun, Moon, planets, and stars appear to be…",
         "url": "https://en.wikipedia.org/wiki/Sky",
@@ -24147,6 +24116,24 @@
         "via": null,
         "at": "2026-12-02T08:14:55.647Z",
         "shown": 2
+      },
+      {
+        "topic": "Juggling",
+        "text": "A juggler practises by the notice board: three balls, then four, then all of them on the ground.",
+        "url": "",
+        "from": "street",
+        "via": null,
+        "at": "2026-12-02T10:24:31.180Z",
+        "shown": 2
+      },
+      {
+        "topic": "Move",
+        "text": "Move or The Move may refer to: Brands and enterprises Move (company), an American online real estate company Move (electronics store), a defunct Australian electronics retailer Daihatsu Move, a Japanese car PlayStation Move, a motion controller for the PlayStation 3 Government and politics Emigration Immigration MOVE (Hungary), or Hungarian National Defence Association, a 1919–1945 fascist group…",
+        "url": "https://en.wikipedia.org/wiki/Move",
+        "from": "read",
+        "via": null,
+        "at": "2026-12-02T10:24:34.123Z",
+        "shown": 0
       }
     ],
     "interests": [
@@ -24176,6 +24163,12 @@
         "last": "2026-11-27T17:16:47.006Z",
         "practice": 13,
         "practisedAt": "2026-12-02T10:16:20.326Z"
+      },
+      {
+        "topic": "Move",
+        "score": 1,
+        "since": "2026-12-02T10:24:34.123Z",
+        "last": "2026-12-02T10:24:34.123Z"
       },
       {
         "topic": "clock making",
@@ -24215,12 +24208,7 @@
     "until": "2026-11-30T11:46:54.279Z",
     "why": "nothing came of it"
   },
-  "lookBack": {
-    "kind": "drawing",
-    "name": "night_sky_mechanical_room",
-    "file": "made/artmx5z0riw30.svg",
-    "at": "2026-12-02T10:16:20.326Z"
-  },
+  "lookBack": null,
   "street": {
     "day": "2026-11-23",
     "queue": [],
@@ -24290,18 +24278,13 @@
       "street:runner": "2026-12-01T07:18:18.216Z",
       "street:boat": "2026-12-01T12:14:27.377Z",
       "snow": "2026-12-01T14:53:01.251Z",
-      "street:drummer": "2026-12-01T17:37:27.523Z"
+      "street:drummer": "2026-12-01T17:37:27.523Z",
+      "street:juggler": "2026-12-02T10:24:31.180Z"
     },
     "day": "2026-12-02",
-    "smallToday": 1,
-    "lastAt": "2026-12-02T08:14:55.647Z",
+    "smallToday": 2,
+    "lastAt": "2026-12-02T10:24:31.180Z",
     "log": [
-      {
-        "at": "2026-11-24T07:09:58.526Z",
-        "key": "street:geese",
-        "text": "A long V of geese goes over, calling.",
-        "big": false
-      },
       {
         "at": "2026-11-24T12:14:52.324Z",
         "key": "street:heron",
@@ -24474,6 +24457,12 @@
         "at": "2026-12-02T08:14:55.647Z",
         "key": "street:heron",
         "text": "A heron stands in the pond on one leg, as still as a fence post.",
+        "big": false
+      },
+      {
+        "at": "2026-12-02T10:24:31.180Z",
+        "key": "street:juggler",
+        "text": "A juggler practises by the notice board: three balls, then four, then all of them on the ground.",
         "big": false
       }
     ],
@@ -27216,52 +27205,6 @@
   ],
   "moments": [
     {
-      "at": "2026-12-01T20:08:38.990Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The street lamp on the square comes on",
-      "far": true
-    },
-    {
-      "at": "2026-12-01T20:14:28.291Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The willow touches the water and lets go again",
-      "far": true
-    },
-    {
-      "at": "2026-12-01T20:20:32.662Z",
-      "kind": "beat",
-      "icon": "🚶",
-      "text": "Starts walking home",
-      "far": true
-    },
-    {
-      "at": "2026-12-01T20:24:32.662Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His breath makes a small cloud",
-      "far": true
-    },
-    {
-      "at": "2026-12-01T20:28:59.695Z",
-      "kind": "beat",
-      "icon": "🏠",
-      "text": "Comes home from the pond in the park"
-    },
-    {
-      "at": "2026-12-01T20:29:02.285Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Eats basil"
-    },
-    {
-      "at": "2026-12-01T20:31:14.489Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“I am very hungry.”"
-    },
-    {
       "at": "2026-12-01T20:34:54.241Z",
       "kind": "notice",
       "icon": "👀",
@@ -27794,19 +27737,51 @@
       "kind": "beat",
       "icon": "🚶",
       "text": "Walks back home"
+    },
+    {
+      "at": "2026-12-02T10:24:34.131Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks to the library"
+    },
+    {
+      "at": "2026-12-02T10:25:50.771Z",
+      "kind": "beat",
+      "icon": "▶️",
+      "text": "Opens a book about Move"
+    },
+    {
+      "at": "2026-12-02T10:27:31.361Z",
+      "kind": "think",
+      "icon": "💭",
+      "text": "“Go to the library”"
+    },
+    {
+      "at": "2026-12-02T10:28:55.186Z",
+      "kind": "beat",
+      "icon": "⏳",
+      "text": "Turns a page"
+    },
+    {
+      "at": "2026-12-02T10:29:56.172Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "The light through the tall window lands on one book only"
+    },
+    {
+      "at": "2026-12-02T10:31:26.071Z",
+      "kind": "beat",
+      "icon": "✔️",
+      "text": "Closes the book"
+    },
+    {
+      "at": "2026-12-02T10:31:59.601Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks back home"
     }
   ],
   "arc": [
-    {
-      "at": "2026-11-30T21:43:08.484Z",
-      "joy": 4.8,
-      "calm": 7,
-      "wonder": 5,
-      "energy": 10,
-      "mood": "energetic",
-      "did": "quiet",
-      "feel": 5.6
-    },
     {
       "at": "2026-11-30T21:48:13.758Z",
       "joy": 4.2,
@@ -29289,6 +29264,16 @@
       "mood": "curious",
       "did": "draw",
       "feel": 6.3
+    },
+    {
+      "at": "2026-12-02T10:24:34.135Z",
+      "joy": 5.6,
+      "calm": 5.8,
+      "wonder": 7.9,
+      "energy": 9.4,
+      "mood": "curious",
+      "did": "read_book",
+      "feel": 6.4
     }
   ],
   "opinions": [
@@ -33816,7 +33801,7 @@
   ],
   "pace": {
     "min": 8,
-    "nextAt": "2026-12-02T10:24:20.309Z"
+    "nextAt": "2026-12-02T10:32:33.131Z"
   },
   "boardSeen": [
     "skates",
@@ -33878,8 +33863,8 @@
       "calm": 0
     },
     "read_book": {
-      "joy": -0.01,
-      "wonder": 8.53,
+      "joy": 0.29,
+      "wonder": 9.35,
       "calm": 0
     },
     "remove_decoration": {
@@ -34278,7 +34263,7 @@
   },
   "pond": {
     "ice": 1,
-    "at": "2026-12-02T10:13:37.440Z"
+    "at": "2026-12-02T10:24:31.159Z"
   },
   "myWeather": {
     "name": "Hard frost and boat days",
