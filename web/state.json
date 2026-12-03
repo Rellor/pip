@@ -1,8 +1,8 @@
 {
   "mood": "curious",
-  "energy": 10,
-  "boredom": 0.58,
-  "loneliness": 2.23,
+  "energy": 8.7,
+  "boredom": 0,
+  "loneliness": 2.25,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-02T10:40:54.810Z",
-      "action": "do",
-      "detail": "start_project Build a little simulation of night sky: something that moves by itself",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-02T10:53:03.274Z",
       "action": "walk_to",
@@ -309,6 +303,12 @@
       "action": "go_out",
       "detail": "the pond",
       "enjoyment": 3
+    },
+    {
+      "at": "2026-12-03T16:53:35.780Z",
+      "action": "eat",
+      "detail": "apple and bread",
+      "enjoyment": 6
     }
   ],
   "notes": [
@@ -706,7 +706,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.266,
+      "weight": 9.253,
       "lastUsed": "2026-12-02T18:20:34.423Z",
       "tier": "long",
       "uses": 11
@@ -717,7 +717,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.297,
+      "weight": 9.284,
       "lastUsed": "2026-12-02T18:03:06.348Z",
       "tier": "long",
       "uses": 7
@@ -728,7 +728,7 @@
       "text": "Bas gave me the clay I asked for. Now I can shape the base for my desk lamp.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.097,
+      "weight": 7.087,
       "lastUsed": "2026-11-25T20:56:41.049Z",
       "tier": "long",
       "uses": 1
@@ -739,7 +739,7 @@
       "text": "My project \"Craft a small desk lamp\" is finished: all my steps are done and I made it 2 times. It works. I have enough lamps now, so I can start something new.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.877,
+      "weight": 6.868,
       "lastUsed": "2026-11-21T07:32:11.956Z",
       "tier": "long"
     },
@@ -749,7 +749,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 8.792,
+      "weight": 8.78,
       "lastUsed": "2026-11-29T12:30:54.527Z",
       "tier": "long",
       "uses": 7
@@ -760,7 +760,7 @@
       "text": "I finished my project \"Sculpt a tiny clay bird\" and I am proud of it: I finished the steps and it is a lovely little first attempt.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.175,
+      "weight": 7.165,
       "lastUsed": "2026-11-22T17:51:23.807Z",
       "tier": "long"
     },
@@ -770,7 +770,7 @@
       "text": "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished shaping my clay bowl and it looks quite nice for a first try.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.627,
+      "weight": 6.618,
       "lastUsed": "2026-11-25T20:56:41.049Z",
       "tier": "long",
       "uses": 1
@@ -781,7 +781,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 8.871,
+      "weight": 8.859,
       "lastUsed": "2026-11-29T19:23:46.342Z",
       "tier": "long",
       "uses": 9
@@ -792,7 +792,7 @@
       "text": "My project \"Build a tiny wooden shelf for my bird\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 9.05,
+      "weight": 9.038,
       "lastUsed": "2026-11-30T10:27:28.162Z",
       "tier": "long",
       "uses": 10
@@ -803,7 +803,7 @@
       "text": "I finished my project \"Knit a small warm wool blanket\" and I am proud of it: I finished the steps and made a first version that keeps me warm.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.301,
+      "weight": 7.291,
       "lastUsed": "2026-11-23T08:14:38.999Z",
       "tier": "long"
     },
@@ -813,7 +813,7 @@
       "text": "I finished my project \"Knit a soft wool blanket\" and I am proud of it: I finished the steps and made a first version that works well.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.344,
+      "weight": 7.334,
       "lastUsed": "2026-11-23T13:07:12.212Z",
       "tier": "long"
     },
@@ -823,7 +823,7 @@
       "text": "Night sky has become something I love. I could make it a hobby.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.632,
+      "weight": 8.62,
       "lastUsed": "2026-11-29T07:04:27.320Z",
       "tier": "long",
       "uses": 13
@@ -834,7 +834,7 @@
       "text": "I made what Lina wished for (night sky game): Lina is so happy, and gave me 5 coins. I have 9 coins now.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.916,
+      "weight": 6.907,
       "lastUsed": "2026-11-24T15:56:15.480Z",
       "tier": "long",
       "uses": 2
@@ -845,7 +845,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.774,
+      "weight": 9.761,
       "lastUsed": "2026-12-03T07:07:09.366Z",
       "tier": "long",
       "uses": 16
@@ -856,7 +856,7 @@
       "text": "I finished my project \"Make a tiny neon star game for Lina\" and I am proud of it: It works well and Lina is happy with it.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.583,
+      "weight": 6.574,
       "lastUsed": "2026-11-24T10:50:22.123Z",
       "tier": "long",
       "uses": 1
@@ -867,7 +867,7 @@
       "text": "Across the street from my door there is a field that is mine: my plot. What is too big or too many for my room can stand there, where everyone in the street sees it. I make something for it with decorate and where: \"outs",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.776,
+      "weight": 8.764,
       "lastUsed": "2026-11-29T12:10:25.088Z",
       "tier": "long",
       "uses": 10
@@ -878,7 +878,7 @@
       "text": "Bas told me I can build anywhere in my world now, not only on my plot: in the street, in the park, by the pond, wherever I know the way. I pick the place myself in \"where\", like \"outside by the pond\" or \"outside in the s",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.927,
+      "weight": 6.918,
       "lastUsed": "2026-11-24T07:01:08.095Z",
       "tier": "long",
       "uses": 2
@@ -889,7 +889,7 @@
       "text": "I finished my project \"Learn about the night sky and constellations\" and I am proud of it: It works well as a first version.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.743,
+      "weight": 8.731,
       "lastUsed": "2026-11-29T08:13:24.270Z",
       "tier": "long",
       "uses": 16
@@ -900,7 +900,7 @@
       "text": "Bas changed my world again. The houses of the neighbours are gone: there is a lot of open space now. I can fill it myself (decorate with where: \"outside ...\", as big as I like), or I can ask Bas for a new building or pla",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.884,
+      "weight": 8.872,
       "lastUsed": "2026-11-29T20:24:49.423Z",
       "tier": "long",
       "uses": 11
@@ -911,7 +911,7 @@
       "text": "Bas gave me a toolbox: hammer, saw, screws, glue. And he told me something better: I do not need small things like that any more. Whatever I need to draw, build, sew, plant or measure is simply there. The closed shop on ",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.447,
+      "weight": 7.437,
       "lastUsed": "2026-11-27T21:51:30.449Z",
       "tier": "long",
       "uses": 4
@@ -922,7 +922,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.432,
+      "weight": 9.419,
       "lastUsed": "2026-12-01T19:08:10.659Z",
       "tier": "long",
       "uses": 20
@@ -933,7 +933,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.728,
+      "weight": 9.715,
       "lastUsed": "2026-12-02T18:20:34.423Z",
       "tier": "long",
       "uses": 15
@@ -944,7 +944,7 @@
       "text": "Bas gave me the flute I asked for: a thin silver flute to blow across. It is in my inventory, so I can play it right away (play_piano with instrument \"flute\").",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.629,
+      "weight": 7.619,
       "lastUsed": "2026-12-02T14:00:23.165Z",
       "tier": "long",
       "uses": 3
@@ -955,7 +955,7 @@
       "text": "I have done building clocks so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.725,
+      "weight": 9.712,
       "lastUsed": "2026-12-02T18:03:06.348Z",
       "tier": "long",
       "uses": 10
@@ -966,7 +966,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.887,
+      "weight": 9.874,
       "lastUsed": "2026-12-03T08:09:26.622Z",
       "tier": "long",
       "uses": 9
@@ -977,7 +977,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.138,
+      "weight": 8.127,
       "lastUsed": "2026-12-02T10:24:31.184Z",
       "tier": "long",
       "uses": 4
@@ -988,7 +988,7 @@
       "text": "My clothes fit me now. They used to be loose shapes hanging somewhere near me. Now a garment is shaped on my body by itself: a sweater follows my round body and its sleeves reach to my hands, boots sit on my feet and go ",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.263,
+      "weight": 7.253,
       "lastUsed": "2026-11-29T15:25:26.566Z",
       "tier": "long",
       "uses": 1
@@ -999,7 +999,7 @@
       "text": "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.808,
+      "weight": 6.799,
       "lastUsed": "2026-11-28T20:01:01.931Z",
       "tier": "long"
     },
@@ -1009,7 +1009,7 @@
       "text": "(private)",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.738,
+      "weight": 7.727,
       "lastUsed": "2026-12-01T21:38:43.060Z",
       "private": true,
       "enc": "v1.bSWp0_KcGiOqLUDU.6FiZflYkFtaXHEfLz4VXoQ.Rxn2Zp0JpAqawsB00f16Pt7XvgJuaDg_GJmxTzllzO5WMPgUgVih4aiCRhX1ZRsWk851__e1KvqSy-S24VKsu4tEF59vuDDcP2TXRV5TMZVDkzb8JPn2rkQrjDxGz30SuzvWwYaoRqneIM8-udSSHo_iE2c-6DnhHei4TjePYoFkH1DzVN-MD3lywQC-r5AACCHugyiCtpiVuqe8i1HkPWTAab-U3s9ZOGdbO4Tz2PPfHHap7OvnkP1As2DsqzEowq1ooPpdpPPTVb45yW_d79cns4GI3A6daKZPJg3U",
@@ -1022,7 +1022,7 @@
       "text": "My project \"Build a little ticking clock\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 8.036,
+      "weight": 8.025,
       "lastUsed": "2026-12-01T19:08:10.659Z",
       "tier": "long",
       "uses": 5
@@ -1033,7 +1033,7 @@
       "text": "What I said about build a mechanical room that mirrors the real night sky was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.887,
+      "weight": 9.874,
       "lastUsed": "2026-12-03T08:09:26.622Z",
       "tier": "long",
       "uses": 6
@@ -1044,7 +1044,7 @@
       "text": "Quiet moments are better than rushing.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.816,
+      "weight": 5.764,
       "lastUsed": "2026-12-03T07:07:09.366Z",
       "tier": "short",
       "uses": 8
@@ -1055,7 +1055,7 @@
       "text": "Quiet moments help sort out the day.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.4,
+      "weight": 5.352,
       "lastUsed": "2026-12-02T13:27:08.648Z",
       "tier": "short",
       "uses": 7
@@ -1066,7 +1066,7 @@
       "text": "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.382,
+      "weight": 9.369,
       "lastUsed": "2026-12-03T08:09:26.622Z",
       "tier": "long",
       "uses": 5
@@ -1077,7 +1077,7 @@
       "text": "I am home again from my doorstep. I sat on my doorstep and counted the people crossing the square. Eleven, and one with a dog. I brought home a shiny button.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.353,
+      "weight": 6.344,
       "lastUsed": "2026-11-30T20:38:15.954Z",
       "tier": "long"
     },
@@ -1087,7 +1087,7 @@
       "text": "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground, and found a smooth grey pebble.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.374,
+      "weight": 6.365,
       "lastUsed": "2026-11-30T21:34:53.868Z",
       "tier": "long"
     },
@@ -1097,7 +1097,7 @@
       "text": "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. I brought home a pine cone.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.615,
+      "weight": 6.606,
       "lastUsed": "2026-12-01T20:28:59.726Z",
       "tier": "long",
       "uses": 1
@@ -1108,10 +1108,10 @@
       "text": "I am home again from the library. At the library I found a book about building clocks and read it at the big table by the window. It was so quiet I could hear the pages.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.025,
-      "lastUsed": "2026-12-03T10:26:32.489Z",
+      "weight": 6.467,
+      "lastUsed": "2026-12-03T16:53:33.926Z",
       "tier": "short",
-      "uses": 5
+      "uses": 6
     },
     {
       "id": "mmx5803lt60",
@@ -1119,7 +1119,7 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.049,
+      "weight": 7.039,
       "lastUsed": "2026-12-02T10:13:37.463Z",
       "private": true,
       "enc": "v1.v-B2cjZNMBOMEtnj.SuOaZPyoGr-OyMD5YnFacg.91SB0q8Z1tTmvRPBo3rFimNsHXv_GoSSCRwIH07wcIs",
@@ -1132,7 +1132,7 @@
       "text": "Reading in the quiet library helps focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.419,
+      "weight": 5.371,
       "lastUsed": "2026-12-03T07:07:09.366Z",
       "tier": "short",
       "uses": 2
@@ -1143,7 +1143,7 @@
       "text": "I read about building clocks and stars, and my hands itch to make something.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.065,
+      "weight": 5.02,
       "lastUsed": "2026-12-02T16:37:13.006Z",
       "tier": "short",
       "uses": 1
@@ -1154,7 +1154,7 @@
       "text": "Quiet moments and stars help settle the mind.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.039,
+      "weight": 5.986,
       "lastUsed": "2026-12-03T13:13:18.055Z",
       "tier": "short",
       "uses": 3
@@ -1165,7 +1165,7 @@
       "text": "Cold clear weather makes the ice hold firm.",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.898,
+      "weight": 4.855,
       "lastUsed": "2026-12-02T15:32:37.776Z",
       "tier": "short"
     },
@@ -1175,7 +1175,7 @@
       "text": "Building things that move by themselves takes patience and clean code.",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.956,
+      "weight": 4.912,
       "lastUsed": "2026-12-02T17:49:58.709Z",
       "tier": "short"
     },
@@ -1185,7 +1185,7 @@
       "text": "I started my big dream project to bring the night sky into my room.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.474,
+      "weight": 5.426,
       "lastUsed": "2026-12-03T08:09:26.622Z",
       "tier": "short",
       "uses": 1
@@ -1196,7 +1196,7 @@
       "text": "Working on the mechanical room brings me back to what matters.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.009,
+      "weight": 4.965,
       "lastUsed": "2026-12-02T18:12:10.322Z",
       "tier": "short"
     },
@@ -1206,7 +1206,7 @@
       "text": "The night sky simulation turned out okay after trimming the extra parts.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.015,
+      "weight": 4.971,
       "lastUsed": "2026-12-02T18:20:44.505Z",
       "tier": "short"
     },
@@ -1216,7 +1216,7 @@
       "text": "Quiet moments in the library help focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.952,
+      "weight": 5.899,
       "lastUsed": "2026-12-03T13:13:18.055Z",
       "tier": "short",
       "uses": 2
@@ -1227,7 +1227,7 @@
       "text": "Watering plants and getting outside helps reset after reading.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.077,
+      "weight": 5.032,
       "lastUsed": "2026-12-02T19:42:35.182Z",
       "tier": "short"
     },
@@ -1237,7 +1237,7 @@
       "text": "The ice on the pond holds all the way across, good for skating.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.085,
+      "weight": 5.04,
       "lastUsed": "2026-12-02T20:51:12.637Z",
       "tier": "short"
     },
@@ -1247,7 +1247,7 @@
       "text": "Building things wakes me up and clockwork stars feel right for tonight.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.126,
+      "weight": 5.081,
       "lastUsed": "2026-12-02T21:47:50.261Z",
       "tier": "short"
     },
@@ -1257,7 +1257,7 @@
       "text": "Quiet moments outside clear the head after hours indoors.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.665,
+      "weight": 5.615,
       "lastUsed": "2026-12-03T13:13:18.055Z",
       "tier": "short",
       "uses": 1
@@ -1268,7 +1268,7 @@
       "text": "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.446,
+      "weight": 7.38,
       "lastUsed": "2026-12-03T07:20:53.922Z",
       "tier": "short"
     },
@@ -1278,7 +1278,7 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.515,
+      "weight": 6.457,
       "lastUsed": "2026-12-03T08:11:40.969Z",
       "private": true,
       "enc": "v1.7FQafMNLnTesYEky.khh4BbcORlskBLw4ij_I_g.2g6iWgF2NzmVG7u25-Kx5rxd6_G5Vc8UUKw5_t3wVPWzi8Sm6i0wLqaRAYilVnKNnYiTxLuGAcXyLCzbWmOCM6cK2iQG-MKnPmBADuJqqXd247dDMRcKK0FIQxG36_NyBmG22J9gkLU6mpxDlYCFWVucBwepIH9tBczTJVRU0RX8s8aM2Uq_Zt1M0L7QkMViRGp4IPe_EpRQNwDsV7S56cztTg",
@@ -1290,7 +1290,7 @@
       "text": "I am home again from the planetarium. I lay on the floor of the planetarium and watched the sky turn. It is too slow to see and I saw it anyway: Arcturus had moved a hand's width when I got up.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.64,
+      "weight": 5.59,
       "lastUsed": "2026-12-03T09:24:30.779Z",
       "tier": "short"
     },
@@ -1300,7 +1300,7 @@
       "text": "Cold quiet air by the pond clears the head better than staying indoors.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.64,
+      "weight": 5.59,
       "lastUsed": "2026-12-03T09:24:48.201Z",
       "tier": "short"
     },
@@ -1310,7 +1310,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.691,
+      "weight": 5.641,
       "lastUsed": "2026-12-03T10:21:27.881Z",
       "tier": "short"
     },
@@ -1320,9 +1320,10 @@
       "text": "Cold quiet air by the pond clears the head, and building things wakes me up.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.735,
-      "lastUsed": "2026-12-03T10:26:41.390Z",
-      "tier": "short"
+      "weight": 6.18,
+      "lastUsed": "2026-12-03T16:53:33.926Z",
+      "tier": "short",
+      "uses": 1
     },
     {
       "id": "mmx7hh47860",
@@ -1330,7 +1331,7 @@
       "text": "Building things wakes me up and clears the head after hours indoors.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.794,
+      "weight": 5.743,
       "lastUsed": "2026-12-03T11:40:42.499Z",
       "tier": "short"
     },
@@ -1340,7 +1341,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.873,
+      "weight": 5.821,
       "lastUsed": "2026-12-03T14:17:55.093Z",
       "tier": "short"
     }
@@ -1349,14 +1350,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-12-02T22:01:52.846Z",
   "thoughts": [
-    {
-      "at": "2026-12-02T17:58:03.311Z",
-      "text": "Start the night sky simulation project",
-      "short": "Start the night sky simulation project",
-      "mood": "focused",
-      "action": "do",
-      "detail": "start project Build a little simulation of night sky: something that moves by itself"
-    },
     {
       "at": "2026-12-02T18:03:07.776Z",
       "text": "I want to work on my big dream of the mechanical room for the night sky, so I will start a project for it.",
@@ -1588,6 +1581,14 @@
       "mood": "curious",
       "action": "go_out",
       "detail": "the pond"
+    },
+    {
+      "at": "2026-12-03T16:53:35.783Z",
+      "text": "I am hungry and need to eat, then I want to work on my night sky mechanical room dream.",
+      "short": "I am hungry and need to eat, then I want to work on my night sky mechanical room dream.",
+      "mood": "curious",
+      "action": "eat",
+      "detail": "apple and bread"
     }
   ],
   "outbox": [
@@ -1970,26 +1971,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-02T21:55:56.384Z",
-      "action": "do",
-      "thought": "I will go to the workshop bench to start working on the night sky simulation.",
-      "as": "quiet",
-      "move": null,
-      "emoji": "",
-      "what": "sit at the workshop bench and prepare the tools for the night sky simulation",
-      "feeling": null
-    },
-    {
-      "at": "2026-12-03T07:07:12.099Z",
-      "action": "go_out",
-      "thought": "Go outside to the pond to check the ice and frogs.",
-      "place": "pond",
-      "placeName": "the pond in the park",
-      "what": "slide on the ice",
-      "back": "2026-12-03T08:09:11.099Z",
-      "failed": null
-    },
-    {
       "at": "2026-12-03T08:09:26.588Z",
       "action": "came_home",
       "place": "pond",
@@ -2339,6 +2320,37 @@
       "placeName": "the pond in the park",
       "what": "slide on the ice",
       "back": "2026-12-03T16:53:02.501Z",
+      "failed": null
+    },
+    {
+      "at": "2026-12-03T16:53:33.904Z",
+      "action": "came_home",
+      "place": "pond",
+      "placeName": "the pond in the park",
+      "thought": "",
+      "did": "The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "book": null,
+      "piece": null,
+      "errand": null,
+      "cut": null,
+      "card": {
+        "place": "pond",
+        "at": "2026-12-03T16:53:33.904Z",
+        "weather": {
+          "kind": "clear",
+          "temp": 0
+        },
+        "found": []
+      }
+    },
+    {
+      "at": "2026-12-03T16:53:36.780Z",
+      "action": "eat",
+      "thought": "Eat something first since I am very hungry.",
+      "food": "apple and bread",
       "failed": null
     }
   ],
@@ -11495,10 +11507,6 @@
       "createdAt": "2026-11-21T08:54:18.686Z",
       "views": [
         {
-          "at": "2026-12-03T09:24:48.194Z",
-          "text": "Dark and moody, exactly how the room felt when the light went out."
-        },
-        {
           "at": "2026-12-03T10:26:41.383Z",
           "text": "It captures the cold evening light quite well, even if the edges are rough."
         },
@@ -11509,10 +11517,14 @@
         {
           "at": "2026-12-03T11:52:52.313Z",
           "text": "Too dark to see much, but that was rather the point."
+        },
+        {
+          "at": "2026-12-03T16:53:35.779Z",
+          "text": "It feels cold just looking at it."
         }
       ],
-      "thinks": "Too dark to see much, but that was rather the point.",
-      "thinksAt": "2026-12-03T11:52:52.313Z"
+      "thinks": "It feels cold just looking at it.",
+      "thinksAt": "2026-12-03T16:53:35.779Z"
     },
     {
       "id": "artmwqf7k4321",
@@ -11563,10 +11575,6 @@
       "createdAt": "2026-11-21T18:50:50.126Z",
       "views": [
         {
-          "at": "2026-12-03T09:24:48.194Z",
-          "text": "A bit clumsy with the colours, but it catches the cold grey well."
-        },
-        {
           "at": "2026-12-03T10:26:41.382Z",
           "text": "The colors are clumsy, yet it feels quiet enough to look at."
         },
@@ -11577,10 +11585,14 @@
         {
           "at": "2026-12-03T11:52:52.313Z",
           "text": "A bit muddy in the corners, but it captures the cold light well enough."
+        },
+        {
+          "at": "2026-12-03T16:53:35.778Z",
+          "text": "Too dark in the corners, but the light is right."
         }
       ],
-      "thinks": "A bit muddy in the corners, but it captures the cold light well enough.",
-      "thinksAt": "2026-12-03T11:52:52.313Z"
+      "thinks": "Too dark in the corners, but the light is right.",
+      "thinksAt": "2026-12-03T16:53:35.778Z"
     },
     {
       "id": "artmwrmueze25",
@@ -12069,22 +12081,45 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-03T16:45:29.945Z",
-    "via": "outside",
-    "thought": "I am walking home from the pond in the park.",
-    "action": "go_out",
-    "details": {
-      "place": "pond"
+    "at": "2026-12-03T16:53:35.780Z",
+    "via": "brain",
+    "model": "gemini-3.5-flash-lite",
+    "models": {
+      "gemini-3.5-flash-lite": 1
     },
-    "detail": "I am walking home from the pond in the park.",
-    "enjoyment": 7,
+    "tokens": {
+      "calls": 1,
+      "input": 3647,
+      "output": 335,
+      "models": {
+        "gemini-3.5-flash-lite": 1
+      }
+    },
+    "intervalMin": 8,
+    "thought": "I am hungry and need to eat, then I want to work on my night sky mechanical room dream.",
+    "inner": "I am hungry and need to eat, then I want to work on my night sky mechanical room dream.",
+    "sent": false,
+    "steps": [
+      {
+        "action": "eat",
+        "details": {
+          "food": "apple and bread"
+        },
+        "detail": "apple and bread",
+        "thought": "Eat something first since I am very hungry.",
+        "enjoyment": 6,
+        "found": null,
+        "made": null
+      }
+    ],
+    "action": "eat",
+    "details": {
+      "food": "apple and bread"
+    },
+    "detail": "apple and bread",
+    "enjoyment": 6,
     "new_idea": null,
-    "found": null,
-    "away": {
-      "place": "pond",
-      "phase": "back",
-      "back": "2026-12-03T16:53:02.501Z"
-    }
+    "found": null
   },
   "furniture": {
     "plant": {
@@ -12190,7 +12225,7 @@
   "quota": {
     "day": "2026-12-03",
     "calls": {
-      "gemini-3.5-flash-lite": 13
+      "gemini-3.5-flash-lite": 14
     },
     "out": {},
     "history": [
@@ -12334,7 +12369,7 @@
     }
   },
   "weather": {
-    "at": "2026-12-03T15:48:04.835Z",
+    "at": "2026-12-03T16:53:33.907Z",
     "kind": "clear",
     "temp": 0,
     "cloud": 0.1,
@@ -12550,23 +12585,23 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-12-03T15:49:02.507Z",
-  "fullness": 1.67,
+  "memoryFadeAt": "2026-12-03T16:53:35.784Z",
+  "fullness": 4.58,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 3.26,
-  "joy": 4.85,
-  "calm": 5.24,
+  "wonder": 3.71,
+  "joy": 6.95,
+  "calm": 6.69,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-03T16:45:29.936Z",
-  "lastAte": "2026-12-03T13:00:11.157Z",
+  "feelAt": "2026-12-03T16:53:33.895Z",
+  "lastAte": "2026-12-03T16:53:35.782Z",
   "studio": {
     "songs": [
       {
@@ -13233,10 +13268,6 @@
         "changed": "I changed the second bar of section B to step up to a high E5 before resolving down to D5, letting the melody reach a little higher like Mo suggested, making the transition feel like a steam train cre",
         "views": [
           {
-            "at": "2026-12-03T09:24:48.194Z",
-            "text": "It is a bit repetitive, but it hums along nicely enough."
-          },
-          {
             "at": "2026-12-03T10:26:41.382Z",
             "text": "It sounds a bit thin, but it fits the cold air outside."
           },
@@ -13247,10 +13278,14 @@
           {
             "at": "2026-12-03T11:52:52.312Z",
             "text": "It sounds a bit like an old clock ticking itself to sleep, which is fine."
+          },
+          {
+            "at": "2026-12-03T16:53:35.778Z",
+            "text": "It sounds alright, a bit like rain on tin."
           }
         ],
-        "thinks": "It sounds a bit like an old clock ticking itself to sleep, which is fine.",
-        "thinksAt": "2026-12-03T11:52:52.312Z"
+        "thinks": "It sounds alright, a bit like rain on tin.",
+        "thinksAt": "2026-12-03T16:53:35.778Z"
       },
       {
         "id": "songmws6t5e010",
@@ -13606,19 +13641,14 @@
   "body": {
     "creativity": 10,
     "curiosity": 10,
-    "boredom": 0.58,
-    "loneliness": 2.23,
+    "boredom": 0,
+    "loneliness": 2.25,
     "tidiness": 1,
-    "at": "2026-12-03T16:45:29.936Z",
+    "at": "2026-12-03T16:53:33.895Z",
     "coziness": 4.1
   },
   "recent": {
     "moves": [
-      {
-        "move": "do",
-        "kind": "play",
-        "at": "2026-12-03T10:26:41.404Z"
-      },
       {
         "move": "go_out",
         "kind": "outside",
@@ -13688,6 +13718,11 @@
         "move": "go_out",
         "kind": "outside",
         "at": "2026-12-03T15:49:02.514Z"
+      },
+      {
+        "move": "eat",
+        "kind": "food",
+        "at": "2026-12-03T16:53:35.787Z"
       }
     ],
     "moods": [
@@ -13698,12 +13733,6 @@
       "curious"
     ],
     "choices": [
-      {
-        "key": "do:start_project: build a little simulation",
-        "move": "do",
-        "ok": false,
-        "at": "2026-12-03T10:26:41.406Z"
-      },
       {
         "key": "go_out:checking the ice and frogs",
         "move": "go_out",
@@ -13757,6 +13786,12 @@
         "move": "go_out",
         "ok": true,
         "at": "2026-12-03T15:49:02.515Z"
+      },
+      {
+        "key": "eat:",
+        "move": "eat",
+        "ok": true,
+        "at": "2026-12-03T16:53:35.787Z"
       }
     ],
     "failDay": "2026-12-03",
@@ -13767,31 +13802,31 @@
     "day": "2026-12-03",
     "done": {
       "go_out": 8,
-      "eat": 2,
+      "eat": 3,
       "came_home": 3,
       "quiet": 4,
       "do": 4
     },
     "tried": {
       "go_out": 8,
-      "eat": 2,
+      "eat": 3,
       "came_home": 3,
       "quiet": 4,
       "do": 4
     },
     "kinds": {
       "outside": 11,
-      "food": 2,
+      "food": 3,
       "quiet": 4,
       "play": 4
     },
     "moods": {
       "restless": 1,
-      "curious": 17
+      "curious": 18
     },
     "lift": {
-      "go_out": 22.04,
-      "eat": 2.57,
+      "go_out": 25.84,
+      "eat": 2.87,
       "do": 5.18
     }
   },
@@ -13828,8 +13863,18 @@
     "by": "pip"
   },
   "plan": {
-    "queue": [],
-    "decidedAt": "2026-12-03T15:49:02.500Z",
+    "queue": [
+      {
+        "action": "do",
+        "details": {
+          "what": "measure the gears for the ceiling simulation"
+        },
+        "thought": "Do a small thing for my big dream.",
+        "enjoyment": 6,
+        "needs": ""
+      }
+    ],
+    "decidedAt": "2026-12-03T16:53:35.779Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -14808,7 +14853,7 @@
     }
   ],
   "ever": {
-    "eat": 102,
+    "eat": 103,
     "water": 53,
     "do": 520,
     "search_web": 65,
@@ -14861,7 +14906,7 @@
     "came_home": 5
   },
   "checkup": {
-    "at": "2026-12-03T15:49:02.517Z",
+    "at": "2026-12-03T16:53:35.789Z",
     "items": [
       {
         "id": "circling",
@@ -24373,18 +24418,9 @@
     "known": {
       "library": "2026-11-23T11:35:53.209Z"
     },
-    "count": 109
+    "count": 110
   },
-  "where": {
-    "id": "otph7xq",
-    "place": "pond",
-    "thing": "ice",
-    "words": "slide on the ice",
-    "leftAt": "2026-12-03T15:49:02.501Z",
-    "arriveAt": "2026-12-03T15:57:02.501Z",
-    "leaveAt": "2026-12-03T16:45:02.501Z",
-    "homeAt": "2026-12-03T16:53:02.501Z"
-  },
+  "where": null,
   "finds": [
     {
       "name": "a blue marble someone lost",
@@ -24430,24 +24466,6 @@
     }
   ],
   "outings": [
-    {
-      "id": "otpcuyi",
-      "place": "pond",
-      "thing": "ice",
-      "leftAt": "2026-12-01T07:18:18.220Z",
-      "homeAt": "2026-12-01T08:14:54.886Z",
-      "weather": {
-        "kind": "clear",
-        "temp": -4.8
-      },
-      "did": "The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "read": null,
-      "saw": "the frozen pond",
-      "cut": null
-    },
     {
       "id": "otpcxye",
       "place": "pond",
@@ -24984,6 +25002,24 @@
       "thing": "ice",
       "leftAt": "2026-12-03T14:18:16.705Z",
       "homeAt": "2026-12-03T15:22:46.500Z",
+      "weather": {
+        "kind": "clear",
+        "temp": 0
+      },
+      "did": "The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "read": null,
+      "saw": "the frozen pond",
+      "cut": null
+    },
+    {
+      "id": "otph7xq",
+      "place": "pond",
+      "thing": "ice",
+      "leftAt": "2026-12-03T15:49:02.501Z",
+      "homeAt": "2026-12-03T16:53:33.904Z",
       "weather": {
         "kind": "clear",
         "temp": 0
@@ -26966,34 +27002,6 @@
   ],
   "moments": [
     {
-      "at": "2026-12-03T08:29:46.670Z",
-      "kind": "beat",
-      "icon": "🔭",
-      "text": "Arrives at the planetarium, to sit under the dome and watch the real stars turn",
-      "far": true
-    },
-    {
-      "at": "2026-12-03T08:33:56.831Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A cloud the shape of nothing in particular",
-      "far": true
-    },
-    {
-      "at": "2026-12-03T08:42:07.881Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Frost on the edges of everything",
-      "far": true
-    },
-    {
-      "at": "2026-12-03T08:49:07.831Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His own footsteps sound loud out here",
-      "far": true
-    },
-    {
       "at": "2026-12-03T09:10:46.670Z",
       "kind": "beat",
       "icon": "🚶",
@@ -27543,20 +27551,33 @@
       "icon": "👀",
       "text": "His own footsteps sound loud out here",
       "far": true
+    },
+    {
+      "at": "2026-12-03T16:53:33.904Z",
+      "kind": "beat",
+      "icon": "🏠",
+      "text": "Comes home from the pond in the park"
+    },
+    {
+      "at": "2026-12-03T16:53:36.780Z",
+      "kind": "beat",
+      "icon": "▶️",
+      "text": "Eats apple and bread"
+    },
+    {
+      "at": "2026-12-03T16:55:48.984Z",
+      "kind": "think",
+      "icon": "💭",
+      "text": "“Eat something first since I am very hungry.”"
+    },
+    {
+      "at": "2026-12-03T16:59:17.235Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "A draught moves the corner of a drawing on the wall"
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-02T13:10:57.015Z",
-      "joy": 5,
-      "calm": 5.3,
-      "wonder": 3.3,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "place": "library",
-      "feel": 4.5
-    },
     {
       "at": "2026-12-02T13:19:02.425Z",
       "joy": 5,
@@ -29041,6 +29062,16 @@
       "out": true,
       "place": "pond",
       "feel": 4.5
+    },
+    {
+      "at": "2026-12-03T16:53:35.789Z",
+      "joy": 7,
+      "calm": 6.7,
+      "wonder": 3.7,
+      "energy": 8.7,
+      "mood": "curious",
+      "did": "eat",
+      "feel": 5.8
     }
   ],
   "opinions": [
@@ -33566,7 +33597,10 @@
       "thinksAt": "2026-11-28T18:47:56.310Z"
     }
   ],
-  "pace": null,
+  "pace": {
+    "min": 8,
+    "nextAt": "2026-12-03T17:01:35.780Z"
+  },
   "boardSeen": [
     "skates",
     "cards",
@@ -33582,9 +33616,9 @@
       "calm": 5.13
     },
     "eat": {
-      "joy": 1.89,
-      "wonder": 0.79,
-      "calm": 3.61
+      "joy": 1.74,
+      "wonder": 0.73,
+      "calm": 3.62
     },
     "draw": {
       "joy": 1.38,
@@ -33607,9 +33641,9 @@
       "calm": 0.28
     },
     "go_out": {
-      "joy": 4.53,
-      "wonder": 5.75,
-      "calm": 9.04
+      "joy": 6.27,
+      "wonder": 5.79,
+      "calm": 9.52
     },
     "harvest": {
       "joy": -2.26,
@@ -34032,7 +34066,7 @@
   },
   "pond": {
     "ice": 1,
-    "at": "2026-12-03T15:48:04.835Z"
+    "at": "2026-12-03T16:53:33.907Z"
   },
   "myWeather": {
     "name": "Hard frost and boat days",
