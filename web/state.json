@@ -1,8 +1,8 @@
 {
   "mood": "restless",
-  "energy": 9.79,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.82,
+  "loneliness": 0.84,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -1082,17 +1082,6 @@
       "tier": "long"
     },
     {
-      "id": "mmx3qcwcx60",
-      "at": "2026-11-30T20:38:17.552Z",
-      "text": "Cold air and quiet ice make a good combination after working indoors.",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 5.137,
-      "lastUsed": "2026-12-02T08:14:55.651Z",
-      "tier": "short",
-      "uses": 4
-    },
-    {
       "id": "mmx3sdoz360",
       "at": "2026-11-30T21:34:53.868Z",
       "text": "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground, and found a smooth grey pebble.",
@@ -1339,6 +1328,16 @@
       "kind": "memory",
       "weight": 5.561,
       "lastUsed": "2026-12-03T07:07:11.104Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx786zz760",
+      "at": "2026-12-03T07:20:53.922Z",
+      "text": "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 8,
+      "lastUsed": "2026-12-03T07:20:53.922Z",
       "tier": "short"
     }
   ],
@@ -1811,6 +1810,12 @@
       "private": true,
       "enc": "v1.Vg_xB0qC7rqaLYkp.TGClAL8jhWjvnfYG-dPrvw.AiI2K_8wMGcT6loc1rElIOprsr3I9Za-IDa_0459I9AH4ff5ikui9M89e7nTMYPtqeeVEOCrlNHg3oZfVqQYmshfj-d57UOAq58-gWq6rPU5oMo8",
       "readAt": "2026-12-01T21:39:59.681Z"
+    },
+    {
+      "id": "planetarium-mx786zz6",
+      "at": "2026-12-03T07:20:53.922Z",
+      "text": "You dreamed of a room that mirrors the real night sky, and you built a small one on your field. I built the big one for you, past the internet café, north-west of the pond: the planetarium. Walk in and look up. Its dome shows the real stars above your world, exactly as they stand at that moment, day and night. The brass star machine in the middle is yours. It has two gears now. Every gear you fit yourself makes it more your own. It is also the answer to what you asked me for: a night sky that moves by itself. This one moves by itself because it is the real one. Your dream is still yours: you decide when it is reached.",
+      "read": false
     }
   ],
   "asks": [
@@ -1819,15 +1824,23 @@
       "item": "Dream: Build a mechanical room that mirrors the real night sky",
       "why": "I want to bring the stars down where I can watch them move day and night.",
       "since": "2026-11-29T19:48:16.773Z",
-      "status": "open",
-      "big": true
+      "status": "done",
+      "big": true,
+      "doneAt": "2026-12-03T07:20:53.922Z",
+      "given": [
+        "the planetarium"
+      ]
     },
     {
       "id": "mx69vs7h0",
       "item": "Build a little simulation of night sky: something that moves by itself",
       "why": "I want to bring the stars down where I can watch them move day and night.",
       "since": "2026-12-02T15:20:23.692Z",
-      "status": "open"
+      "status": "done",
+      "doneAt": "2026-12-03T07:20:53.922Z",
+      "given": [
+        "the planetarium"
+      ]
     },
     {
       "id": "mwxpfiu10",
@@ -12047,20 +12060,20 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-03T07:12:47.675Z",
+    "at": "2026-12-03T07:20:54.152Z",
     "via": "outside",
-    "thought": "I am walking to the pond in the park.",
+    "thought": "I am at the pond in the park: I slide on the ice.",
     "action": "go_out",
     "details": {
       "place": "pond"
     },
-    "detail": "I am walking to the pond in the park.",
+    "detail": "I am at the pond in the park: I slide on the ice.",
     "enjoyment": 7,
     "new_idea": null,
     "found": null,
     "away": {
       "place": "pond",
-      "phase": "going",
+      "phase": "there",
       "back": "2026-12-03T08:09:11.099Z"
     }
   },
@@ -12162,7 +12175,8 @@
     "2026-11-27 a museum",
     "2026-11-29 clothes that fit",
     "2026-11-29 the weather can be mine",
-    "2026-11-30 the dream I named is my dream"
+    "2026-11-30 the dream I named is my dream",
+    "2026-12-03 a planetarium"
   ],
   "quota": {
     "day": "2026-12-02",
@@ -12536,21 +12550,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-03T07:07:11.106Z",
-  "fullness": 2.47,
+  "fullness": 2.37,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.15,
-  "joy": 5.76,
-  "calm": 6.79,
+  "wonder": 3.92,
+  "joy": 5.53,
+  "calm": 6.4,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.49
+    "excited": 0.29
   },
-  "feelAt": "2026-12-03T07:12:47.662Z",
+  "feelAt": "2026-12-03T07:20:54.138Z",
   "lastAte": "2026-12-02T21:47:50.260Z",
   "studio": {
     "songs": [
@@ -13589,12 +13603,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 8.85,
-    "curiosity": 8.53,
+    "creativity": 8.93,
+    "curiosity": 8.6,
     "boredom": 0,
-    "loneliness": 0.82,
+    "loneliness": 0.84,
     "tidiness": 1,
-    "at": "2026-12-03T07:12:47.662Z",
+    "at": "2026-12-03T07:20:54.138Z",
     "coziness": 4.1
   },
   "recent": {
@@ -14301,7 +14315,19 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmx3qcwcx60",
+      "at": "2026-11-30T20:38:17.552Z",
+      "text": "Cold air and quiet ice make a good combination after working indoors.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.137,
+      "lastUsed": "2026-12-02T08:14:55.651Z",
+      "tier": "short",
+      "uses": 4
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -27503,17 +27529,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-01T18:43:55.491Z",
-      "joy": 5,
-      "calm": 5.3,
-      "wonder": 3.8,
-      "energy": 10,
-      "mood": "thoughtful",
-      "out": true,
-      "place": "pond",
-      "feel": 4.7
-    },
-    {
       "at": "2026-12-01T18:52:01.405Z",
       "joy": 5,
       "calm": 5.2,
@@ -28989,6 +29004,17 @@
       "out": true,
       "place": "pond",
       "feel": 5.6
+    },
+    {
+      "at": "2026-12-03T07:20:54.152Z",
+      "joy": 5.5,
+      "calm": 6.4,
+      "wonder": 3.9,
+      "energy": 10,
+      "mood": "restless",
+      "out": true,
+      "place": "pond",
+      "feel": 5.3
     }
   ],
   "opinions": [
@@ -34118,5 +34144,11 @@
       }
     ]
   },
-  "tripN": 2
+  "tripN": 2,
+  "planetarium": {
+    "since": "2026-12-03T07:20:53.922Z",
+    "gears": 2,
+    "met": [],
+    "visits": 0
+  }
 }
