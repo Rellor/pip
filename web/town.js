@@ -11,6 +11,7 @@
 // Pip goes out, he is seen here. It follows the real hour, season and weather. No model, no server.
 import { hourNL, shopOpen } from './street.js';
 import { seasonInfo } from './season.js';
+import { skyNow, onDome, LINES as STAR_LINES } from './stars.js';
 import { makeGrain } from './grain.js';
 import { makeFacades } from './facade.js';
 
@@ -95,6 +96,17 @@ export const POND = { x: -30, z: 20, rx: 12, rz: 8 };
 // His museum: an open hall south of the pond, with a plinth for each thing he shows (museum.js keeps the list).
 export const MUSEUM = { x0: -43, x1: -21, z0: 35, z1: 49, gate: [-34.2, -29.8] }; // (the gate is the gap in its north wall)
 export const MUSEUM_SLOTS = Array.from({ length: 40 }, (_, i) => [MUSEUM.x0 + 2.4 + (i % 8) * 2.46, MUSEUM.z0 + 2.9 + Math.floor(i / 8) * 2.4]); // where each plinth stands: [x, z], 8 in a row, 5 rows
+// The planetarium: a round room with a dome, in the quiet corner past the pond. Inside, the dome shows the real stars
+// above his world as they stand at this moment, day and night (stars.js works them out from the clock). It stands
+// north-west of the pond, so the grass left of the pond stays free for what he builds himself.
+export const PLANETARIUM = { x: -58, z: 7, r: 6, wall: 2.8, door: 1.3 }; // (door: half its width; it is in the east wall, facing the pond)
+// Its round wall cannot be walked through, except at the door; the star machine stands in the middle.
+const inDomeWall = (lx, z, pad) => {
+  const dx = lx - PLANETARIUM.x, dz = z - PLANETARIUM.z, d = Math.hypot(dx, dz);
+  if (d < 0.95 + pad) return true; // the star machine
+  if (d < PLANETARIUM.r - 0.3 - pad || d > PLANETARIUM.r + 0.35 + pad) return false;
+  return !(dx > 0 && Math.abs(dz) < PLANETARIUM.door - pad * 0.4);
+};
 export const PLINTH = { w: 0.9, h: 0.8 };
 const MUSEUM_WALLS = [[MUSEUM.x0, MUSEUM.x0 + 0.3, MUSEUM.z0, MUSEUM.z1], [MUSEUM.x1 - 0.3, MUSEUM.x1, MUSEUM.z0, MUSEUM.z1], [MUSEUM.x0, MUSEUM.x1, MUSEUM.z1 - 0.3, MUSEUM.z1], [MUSEUM.x0, MUSEUM.gate[0], MUSEUM.z0, MUSEUM.z0 + 0.3], [MUSEUM.gate[1], MUSEUM.x1, MUSEUM.z0, MUSEUM.z0 + 0.3]]; // low walls on three sides, and beside the gate
 const WILLOW = [-19, 29];
@@ -116,6 +128,8 @@ export const TOWN_SPOTS = {
   build: doorOf('build'), // at the door of the build workshop (he makes things there)
   board: { x: BOARD.x, z: BOARD.z - 1.15, face: 0 }, // in front of the notice board
   museum: { x: (MUSEUM.gate[0] + MUSEUM.gate[1]) / 2, z: MUSEUM.z0 - 1.2, face: 0 }, // before the gate of his museum, looking in
+  planetarium_door: { x: PLANETARIUM.x + PLANETARIUM.r + 1.4, z: PLANETARIUM.z, face: -Math.PI / 2 }, // before its door
+  planetarium: { x: PLANETARIUM.x + 2.7, z: PLANETARIUM.z + 2.3, face: -Math.PI * 0.75 }, // inside, under the dome, beside the star machine
   square: { x: 2.5, z: 14, face: 0 }, // on the square itself (where he goes to ride, kick and roll)
   pond: { x: -16.4, z: 19.6, face: -Math.PI / 2 }, // by the bench, looking over the water
   homeW: { x: -6.2, z: 1.2, face: -Math.PI / 2 }, // past the west corner of his house
@@ -131,10 +145,10 @@ export const TOWN_SPOTS = {
 // Where things that people leave lie: the notes (by their spot) and the small deeds of visitors (by what they are).
 export const LIE = { drop_square: [-6.2, 25.4], drop_pond: [-15.6, 23.6], drop_door: [3.2, 3.6], drop_wall: [2.0, 39.0], flower: [1.1, 0.62], apple: [16.4, 0.7], boat: [POND.x + 4, POND.z - 2], doodle: [BOARD.x + 0.8, BOARD.z + 0.12], hat: [STONE[0], STONE[1]], bookmark: [30.6, 0.8], chalk: [14, 24] };
 // Where Pip is seen for each place of his world: [the spot, 'in' when he goes inside there (then he is out of sight)].
-export const TOWN_FOR = { museum: ['museum', ''], square: ['square', ''], doorstep: ['step', ''], shop: ['shop', ''], pond: ['pond', ''], library: ['library', 'in'], board: ['board', ''], workshop: ['workshop', ''], land: ['land', ''], field: ['field', ''], stone: ['stone', ''], walls: ['paint_wall_1', ''], drops: ['drop_square', ''] };
+export const TOWN_FOR = { planetarium: ['planetarium', ''], museum: ['museum', ''], square: ['square', ''], doorstep: ['step', ''], shop: ['shop', ''], pond: ['pond', ''], library: ['library', 'in'], board: ['board', ''], workshop: ['workshop', ''], land: ['land', ''], field: ['field', ''], stone: ['stone', ''], walls: ['paint_wall_1', ''], drops: ['drop_square', ''] };
 // The way to each spot from his door: the corners he walks by, one after the other (the way home is the same, backwards).
 // (A route can also be for one spot: the way to each wall he paints on. The page looks for the spot first, then the place.)
-export const ROUTES = { museum: ['sqN', 'sqSW'], square: ['sqN'], doorstep: [], shop: [], pond: ['sqN', 'sqW'], library: [], board: ['sqN'], workshop: ['sqN', 'sqE'], studio: ['sqN', 'sqSW'], cafe: ['homeW'], build: ['sqN', 'sqE', 'sqSE'], land: ['sqN', 'sqE'], field: ['sqN', 'sqE'], stone: ['homeW', 'cafeW'], drops: ['sqN'], drop_square: ['sqN'], drop_pond: ['sqN', 'sqW'], drop_door: [], drop_wall: ['sqN', 'sqSW'], ...Object.fromEntries(PAINT_WALLS.map((w) => [`paint_${w.key}`, w.via])) };
+export const ROUTES = { planetarium: ['homeW', 'cafeW', 'planetarium_door'], museum: ['sqN', 'sqSW'], square: ['sqN'], doorstep: [], shop: [], pond: ['sqN', 'sqW'], library: [], board: ['sqN'], workshop: ['sqN', 'sqE'], studio: ['sqN', 'sqSW'], cafe: ['homeW'], build: ['sqN', 'sqE', 'sqSE'], land: ['sqN', 'sqE'], field: ['sqN', 'sqE'], stone: ['homeW', 'cafeW'], drops: ['sqN'], drop_square: ['sqN'], drop_pond: ['sqN', 'sqW'], drop_door: [], drop_wall: ['sqN', 'sqSW'], ...Object.fromEntries(PAINT_WALLS.map((w) => [`paint_${w.key}`, w.via])) };
 
 // ---- The land itself. It is flat, until Pip shapes it: at the land workshop he takes the land tool and makes a hill or
 // digs a hole (land.js; the list is kept in his state as `land`). Whoever draws the world or puts something on it first
@@ -160,6 +174,7 @@ export function townBlocked(x, z, pad = 0.3) {
   const lx = x - TOWN_X;
   if (lx < WORLD.x0 + 0.4 || lx > WORLD.x1 - 0.4 || z < WORLD.z0 + 0.4 || z > WORLD.z1 - 0.4) return true; // the rim of the world
   if (((lx - POND.x) / (POND.rx + pad)) ** 2 + ((z - POND.z) / (POND.rz + pad)) ** 2 < 1) return true; // the water
+  if (inDomeWall(lx, z, pad)) return true; // the planetarium
   return inWall(lx, z, pad) || BLOCKS.some(([x0, x1, z0, z1]) => lx > x0 - pad && lx < x1 + pad && z > z0 - pad && z < z1 + pad);
 }
 // Standing right in front of Pip's door in the world (for the viewer who walks: this is the way back into the hall).
@@ -180,6 +195,7 @@ const KEEP_RECTS = [
   ...PAINT_WALLS.filter((w) => w.back).map((w) => ['I paint on that back wall, and people must be able to see it', w.x - w.len / 2, w.x + w.len / 2, w.z - 2.6, w.z]),
   (() => { const [x0, x1, z0, z1] = rectOf(bOf('studio')); return ['my drawings hang on the walls of my art workshop, and people must be able to see them', x0 - 2.4, x1 + 2.4, z0, z1 + 2.4]; })(),
   ['my museum stands there', MUSEUM.x0 - 1, MUSEUM.x1 + 1, MUSEUM.z0 - 2.5, MUSEUM.z1 + 1],
+  ['the planetarium stands there', PLANETARIUM.x - PLANETARIUM.r - 2, PLANETARIUM.x + PLANETARIUM.r + 3.5, PLANETARIUM.z - PLANETARIUM.r - 2, PLANETARIUM.z + PLANETARIUM.r + 2],
   ['the shelf with my prints stands there', PRINT_SHELF.x0 - 0.6, PRINT_SHELF.x1 + 0.6, PRINT_SHELF.z - 2, PRINT_SHELF.z + 2],
   ['the square must stay free: everyone walks there', SQUARE.x0 - 0.4, SQUARE.x1 + 0.4, SQUARE.z0 - 0.4, SQUARE.z1 + 0.4],
 ];
@@ -392,6 +408,107 @@ export function buildTown(THREE) {
   field.material.vertexColors = true;
   field.receiveShadow = true;
   things.push({ kind: 'place', key: 'plot', object: field });
+  // ---- the planetarium: a round wall with a door, a dome, and inside the real stars of this moment
+  const dome = { stars: null, lines: null, labels: [], gears: [], gearHolder: null, ring: null, rings: [], at: 0, n: -1 };
+  {
+    const P = PLANETARIUM;
+    const g = new THREE.Group();
+    g.position.set(P.x, 0, P.z);
+    group.add(g);
+    const stone = M(0xd9d2c4, {}, 'plain', 8, 2), roof = M(0xe9e4da, {}, 'plain', 6, 3), trim = M(0x8a6a4c);
+    const brass = new THREE.MeshStandardMaterial({ color: 0xc9a24a, metalness: 0.65, roughness: 0.35, emissive: 0x3a2c0c, emissiveIntensity: 0.6 });
+    const dark = (hex, side = THREE.BackSide) => new THREE.MeshBasicMaterial({ color: hex, side, fog: false });
+    const gap = Math.asin(P.door / P.r); // half the door, as an angle (the door looks east: +x)
+    const arc = [Math.PI / 2 + gap, Math.PI * 2 - 2 * gap];
+    cyl(P.r + 0.5, P.r + 0.5, 0.1, M(0x34343f), [0, 0.05, 0], g, 40); // the floor
+    add(new THREE.CylinderGeometry(P.r + 0.3, P.r + 0.3, P.wall, 48, 1, true, ...arc), stone, [0, P.wall / 2, 0], g); // the wall, seen from outside
+    add(new THREE.CylinderGeometry(P.r - 0.28, P.r - 0.28, P.wall, 48, 1, true, ...arc), dark(0x0d0e1a), [0, P.wall / 2, 0], g); // and from inside: dark
+    add(new THREE.RingGeometry(P.r - 0.28, P.r + 0.3, 48, 1, ...arc), trim, [0, P.wall, 0], g).rotation.x = -Math.PI / 2;
+    const doorX = Math.sqrt(P.r * P.r - P.door * P.door);
+    for (const s of [-1, 1]) box([0.6, 2.4, 0.22], trim, [doorX + 0.05, 1.2, s * (P.door + 0.05)], g); // the door posts
+    box([0.7, P.wall - 2.3, P.door * 2 + 0.4], stone, [doorX + 0.05, 2.3 + (P.wall - 2.3) / 2, 0], g); // the wall over the door
+    add(new THREE.SphereGeometry(P.r + 0.32, 48, 20, 0, Math.PI * 2, 0, Math.PI / 2), roof, [0, P.wall, 0], g); // the dome, from outside
+    add(new THREE.SphereGeometry(P.r - 0.05, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), dark(0x04050d), [0, P.wall, 0], g); // and from inside: the night
+    cyl(0.12, 0.12, 0.5, brass, [0, P.wall + P.r + 0.5, 0], g, 8); add(new THREE.SphereGeometry(0.2, 12, 10), brass, [0, P.wall + P.r + 0.85, 0], g); // a brass knob on top
+    { const sg = sign('Planetarium', 3.0, 0.8, '#1a1c33', '#f6e7b4', 62); sg.position.set(doorX + 0.75, 3.05, 0); sg.rotation.y = Math.PI / 2; g.add(sg); }
+    // the brass ring at the foot of the dome: it turns with the sky
+    dome.ring = add(new THREE.TorusGeometry(P.r - 0.45, 0.06, 8, 72), brass, [0, P.wall + 0.02, 0], g);
+    dome.ring.rotation.x = Math.PI / 2;
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; const tooth = box([0.1, 0.1, 0.16], brass, [Math.cos(a) * (P.r - 0.45), 0, Math.sin(a) * (P.r - 0.45)], dome.ring); tooth.rotation.z = a; tooth.position.set(Math.cos(a) * (P.r - 0.45), Math.sin(a) * (P.r - 0.45), 0); }
+    // the stars: three sizes of dots, the lines between them, and the names of the brightest
+    const sky = new THREE.Group();
+    sky.position.y = P.wall;
+    g.add(sky);
+    const dots = (size) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(90 * 3), 3)); const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xfff6dc, size, sizeAttenuation: true, fog: false })); pts.frustumCulled = false; sky.add(pts); return pts; };
+    dome.stars = [dots(0.3), dots(0.19), dots(0.12)];
+    { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(STAR_LINES.length * 6), 3)); dome.lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x5f6fb0, transparent: true, opacity: 0.55, fog: false })); dome.lines.frustumCulled = false; sky.add(dome.lines); }
+    const label = (text, px = 40, color = '#cfd8ff') => { const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d'); x.font = `600 ${px}px system-ui, sans-serif`; x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 34); const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false })); sp.scale.set(1.5, 0.375, 1); return sp; };
+    dome.label = label;
+    dome.sky = sky;
+    // where is north: a letter on the wall for each side
+    for (const [word, a] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]]) { const sp = label(word, 46, '#f6e7b4'); const [x, , z] = onDome({ alt: 0, az: a }, P.r - 0.6); sp.position.set(x, P.wall - 0.35, z); sp.scale.set(1.2, 0.3, 1); g.add(sp); }
+    // the star machine in the middle: a dark foot, brass rings round an axis that points at the Pole Star, and his gears
+    cyl(0.55, 0.7, 0.9, M(0x2c2a33), [0, 0.45, 0], g, 10);
+    const axis = new THREE.Group();
+    axis.position.set(0, 1.75, 0);
+    axis.rotation.x = -((90 - 52.5) * Math.PI) / 180; // tilted to the north, as high as the Pole Star stands here
+    g.add(axis);
+    add(new THREE.CylinderGeometry(0.03, 0.03, 2.0, 8), brass, [0, 0, 0], axis);
+    for (const [r, tilt] of [[0.8, Math.PI / 2], [0.74, 0], [0.68, 1.1]]) { const ring = add(new THREE.TorusGeometry(r, 0.025, 8, 48), brass, [0, 0, 0], axis); ring.rotation.set(tilt, tilt ? 0 : 0.4, 0); dome.rings.push(ring); }
+    add(new THREE.SphereGeometry(0.12, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff1b8, fog: false }), [0, 0, 0], axis); // a small lamp in the middle
+    dome.axis = axis;
+    dome.gearHolder = new THREE.Group();
+    dome.gearHolder.position.y = 0.92;
+    g.add(dome.gearHolder);
+    dome.brass = brass;
+    things.push({ kind: 'place', key: 'planetarium', object: g });
+  }
+  // The stars are put where they stand now (again every 20 seconds: in that time the sky turns a twelfth of a degree).
+  function setStars(now = Date.now()) {
+    dome.at = now;
+    const R = PLANETARIUM.r - 0.35;
+    const sky = skyNow(new Date(now));
+    const at = new Map(sky.map((s) => [s.name, s]));
+    const buckets = [[], [], []];
+    for (const s of sky) if (s.alt > 0.5) buckets[s.mag < 1.2 ? 0 : s.mag < 2.3 ? 1 : 2].push(onDome(s, R));
+    dome.stars.forEach((pts, i) => { const a = pts.geometry.attributes.position; buckets[i].forEach((p, k) => a.setXYZ(k, p[0], p[1], p[2])); a.needsUpdate = true; pts.geometry.setDrawRange(0, buckets[i].length); });
+    const la = dome.lines.geometry.attributes.position;
+    let n = 0;
+    for (const [a, b] of STAR_LINES) { const A = at.get(a), B = at.get(b); if (!A || !B || A.alt < 1 || B.alt < 1) continue; const p = onDome(A, R + 0.02), q = onDome(B, R + 0.02); la.setXYZ(n++, p[0], p[1], p[2]); la.setXYZ(n++, q[0], q[1], q[2]); }
+    la.needsUpdate = true;
+    dome.lines.geometry.setDrawRange(0, n);
+    // the names of the brightest that are up (made once each, then moved along)
+    const named = sky.filter((s) => s.mag < 1.7 && s.alt > 6).sort((x, y) => x.mag - y.mag).slice(0, 12);
+    for (const l of dome.labels) l.sprite.visible = false;
+    for (const s of named) {
+      let l = dome.labels.find((x) => x.name === s.name);
+      if (!l) { l = { name: s.name, sprite: dome.label(s.name) }; dome.sky.add(l.sprite); dome.labels.push(l); }
+      const p = onDome({ alt: Math.max(2, s.alt - 3.2), az: s.az }, R - 0.25);
+      l.sprite.position.set(p[0], p[1], p[2]);
+      l.sprite.visible = true;
+    }
+    dome.ring.rotation.z = -(now / 86_164_000) * Math.PI * 2; // once round in a star day
+  }
+  // His gears on the star machine: as many as he has fitted (the game keeps the number).
+  function setGears(count) {
+    const n = Math.max(0, Math.min(12, Math.round(count)));
+    if (n === dome.n) return;
+    dome.n = n;
+    for (const m of dome.gears) { dome.gearHolder.remove(m); }
+    dome.gears = [];
+    for (let i = 0; i < n; i++) {
+      const r = 0.2 + (i % 3) * 0.07, a = (i / Math.max(1, n)) * Math.PI * 2;
+      const gear = new THREE.Group();
+      gear.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.05, 16), dome.brass));
+      for (let k = 0; k < 10; k++) { const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, 0.06), dome.brass); const b = (k / 10) * Math.PI * 2; tooth.position.set(Math.cos(b) * (r + 0.02), 0, Math.sin(b) * (r + 0.02)); tooth.rotation.y = -b; gear.add(tooth); }
+      gear.position.set(Math.cos(a) * 0.52, 0.04 + (i % 2) * 0.07, Math.sin(a) * 0.52);
+      gear.userData.spin = (i % 2 ? -1 : 1) * (0.5 + (i % 3) * 0.25);
+      dome.gearHolder.add(gear);
+      dome.gears.push(gear);
+    }
+  }
+  setGears(2);
+  setStars();
   { // his museum: a pale floor, low walls, a gate with his name on it, and forty plinths
     const { x0, x1, z0, z1, gate } = MUSEUM;
     const g = new THREE.Group();
@@ -612,6 +729,9 @@ export function buildTown(THREE) {
   group.add(lyingThings);
   let frozenNow = false;
   function animate(t) {
+    if (Date.now() - dome.at > 20_000) setStars();
+    for (const gear of dome.gears) gear.rotation.y = t * gear.userData.spin; // his gears turn
+    dome.rings.forEach((ring, i) => { ring.rotation.y = t * (0.08 + i * 0.05); });
     stoneGlow.emissiveIntensity = 0.45 + Math.sin(t * 0.9) * 0.2; // the stone breathes
     lyingThings.children.forEach((m, i) => { m.position.y = m.userData.bob + Math.sin(t * 2 + i) * 0.06; }); // what lies waiting for him bobs a little
     ducks.forEach((d, i) => {
@@ -694,6 +814,7 @@ export function buildTown(THREE) {
   let insideNow = false;
   function update(s, now = Date.now(), hour = undefined) {
     state.weather = s?.weather ?? null;
+    setGears(s?.planetarium?.gears ?? 2);
     const shaped = reshape(s?.land);
     layDown(s, now);
     cafeScreen(s);
@@ -800,5 +921,5 @@ export function buildTown(THREE) {
     insideHid = on;
   };
   const skyFog = () => fogColor;
-  return { group, update, setWalk, setInside, animate, skyFog, things, reshape };
+  return { group, update, setWalk, setInside, animate, skyFog, things, reshape, setStars };
 }

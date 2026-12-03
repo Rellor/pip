@@ -7,6 +7,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { autoLampOn, lightAt, levelWord, isLamp, placeFor } from './lighting.js';
 import { isGreenhouse, plantState, slotSpot } from './gardening.js';
 import { dress, undress } from './wear.js';
+import { brightUp, starWords } from './stars.js';
 import { lampsOf, lampName, lampNow, PRESETS, LEVELS, timerWords, applyLight, fixedLamp } from './lights.js';
 import { buildHouse, LEFT_WINDOW, nextGoal, walkable, blockedInHouse, roomOf, FOCUS_X, ROOM_X, HAS_STUDIO } from './house.js';
 import { FURNITURE, MOVABLE, pivotOf, placeOf, turn, worldPoint, frontWorld, sideOfVector, SIDE_VECTORS, furnRects, isGone } from './furniture.js';
@@ -6193,6 +6194,7 @@ const WORLD_CARDS = {
   studio: { title: 'The art workshop', icon: '🎨', what: 'Every drawing he ever made hangs on its outside walls, so nothing is lost when a wall is painted over.', can: [], none: 'It keeps his art. He does not have to do anything for that.' },
   board: { title: 'The notice board', icon: '📌', what: 'People pin up what goes on in the village: a kite day, somebody on a unicycle, a chess board left on a bench. Nobody asks Pip for anything here. He reads it, and sometimes it gives him an idea.', place: 'board', can: ['read what people in the village are up to', 'get an idea from it, or not'] },
   pond: { title: 'The pond', icon: '🦆', place: 'pond' },
+  planetarium: { title: 'The planetarium', icon: '🔭', what: 'A round room with a dome. The dome shows the real stars above Pip’s world as they stand right now, day and night. Walk in and look up: the brightest ones have their names. In the middle stands his star machine. Every gear on it he fitted himself.', place: 'planetarium' },
   square: { title: 'The square', icon: '⛲', what: 'The middle of the village. The notice board stands here, and everyone crosses it.', can: ['walk across it to everything', 'read the notice board'] },
   plot: { title: 'Pip’s land', icon: '🌱', what: 'A big free field of his own, beside the square. It is his to fill.', can: ['build things here, also big ones', 'make hills and holes', 'ask for a new building'] },
   stone: { title: 'The green stone', icon: '💎', what: 'It glows a little at night. Nobody knows who put it there.', can: [], none: 'Nothing. He can build next to it.' },
@@ -6243,6 +6245,14 @@ function worldCard(kind, key) {
   if (wall) { const on = (s.gallery ?? []).filter((a) => a.wall === wall.key); so.push(on.length ? `On it: ${on.slice(-4).map((a) => `“${a.name}”`).join(', ')}.` : 'Nothing is painted on it yet.'); }
   if (key === 'back' || BUILDINGS.some((b) => b.key === key)) { const on = (s.gallery ?? []).filter((a) => a.wall === `back_${key}`); if (on.length) so.push(`Painted on its back wall: ${on.slice(-3).map((a) => `“${a.name}”`).join(', ')}.`); }
   if (key === 'board') { const notes = (s.board ?? []).filter((n) => Date.now() - Date.parse(n.at) < 3 * 86_400_000).slice(-3).reverse(); if (notes.length) sections.push({ heading: 'Pinned on it now', lines: notes.map((n) => `📌 ${n.text}${n.seen ? '' : ' (Pip has not read this one yet)'}`) }); else so.push('Nothing is pinned on it right now.'); }
+  if (key === 'planetarium') {
+    const upNow = brightUp(new Date(), 5);
+    sections.push({ heading: 'In the sky right now', lines: upNow.length ? upNow.map((x) => `✨ ${starWords(x)} (${x.group})`) : ['Few bright stars are up at this moment.'] });
+    const P = s.planetarium;
+    so.push(P ? `His star machine has ${P.gears ?? 2} gear${(P.gears ?? 2) === 1 ? '' : 's'}. He fits them himself, one a day at most.` : 'His star machine has 2 gears to start with. The rest is his to fit.');
+    if (P?.met?.length) so.push(`Stars he knows by name: ${P.met.slice(-8).join(', ')}${P.met.length > 8 ? ` and ${P.met.length - 8} more` : ''}.`);
+    if (s.bigDream && /night sky|stars?/i.test(s.bigDream.text ?? '')) so.push(`It began as his own dream: “${s.bigDream.text}”.`);
+  }
   if (key === 'pond' && pondWord(s)) so.push(`Now: ${pondWord(s)}.${s.myWeather ? ` It follows the weather Pip wrote himself (“${s.myWeather.name}”).` : ' It follows the cold: a few hours of frost and the ice holds.'}${(s.playthings ?? []).some((p) => /skat/i.test(`${p.name} ${p.verb}`)) ? ' His skates only work on ice that holds.' : ''}`);
   if (key === 'cafe') so.push(s.site ? `🌐 His own website, “${s.site.title}”, is at version ${s.site.v}. Last worked on ${ago(s.site.updatedAt)}.` : 'He has no website of his own yet. He can make one here.');
   if (key === 'cafe') { const face = { love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }; const reads = [...(s.log ?? [])].reverse().filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed && (e.query || e.opened?.title || e.topic)).slice(0, 4); if (reads.length) so.push(...reads.map((e) => `${e.action === 'search_web' ? '🔎' : '📖'} ${e.query || e.opened?.title || e.topic}${e.opinion ? ` ${face[e.opinion.how] ?? ''} “${e.opinion.says}”` : ''}`)); else so.push('He has not looked anything up yet.'); }
