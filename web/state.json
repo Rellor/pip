@@ -1,8 +1,8 @@
 {
   "mood": "restless",
-  "energy": 8.5,
+  "energy": 9.79,
   "boredom": 0,
-  "loneliness": 0.79,
+  "loneliness": 0.82,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12047,53 +12047,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-03T07:07:11.099Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 2
-    },
-    "modelNotes": [
-      "gemini-3.5-flash-lite answered (gemini-3.8-flash was busy or capped)"
-    ],
-    "fallback": true,
-    "tokens": {
-      "calls": 2,
-      "input": 4841,
-      "output": 403,
-      "models": {
-        "gemini-3.5-flash-lite": 2
-      }
-    },
-    "intervalMin": 12,
-    "thought": "My legs want out after being inside so long, and I want to see if the pond ice holds.",
-    "inner": "My legs want out after being inside so long, and I want to see if the pond ice holds.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the pond",
-          "what": "check the ice and listen for frogs",
-          "name": "check the ice and listen for frogs"
-        },
-        "detail": "the pond",
-        "thought": "Go outside to the pond to check the ice and frogs.",
-        "enjoyment": 4,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-03T07:12:47.675Z",
+    "via": "outside",
+    "thought": "I am walking to the pond in the park.",
     "action": "go_out",
     "details": {
-      "place": "the pond",
-      "what": "check the ice and listen for frogs",
-      "name": "check the ice and listen for frogs"
+      "place": "pond"
     },
-    "detail": "the pond",
-    "enjoyment": 4,
+    "detail": "I am walking to the pond in the park.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "going",
+      "back": "2026-12-03T08:09:11.099Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12567,21 +12536,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-03T07:07:11.106Z",
-  "fullness": 2.6,
+  "fullness": 2.47,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.44,
-  "joy": 6.08,
-  "calm": 7.3,
+  "wonder": 4.15,
+  "joy": 5.76,
+  "calm": 6.79,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.81
+    "excited": 0.49
   },
-  "feelAt": "2026-12-03T07:02:04.616Z",
+  "feelAt": "2026-12-03T07:12:47.662Z",
   "lastAte": "2026-12-02T21:47:50.260Z",
   "studio": {
     "songs": [
@@ -13620,12 +13589,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 8.74,
-    "curiosity": 8.44,
+    "creativity": 8.85,
+    "curiosity": 8.53,
     "boredom": 0,
-    "loneliness": 0.79,
+    "loneliness": 0.82,
     "tidiness": 1,
-    "at": "2026-12-03T07:02:04.616Z",
+    "at": "2026-12-03T07:12:47.662Z",
     "coziness": 4.1
   },
   "recent": {
@@ -27534,17 +27503,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-01T18:35:51.036Z",
-      "joy": 5,
-      "calm": 5.4,
-      "wonder": 4,
-      "energy": 10,
-      "mood": "thoughtful",
-      "out": true,
-      "place": "pond",
-      "feel": 4.8
-    },
-    {
       "at": "2026-12-01T18:43:55.491Z",
       "joy": 5,
       "calm": 5.3,
@@ -29020,6 +28978,17 @@
       "mood": "restless",
       "did": "go_out",
       "feel": 5.9
+    },
+    {
+      "at": "2026-12-03T07:12:47.675Z",
+      "joy": 5.8,
+      "calm": 6.8,
+      "wonder": 4.2,
+      "energy": 9.8,
+      "mood": "restless",
+      "out": true,
+      "place": "pond",
+      "feel": 5.6
     }
   ],
   "opinions": [
