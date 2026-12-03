@@ -85,10 +85,12 @@ console.log('stars: ok');
   // his way there goes round the pond, never through it
   const way = [...ROUTES.planetarium.map((k) => TOWN_SPOTS[k]), TOWN_SPOTS[TOWN_FOR.planetarium[0]]];
   for (let i = 1; i < way.length; i++) for (let k = 0; k <= 20; k++) { const x = way[i - 1].x + ((way[i].x - way[i - 1].x) * k) / 20, z = way[i - 1].z + ((way[i].z - way[i - 1].z) * k) / 20; assert.equal(townBlocked(TOWN_X + x, z, 0.2), false, `the way is free at ${x.toFixed(1)}, ${z.toFixed(1)} (leg ${i})`); }
-  const s = { energy: 8, fullness: 8, joy: 5, calm: 5, wonder: 5, boredom: 4, body: { creativity: 5, curiosity: 5, boredom: 4, loneliness: 4, tidiness: 5 }, decor: [], log: [], outings: [], memories: [], weather: { kind: 'clear', temp: 8 }, bigDream: { text: 'Build a mechanical room that mirrors the real night sky', why: 'stars', steps: [] }, asks: [{ id: 'a', item: 'Dream: Build a mechanical room that mirrors the real night sky', status: 'open', big: true }], inbox: [] };
+  const s = { energy: 8, fullness: 8, joy: 5, calm: 5, wonder: 5, boredom: 4, body: { creativity: 5, curiosity: 5, boredom: 4, loneliness: 4, tidiness: 5 }, decor: [], log: [], outings: [], memories: [], weather: { kind: 'clear', temp: 8 }, bigDream: { text: 'Build a mechanical room that mirrors the real night sky', why: 'stars', steps: [] }, asks: [{ id: 'a', item: 'Dream: Build a mechanical room that mirrors the real night sky', status: 'open', big: true }, { id: 'b', item: 'Build a little simulation of night sky: something that moves by itself', status: 'open' }, { id: 'c', item: 'toolbox', status: 'open' }], inbox: [] };
   const note = CHANGES.find((c) => c.id === '2026-12-03 a planetarium').run(s, '2026-12-03T08:00:00Z');
   assert.match(note, /Bas built a planetarium for me/);
-  assert.deepEqual([s.planetarium.gears, s.asks[0].status, s.inbox.length, Boolean(s.bigDream)], [2, 'done', 1, true], 'the wish is granted; the dream stays his');
+  assert.deepEqual([s.planetarium.gears, s.asks.map((a) => a.status), s.inbox.length, Boolean(s.bigDream)], [2, ['done', 'done', 'open'], 1, true], 'both asks about the night sky are answered, another ask is left alone; the dream stays his');
+  assert.match(note, /what I asked Bas for is answered: "Build a mechanical room that mirrors the real night sky" and "Build a little simulation of night sky: something that moves by itself"/);
+  assert.match(s.inbox[0].text, /a night sky that moves by itself/);
   assert.ok(canGo(s, 'planetarium').ok && goOptions(s).some((o) => o.key === 'planetarium'));
   let now = Date.parse('2026-12-03T20:00:00Z'); // nine in the evening: Orion is rising, Vega is in the west
   const go = (what) => { const r = startOuting(s, { place: 'planetarium', what }, now); assert.ok(!r.failed, r.failed); const w = s.where; now = Date.parse(w.homeAt) + 60_000; outingTick(s, now); now += 3_600_000; return [w.thing, s.outings.at(-1).did]; };
