@@ -1,5 +1,5 @@
 {
-  "mood": "calm",
+  "mood": "sleepy",
   "energy": 10,
   "boredom": 0,
   "loneliness": 3,
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-02T15:03:56.484Z",
-      "action": "read_book",
-      "detail": "how stars move",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-02T15:12:03.490Z",
       "action": "do",
@@ -309,6 +303,12 @@
       "action": "do",
       "detail": "by the window",
       "enjoyment": 7
+    },
+    {
+      "at": "2026-12-03T22:07:16.619Z",
+      "action": "rest",
+      "detail": "sleeping through the night",
+      "enjoyment": 8
     }
   ],
   "notes": [
@@ -344,7 +344,7 @@
     "My basil is in flower!"
   ],
   "requests": [],
-  "story": "Pip went outside again today because staying in is dull. He walked past the mud and left the heavy crates alone since moving them just annoys him. Back in the cold workshop, he read an old book about gears and tried hammering some metal scraps. They jammed tight and looked like ugly junk. He did not clean the mess up. He sat in silence as the room grew dark, wrote in his diary, and went to sleep.",
+  "story": "Pip spent most of the day outside again because staying inside gets dull. He walked around the dirt tracks until his feet were cold. Later he tried recording a song using a rusty tin can and a bent nail. It made a sharp racket that vibrated his teeth. He did not mind the noise at all. Then he sat by the autumn window and did nothing until it was night.",
   "wants": [],
   "questions": [],
   "fulfilled": [],
@@ -1061,16 +1061,6 @@
       "uses": 6
     },
     {
-      "id": "mmx3qcv4k60",
-      "at": "2026-11-30T20:38:15.954Z",
-      "text": "I am home again from my doorstep. I sat on my doorstep and counted the people crossing the square. Eleven, and one with a dog. I brought home a shiny button.",
-      "importance": 7,
-      "kind": "memory",
-      "weight": 6.302,
-      "lastUsed": "2026-11-30T20:38:15.954Z",
-      "tier": "long"
-    },
-    {
       "id": "mmx3sdoz360",
       "at": "2026-11-30T21:34:53.868Z",
       "text": "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground, and found a smooth grey pebble.",
@@ -1167,8 +1157,9 @@
       "kind": "memory",
       "weight": 7.553,
       "lastUsed": "2026-12-03T17:06:43.175Z",
-      "tier": "short",
-      "uses": 1
+      "tier": "long",
+      "uses": 1,
+      "keptAt": "2026-12-03T22:09:33.093Z"
     },
     {
       "id": "mmx7a0b3d60",
@@ -1346,7 +1337,7 @@
   ],
   "reflections": [],
   "lastReflectAt": null,
-  "storyAt": "2026-12-02T22:01:52.846Z",
+  "storyAt": "2026-12-03T22:09:33.093Z",
   "thoughts": [
     {
       "at": "2026-12-03T07:07:11.104Z",
@@ -11433,10 +11424,6 @@
   "favorites": [],
   "dreams": [
     {
-      "at": "2026-11-22T22:01:40.771Z",
-      "text": "He dreams of touching the cold silver stars in the night sky and pulling them down to weave into a soft blanket for his little room."
-    },
-    {
       "at": "2026-11-24T22:08:04.571Z",
       "text": "He dreams of building a massive wooden clock that ticks so loudly it wakes up the entire website."
     },
@@ -11471,6 +11458,10 @@
     {
       "at": "2026-12-02T22:01:52.846Z",
       "text": "He dreamed of a huge brass gear turning by itself in an empty field, grinding until all the teeth broke off."
+    },
+    {
+      "at": "2026-12-03T22:09:33.093Z",
+      "text": "He dreams of a high tower with a giant metal horn pointing at the sky. When the wind blows through it, the whole village rattles."
     }
   ],
   "rituals": [],
@@ -12110,47 +12101,15 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-03T21:59:11.155Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3566,
-      "output": 281,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I want to sit quietly by the window and watch the cold night, then check on my big dream.",
-    "inner": "I want to sit quietly by the window and watch the cold night, then check on my big dream.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "do",
-        "details": {
-          "what": "by the window",
-          "where": "by the window"
-        },
-        "detail": "by the window",
-        "thought": "Sit by the window and listen to the house.",
-        "enjoyment": 7,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "do",
-    "details": {
-      "what": "by the window",
-      "where": "by the window"
-    },
-    "detail": "by the window",
-    "enjoyment": 7,
+    "at": "2026-12-03T22:07:16.619Z",
+    "thought": "It is late. Good night...",
+    "action": "rest",
+    "details": {},
+    "detail": "sleeping through the night",
+    "enjoyment": 8,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "sleeping": true
   },
   "furniture": {
     "plant": {
@@ -12257,7 +12216,7 @@
     "day": "2026-12-03",
     "calls": {
       "gemini-3.5-flash-lite": 25,
-      "gemini-3.6-flash": 1
+      "gemini-3.6-flash": 2
     },
     "out": {},
     "history": [
@@ -12394,7 +12353,7 @@
       }
     ],
     "busy": {
-      "gemini-3.8-flash": 2,
+      "gemini-3.8-flash": 3,
       "gemini-3.6-flash": 1,
       "gemini-3.5-flash": 1,
       "gemini-3.5-flash-lite": 4
@@ -14512,7 +14471,18 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmx3qcv4k60",
+      "at": "2026-11-30T20:38:15.954Z",
+      "text": "I am home again from my doorstep. I sat on my doorstep and counted the people crossing the square. Eleven, and one with a dog. I brought home a shiny button.",
+      "importance": 7,
+      "kind": "memory",
+      "weight": 6.302,
+      "lastUsed": "2026-11-30T20:38:15.954Z",
+      "tier": "long"
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -14926,6 +14896,26 @@
       ],
       "mood": "focused",
       "unfinished": []
+    },
+    {
+      "day": "2026-12-03",
+      "lifted": [
+        "go_out",
+        "do",
+        "record_song"
+      ],
+      "lowered": [],
+      "most": [
+        "go_out",
+        "quiet",
+        "do"
+      ],
+      "kinds": [
+        "outside",
+        "quiet"
+      ],
+      "mood": "curious",
+      "unfinished": []
     }
   ],
   "soulLines": [
@@ -14933,7 +14923,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "most:do",
       "addedAt": "2026-11-20T22:00:07.967Z",
-      "lastSeen": "2026-12-02T22:01:52.845Z"
+      "lastSeen": "2026-12-03T22:09:33.092Z"
     },
     {
       "text": "He makes things with his own hands and feels better when he changes them.",
@@ -14963,7 +14953,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "lifted:do",
       "addedAt": "2026-11-26T22:05:32.954Z",
-      "lastSeen": "2026-12-02T22:01:52.845Z"
+      "lastSeen": "2026-12-03T22:09:33.092Z"
     },
     {
       "text": "He makes things with his own hands because sitting still bores him to death.",
@@ -26311,6 +26301,13 @@
       "text": "I finished my project \"Stitch a cozy wool blanket\" and I am proud of it: I finished the…",
       "fadedAt": "2026-12-01T22:05:20.490Z",
       "touches": 0
+    },
+    {
+      "id": "mmx3qcv4k60",
+      "at": "2026-11-30T20:38:15.954Z",
+      "text": "I am home again from my doorstep.",
+      "fadedAt": "2026-12-03T22:09:33.093Z",
+      "touches": 0
     }
   ],
   "drops": [
@@ -27025,8 +27022,8 @@
     {
       "action": "do",
       "lifts": true,
-      "days": 12,
-      "of": 16,
+      "days": 13,
+      "of": 17,
       "text": "Small things around the house settles me"
     },
     {
@@ -27044,18 +27041,18 @@
       "text": "Moving my things around wears me down"
     },
     {
+      "action": "go_out",
+      "lifts": true,
+      "days": 6,
+      "of": 6,
+      "text": "Going outside settles me"
+    },
+    {
       "action": "read_book",
       "lifts": true,
       "days": 5,
       "of": 5,
       "text": "Reading wakes me up"
-    },
-    {
-      "action": "go_out",
-      "lifts": true,
-      "days": 5,
-      "of": 5,
-      "text": "Going outside settles me"
     },
     {
       "action": "search_web",
@@ -27073,9 +27070,13 @@
     }
   ],
   "nightly": {
-    "at": "2026-12-02T22:00:59.777Z",
-    "kept": [],
-    "faded": []
+    "at": "2026-12-03T22:07:16.619Z",
+    "kept": [
+      "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w"
+    ],
+    "faded": [
+      "I am home again from my doorstep. I sat on my doorstep and counted the people crossing the square. Eleven, and one with a dog. I brought home a shiny button."
+    ]
   },
   "bought": [
     {
@@ -27114,60 +27115,6 @@
     }
   ],
   "moments": [
-    {
-      "at": "2026-12-03T15:27:54.910Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Start project: Build a little simulation of building clocks: something that moves by…"
-    },
-    {
-      "at": "2026-12-03T15:31:13.354Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Start a project to build clocks”"
-    },
-    {
-      "at": "2026-12-03T15:36:43.525Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Something small falls over on a shelf"
-    },
-    {
-      "at": "2026-12-03T15:40:01.856Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Sketch the gear layout for the mechanical room ceiling"
-    },
-    {
-      "at": "2026-12-03T15:42:14.060Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Let's sketch the next part of the mechanical room ceiling layout.”"
-    },
-    {
-      "at": "2026-12-03T15:45:57.214Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The clock in his head says it is later than he thought"
-    },
-    {
-      "at": "2026-12-03T15:49:02.501Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for the pond in the park"
-    },
-    {
-      "at": "2026-12-03T15:53:02.501Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A cloud the shape of nothing in particular"
-    },
-    {
-      "at": "2026-12-03T15:57:02.501Z",
-      "kind": "beat",
-      "icon": "🦆",
-      "text": "Arrives at the pond in the park, to slide on the ice"
-    },
     {
       "at": "2026-12-03T16:01:51.692Z",
       "kind": "notice",
@@ -27691,19 +27638,71 @@
       "kind": "notice",
       "icon": "👀",
       "text": "The lamp hums, very quietly"
+    },
+    {
+      "at": "2026-12-03T22:07:16.619Z",
+      "kind": "beat",
+      "icon": "🌙",
+      "text": "Turns off the light"
+    },
+    {
+      "at": "2026-12-03T22:11:16.619Z",
+      "kind": "beat",
+      "icon": "💤",
+      "text": "Falls asleep",
+      "far": true
+    },
+    {
+      "at": "2026-12-03T23:00:50.932Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Somewhere far off, a train",
+      "far": true
+    },
+    {
+      "at": "2026-12-03T23:52:52.227Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Sleeps on",
+      "far": true
+    },
+    {
+      "at": "2026-12-04T01:10:16.947Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Pulls the blanket over one ear",
+      "far": true
+    },
+    {
+      "at": "2026-12-04T02:39:13.149Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Dreams something, and frowns at it",
+      "far": true
+    },
+    {
+      "at": "2026-12-04T04:03:28.783Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Turns over",
+      "far": true
+    },
+    {
+      "at": "2026-12-04T05:29:25.659Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "The house ticks as it cools",
+      "far": true
+    },
+    {
+      "at": "2026-12-04T06:46:38.256Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Mumbles a word nobody knows",
+      "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-02T18:28:50.396Z",
-      "joy": 5.2,
-      "calm": 6.9,
-      "wonder": 5.3,
-      "energy": 10,
-      "mood": "focused",
-      "did": "quiet",
-      "feel": 5.8
-    },
     {
       "at": "2026-12-02T18:40:57.486Z",
       "joy": 4.8,
@@ -29193,6 +29192,16 @@
       "energy": 10,
       "mood": "calm",
       "did": "quiet",
+      "feel": 5.4
+    },
+    {
+      "at": "2026-12-03T22:07:16.619Z",
+      "joy": 4.9,
+      "calm": 6.8,
+      "wonder": 4.5,
+      "energy": 10,
+      "mood": "sleepy",
+      "asleep": true,
       "feel": 5.4
     }
   ],
