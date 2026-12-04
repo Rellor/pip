@@ -1,8 +1,8 @@
 {
   "mood": "restless",
-  "energy": 9.2,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 3.47,
+  "loneliness": 3.5,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12099,65 +12099,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-04T17:28:24.195Z",
-    "via": "brain",
-    "model": "gemini-3.6-flash",
-    "models": {
-      "gemini-3.5-flash-lite": 1,
-      "gemini-3.6-flash": 1
-    },
-    "modelNotes": [
-      "gemini-3.6-flash answered (gemini-3.8-flash was busy or capped)"
-    ],
-    "fallback": true,
-    "tokens": {
-      "calls": 2,
-      "input": 4987,
-      "output": 3678,
-      "models": {
-        "gemini-3.5-flash-lite": 1,
-        "gemini-3.6-flash": 1
-      }
-    },
-    "intervalMin": 12,
-    "thought": "My hands itch to make something after being quiet, so I am going to paint a wall outside.",
-    "inner": "My hands itch to make something after being quiet, so I am going to paint a wall outside.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "draw",
-        "details": {
-          "what": "a giant blue fish with cold eyes",
-          "why": "because the wall is too bare and the air is freezing",
-          "x": "the back wall of the library",
-          "name": "a giant blue fish with cold eyes",
-          "wall": "any wall",
-          "where": "wall_left",
-          "svg": "<svg viewBox=\"0 0 400 300\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"80,150 35,95 50,150 35,205\" fill=\"#1e3d59\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 80 150 Q 140 75 260 95 Q 325 135 310 160 Q 240 225 120 200 Z\" fill=\"#2b6cb0\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 160 92 Q 195 45 240 97 Z\" fill=\"#1e3d59\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 190 165 Q 165 205 205 210 Z\" fill=\"#1e3d59\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 235 120 Q 225 145 235 170\" fill=\"none\" stroke=\"#111111\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"268\" cy=\"130\" r=\"16\" fill=\"#e2e8f0\" stroke=\"#111111\" stroke-width=\"4\"/><circle cx=\"270\" cy=\"130\" r=\"5\" fill=\"#0f172a\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M 310 160 Q 290 170 275 162\" fill=\"none\" stroke=\"#111111\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
-          "thinks": "The tail looks like a burnt shoe fin. Still, the eye stares back right and makes the wall feel colder."
-        },
-        "detail": "a giant blue fish with cold eyes",
-        "thought": "Paint a big cold face outside",
-        "enjoyment": 7,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "draw",
+    "at": "2026-12-04T17:36:30.081Z",
+    "via": "outside",
+    "thought": "I am at the walls: I paint \"a giant blue fish with cold eyes\" on the wall beside my house.",
+    "action": "go_out",
     "details": {
-      "what": "a giant blue fish with cold eyes",
-      "why": "because the wall is too bare and the air is freezing",
-      "x": "the back wall of the library",
-      "name": "a giant blue fish with cold eyes",
-      "wall": "any wall",
-      "where": "wall_left",
-      "svg": "<svg viewBox=\"0 0 400 300\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"80,150 35,95 50,150 35,205\" fill=\"#1e3d59\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 80 150 Q 140 75 260 95 Q 325 135 310 160 Q 240 225 120 200 Z\" fill=\"#2b6cb0\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 160 92 Q 195 45 240 97 Z\" fill=\"#1e3d59\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 190 165 Q 165 205 205 210 Z\" fill=\"#1e3d59\" stroke=\"#111111\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M 235 120 Q 225 145 235 170\" fill=\"none\" stroke=\"#111111\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"268\" cy=\"130\" r=\"16\" fill=\"#e2e8f0\" stroke=\"#111111\" stroke-width=\"4\"/><circle cx=\"270\" cy=\"130\" r=\"5\" fill=\"#0f172a\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M 310 160 Q 290 170 275 162\" fill=\"none\" stroke=\"#111111\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
-      "thinks": "The tail looks like a burnt shoe fin. Still, the eye stares back right and makes the wall feel colder."
+      "place": "walls"
     },
-    "detail": "a giant blue fish with cold eyes",
+    "detail": "I am at the walls: I paint \"a giant blue fish with cold eyes\" on the wall beside my house.",
     "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "walls",
+      "phase": "there",
+      "back": "2026-12-04T18:06:24.195Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12626,21 +12583,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-04T17:28:24.204Z",
-  "fullness": 3.3,
+  "fullness": 3.15,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.6,
+  "wonder": 4.28,
   "joy": 4.99,
-  "calm": 6.56,
+  "calm": 6.22,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-04T17:23:44.993Z",
+  "feelAt": "2026-12-04T17:36:30.068Z",
   "lastAte": "2026-12-04T14:33:03.094Z",
   "studio": {
     "songs": [
@@ -13767,12 +13724,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 7.87,
-    "curiosity": 5.67,
+    "creativity": 8,
+    "curiosity": 5.78,
     "boredom": 0,
-    "loneliness": 3.47,
+    "loneliness": 3.5,
     "tidiness": 1,
-    "at": "2026-12-04T17:23:44.993Z",
+    "at": "2026-12-04T17:36:30.068Z",
     "coziness": 4.7
   },
   "recent": {
@@ -27806,17 +27763,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-03T14:01:47.555Z",
-      "joy": 4.9,
-      "calm": 5.4,
-      "wonder": 3.3,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "place": "pond",
-      "feel": 4.5
-    },
-    {
       "at": "2026-12-03T14:09:51.269Z",
       "joy": 5,
       "calm": 5.3,
@@ -29300,6 +29246,17 @@
       "mood": "restless",
       "did": "paint_wall",
       "feel": 5.4
+    },
+    {
+      "at": "2026-12-04T17:36:30.081Z",
+      "joy": 5,
+      "calm": 6.2,
+      "wonder": 4.3,
+      "energy": 10,
+      "mood": "restless",
+      "out": true,
+      "place": "walls",
+      "feel": 5.2
     }
   ],
   "opinions": [
