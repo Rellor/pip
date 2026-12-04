@@ -9786,3 +9786,8 @@ I am hungry and my room feels too crowded to think, so I will eat, move some clu
 - eat (fruit): I am hungry.
 - mood: curious
 
+## 04/12/2026, 14:41:08
+The desk is too full; the slider box belongs on the workbench where I work on the night sky.
+- do (move the night_sky_slider_box from the desk to the workshop bench): The desk is too full; the slider box belongs on the workbench where I work on the night sky.
+- mood: curious
+
