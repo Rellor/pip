@@ -1,8 +1,8 @@
 {
   "mood": "energetic",
-  "energy": 8.78,
+  "energy": 9.75,
   "boredom": 0,
-  "loneliness": 3.16,
+  "loneliness": 3.18,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12099,49 +12099,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-04T08:27:39.050Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3706,
-      "output": 227,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My hands itch to make something and I want to start my new night sky project.",
-    "inner": "My hands itch to make something and I want to start my new night sky project.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the pond",
-          "what": "watch the ice on the pond",
-          "name": "watch the ice on the pond"
-        },
-        "detail": "the pond",
-        "thought": "I want to go outside to clear my head.",
-        "enjoyment": 4,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-04T08:35:43.471Z",
+    "via": "outside",
+    "thought": "I am at the pond in the park: I slide on the ice.",
     "action": "go_out",
     "details": {
-      "place": "the pond",
-      "what": "watch the ice on the pond",
-      "name": "watch the ice on the pond"
+      "place": "pond"
     },
-    "detail": "the pond",
-    "enjoyment": 4,
+    "detail": "I am at the pond in the park: I slide on the ice.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "there",
+      "back": "2026-12-04T09:28:39.050Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12599,21 +12572,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-04T08:27:39.058Z",
-  "fullness": 3.8,
+  "fullness": 3.7,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 6.12,
-  "joy": 5.69,
-  "calm": 5.84,
+  "wonder": 5.5,
+  "joy": 5.48,
+  "calm": 5.66,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.97
+    "excited": 0.58
   },
-  "feelAt": "2026-12-04T08:27:37.015Z",
+  "feelAt": "2026-12-04T08:35:43.453Z",
   "lastAte": "2026-12-04T07:02:46.818Z",
   "studio": {
     "songs": [
@@ -13740,12 +13713,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 8.58,
-    "curiosity": 7.07,
+    "creativity": 8.66,
+    "curiosity": 7.14,
     "boredom": 0,
-    "loneliness": 3.16,
+    "loneliness": 3.18,
     "tidiness": 1,
-    "at": "2026-12-04T08:27:37.015Z",
+    "at": "2026-12-04T08:35:43.453Z",
     "coziness": 4.1
   },
   "recent": {
@@ -27730,17 +27703,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-02T20:06:48.241Z",
-      "joy": 4.6,
-      "calm": 5.6,
-      "wonder": 5.2,
-      "energy": 10,
-      "mood": "focused",
-      "out": true,
-      "place": "pond",
-      "feel": 5.1
-    },
-    {
       "at": "2026-12-02T20:10:45.116Z",
       "joy": 4.7,
       "calm": 5.5,
@@ -29229,6 +29191,17 @@
       "mood": "energetic",
       "did": "go_out",
       "feel": 5.9
+    },
+    {
+      "at": "2026-12-04T08:35:43.471Z",
+      "joy": 5.5,
+      "calm": 5.7,
+      "wonder": 5.5,
+      "energy": 9.8,
+      "mood": "energetic",
+      "out": true,
+      "place": "pond",
+      "feel": 5.6
     }
   ],
   "opinions": [
