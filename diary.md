@@ -9744,3 +9744,9 @@ I am full of energy and want to sit quietly by the window to watch the fading li
 - do (by my window): Sit by the window and watch
 - mood: curious
 
+## 04/12/2026, 11:09:35
+I want to go outside to the pond and look at the ice.
+> I want to go outside to the pond and look at the ice.
+- go_out (the pond): Go to the pond to watch the ice.
+- mood: curious
+
