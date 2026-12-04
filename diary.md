@@ -9867,3 +9867,9 @@ Go out to the pond to watch the ice
 - go_out (the pond): Go out to the pond to watch the ice
 - mood: restless
 
+## 04/12/2026, 20:03:34
+I want to go to the planetarium to check on my star machine gear.
+> I want to go to the planetarium to check on my star machine gear.
+- go_out (the planetarium): Going out to the planetarium
+- mood: restless
+
