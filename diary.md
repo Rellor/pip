@@ -10045,3 +10045,9 @@ I am full of energy and want to sit by the quiet window and listen to the house.
 - do (by the window): Sit quietly by the window.
 - mood: energetic
 
+## 05/12/2026, 19:06:31
+My room feels too full and I want some peace and quiet away from things.
+> My room feels too full and I want some peace and quiet away from things.
+- go_out (the green stone): I will sit by the green stone where it is quiet and let my mind settle.
+- mood: calm
+
