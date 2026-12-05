@@ -9958,3 +9958,8 @@ My blunt wooden peg does its job, even if it looks a bit messy. I've finished my
 - read_book (star colors and why some look blue): I want to know why stars have different colors, as I've been thinking about the night sky.
 - mood: curious
 
+## 05/12/2026, 10:22:54
+I should head to the planetarium to check on my star machine. It's been on my mind.
+- go_out (the planetarium): I should head to the planetarium to check on my star machine. It's been on my mind.
+- mood: curious
+
