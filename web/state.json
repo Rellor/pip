@@ -1,6 +1,6 @@
 {
-  "mood": "grumpy",
-  "energy": 9.5,
+  "mood": "sleepy",
+  "energy": 8.7,
   "boredom": 0,
   "loneliness": 3.76,
   "interests": [
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-04T14:51:24.005Z",
-      "action": "do",
-      "detail": "by the window",
-      "enjoyment": 7
-    },
     {
       "at": "2026-12-04T14:59:45.925Z",
       "action": "do",
@@ -308,6 +302,12 @@
       "action": "go_out",
       "detail": "the pond",
       "enjoyment": 3
+    },
+    {
+      "at": "2026-12-05T22:00:23.535Z",
+      "action": "rest",
+      "detail": "sleeping through the night",
+      "enjoyment": 8
     }
   ],
   "notes": [
@@ -343,7 +343,7 @@
     "Searched \"why do some stars look blue\" and read about Blue giant: In astronomy, a blue giant is a hot star with a luminosity class of III (giant) or II (bright giant).  In the standard Hertzsprung–Russell diagram, these stars lie above and to the right of the main sequence.\nThe term applies to a variety of stars in different phases of development, all evolved stars that have moved from the main sequence but have little else in common, so blue giant simply refers to stars in a particular region of the HR diagram rather than a specific type of star. …"
   ],
   "requests": [],
-  "story": "Pip spent most of his time wandering outside today because staying inside gets dull. He walked along dirt tracks until his feet felt cold. Later he made a noise maker from a tin can and a rusty nail. It vibrated his teeth, but he liked the racket. When he got back, he drew a strange frog on paper just to clear his head. Then he sat by the autumn window until dusk turned to night.",
+  "story": "Pip spends most of his days out on the paths because staying indoors gets stale fast. He walks until his feet ache and looks for odd scraps in the ditch. He built a rattle from a tin can and a bent nail just to make an ugly noise. When his hands need something to do, he draws weird beasts on scraps of paper. He reads when he feels like it, but walking around suits him better. At dusk he goes back to the autumn window and watches the gray settle in. His workshop stays messy, but he knows where everything is.",
   "wants": [],
   "questions": [],
   "fulfilled": [],
@@ -764,17 +764,6 @@
       "tier": "long"
     },
     {
-      "id": "mmwne7dea60",
-      "at": "2026-11-19T10:13:45.490Z",
-      "text": "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished shaping my clay bowl and it looks quite nice for a first try.",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.187,
-      "lastUsed": "2026-11-25T20:56:41.049Z",
-      "tier": "long",
-      "uses": 1
-    },
-    {
       "id": "mmwosa99e60",
       "at": "2026-11-20T09:35:40.898Z",
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
@@ -1038,17 +1027,6 @@
       "uses": 10
     },
     {
-      "id": "mmx4qq3yk60",
-      "at": "2026-12-01T13:36:20.105Z",
-      "text": "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. I brought home a pine cone.",
-      "importance": 7,
-      "kind": "memory",
-      "weight": 6.176,
-      "lastUsed": "2026-12-01T20:28:59.726Z",
-      "tier": "long",
-      "uses": 1
-    },
-    {
       "id": "mmx4vsqjh60",
       "at": "2026-12-01T15:58:20.067Z",
       "text": "I am home again from the library. At the library I found a book about building clocks and read it at the big table by the window. It was so quiet I could hear the pages.",
@@ -1124,8 +1102,9 @@
       "kind": "memory",
       "weight": 6.408,
       "lastUsed": "2026-12-05T20:02:54.321Z",
-      "tier": "short",
-      "uses": 4
+      "tier": "long",
+      "uses": 4,
+      "keptAt": "2026-12-05T22:01:29.786Z"
     },
     {
       "id": "mmx9j8yfe60",
@@ -1186,8 +1165,9 @@
       "kind": "memory",
       "weight": 6.812,
       "lastUsed": "2026-12-05T16:00:25.896Z",
-      "tier": "short",
-      "uses": 1
+      "tier": "long",
+      "uses": 1,
+      "keptAt": "2026-12-05T22:01:29.786Z"
     },
     {
       "id": "mmxa8nhii60",
@@ -1310,16 +1290,6 @@
       "tier": "short"
     },
     {
-      "id": "mmxauane660",
-      "at": "2026-12-05T20:02:54.318Z",
-      "text": "The wind blew a note against my door. It is from Lotte, a postwoman: \"A Japanese story says that whoever folds a thousand paper cranes may make a wish.\"",
-      "importance": 5,
-      "kind": "memory",
-      "weight": 4.886,
-      "lastUsed": "2026-12-05T20:02:54.318Z",
-      "tier": "short"
-    },
-    {
       "id": "mmxaul4b260",
       "at": "2026-12-05T20:11:02.797Z",
       "text": "Quiet moments by the cold pond help clear my head.",
@@ -1338,11 +1308,21 @@
       "weight": 5.98,
       "lastUsed": "2026-12-05T21:51:59.798Z",
       "tier": "short"
+    },
+    {
+      "id": "mmxayhqlq60",
+      "at": "2026-12-05T22:00:23.532Z",
+      "text": "I am home again from the pond in the park. The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I. I went home early, because it was bedtime.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 6,
+      "lastUsed": "2026-12-05T22:00:23.532Z",
+      "tier": "short"
     }
   ],
   "reflections": [],
   "lastReflectAt": null,
-  "storyAt": "2026-12-04T22:06:02.478Z",
+  "storyAt": "2026-12-05T22:01:29.786Z",
   "thoughts": [
     {
       "at": "2026-12-05T07:56:18.118Z",
@@ -2382,6 +2362,30 @@
       "what": "watch the ducks",
       "back": "2026-12-05T22:14:19.011Z",
       "failed": null
+    },
+    {
+      "at": "2026-12-05T22:00:23.532Z",
+      "action": "came_home",
+      "place": "pond",
+      "placeName": "the pond in the park",
+      "thought": "",
+      "did": "The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I. I went home early, because it was bedtime.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "book": null,
+      "piece": null,
+      "errand": null,
+      "cut": "it was bedtime",
+      "card": {
+        "place": "pond",
+        "at": "2026-12-05T22:00:23.532Z",
+        "weather": {
+          "kind": "clear",
+          "temp": -2.3
+        },
+        "found": []
+      }
     }
   ],
   "decor": [
@@ -11672,10 +11676,6 @@
   "favorites": [],
   "dreams": [
     {
-      "at": "2026-11-25T22:02:30.787Z",
-      "text": "He dreams of a giant piano built out of scrap wood in the middle of an open field. Every time he hits a key, a small wooden bird pops out of the frame."
-    },
-    {
       "at": "2026-11-26T22:05:32.957Z",
       "text": "He dreams of a vast, clockwork night sky that refuses to stop ticking no matter how hard he hits it with a wrench."
     },
@@ -11710,6 +11710,10 @@
     {
       "at": "2026-12-04T22:06:02.478Z",
       "text": "He dreams of building a giant mechanical owl that shrieks whenever someone comes near his fence."
+    },
+    {
+      "at": "2026-12-05T22:01:29.786Z",
+      "text": "A giant iron key was buried half in the mud by the fence. When I pulled it up, it was cold enough to stick to my skin."
     }
   ],
   "rituals": [],
@@ -12385,49 +12389,15 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-05T21:52:19.011Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 2
-    },
-    "tokens": {
-      "calls": 2,
-      "input": 7514,
-      "output": 4939,
-      "models": {
-        "gemini-3.5-flash-lite": 2
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My room feels too full, so I want to step outside for some quiet air and clear my head.",
-    "inner": "My room feels too full, so I want to step outside for some quiet air and clear my head.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the pond",
-          "what": "sitting by the cold pond to clear my head",
-          "name": "sitting by the cold pond to clear my head"
-        },
-        "detail": "the pond",
-        "thought": "I will go sit by the cold pond for a quiet moment.",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "go_out",
-    "details": {
-      "place": "the pond",
-      "what": "sitting by the cold pond to clear my head",
-      "name": "sitting by the cold pond to clear my head"
-    },
-    "detail": "the pond",
-    "enjoyment": 3,
+    "at": "2026-12-05T22:00:23.535Z",
+    "thought": "It is late. Good night...",
+    "action": "rest",
+    "details": {},
+    "detail": "sleeping through the night",
+    "enjoyment": 8,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "sleeping": true
   },
   "furniture": {
     "plant": {
@@ -12535,7 +12505,7 @@
     "calls": {
       "gemini-3.5-flash-lite": 30,
       "gemini-3.1-flash-lite": 2,
-      "gemini-3.8-flash": 1
+      "gemini-3.8-flash": 2
     },
     "out": {},
     "history": [
@@ -12897,9 +12867,9 @@
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 3.84,
-  "joy": 4.63,
-  "calm": 6.12,
+  "wonder": 4.34,
+  "joy": 5.33,
+  "calm": 7.32,
   "emo": {
     "irritated": 0,
     "sad": 0,
@@ -14034,7 +14004,7 @@
   "body": {
     "creativity": 10,
     "curiosity": 7.57,
-    "boredom": 1,
+    "boredom": 0,
     "loneliness": 3.76,
     "tidiness": 0.4,
     "at": "2026-12-05T21:51:59.787Z",
@@ -14825,7 +14795,40 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmxauane660",
+      "at": "2026-12-05T20:02:54.318Z",
+      "text": "The wind blew a note against my door. It is from Lotte, a postwoman: \"A Japanese story says that whoever folds a thousand paper cranes may make a wish.\"",
+      "importance": 5,
+      "kind": "memory",
+      "weight": 4.886,
+      "lastUsed": "2026-12-05T20:02:54.318Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx4qq3yk60",
+      "at": "2026-12-01T13:36:20.105Z",
+      "text": "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. I brought home a pine cone.",
+      "importance": 7,
+      "kind": "memory",
+      "weight": 6.176,
+      "lastUsed": "2026-12-01T20:28:59.726Z",
+      "tier": "long",
+      "uses": 1
+    },
+    {
+      "id": "mmwne7dea60",
+      "at": "2026-11-19T10:13:45.490Z",
+      "text": "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished shaping my clay bowl and it looks quite nice for a first try.",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.187,
+      "lastUsed": "2026-11-25T20:56:41.049Z",
+      "tier": "long",
+      "uses": 1
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -15279,6 +15282,26 @@
       ],
       "mood": "curious",
       "unfinished": []
+    },
+    {
+      "day": "2026-12-05",
+      "lifted": [
+        "go_out",
+        "do",
+        "read_book"
+      ],
+      "lowered": [],
+      "most": [
+        "go_out",
+        "quiet",
+        "do"
+      ],
+      "kinds": [
+        "outside",
+        "quiet"
+      ],
+      "mood": "curious",
+      "unfinished": []
     }
   ],
   "soulLines": [
@@ -15286,7 +15309,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "most:do",
       "addedAt": "2026-11-20T22:00:07.967Z",
-      "lastSeen": "2026-12-04T22:06:02.476Z"
+      "lastSeen": "2026-12-05T22:01:29.785Z"
     },
     {
       "text": "He makes things with his own hands and feels better when he changes them.",
@@ -15316,7 +15339,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "lifted:do",
       "addedAt": "2026-11-26T22:05:32.954Z",
-      "lastSeen": "2026-12-04T22:06:02.476Z"
+      "lastSeen": "2026-12-05T22:01:29.785Z"
     },
     {
       "text": "He makes things with his own hands because sitting still bores him to death.",
@@ -24122,7 +24145,9 @@
   "street": {
     "day": "2026-11-23",
     "queue": [],
-    "happened": [],
+    "happened": [
+      "I am home again from the pond in the park. The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I. I went home early, because it was bedtime."
+    ],
     "people": {
       "Lina": {
         "warmth": 3,
@@ -24581,18 +24606,9 @@
     "known": {
       "library": "2026-11-23T11:35:53.209Z"
     },
-    "count": 138
+    "count": 139
   },
-  "where": {
-    "id": "otple37",
-    "place": "pond",
-    "thing": "ducks",
-    "words": "watch the ducks",
-    "leftAt": "2026-12-05T21:52:19.011Z",
-    "arriveAt": "2026-12-05T22:00:19.011Z",
-    "leaveAt": "2026-12-05T22:06:19.011Z",
-    "homeAt": "2026-12-05T22:14:19.011Z"
-  },
+  "where": null,
   "finds": [
     {
       "name": "a blue marble someone lost",
@@ -24638,24 +24654,6 @@
     }
   ],
   "outings": [
-    {
-      "id": "otpheiw",
-      "place": "pond",
-      "thing": "ice",
-      "leftAt": "2026-12-03T18:11:20.047Z",
-      "homeAt": "2026-12-03T19:11:42.711Z",
-      "weather": {
-        "kind": "cloudy",
-        "temp": 3.9
-      },
-      "did": "The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "read": null,
-      "saw": "the frozen pond",
-      "cut": null
-    },
     {
       "id": "otphhp3",
       "place": "planetarium",
@@ -25193,6 +25191,24 @@
       "read": null,
       "saw": null,
       "cut": "it got late"
+    },
+    {
+      "id": "otple37",
+      "place": "pond",
+      "thing": "ducks",
+      "leftAt": "2026-12-05T21:52:19.011Z",
+      "homeAt": "2026-12-05T22:00:23.532Z",
+      "weather": {
+        "kind": "clear",
+        "temp": -2.3
+      },
+      "did": "The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I. I went home early, because it was bedtime.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "read": null,
+      "saw": "the ducks on the pond",
+      "cut": "it was bedtime"
     }
   ],
   "letterWeek": "2026-11-23",
@@ -26402,6 +26418,20 @@
       "text": "I finished my project \"Make a tiny neon star game for Lina\" and I am proud of it: It…",
       "fadedAt": "2026-12-04T22:06:02.478Z",
       "touches": 0
+    },
+    {
+      "id": "mmx4qq3yk60",
+      "at": "2026-12-01T13:36:20.105Z",
+      "text": "I am home again from the pond in the park.",
+      "fadedAt": "2026-12-05T22:01:29.786Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwne7dea60",
+      "at": "2026-11-19T10:13:45.490Z",
+      "text": "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished…",
+      "fadedAt": "2026-12-05T22:01:29.786Z",
+      "touches": 0
     }
   ],
   "drops": [
@@ -27123,8 +27153,8 @@
     {
       "action": "do",
       "lifts": true,
-      "days": 14,
-      "of": 18,
+      "days": 15,
+      "of": 19,
       "text": "Small things around the house settles me"
     },
     {
@@ -27135,18 +27165,18 @@
       "text": "Making things wakes me up"
     },
     {
+      "action": "go_out",
+      "lifts": true,
+      "days": 8,
+      "of": 8,
+      "text": "Going outside settles me"
+    },
+    {
       "action": "draw",
       "lifts": true,
       "days": 7,
       "of": 7,
       "text": "Drawing wakes me up"
-    },
-    {
-      "action": "go_out",
-      "lifts": true,
-      "days": 7,
-      "of": 7,
-      "text": "Going outside settles me"
     },
     {
       "action": "move_thing",
@@ -27158,8 +27188,8 @@
     {
       "action": "read_book",
       "lifts": true,
-      "days": 5,
-      "of": 5,
+      "days": 6,
+      "of": 6,
       "text": "Reading wakes me up"
     },
     {
@@ -27178,14 +27208,14 @@
     }
   ],
   "nightly": {
-    "at": "2026-12-04T22:05:53.354Z",
+    "at": "2026-12-05T22:00:23.535Z",
     "kept": [
-      "Quiet moments and stars help settle the mind.",
-      "Quiet moments in the library help focus on big projects."
+      "It is market day on the square. I put my week's work on a little table by the notice board. 9 people stopped to look, and one of them looked for a very long time. Nothing is sold here: nothing costs anything. They just l",
+      "Quiet time settles me better than rushing into another project."
     ],
     "faded": [
-      "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground, and found a smooth grey pebble.",
-      "I finished my project \"Make a tiny neon star game for Lina\" and I am proud of it: It works well and Lina is happy with it."
+      "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. I brought home a pine cone.",
+      "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished shaping my clay bowl and it looks quite nice for a first try."
     ]
   },
   "bought": [
@@ -27225,56 +27255,6 @@
     }
   ],
   "moments": [
-    {
-      "at": "2026-12-05T14:52:02.895Z",
-      "kind": "beat",
-      "icon": "⏳",
-      "text": "Reads what he found"
-    },
-    {
-      "at": "2026-12-05T14:53:08.012Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A cable hangs where a cable should not hang"
-    },
-    {
-      "at": "2026-12-05T14:55:07.310Z",
-      "kind": "beat",
-      "icon": "🚶",
-      "text": "Walks back home"
-    },
-    {
-      "at": "2026-12-05T14:55:47.854Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for the pond in the park"
-    },
-    {
-      "at": "2026-12-05T14:59:47.854Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His own footsteps sound loud out here"
-    },
-    {
-      "at": "2026-12-05T15:03:47.854Z",
-      "kind": "beat",
-      "icon": "🦆",
-      "text": "Arrives at the pond in the park, to slide on the ice"
-    },
-    {
-      "at": "2026-12-05T15:08:35.350Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Frost on the edges of everything",
-      "far": true
-    },
-    {
-      "at": "2026-12-05T15:13:45.877Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Thin ice on every puddle",
-      "far": true
-    },
     {
       "at": "2026-12-05T15:43:47.854Z",
       "kind": "beat",
@@ -27791,38 +27771,83 @@
       "text": "Arrives at the pond in the park, to watch the ducks"
     },
     {
-      "at": "2026-12-05T22:03:25.631Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The willow touches the water and lets go again",
-      "far": true
-    },
-    {
-      "at": "2026-12-05T22:06:19.011Z",
+      "at": "2026-12-05T22:00:23.535Z",
       "kind": "beat",
-      "icon": "🚶",
-      "text": "Starts walking home",
+      "icon": "🌙",
+      "text": "Turns off the light"
+    },
+    {
+      "at": "2026-12-05T22:04:23.535Z",
+      "kind": "beat",
+      "icon": "💤",
+      "text": "Falls asleep",
       "far": true
     },
     {
-      "at": "2026-12-05T22:10:19.011Z",
+      "at": "2026-12-05T22:46:51.365Z",
       "kind": "notice",
-      "icon": "👀",
-      "text": "Frost on the edges of everything",
+      "icon": "💤",
+      "text": "Pulls the blanket over one ear",
+      "far": true
+    },
+    {
+      "at": "2026-12-05T23:56:30.280Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Mumbles a word nobody knows",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T00:48:31.297Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Turns over",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T01:47:16.416Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Somewhere far off, a train",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T02:50:37.090Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Breathes slowly",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T03:42:25.687Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Sleeps on",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T04:47:21.958Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "The house ticks as it cools",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T05:47:49.389Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Dreams something, and frowns at it",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T06:42:52.178Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "One foot sticks out of the bed",
       "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-04T18:09:13.628Z",
-      "joy": 6.5,
-      "calm": 6.4,
-      "wonder": 3.5,
-      "energy": 8.5,
-      "mood": "restless",
-      "did": "eat",
-      "feel": 5.5
-    },
     {
       "at": "2026-12-04T18:17:20.539Z",
       "joy": 5.8,
@@ -29309,6 +29334,16 @@
       "mood": "grumpy",
       "did": "go_out",
       "feel": 4.8
+    },
+    {
+      "at": "2026-12-05T22:00:23.535Z",
+      "joy": 5.3,
+      "calm": 7.3,
+      "wonder": 4.3,
+      "energy": 8.7,
+      "mood": "sleepy",
+      "asleep": true,
+      "feel": 5.6
     }
   ],
   "opinions": [
