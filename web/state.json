@@ -1,8 +1,8 @@
 {
   "mood": "curious",
-  "energy": 8.5,
-  "boredom": 0,
-  "loneliness": 4.71,
+  "energy": 9.47,
+  "boredom": 1.11,
+  "loneliness": 4.73,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12119,49 +12119,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-05T07:56:18.112Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3677,
-      "output": 425,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I want to read about star colors in the library and then carve a wooden peg.",
-    "inner": "I want to read about star colors in the library and then carve a wooden peg.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the library",
-          "what": "walk to the library to read about star colors",
-          "name": "walk to the library to read about star colors"
-        },
-        "detail": "the library",
-        "thought": "Go to the library to read about star colors.",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-05T08:04:21.316Z",
+    "via": "outside",
+    "thought": "I am walking to the library.",
     "action": "go_out",
     "details": {
-      "place": "the library",
-      "what": "walk to the library to read about star colors",
-      "name": "walk to the library to read about star colors"
+      "place": "library"
     },
-    "detail": "the library",
-    "enjoyment": 3,
+    "detail": "I am walking to the library.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "library",
+      "phase": "going",
+      "back": "2026-12-05T09:00:18.112Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12265,25 +12238,10 @@
     "2026-12-03 a planetarium"
   ],
   "quota": {
-    "day": "2026-12-04",
-    "calls": {
-      "gemini-3.5-flash-lite": 34,
-      "gemini-3.6-flash": 4,
-      "gemini-3.1-flash-lite": 1,
-      "gemini-3.8-flash": 1
-    },
+    "day": "2026-12-05",
+    "calls": {},
     "out": {},
     "history": [
-      {
-        "day": "2026-11-20",
-        "calls": {
-          "gemini-3.5-flash-lite": 174,
-          "gemini-3.8-flash": 16,
-          "gemini-3.6-flash": 12,
-          "gemini-3.5-flash": 11,
-          "gemini-3.1-flash-lite": 2
-        }
-      },
       {
         "day": "2026-11-21",
         "calls": {
@@ -12401,15 +12359,17 @@
           "gemini-3.5-flash-lite": 27,
           "gemini-3.6-flash": 3
         }
+      },
+      {
+        "day": "2026-12-04",
+        "calls": {
+          "gemini-3.5-flash-lite": 34,
+          "gemini-3.6-flash": 4,
+          "gemini-3.1-flash-lite": 1,
+          "gemini-3.8-flash": 1
+        }
       }
-    ],
-    "busy": {
-      "gemini-3.5-flash-lite": 10,
-      "gemini-3.8-flash": 3
-    },
-    "slow": {
-      "gemini-3.8-flash": 1796406397464
-    }
+    ]
   },
   "weather": {
     "at": "2026-12-05T07:56:14.940Z",
@@ -12631,21 +12591,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-05T07:56:18.120Z",
-  "fullness": 3.27,
+  "fullness": 3.17,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.04,
-  "joy": 4.26,
-  "calm": 6.51,
+  "wonder": 4.63,
+  "joy": 4.48,
+  "calm": 6.18,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.04
+    "excited": 0.02
   },
-  "feelAt": "2026-12-05T07:56:14.927Z",
+  "feelAt": "2026-12-05T08:04:21.304Z",
   "lastAte": "2026-12-04T18:42:20.983Z",
   "studio": {
     "songs": [
@@ -13772,12 +13732,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 7.88,
-    "curiosity": 9.95,
-    "boredom": 1,
-    "loneliness": 4.71,
+    "creativity": 7.96,
+    "curiosity": 10,
+    "boredom": 1.11,
+    "loneliness": 4.73,
     "tidiness": 1,
-    "at": "2026-12-05T07:56:14.927Z",
+    "at": "2026-12-05T08:04:21.304Z",
     "coziness": 4.1
   },
   "recent": {
@@ -27867,17 +27827,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-03T19:27:57.627Z",
-      "joy": 5.5,
-      "calm": 6.3,
-      "wonder": 3.7,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "place": "planetarium",
-      "feel": 5.2
-    },
-    {
       "at": "2026-12-03T19:36:03.228Z",
       "joy": 5.3,
       "calm": 6,
@@ -29359,6 +29308,17 @@
       "mood": "curious",
       "did": "go_out",
       "feel": 5.3
+    },
+    {
+      "at": "2026-12-05T08:04:21.316Z",
+      "joy": 4.5,
+      "calm": 6.2,
+      "wonder": 4.6,
+      "energy": 9.5,
+      "mood": "curious",
+      "out": true,
+      "place": "library",
+      "feel": 5.1
     }
   ],
   "opinions": [
