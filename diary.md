@@ -9986,3 +9986,9 @@ I want to have a quiet moment by the window because my room feels a bit full and
 - do (by my window): Sit by the window and watch the frost.
 - mood: calm
 
+## 05/12/2026, 12:36:55
+My room feels too full and I have done enough quiet today, so I want to go outside to the planetarium.
+> My room feels too full and I have done enough quiet today, so I want to go outside to the planetarium.
+- go_out (the planetarium): Going to the planetarium for a change of scene.
+- mood: calm
+
