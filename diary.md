@@ -9963,3 +9963,9 @@ I should head to the planetarium to check on my star machine. It's been on my mi
 - go_out (the planetarium): I should head to the planetarium to check on my star machine. It's been on my mind.
 - mood: curious
 
+## 05/12/2026, 11:11:37
+My room feels too full, so I want to have a quiet moment by the window to settle down.
+> My room feels too full, so I want to have a quiet moment by the window to settle down.
+- do (by the window): Sit by the window and listen to the house.
+- mood: curious
+
