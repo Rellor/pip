@@ -1,8 +1,8 @@
 {
   "mood": "hungry",
-  "energy": 8.7,
+  "energy": 9.67,
   "boredom": 0,
-  "loneliness": 3.7,
+  "loneliness": 3.72,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12385,49 +12385,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-05T21:27:46.568Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3786,
-      "output": 227,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My room feels too full, and I want to spend some quiet time outside to clear my head.",
-    "inner": "My room feels too full, and I want to spend some quiet time outside to clear my head.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the green stone",
-          "what": "sit on the grass until my room stops feeling crowded",
-          "name": "sit on the grass until my room stops feeling crowded"
-        },
-        "detail": "the green stone",
-        "thought": "Go out to the green stone to sit and quiet down.",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-05T21:35:51.094Z",
+    "via": "outside",
+    "thought": "I am walking home from the green stone (it got late).",
     "action": "go_out",
     "details": {
-      "place": "the green stone",
-      "what": "sit on the grass until my room stops feeling crowded",
-      "name": "sit on the grass until my room stops feeling crowded"
+      "place": "stone"
     },
-    "detail": "the green stone",
-    "enjoyment": 3,
+    "detail": "I am walking home from the green stone (it got late).",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "stone",
+      "phase": "back",
+      "back": "2026-12-05T21:43:55.618Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12891,21 +12864,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-05T21:27:46.575Z",
-  "fullness": 4.71,
+  "fullness": 4.61,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.06,
-  "joy": 6.26,
-  "calm": 6.73,
+  "wonder": 3.85,
+  "joy": 5.88,
+  "calm": 6.35,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-05T21:27:44.469Z",
+  "feelAt": "2026-12-05T21:35:51.082Z",
   "lastAte": "2026-12-05T20:11:02.796Z",
   "studio": {
     "songs": [
@@ -14033,11 +14006,11 @@
   "lastError": null,
   "body": {
     "creativity": 10,
-    "curiosity": 7.36,
+    "curiosity": 7.43,
     "boredom": 0,
-    "loneliness": 3.7,
+    "loneliness": 3.72,
     "tidiness": 0.4,
-    "at": "2026-12-05T21:27:44.469Z",
+    "at": "2026-12-05T21:35:51.082Z",
     "coziness": 4.4
   },
   "recent": {
@@ -24589,8 +24562,10 @@
     "words": "sit by the green stone",
     "leftAt": "2026-12-05T21:27:46.568Z",
     "arriveAt": "2026-12-05T21:39:46.568Z",
-    "leaveAt": "2026-12-05T21:45:46.568Z",
-    "homeAt": "2026-12-05T21:57:46.568Z"
+    "leaveAt": "2026-12-05T21:35:51.093Z",
+    "homeAt": "2026-12-05T21:43:55.618Z",
+    "cut": "it got late",
+    "reached": false
   },
   "finds": [
     {
@@ -27813,17 +27788,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-04T17:44:36.176Z",
-      "joy": 5,
-      "calm": 6,
-      "wonder": 4,
-      "energy": 10,
-      "mood": "restless",
-      "out": true,
-      "place": "walls",
-      "feel": 5
-    },
-    {
       "at": "2026-12-04T17:52:41.674Z",
       "joy": 5,
       "calm": 5.7,
@@ -29309,6 +29273,17 @@
       "mood": "hungry",
       "did": "go_out",
       "feel": 5.7
+    },
+    {
+      "at": "2026-12-05T21:35:51.094Z",
+      "joy": 5.9,
+      "calm": 6.4,
+      "wonder": 3.9,
+      "energy": 9.7,
+      "mood": "hungry",
+      "out": true,
+      "place": "stone",
+      "feel": 5.4
     }
   ],
   "opinions": [
