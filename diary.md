@@ -10126,3 +10126,9 @@ My hands itch to make something after being cooped up, and the night sky keeps p
 - do (go on building a blunt wooden peg): Let's work on the peg first to clear the workshop bench.
 - mood: grumpy
 
+## 06/12/2026, 08:54:02
+My room feels too full and I need some quiet time to settle my mind instead of rushing into more projects.
+> My room feels too full and I need some quiet time to settle my mind instead of rushing into more projects.
+- do (by my window): I will sit by the window and do nothing for a while.
+- mood: grumpy
+
