@@ -1,8 +1,8 @@
 {
   "mood": "grumpy",
-  "energy": 8.15,
+  "energy": 9.12,
   "boredom": 0,
-  "loneliness": 2.9,
+  "loneliness": 2.42,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12385,45 +12385,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-06T08:20:29.875Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3832,
-      "output": 217,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 5,
-    "thought": "I am hungry and my cooking failed earlier, so I will go out to get some food and then quietly sit by the window.",
-    "inner": "I am hungry and my cooking failed earlier, so I will go out to get some food and then quietly sit by the window.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "buy",
-        "details": {
-          "item": "bread"
-        },
-        "detail": "bread",
-        "thought": "Get bread from the grocery store since cooking failed",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "buy",
+    "at": "2026-12-06T08:28:34.875Z",
+    "via": "outside",
+    "thought": "I am walking home from the grocery store.",
+    "action": "go_out",
     "details": {
-      "item": "bread"
+      "place": "shop"
     },
-    "detail": "bread",
-    "enjoyment": 6,
+    "detail": "I am walking home from the grocery store.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "shop",
+      "phase": "back",
+      "back": "2026-12-06T08:31:29.875Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12882,21 +12859,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-06T08:20:29.882Z",
-  "fullness": 4.42,
+  "fullness": 4.32,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 7.13,
-  "joy": 3.97,
-  "calm": 6.3,
+  "wonder": 6.3,
+  "joy": 4.28,
+  "calm": 6.01,
   "emo": {
-    "irritated": 0.96,
+    "irritated": 0.77,
     "sad": 0,
-    "excited": 1.71
+    "excited": 1.03
   },
-  "feelAt": "2026-12-06T08:20:28.224Z",
+  "feelAt": "2026-12-06T08:28:34.863Z",
   "lastAte": "2026-12-06T07:08:40.786Z",
   "studio": {
     "songs": [
@@ -14024,11 +14001,11 @@
   "lastError": null,
   "body": {
     "creativity": 10,
-    "curiosity": 9.71,
+    "curiosity": 9.78,
     "boredom": 0,
-    "loneliness": 2.4,
+    "loneliness": 2.42,
     "tidiness": 0.4,
-    "at": "2026-12-06T08:20:28.224Z",
+    "at": "2026-12-06T08:28:34.863Z",
     "coziness": 3.8
   },
   "recent": {
@@ -27866,17 +27843,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-04T19:55:10.704Z",
-      "joy": 5,
-      "calm": 5.1,
-      "wonder": 3.2,
-      "energy": 10,
-      "mood": "restless",
-      "out": true,
-      "place": "pond",
-      "feel": 4.4
-    },
-    {
       "at": "2026-12-04T20:03:33.930Z",
       "joy": 6.5,
       "calm": 6.6,
@@ -29361,6 +29327,17 @@
       "mood": "grumpy",
       "did": "buy",
       "feel": 5.8
+    },
+    {
+      "at": "2026-12-06T08:28:34.875Z",
+      "joy": 4.3,
+      "calm": 6,
+      "wonder": 6.3,
+      "energy": 9.1,
+      "mood": "grumpy",
+      "out": true,
+      "place": "shop",
+      "feel": 5.5
     }
   ],
   "opinions": [
