@@ -1,7 +1,7 @@
 {
-  "mood": "curious",
+  "mood": "sleepy",
   "energy": 9.67,
-  "boredom": 1.11,
+  "boredom": 0,
   "loneliness": 1.92,
   "interests": [
     "autumn dusk colors",
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-05T17:05:06.812Z",
-      "action": "go_out",
-      "detail": "the pond",
-      "enjoyment": 4
-    },
     {
       "at": "2026-12-05T18:01:42.640Z",
       "action": "go_out",
@@ -312,6 +306,12 @@
       "action": "go_out",
       "detail": "the library",
       "enjoyment": 3
+    },
+    {
+      "at": "2026-12-06T22:07:52.130Z",
+      "action": "rest",
+      "detail": "sleeping through the night",
+      "enjoyment": 8
     }
   ],
   "notes": [
@@ -347,7 +347,7 @@
     "Read about Sky at Night: Sky at Night may refer to:\n\nthe night sky\nSky at Night (album), a 2010 album by I Am Kloot\nThe Sky at Night, a BBC television programme on astronomy\nBBC Sky at Night, a BBC magazine associated with The Sky at Night\n\nSee also\n\nAll pages with titles beginning with Sky at Night\nAll pages with titles containing Sky at Night\nnight sky (disambiguation)\nNight (disambiguation)\nSky (disambiguation)"
   ],
   "requests": [],
-  "story": "Pip spends most of his days out on the paths because staying indoors gets stale fast. He walks until his feet ache and looks for odd scraps in the ditch. He built a rattle from a tin can and a bent nail just to make an ugly noise. When his hands need something to do, he draws weird beasts on scraps of paper. He reads when he feels like it, but walking around suits him better. At dusk he goes back to the autumn window and watches the gray settle in. His workshop stays messy, but he knows where everything is.",
+  "story": "Pip spent the whole afternoon out on the damp paths because sitting still makes his teeth itch. He found a strange gray pebble in the ditch and put it in his pocket. Later he sat by the autumn window as dusk fell and stared at the dark trees. His hands stayed busy drawing a three-legged dog on a greasy scrap of paper. It looks terrible, but it kept him from staring at the wall. When the room went cold, he didn't bother with a fire and just pulled his old coat tighter. He writes in his diary late at night when the house finally shuts up.",
   "wants": [],
   "questions": [],
   "fulfilled": [],
@@ -975,16 +975,6 @@
       "uses": 1
     },
     {
-      "id": "mmx0u5a0c60",
-      "at": "2026-11-28T20:01:01.931Z",
-      "text": "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 6.165,
-      "lastUsed": "2026-11-28T20:01:01.931Z",
-      "tier": "long"
-    },
-    {
       "id": "mmx0uux0i60",
       "at": "2026-11-28T20:20:58.140Z",
       "text": "(private)",
@@ -1130,16 +1120,6 @@
       "lastUsed": "2026-12-06T19:18:08.045Z",
       "tier": "short",
       "uses": 1
-    },
-    {
-      "id": "mmxbkn77c60",
-      "at": "2026-12-06T08:20:29.880Z",
-      "text": "Cooking needs the right ingredients, otherwise it fails.",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 5.364,
-      "lastUsed": "2026-12-06T08:20:29.880Z",
-      "tier": "short"
     },
     {
       "id": "mmxbm4s4960",
@@ -1303,7 +1283,8 @@
       "lastUsed": "2026-12-06T19:10:01.156Z",
       "private": true,
       "enc": "v1.Er1oOEY4oTQe_f4K.NB9bBnBrAfOQ1x4F5scZJQ.T3XUHRATUkxFEPeue8nMbAjgi3HDKbyM6CWkrWvjDqQ",
-      "tier": "short"
+      "tier": "long",
+      "keptAt": "2026-12-06T22:10:25.055Z"
     },
     {
       "id": "mmxcafkkn60",
@@ -1344,11 +1325,21 @@
       "weight": 5.934,
       "lastUsed": "2026-12-06T21:35:26.927Z",
       "tier": "short"
+    },
+    {
+      "id": "mmxce77ep60",
+      "at": "2026-12-06T22:07:52.127Z",
+      "text": "I am home again from the library. I was on my way to the library, but it got late, so I turned around.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 6,
+      "lastUsed": "2026-12-06T22:07:52.127Z",
+      "tier": "short"
     }
   ],
   "reflections": [],
   "lastReflectAt": null,
-  "storyAt": "2026-12-05T22:01:29.786Z",
+  "storyAt": "2026-12-06T22:10:25.054Z",
   "thoughts": [
     {
       "at": "2026-12-06T08:41:54.775Z",
@@ -2405,6 +2396,30 @@
       "what": "read about something I wonder about",
       "back": "2026-12-06T22:17:40.254Z",
       "failed": null
+    },
+    {
+      "at": "2026-12-06T22:07:52.127Z",
+      "action": "came_home",
+      "place": "library",
+      "placeName": "the library",
+      "thought": "",
+      "did": "I was on my way to the library, but it got late, so I turned around.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "book": null,
+      "piece": null,
+      "errand": null,
+      "cut": "it got late",
+      "card": {
+        "place": "library",
+        "at": "2026-12-06T22:07:52.127Z",
+        "weather": {
+          "kind": "clear",
+          "temp": -3.6
+        },
+        "found": []
+      }
     }
   ],
   "decor": [
@@ -12083,10 +12098,6 @@
   "favorites": [],
   "dreams": [
     {
-      "at": "2026-11-26T22:05:32.957Z",
-      "text": "He dreams of a vast, clockwork night sky that refuses to stop ticking no matter how hard he hits it with a wrench."
-    },
-    {
       "at": "2026-11-27T22:07:55.267Z",
       "text": "He dreamed of building a massive wooden tower that kept shrinking until it fit neatly inside his pocket, only to turn into a restless piano key."
     },
@@ -12121,6 +12132,10 @@
     {
       "at": "2026-12-05T22:01:29.786Z",
       "text": "A giant iron key was buried half in the mud by the fence. When I pulled it up, it was cold enough to stick to my skin."
+    },
+    {
+      "at": "2026-12-06T22:10:25.054Z",
+      "text": "He dreamed he was walking down an endless muddy road that turned into a giant metal ruler, and every time he measured a puddle, it hopped away like a frog."
     }
   ],
   "rituals": [],
@@ -12809,22 +12824,15 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-06T21:59:46.255Z",
-    "via": "outside",
-    "thought": "I am walking home from the library (it got late).",
-    "action": "go_out",
-    "details": {
-      "place": "library"
-    },
-    "detail": "I am walking home from the library (it got late).",
-    "enjoyment": 7,
+    "at": "2026-12-06T22:07:52.130Z",
+    "thought": "It is late. Good night...",
+    "action": "rest",
+    "details": {},
+    "detail": "sleeping through the night",
+    "enjoyment": 8,
     "new_idea": null,
     "found": null,
-    "away": {
-      "place": "library",
-      "phase": "back",
-      "back": "2026-12-06T22:07:52.256Z"
-    }
+    "sleeping": true
   },
   "furniture": {
     "plant": {
@@ -12930,7 +12938,7 @@
   "quota": {
     "day": "2026-12-06",
     "calls": {
-      "gemini-3.5-flash-lite": 32,
+      "gemini-3.5-flash-lite": 33,
       "gemini-3.8-flash": 2,
       "gemini-3.5-flash": 1
     },
@@ -13064,12 +13072,12 @@
     ],
     "busy": {
       "gemini-3.5-flash-lite": 1,
-      "gemini-3.6-flash": 2,
-      "gemini-3.5-flash": 1,
+      "gemini-3.6-flash": 3,
+      "gemini-3.5-flash": 2,
       "gemini-3.8-flash": 1
     },
     "slow": {
-      "gemini-3.8-flash": 1796585332374
+      "gemini-3.8-flash": 1796596222134
     }
   },
   "weather": {
@@ -14437,7 +14445,7 @@
   "body": {
     "creativity": 3.9,
     "curiosity": 8.49,
-    "boredom": 1.11,
+    "boredom": 0,
     "loneliness": 1.92,
     "tidiness": 0,
     "at": "2026-12-06T21:59:46.241Z",
@@ -15252,7 +15260,28 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmxbkn77c60",
+      "at": "2026-12-06T08:20:29.880Z",
+      "text": "Cooking needs the right ingredients, otherwise it fails.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.364,
+      "lastUsed": "2026-12-06T08:20:29.880Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmx0u5a0c60",
+      "at": "2026-11-28T20:01:01.931Z",
+      "text": "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 6.165,
+      "lastUsed": "2026-11-28T20:01:01.931Z",
+      "tier": "long"
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -15726,6 +15755,26 @@
       ],
       "mood": "curious",
       "unfinished": []
+    },
+    {
+      "day": "2026-12-06",
+      "lifted": [
+        "go_out",
+        "do",
+        "read_book"
+      ],
+      "lowered": [],
+      "most": [
+        "go_out",
+        "quiet",
+        "do"
+      ],
+      "kinds": [
+        "outside",
+        "quiet"
+      ],
+      "mood": "curious",
+      "unfinished": []
     }
   ],
   "soulLines": [
@@ -15733,7 +15782,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "most:do",
       "addedAt": "2026-11-20T22:00:07.967Z",
-      "lastSeen": "2026-12-05T22:01:29.785Z"
+      "lastSeen": "2026-12-06T22:10:25.052Z"
     },
     {
       "text": "He makes things with his own hands and feels better when he changes them.",
@@ -15763,7 +15812,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "lifted:do",
       "addedAt": "2026-11-26T22:05:32.954Z",
-      "lastSeen": "2026-12-05T22:01:29.785Z"
+      "lastSeen": "2026-12-06T22:10:25.052Z"
     },
     {
       "text": "He makes things with his own hands because sitting still bores him to death.",
@@ -24890,7 +24939,9 @@
   "street": {
     "day": "2026-11-23",
     "queue": [],
-    "happened": [],
+    "happened": [
+      "I am home again from the library. I was on my way to the library, but it got late, so I turned around."
+    ],
     "people": {
       "Lina": {
         "warmth": 3,
@@ -25351,18 +25402,7 @@
     },
     "count": 152
   },
-  "where": {
-    "id": "otpn8q4",
-    "place": "library",
-    "thing": "read",
-    "words": "read about something I wonder about",
-    "leftAt": "2026-12-06T21:51:40.254Z",
-    "arriveAt": "2026-12-06T22:01:40.254Z",
-    "leaveAt": "2026-12-06T21:59:46.255Z",
-    "homeAt": "2026-12-06T22:07:52.256Z",
-    "cut": "it got late",
-    "reached": false
-  },
+  "where": null,
   "finds": [
     {
       "name": "a blue marble someone lost",
@@ -25408,24 +25448,6 @@
     }
   ],
   "outings": [
-    {
-      "id": "otpjhgy",
-      "place": "pond",
-      "thing": "ice",
-      "leftAt": "2026-12-04T21:10:10.994Z",
-      "homeAt": "2026-12-04T21:49:37.617Z",
-      "weather": {
-        "kind": "clear",
-        "temp": -3.4
-      },
-      "did": "The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "read": null,
-      "saw": "the frozen pond",
-      "cut": null
-    },
     {
       "id": "otpjjod",
       "place": "planetarium",
@@ -25955,6 +25977,24 @@
       "gift": null,
       "read": null,
       "saw": "the frozen pond",
+      "cut": "it got late"
+    },
+    {
+      "id": "otpn8q4",
+      "place": "library",
+      "thing": "read",
+      "leftAt": "2026-12-06T21:51:40.254Z",
+      "homeAt": "2026-12-06T22:07:52.127Z",
+      "weather": {
+        "kind": "clear",
+        "temp": -3.6
+      },
+      "did": "I was on my way to the library, but it got late, so I turned around.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "read": null,
+      "saw": null,
       "cut": "it got late"
     }
   ],
@@ -27192,6 +27232,13 @@
       "text": "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished…",
       "fadedAt": "2026-12-05T22:01:29.786Z",
       "touches": 0
+    },
+    {
+      "id": "mmx0u5a0c60",
+      "at": "2026-11-28T20:01:01.931Z",
+      "text": "The weather of my world can be mine now.",
+      "fadedAt": "2026-12-06T22:10:25.055Z",
+      "touches": 0
     }
   ],
   "drops": [
@@ -27920,8 +27967,8 @@
     {
       "action": "do",
       "lifts": true,
-      "days": 15,
-      "of": 19,
+      "days": 16,
+      "of": 20,
       "text": "Small things around the house settles me"
     },
     {
@@ -27934,8 +27981,8 @@
     {
       "action": "go_out",
       "lifts": true,
-      "days": 8,
-      "of": 8,
+      "days": 9,
+      "of": 9,
       "text": "Going outside settles me"
     },
     {
@@ -27946,18 +27993,18 @@
       "text": "Drawing wakes me up"
     },
     {
+      "action": "read_book",
+      "lifts": true,
+      "days": 7,
+      "of": 7,
+      "text": "Reading wakes me up"
+    },
+    {
       "action": "move_thing",
       "lifts": false,
       "days": 6,
       "of": 6,
       "text": "Moving my things around wears me down"
-    },
-    {
-      "action": "read_book",
-      "lifts": true,
-      "days": 6,
-      "of": 6,
-      "text": "Reading wakes me up"
     },
     {
       "action": "search_web",
@@ -27975,14 +28022,12 @@
     }
   ],
   "nightly": {
-    "at": "2026-12-05T22:00:23.535Z",
+    "at": "2026-12-06T22:07:52.130Z",
     "kept": [
-      "It is market day on the square. I put my week's work on a little table by the notice board. 9 people stopped to look, and one of them looked for a very long time. Nothing is sold here: nothing costs anything. They just l",
-      "Quiet time settles me better than rushing into another project."
+      "(private)"
     ],
     "faded": [
-      "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. I brought home a pine cone.",
-      "I finished my project \"Shape a clay bowl for my desk\" and I am proud of it: I finished shaping my clay bowl and it looks quite nice for a first try."
+      "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f"
     ]
   },
   "bought": [
@@ -28026,64 +28071,6 @@
     }
   ],
   "moments": [
-    {
-      "at": "2026-12-06T14:54:41.392Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Start project: Build a little simulation of night sky: something that moves by itself"
-    },
-    {
-      "at": "2026-12-06T14:56:53.596Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Start the night sky project”"
-    },
-    {
-      "at": "2026-12-06T15:00:05.054Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Thin ice on every puddle"
-    },
-    {
-      "at": "2026-12-06T15:02:44.870Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for the planetarium"
-    },
-    {
-      "at": "2026-12-06T15:07:44.870Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A cloud the shape of nothing in particular"
-    },
-    {
-      "at": "2026-12-06T15:12:44.870Z",
-      "kind": "beat",
-      "icon": "🔭",
-      "text": "Arrives at the planetarium, to work on his star machine: fit one more gear",
-      "far": true
-    },
-    {
-      "at": "2026-12-06T15:17:02.769Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His own footsteps sound loud out here",
-      "far": true
-    },
-    {
-      "at": "2026-12-06T15:23:42.698Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His breath makes a small cloud",
-      "far": true
-    },
-    {
-      "at": "2026-12-06T15:29:20.087Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Far off, a door closes",
-      "far": true
-    },
     {
       "at": "2026-12-06T15:39:44.870Z",
       "kind": "beat",
@@ -28603,25 +28590,76 @@
       "far": true
     },
     {
-      "at": "2026-12-06T22:12:40.254Z",
+      "at": "2026-12-06T22:07:52.130Z",
+      "kind": "beat",
+      "icon": "🌙",
+      "text": "Turns off the light"
+    },
+    {
+      "at": "2026-12-06T22:11:52.130Z",
+      "kind": "beat",
+      "icon": "💤",
+      "text": "Falls asleep",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T23:04:01.866Z",
       "kind": "notice",
-      "icon": "👀",
-      "text": "Frost on the edges of everything",
+      "icon": "💤",
+      "text": "One foot sticks out of the bed",
+      "far": true
+    },
+    {
+      "at": "2026-12-06T23:58:14.686Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Pulls the blanket over one ear",
+      "far": true
+    },
+    {
+      "at": "2026-12-07T00:58:29.072Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Dreams something, and frowns at it",
+      "far": true
+    },
+    {
+      "at": "2026-12-07T02:03:05.899Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Turns over",
+      "far": true
+    },
+    {
+      "at": "2026-12-07T03:03:58.471Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Breathes slowly",
+      "far": true
+    },
+    {
+      "at": "2026-12-07T04:17:43.357Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Sleeps on",
+      "far": true
+    },
+    {
+      "at": "2026-12-07T05:11:35.651Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "The house ticks as it cools",
+      "far": true
+    },
+    {
+      "at": "2026-12-07T06:27:52.528Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Mumbles a word nobody knows",
       "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-05T18:17:52.573Z",
-      "joy": 5.7,
-      "calm": 6.1,
-      "wonder": 3.7,
-      "energy": 10,
-      "mood": "energetic",
-      "out": true,
-      "place": "pond",
-      "feel": 5.2
-    },
     {
       "at": "2026-12-05T18:25:57.145Z",
       "joy": 5.5,
@@ -30104,6 +30142,16 @@
       "mood": "curious",
       "out": true,
       "place": "library",
+      "feel": 5.7
+    },
+    {
+      "at": "2026-12-06T22:07:52.130Z",
+      "joy": 5.7,
+      "calm": 6.9,
+      "wonder": 4.5,
+      "energy": 9.7,
+      "mood": "sleepy",
+      "asleep": true,
       "feel": 5.7
     }
   ],
