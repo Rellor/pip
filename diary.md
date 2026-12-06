@@ -10227,3 +10227,8 @@ I want to work on my night sky project to bring the stars closer, and then go ou
 - do (start_project: Build a little simulation of night sky: something that moves by itself): Start the night sky project
 - mood: curious
 
+## 06/12/2026, 15:02:44
+Visit the planetarium
+- go_out (the planetarium): Visit the planetarium
+- mood: curious
+
