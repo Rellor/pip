@@ -10173,3 +10173,9 @@ My stomach is complaining and I need to cook something warm from garden greens.
 - eat (bread): I will cook something warm to eat from garden greens.
 - mood: grumpy
 
+## 06/12/2026, 11:11:39
+I want to go to the planetarium to check on the star machine and look at the real stars.
+> I want to go to the planetarium to check on the star machine and look at the real stars.
+- go_out (the planetarium): Go to the planetarium.
+- mood: curious
+
