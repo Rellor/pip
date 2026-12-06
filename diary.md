@@ -10221,3 +10221,9 @@ Go out for a skate since the ice holds.
 - go_out (the pond): Go out for a skate since the ice holds.
 - mood: peevish
 
+## 06/12/2026, 14:54:40
+I want to work on my night sky project to bring the stars closer, and then go out to the planetarium.
+> I want to work on my night sky project to bring the stars closer, and then go out to the planetarium.
+- do (start_project: Build a little simulation of night sky: something that moves by itself): Start the night sky project
+- mood: curious
+
