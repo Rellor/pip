@@ -1,8 +1,8 @@
 {
   "mood": "curious",
-  "energy": 9,
+  "energy": 9.97,
   "boredom": 0,
-  "loneliness": 1.53,
+  "loneliness": 1.55,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12777,54 +12777,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-06T19:23:14.378Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 12,
-    "thought": "Go out for a walk to the pond.",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "eat",
-        "details": {
-          "food": "soup"
-        },
-        "detail": "soup",
-        "thought": "My tummy is rumbling. I eat something first.",
-        "enjoyment": 7,
-        "found": null,
-        "made": null
-      },
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the pond",
-          "what": "check if the ice holds",
-          "name": "check if the ice holds"
-        },
-        "detail": "the pond",
-        "thought": "Go out for a walk to the pond.",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "eat",
+    "at": "2026-12-06T19:31:20.246Z",
+    "via": "outside",
+    "thought": "I am walking to the pond in the park.",
+    "action": "go_out",
     "details": {
-      "food": "soup"
+      "place": "pond"
     },
-    "detail": "soup",
+    "detail": "I am walking to the pond in the park.",
     "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "going",
+      "back": "2026-12-06T20:17:14.378Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13292,21 +13260,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-06T19:23:14.384Z",
-  "fullness": 6.97,
+  "fullness": 6.87,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.16,
-  "joy": 5.93,
-  "calm": 7.31,
+  "wonder": 4.73,
+  "joy": 5.65,
+  "calm": 6.8,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.37
+    "excited": 0.22
   },
-  "feelAt": "2026-12-06T19:23:14.336Z",
+  "feelAt": "2026-12-06T19:31:20.232Z",
   "lastAte": "2026-12-06T19:23:14.381Z",
   "studio": {
     "songs": [
@@ -14433,12 +14401,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 7.35,
-    "curiosity": 7.14,
+    "creativity": 7.43,
+    "curiosity": 7.21,
     "boredom": 0,
-    "loneliness": 1.53,
+    "loneliness": 1.55,
     "tidiness": 0,
-    "at": "2026-12-06T19:23:14.336Z",
+    "at": "2026-12-06T19:31:20.232Z",
     "coziness": 4.1
   },
   "recent": {
@@ -28610,17 +28578,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-05T15:44:15.291Z",
-      "joy": 5.1,
-      "calm": 5.3,
-      "wonder": 3.7,
-      "energy": 10,
-      "mood": "restless",
-      "out": true,
-      "place": "pond",
-      "feel": 4.7
-    },
-    {
       "at": "2026-12-05T15:52:21.380Z",
       "joy": 7.2,
       "calm": 6.8,
@@ -30103,6 +30060,17 @@
       "mood": "curious",
       "did": "eat",
       "feel": 6.1
+    },
+    {
+      "at": "2026-12-06T19:31:20.246Z",
+      "joy": 5.7,
+      "calm": 6.8,
+      "wonder": 4.7,
+      "energy": 10,
+      "mood": "curious",
+      "out": true,
+      "place": "pond",
+      "feel": 5.7
     }
   ],
   "opinions": [
