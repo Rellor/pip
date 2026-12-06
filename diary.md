@@ -10120,3 +10120,9 @@ Sit quietly by the window to calm down
 - do (by the window): Sit quietly by the window to calm down
 - mood: grumpy
 
+## 06/12/2026, 08:41:54
+My hands itch to make something after being cooped up, and the night sky keeps pulling at me.
+> My hands itch to make something after being cooped up, and the night sky keeps pulling at me.
+- do (go on building a blunt wooden peg): Let's work on the peg first to clear the workshop bench.
+- mood: grumpy
+
