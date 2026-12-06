@@ -10143,3 +10143,9 @@ checking the ice
 - go_out (the pond): checking the ice
 - mood: grumpy
 
+## 06/12/2026, 10:18:57
+I want to look up why stars flicker and go outside to the library to read about it.
+> I want to look up why stars flicker and go outside to the library to read about it.
+- read_book (why some stars flicker and others do not): I want to read about star flickering.
+- mood: curious
+
