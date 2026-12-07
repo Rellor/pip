@@ -10351,3 +10351,9 @@ My room feels too full, so I will move my old map to the museum to clear some sp
 - do (carry map of summer constellations to my museum): Move the constellation map to the museum.
 - mood: curious
 
+## 07/12/2026, 09:59:19
+I want to go outside and check the pond since the ice holds and it is cold.
+> I want to go outside and check the pond since the ice holds and it is cold.
+- go_out (the pond): Go out to the pond to look at the ice.
+- mood: curious
+
