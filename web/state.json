@@ -1,5 +1,5 @@
 {
-  "mood": "calm",
+  "mood": "sleepy",
   "energy": 9.5,
   "boredom": 0,
   "loneliness": 4.56,
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-06T14:54:40.393Z",
-      "action": "do",
-      "detail": "start_project: Build a little simulation of night sky: something that moves by itself",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-06T15:02:44.871Z",
       "action": "go_out",
@@ -307,6 +301,12 @@
       "action": "water",
       "detail": "basil",
       "enjoyment": 6
+    },
+    {
+      "at": "2026-12-07T22:09:59.591Z",
+      "action": "rest",
+      "detail": "sleeping through the night",
+      "enjoyment": 8
     }
   ],
   "notes": [
@@ -342,7 +342,7 @@
     "I watered basil. The soil stays damp for about 10 hours."
   ],
   "requests": [],
-  "story": "Pip spent the whole afternoon out on the damp paths because sitting still makes his teeth itch. He found a strange gray pebble in the ditch and put it in his pocket. Later he sat by the autumn window as dusk fell and stared at the dark trees. His hands stayed busy drawing a three-legged dog on a greasy scrap of paper. It looks terrible, but it kept him from staring at the wall. When the room went cold, he didn't bother with a fire and just pulled his old coat tighter. He writes in his diary late at night when the house finally shuts up.",
+  "story": "Pip spent the afternoon wandering along damp paths outdoors. He found a strange gray pebble in a ditch and shoved it in his pocket. Later he sat by the autumn window as dusk settled over the village. He drew a terrible three-legged dog on a scrap of paper just to use his hands. He did not build a fire when it got cold, choosing instead to pull his coat tight. Late at night he wrote a few short lines in his diary. Outside, the wind rattled the window frame. He crawled into his corner to sleep.",
   "wants": [],
   "questions": [],
   "fulfilled": [],
@@ -1343,7 +1343,7 @@
   ],
   "reflections": [],
   "lastReflectAt": null,
-  "storyAt": "2026-12-06T22:10:25.054Z",
+  "storyAt": "2026-12-07T22:14:33.938Z",
   "thoughts": [
     {
       "at": "2026-12-07T08:00:39.741Z",
@@ -11579,10 +11579,6 @@
   "favorites": [],
   "dreams": [
     {
-      "at": "2026-11-27T22:07:55.267Z",
-      "text": "He dreamed of building a massive wooden tower that kept shrinking until it fit neatly inside his pocket, only to turn into a restless piano key."
-    },
-    {
       "at": "2026-11-28T22:10:22.952Z",
       "text": "He dreams of a vast clock made entirely of glass that ticks backwards until the stars fall into his soup."
     },
@@ -11617,6 +11613,10 @@
     {
       "at": "2026-12-06T22:10:25.054Z",
       "text": "He dreamed he was walking down an endless muddy road that turned into a giant metal ruler, and every time he measured a puddle, it hopped away like a frog."
+    },
+    {
+      "at": "2026-12-07T22:14:33.938Z",
+      "text": "He wants to build a giant wooden bird that can fly across the sea, even if it crashes on its first try."
     }
   ],
   "rituals": [],
@@ -12305,45 +12305,15 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-07T21:57:53.422Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3565,
-      "output": 321,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 12,
-    "thought": "I finished my goals for today and want to check on my plants and have some quiet time.",
-    "inner": "I finished my goals for today and want to check on my plants and have some quiet time.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "water",
-        "details": {
-          "plant": "basil"
-        },
-        "detail": "basil",
-        "thought": "Water the dry basil plant.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
-    "action": "water",
-    "details": {
-      "plant": "basil"
-    },
-    "detail": "basil",
-    "enjoyment": 6,
+    "at": "2026-12-07T22:09:59.591Z",
+    "thought": "It is late. Good night...",
+    "action": "rest",
+    "details": {},
+    "detail": "sleeping through the night",
+    "enjoyment": 8,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "sleeping": true
   },
   "furniture": {
     "plant": {
@@ -12449,7 +12419,8 @@
   "quota": {
     "day": "2026-12-07",
     "calls": {
-      "gemini-3.5-flash-lite": 25
+      "gemini-3.5-flash-lite": 25,
+      "gemini-3.5-flash": 1
     },
     "out": {},
     "history": [
@@ -12580,7 +12551,11 @@
     ],
     "busy": {
       "gemini-3.5-flash-lite": 20,
-      "gemini-3.1-flash-lite": 12
+      "gemini-3.1-flash-lite": 12,
+      "gemini-3.6-flash": 1
+    },
+    "slow": {
+      "gemini-3.8-flash": 1796682749594
     }
   },
   "weather": {
@@ -15254,6 +15229,26 @@
       ],
       "mood": "curious",
       "unfinished": []
+    },
+    {
+      "day": "2026-12-07",
+      "lifted": [
+        "go_out",
+        "do",
+        "cook"
+      ],
+      "lowered": [],
+      "most": [
+        "go_out",
+        "quiet",
+        "water"
+      ],
+      "kinds": [
+        "outside",
+        "quiet"
+      ],
+      "mood": "curious",
+      "unfinished": []
     }
   ],
   "soulLines": [
@@ -15291,7 +15286,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "lifted:do",
       "addedAt": "2026-11-26T22:05:32.954Z",
-      "lastSeen": "2026-12-06T22:10:25.052Z"
+      "lastSeen": "2026-12-07T22:14:33.929Z"
     },
     {
       "text": "He makes things with his own hands because sitting still bores him to death.",
@@ -27435,8 +27430,8 @@
     {
       "action": "do",
       "lifts": true,
-      "days": 16,
-      "of": 20,
+      "days": 17,
+      "of": 21,
       "text": "Small things around the house settles me"
     },
     {
@@ -27449,8 +27444,8 @@
     {
       "action": "go_out",
       "lifts": true,
-      "days": 9,
-      "of": 9,
+      "days": 10,
+      "of": 10,
       "text": "Going outside settles me"
     },
     {
@@ -27490,13 +27485,9 @@
     }
   ],
   "nightly": {
-    "at": "2026-12-06T22:07:52.130Z",
-    "kept": [
-      "(private)"
-    ],
-    "faded": [
-      "The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a f"
-    ]
+    "at": "2026-12-07T22:09:59.591Z",
+    "kept": [],
+    "faded": []
   },
   "bought": [
     {
@@ -27539,66 +27530,6 @@
     }
   ],
   "moments": [
-    {
-      "at": "2026-12-07T14:11:50.246Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Go on with the iron stove”"
-    },
-    {
-      "at": "2026-12-07T14:15:11.413Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Frost on the edges of everything"
-    },
-    {
-      "at": "2026-12-07T14:18:44.198Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Waters his plants"
-    },
-    {
-      "at": "2026-12-07T14:20:56.402Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“My plants look dry.”"
-    },
-    {
-      "at": "2026-12-07T14:24:16.887Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Dust turns in the light from the window"
-    },
-    {
-      "at": "2026-12-07T14:27:58.137Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Put my desk in order, one thing at a time"
-    },
-    {
-      "at": "2026-12-07T14:30:10.341Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Everything back where it belongs.”"
-    },
-    {
-      "at": "2026-12-07T14:33:32.603Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The basil smells stronger than it should"
-    },
-    {
-      "at": "2026-12-07T14:36:04.324Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for the planetarium"
-    },
-    {
-      "at": "2026-12-07T14:41:04.324Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His own footsteps sound loud out here"
-    },
     {
       "at": "2026-12-07T14:46:04.324Z",
       "kind": "beat",
@@ -28110,20 +28041,78 @@
       "kind": "notice",
       "icon": "👀",
       "text": "The basil smells stronger than it should"
+    },
+    {
+      "at": "2026-12-07T22:09:59.591Z",
+      "kind": "beat",
+      "icon": "🌙",
+      "text": "Turns off the light"
+    },
+    {
+      "at": "2026-12-07T22:13:59.591Z",
+      "kind": "beat",
+      "icon": "💤",
+      "text": "Falls asleep",
+      "far": true
+    },
+    {
+      "at": "2026-12-07T23:12:01.486Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "The house ticks as it cools",
+      "far": true
+    },
+    {
+      "at": "2026-12-08T00:07:32.389Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Breathes slowly",
+      "far": true
+    },
+    {
+      "at": "2026-12-08T01:06:29.548Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Sleeps on",
+      "far": true
+    },
+    {
+      "at": "2026-12-08T02:32:44.988Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "One foot sticks out of the bed",
+      "far": true
+    },
+    {
+      "at": "2026-12-08T03:39:16.991Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Pulls the blanket over one ear",
+      "far": true
+    },
+    {
+      "at": "2026-12-08T04:55:44.002Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Turns over",
+      "far": true
+    },
+    {
+      "at": "2026-12-08T05:35:45.917Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Mumbles a word nobody knows",
+      "far": true
+    },
+    {
+      "at": "2026-12-08T06:36:41.338Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Dreams something, and frowns at it",
+      "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-06T18:09:40.747Z",
-      "joy": 5.5,
-      "calm": 6.6,
-      "wonder": 3.9,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "place": "pond",
-      "feel": 5.3
-    },
     {
       "at": "2026-12-06T18:17:46.843Z",
       "joy": 5.4,
@@ -29607,6 +29596,16 @@
       "energy": 9.5,
       "mood": "calm",
       "did": "water",
+      "feel": 5.3
+    },
+    {
+      "at": "2026-12-07T22:09:59.591Z",
+      "joy": 5.2,
+      "calm": 6.9,
+      "wonder": 3.8,
+      "energy": 9.5,
+      "mood": "sleepy",
+      "asleep": true,
       "feel": 5.3
     }
   ],
