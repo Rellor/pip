@@ -10345,3 +10345,9 @@ I want to pull up some heavy roots from my garden to cook for breakfast since I 
 - cook: Pull up roots for breakfast
 - mood: curious
 
+## 07/12/2026, 09:51:12
+My room feels too full, so I will move my old map to the museum to clear some space.
+> My room feels too full, so I will move my old map to the museum to clear some space.
+- do (carry map of summer constellations to my museum): Move the constellation map to the museum.
+- mood: curious
+
