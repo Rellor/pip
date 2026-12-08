@@ -1,6 +1,7 @@
 // Which page he opens after a search, and which pages he clicks past when he browses.
 import assert from 'node:assert/strict';
-import { searchTerms, hitScore, bestHits, dullPage } from '../research.js';
+import fs from 'node:fs';
+import { searchTerms, searchPlan, hitScore, bestHits, thinHits, NO_USE, dullPage } from '../research.js';
 
 const hit = (title, snippet = '') => ({ title, snippet });
 const first = (q, hits) => bestHits(q, hits)[0].title;
@@ -37,11 +38,39 @@ assert.equal(first('how to design and print a small gear', [
   hit('List of gear nomenclature', 'terms'),
 ]), 'Gear');
 assert.equal(first('simple clay pottery for beginners', [hit('Ocarina', 'a clay wind instrument'), hit('Roseville Pottery', 'a company'), hit('Pottery', 'making vessels from clay')]), 'Pottery', 'the old case still works');
-assert.equal(first('riding a bike', [hit('Riding Bean', 'a 1989 anime'), hit('Bicycle', 'a bike is a pedal-driven vehicle'), hit('Bike (magazine)', 'a magazine'), hit('Bike', 'bike may mean a bicycle or motorcycle')]), 'Bike');
+assert.equal(first('riding a bike', [hit('Riding Bean', 'a 1989 anime'), hit('Bicycle', 'a bike is a pedal-driven vehicle'), hit('Bike (magazine)', 'a magazine'), hit('Bike', 'Bike may refer to: a bicycle, a motorcycle')]), 'Bicycle', 'the page called Bike only lists other pages, and the magazine is not the thing');
 assert.ok(hitScore('kite', hit('Kite')) > hitScore('kite', hit('Kite Runner')), 'the page that IS the thing beats a name with the word in it');
 assert.ok(hitScore('kite', hit('Kite')) > hitScore('kite', hit('List of kite festivals')));
 assert.equal(first('why is the sky blue', [hit('Blue', 'a colour'), hit('Diffuse sky radiation', 'why the sky is blue'), hit('Sky Blue (song)', 'a song')]) !== 'Sky Blue (song)', true);
 assert.equal(bestHits('zzz', [hit('A'), hit('B')])[0].title, 'A', 'no match: Wikipedia’s own order stays');
+
+// ---- the searches he makes for one question: the thing, its main word, what stands before the main word
+assert.deepEqual(searchPlan('night sky'), [{ q: 'night sky', from: 'core' }, { q: 'sky', from: 'head' }]);
+assert.deepEqual(searchPlan('garden snail radula teeth').map((p) => p.q), ['garden snail radula teeth', 'teeth', 'garden snail radula']);
+assert.deepEqual(searchPlan('kite'), [{ q: 'kite', from: 'core' }], 'one word: one search');
+assert.deepEqual(searchPlan('how to build a wooden birdhouse').map((p) => `${p.from}:${p.q}`), ['core:wooden birdhouse', 'head:birdhouse', 'whole:how to build a wooden birdhouse']);
+assert.equal(searchPlan('how to build a wooden birdhouse').at(-1).last, true, 'the question as typed only when the rest found nothing');
+assert.equal(searchTerms('star colors and why some look blue').core, 'star colors', 'the thing is named before the question');
+assert.deepEqual(searchPlan(''), []);
+
+// ---- his real searches, with the answers Wikipedia really gave (tests/research-real.json, fetched 8 Dec 2026)
+{
+  const real = JSON.parse(fs.readFileSync(new URL('./research-real.json', import.meta.url), 'utf8'));
+  const opens = (query) => {
+    const seen = new Set(); const all = [];
+    for (const { q, from, last } of searchPlan(query)) {
+      if (last && !thinHits(query, all)) continue;
+      for (const [rank, [title, snippet, redirecttitle]] of (real[query][q] ?? []).entries()) if (!seen.has(title)) { seen.add(title); all.push({ title, snippet, redirecttitle, from, rank }); }
+    }
+    return bestHits(query, all)[0].title;
+  };
+  for (const [query, page] of Object.entries(real.opens)) assert.equal(opens(query), page, `"${query}" opens ${page}`);
+  assert.ok(Object.keys(real.opens).length >= 15);
+  // one that Wikipedia cannot answer in his words (it calls it twinkling): better nothing than a novel
+  const flicker = [['Siggy Flicker', '"Siggy" Flicker (nee Paldiel; born June 1, 1967) is an Israeli-American advocate'], ['Niall Horan', 'since released four albums: Flicker (2017), Heartbreak Weather (2020)'], ['Yellow Flicker Beat', '"Yellow Flicker Beat" is a song by New Zealand singer-songwriter Lorde'], ['The Dog Stars', 'lyrical prose, a difficult tale in which unexpected hope persistently flickers amid darkness'], ['Wind, Sand and Stars', 'to notice a few flickering lights scattered below him across an almost empty plain']].map(([title, snippet], rank) => ({ title, snippet, from: 'core', rank }));
+  assert.ok(thinHits('why some stars flicker and others do not', flicker, NO_USE), 'no page is really about it: he opens none');
+  assert.ok(!thinHits('night sky', [{ title: 'Night sky', snippet: 'The night sky is the nighttime appearance of celestial objects', from: 'core', rank: 0 }], NO_USE));
+}
 
 // ---- browsing: he clicks past strangers, villages and sports seasons
 assert.ok(dullPage({ title: 'Monowara Islam', text: 'Monowara Islam (born 1 January 1950) is a Bangladeshi politician.' }));

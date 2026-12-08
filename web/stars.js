@@ -76,3 +76,73 @@ export function apart(a, b) {
   const c = Math.sin(A.dec * RAD) * Math.sin(B.dec * RAD) + Math.cos(A.dec * RAD) * Math.cos(B.dec * RAD) * Math.cos((A.ra - B.ra) * 15 * RAD);
   return Math.acos(Math.max(-1, Math.min(1, c))) / RAD;
 }
+
+// ---- The wanderers: the Moon and the five planets he can see without a glass. They do not stay put among the stars,
+// so there is no list to look them up in: where each one is, is worked out from its orbit (how big, how stretched, how
+// tilted, and where on it the planet was on a known day), then seen from the Earth. The numbers and the method are the
+// well-known short ones of Paul Schlyter ("How to compute planetary positions"): good to a few hundredths of a degree
+// for the planets and about a tenth for the Moon. His star machine carries them once it has all its gears.
+const dsin = (x) => Math.sin(x * RAD), dcos = (x) => Math.cos(x * RAD);
+const rev = (x) => ((x % 360) + 360) % 360;
+// [where its path crosses ours, tilt, where it comes nearest the Sun, size (Earth = 1; the Moon: Earth radii), stretch, where on its path]: each "value on day 0" plus "change a day".
+const ORBITS = {
+  Sun: [[0, 0], [0, 0], [282.9404, 4.70935e-5], [1, 0], [0.016709, -1.151e-9], [356.047, 0.9856002585]],
+  Moon: [[125.1228, -0.0529538083], [5.1454, 0], [318.0634, 0.1643573223], [60.2666, 0], [0.0549, 0], [115.3654, 13.0649929509]],
+  Mercury: [[48.3313, 3.24587e-5], [7.0047, 5.0e-8], [29.1241, 1.01444e-5], [0.387098, 0], [0.205635, 5.59e-10], [168.6562, 4.0923344368]],
+  Venus: [[76.6799, 2.4659e-5], [3.3946, 2.75e-8], [54.891, 1.38374e-5], [0.72333, 0], [0.006773, -1.302e-9], [48.0052, 1.6021302244]],
+  Mars: [[49.5574, 2.11081e-5], [1.8497, -1.78e-8], [286.5016, 2.92961e-5], [1.523688, 0], [0.093405, 2.516e-9], [18.6021, 0.5240207766]],
+  Jupiter: [[100.4542, 2.76854e-5], [1.303, -1.557e-7], [273.8777, 1.64505e-5], [5.20256, 0], [0.048498, 4.469e-9], [19.895, 0.0830853001]],
+  Saturn: [[113.6634, 2.3898e-5], [2.4886, -1.081e-7], [339.3939, 2.97661e-5], [9.55475, 0], [0.055546, -9.499e-9], [316.967, 0.0334442282]],
+};
+const elementsOf = (name, d) => { const [N, i, w, a, e, M] = ORBITS[name].map(([at0, perDay]) => at0 + perDay * d); return { N: rev(N), i, w: rev(w), a, e, M: rev(M) }; };
+// Where it is on its own path: in ecliptic longitude and latitude (degrees) and how far (r), from the middle of its orbit.
+function onOrbit({ N, i, w, a, e, M }) {
+  let E = M + (e / RAD) * dsin(M) * (1 + e * dcos(M));
+  for (let k = 0; k < 6; k++) E -= (E - (e / RAD) * dsin(E) - M) / (1 - e * dcos(E)); // Kepler's equation, a few rounds
+  const xv = a * (dcos(E) - e), yv = a * Math.sqrt(1 - e * e) * dsin(E);
+  const v = Math.atan2(yv, xv) / RAD, r = Math.hypot(xv, yv);
+  const x = r * (dcos(N) * dcos(v + w) - dsin(N) * dsin(v + w) * dcos(i)), y = r * (dsin(N) * dcos(v + w) + dcos(N) * dsin(v + w) * dcos(i)), z = r * dsin(v + w) * dsin(i);
+  return { lon: rev(Math.atan2(y, x) / RAD), lat: Math.atan2(z, Math.hypot(x, y)) / RAD, r };
+}
+const xyz = ({ lon, lat, r }) => [r * dcos(lon) * dcos(lat), r * dsin(lon) * dcos(lat), r * dsin(lat)];
+export const WANDERERS = ['Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
+// Where the Sun, the Moon and the planets are among the stars at this moment, seen from the middle of the Earth:
+// [{ name, ra (hours), dec (degrees), far (how far: Earth radii for the Moon, Earth-Sun distances for the rest),
+//    fromSun (degrees away from the Sun in the sky), lit (the Moon: how much of it is lit, 0 to 1; growing: is it waxing) }].
+export function wanderers(date = new Date()) {
+  const d = date.getTime() / 86_400_000 - 10956; // days since the start of the year 2000 (midnight before 1 January)
+  const tilt = 23.4393 - 3.563e-7 * d; // how far the Earth leans
+  const sunEl = elementsOf('Sun', d), sun = onOrbit(sunEl);
+  const sunXYZ = xyz(sun); // (worked out as if the Sun went round us: the same thing, seen from here)
+  const toSky = ([x, y, z]) => { const ye = y * dcos(tilt) - z * dsin(tilt), ze = y * dsin(tilt) + z * dcos(tilt); return { ra: rev(Math.atan2(ye, x) / RAD) / 15, dec: Math.atan2(ze, Math.hypot(x, ye)) / RAD, far: Math.hypot(x, y, z) }; };
+  const between = (a, b) => { const c = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b)); return Math.acos(Math.max(-1, Math.min(1, c))) / RAD; };
+  const out = [{ name: 'Sun', ...toSky(sunXYZ), fromSun: 0 }];
+  const Mj = elementsOf('Jupiter', d).M, Ms = elementsOf('Saturn', d).M;
+  for (const name of WANDERERS) {
+    const el = elementsOf(name, d), p = onOrbit(el);
+    if (name === 'Moon') { // the Sun pulls at the Moon too: the biggest of those pulls
+      const Mm = el.M, Msun = sunEl.M, Ls = rev(Msun + sunEl.w), Lm = rev(Mm + el.w + el.N), D = Lm - Ls, F = Lm - el.N;
+      p.lon += -1.274 * dsin(Mm - 2 * D) + 0.658 * dsin(2 * D) - 0.186 * dsin(Msun) - 0.059 * dsin(2 * Mm - 2 * D) - 0.057 * dsin(Mm - 2 * D + Msun) + 0.053 * dsin(Mm + 2 * D) + 0.046 * dsin(2 * D - Msun) + 0.041 * dsin(Mm - Msun) - 0.035 * dsin(D) - 0.031 * dsin(Mm + Msun) - 0.015 * dsin(2 * F - 2 * D) + 0.011 * dsin(Mm - 4 * D);
+      p.lat += -0.173 * dsin(F - 2 * D) - 0.055 * dsin(Mm - F - 2 * D) - 0.046 * dsin(Mm + F - 2 * D) + 0.033 * dsin(F + 2 * D) + 0.017 * dsin(2 * Mm + F);
+      p.r += -0.58 * dcos(Mm - 2 * D) - 0.46 * dcos(2 * D);
+      const moon = xyz(p), away = between(moon, sunXYZ.map((v) => v * 23455)); // (the Sun is about 23 455 Earth radii away)
+      const growing = rev(p.lon - sun.lon) < 180;
+      out.push({ name, ...toSky(moon), fromSun: away, lit: (1 - dcos(away)) / 2, growing });
+      continue;
+    }
+    if (name === 'Jupiter') p.lon += -0.332 * dsin(2 * Mj - 5 * Ms - 67.6) - 0.056 * dsin(2 * Mj - 2 * Ms + 21) + 0.042 * dsin(3 * Mj - 5 * Ms + 21) - 0.036 * dsin(Mj - 2 * Ms) + 0.022 * dcos(Mj - Ms) + 0.023 * dsin(2 * Mj - 3 * Ms + 52) - 0.016 * dsin(Mj - 5 * Ms - 69); // Jupiter and Saturn pull at each other
+    if (name === 'Saturn') { p.lon += 0.812 * dsin(2 * Mj - 5 * Ms - 67.6) - 0.229 * dcos(2 * Mj - 4 * Ms - 2) + 0.119 * dsin(Mj - 2 * Ms - 3) + 0.046 * dsin(2 * Mj - 6 * Ms - 69) + 0.014 * dsin(Mj - 3 * Ms + 32); p.lat += -0.02 * dcos(2 * Mj - 4 * Ms - 2) + 0.018 * dsin(2 * Mj - 6 * Ms - 49); }
+    const h = xyz(p), g = [h[0] + sunXYZ[0], h[1] + sunXYZ[1], h[2] + sunXYZ[2]]; // from the Sun, then from here
+    out.push({ name, ...toSky(g), fromSun: between(g, sunXYZ) });
+  }
+  return out;
+}
+// The same, with where each one stands in his sky now (alt, az). The Moon is near enough that it matters where on the
+// Earth he stands: it sits up to a degree lower than from the middle of the Earth.
+export function wanderersNow(date = new Date(), lat = PLACE.lat, lon = PLACE.lon) {
+  return wanderers(date).map((w) => { const at = whereIs(w, date, lat, lon); if (w.name === 'Moon') at.alt -= (Math.asin(1 / w.far) / RAD) * dcos(at.alt); return { ...w, ...at }; });
+}
+// The Moon in a few words: "a thin growing moon", "an almost full moon".
+export const moonWords = (m) => (m.lit < 0.03 ? 'a new moon, dark' : m.lit > 0.97 ? 'a full moon' : `${m.lit < 0.35 ? 'a thin' : m.lit < 0.65 ? 'a half' : 'an almost full'} ${m.growing ? 'growing' : 'shrinking'} moon`);
+// What a planet looks like to him.
+export const LOOKS = { Mercury: ['small and grey, never far from the Sun', '#c9c4bb'], Venus: ['the brightest thing in the sky after the Moon', '#fff7e0'], Mars: ['a steady orange-red dot', '#ff8a5c'], Jupiter: ['big, calm and cream-white', '#ffe9c4'], Saturn: ['pale gold, slow', '#e8d28a'], Moon: ['', '#f4f1e6'] };

@@ -7,7 +7,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { autoLampOn, lightAt, levelWord, isLamp, placeFor } from './lighting.js';
 import { isGreenhouse, plantState, slotSpot } from './gardening.js';
 import { dress, undress } from './wear.js';
-import { brightUp, starWords } from './stars.js';
+import { brightUp, starWords, wanderersNow, moonWords, heightWord, compass } from './stars.js';
 import { lampsOf, lampName, lampNow, PRESETS, LEVELS, timerWords, applyLight, fixedLamp } from './lights.js';
 import { buildHouse, LEFT_WINDOW, nextGoal, walkable, blockedInHouse, roomOf, FOCUS_X, ROOM_X, HAS_STUDIO } from './house.js';
 import { FURNITURE, MOVABLE, pivotOf, placeOf, turn, worldPoint, frontWorld, sideOfVector, SIDE_VECTORS, furnRects, isGone } from './furniture.js';
@@ -6251,6 +6251,8 @@ function worldCard(kind, key) {
     sections.push({ heading: 'In the sky right now', lines: upNow.length ? upNow.map((x) => `✨ ${starWords(x)} (${x.group})`) : ['Few bright stars are up at this moment.'] });
     const P = s.planetarium;
     so.push(P ? `His star machine has ${P.gears ?? 2} gear${(P.gears ?? 2) === 1 ? '' : 's'}. He fits them himself, one a day at most.` : 'His star machine has 2 gears to start with. The rest is his to fit.');
+    if ((P?.gears ?? 2) >= 12) { const up = wanderersNow(new Date()).filter((x) => x.name !== 'Sun' && x.alt > 4); so.push(`🪐 The machine is full${P.fullAt ? ` since ${new Date(P.fullAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}` : ''}: it carries the Moon and the five planets now. Up at this moment: ${up.length ? up.map((x) => (x.name === 'Moon' ? `the Moon (${moonWords(x)})` : `${x.name}, ${heightWord(x.alt)} in the ${compass(x.az)}`)).join('; ') : 'none of them'}.`); }
+    else if (P) so.push(`With all 12 gears the machine can carry the Moon and the planets too. ${12 - (P.gears ?? 2)} to go.`);
     if (P?.met?.length) so.push(`Stars he knows by name: ${P.met.slice(-8).join(', ')}${P.met.length > 8 ? ` and ${P.met.length - 8} more` : ''}.`);
     if (s.bigDream && /night sky|stars?/i.test(s.bigDream.text ?? '')) so.push(`It began as his own dream: “${s.bigDream.text}”.`);
   }

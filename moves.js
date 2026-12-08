@@ -14,7 +14,7 @@ import { allMisplaced } from './placement.js';
 import { notHungry as notHungryReason } from './feelings.js';
 import { plantState, WATER_AGAIN_H, SLOTS_PER_GREENHOUSE, isGreenhouse } from './web/gardening.js';
 import { kindOf } from './body.js';
-import { noveltyBoost, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
+import { noveltyBoost, untriedNow, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
 import { restingMove, tiredOf } from './loops.js';
 import { canBrowse, interests, HOBBY_AT } from './curiosity.js';
 import { canAskVisitors, unreadShelf, pieceWords } from './guests.js';
@@ -270,7 +270,7 @@ export function availableMoves(s, { now = Date.now(), random = Math.random } = {
   }
   scored.sort((a, b) => b.score - a.score);
   const pick = scored.slice(0, MAX_MOVES);
-  const MUST = ['do', 'tell', 'want', 'go_out', 'quiet', ...(s.fullness <= 4 ? ['eat'] : [])]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry
+  const MUST = ['do', 'tell', 'want', 'go_out', 'quiet', ...(s.fullness <= 4 ? ['eat'] : []), ...untriedNow(s, scored.map((x) => x.m.name), now)]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry
   for (const must of MUST) {
     const hit = scored.find((x) => x.m.name === must);
     if (!hit || pick.includes(hit)) continue;
