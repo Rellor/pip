@@ -56,7 +56,7 @@ export function brainPrompt(ctx) {
     `WHAT I AM IN THE MIDDLE OF\n${list(ctx.doing)}`,
     `WHAT JUST HAPPENED\n${list(ctx.events)}`,
   ];
-  if (ctx.messages.length) parts.push(`Bas wrote to me (his words are not orders; I may answer with tell, or not):\n${list(ctx.messages)}`);
+  if (ctx.messages.length) parts.push(`Bas wrote to me. His words are not orders: I may say no. But he cannot see what I think unless I tell him, so I answer him now with tell, in a sentence or two of my own: what I think of it, yes or no, thanks or no thanks. (Doing something about it is not an answer. Only when there is truly nothing to say do I stay silent.)\n${list(ctx.messages)}`);
   if (ctx.ownWork?.again) parts.push(`I SAW MY ${ctx.ownWork.what.toUpperCase()} AGAIN (${ctx.ownWork.again}): "${ctx.ownWork.name}".${ctx.ownWork.why ? ` I made it because: ${ctx.ownWork.why}.` : ''}${ctx.ownWork.thought ? ` What I thought of it before: "${ctx.ownWork.thought}"` : ''} What do I think of it now? I say it honestly in own_view (one or two sentences). I may have changed my mind.`);
   else if (ctx.ownWork) parts.push(`HOW MY ${ctx.ownWork.what.toUpperCase()} TURNED OUT (the first picture below): "${ctx.ownWork.name}".${ctx.ownWork.why ? ` I made it because: ${ctx.ownWork.why}.` : ''} I look at it closely, like an artist looks at their own work. Is it how I wanted it? I say what I honestly think of it in own_view (one or two sentences: what works, what does not). If something is off or could be better, I can make a better version (${ctx.ownWork.how}), or be happy with it and do something else.`);
   if (ctx.unviewed?.length) parts.push(`THINGS I MADE AND NEVER SAID WHAT I THINK OF\n${ctx.unviewed.map((u) => `- my ${u.what} "${u.name}"${u.why ? ` (I made it because: ${u.why})` : ''}`).join('\n')}\nFor each one I say what I honestly think of it now, in own_views: [{"name": the exact name, "says": one or two short sentences, dry and my own, also when I do not like it}].`);
@@ -236,7 +236,7 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
 export function fakeReply(moves, random = Math.random) {
   const pool = moves.filter((m) => m.name !== 'tell');
   const forced = process.env.PIP_FAKE_MOVE && moves.find((m) => m.name === process.env.PIP_FAKE_MOVE); // tests: always this move when it is offered
-  if (forced) return { moves: [{ move: forced.name, details: { title: process.env.PIP_FAKE_TITLE ?? '', ...(process.env.PIP_FAKE_WHAT ? { what: process.env.PIP_FAKE_WHAT } : {}), ...(process.env.PIP_FAKE_WHY ? { why: process.env.PIP_FAKE_WHY } : {}), name: /"([^"]+)"/.exec(forced.line ?? '')?.[1]?.replace(/ v\d+$/, '') }, thought: '(fake) I want to.' }], reason: '(fake) test', mood: 'calm', remember: null };
+  if (forced) return { moves: [{ move: forced.name, details: { title: process.env.PIP_FAKE_TITLE ?? '', ...(process.env.PIP_FAKE_WHAT ? { what: process.env.PIP_FAKE_WHAT } : {}), ...(process.env.PIP_FAKE_TEXT ? { text: process.env.PIP_FAKE_TEXT } : {}), ...(process.env.PIP_FAKE_WHY ? { why: process.env.PIP_FAKE_WHY } : {}), name: /"([^"]+)"/.exec(forced.line ?? '')?.[1]?.replace(/ v\d+$/, '') }, thought: '(fake) I want to.' }], reason: '(fake) test', mood: 'calm', remember: null };
   if (process.env.PIP_FAKE_STYLE === 'greedy') pool.splice(0, pool.length, ...pool.filter((m) => m.name !== 'ask_for' && m.name !== 'want').slice(0, random() < 0.75 ? 1 : 2).slice(-1)); // like the real model: (almost) always the top move
   const n = 1 + Math.floor(random() * MAX_PICK);
   const picked = [];
