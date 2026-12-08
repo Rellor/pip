@@ -1,8 +1,8 @@
 {
   "mood": "focused",
-  "energy": 9.25,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 5.52,
+  "loneliness": 5.54,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12300,45 +12300,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-08T10:28:34.690Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "Sit at the green stone",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the green stone",
-          "what": "sit in the grass",
-          "name": "sit in the grass"
-        },
-        "detail": "the green stone",
-        "thought": "Sit at the green stone",
-        "enjoyment": 4,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-08T10:36:40.442Z",
+    "via": "outside",
+    "thought": "I am walking to the green stone.",
     "action": "go_out",
     "details": {
-      "place": "the green stone",
-      "what": "sit in the grass",
-      "name": "sit in the grass"
+      "place": "stone"
     },
-    "detail": "the green stone",
-    "enjoyment": 4,
+    "detail": "I am walking to the green stone.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "stone",
+      "phase": "going",
+      "back": "2026-12-08T11:18:34.690Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -12801,21 +12778,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-08T10:28:34.697Z",
-  "fullness": 2.94,
+  "fullness": 2.84,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.64,
-  "joy": 6.31,
-  "calm": 6.49,
+  "wonder": 5.11,
+  "joy": 5.92,
+  "calm": 6.16,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 1.39
+    "excited": 0.83
   },
-  "feelAt": "2026-12-08T10:28:34.645Z",
+  "feelAt": "2026-12-08T10:36:40.423Z",
   "lastAte": "2026-12-08T07:58:31.162Z",
   "studio": {
     "songs": [
@@ -13942,12 +13919,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 6.41,
+    "creativity": 6.49,
     "curiosity": 10,
     "boredom": 0,
-    "loneliness": 5.52,
+    "loneliness": 5.54,
     "tidiness": 1,
-    "at": "2026-12-08T10:28:34.645Z",
+    "at": "2026-12-08T10:36:40.423Z",
     "coziness": 4.1
   },
   "recent": {
@@ -28106,17 +28083,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-06T21:59:46.255Z",
-      "joy": 5.7,
-      "calm": 6.9,
-      "wonder": 4.5,
-      "energy": 9.7,
-      "mood": "curious",
-      "out": true,
-      "place": "library",
-      "feel": 5.7
-    },
-    {
       "at": "2026-12-06T22:07:52.130Z",
       "joy": 5.7,
       "calm": 6.9,
@@ -29598,6 +29564,17 @@
       "mood": "focused",
       "did": "go_out",
       "feel": 6.1
+    },
+    {
+      "at": "2026-12-08T10:36:40.442Z",
+      "joy": 5.9,
+      "calm": 6.2,
+      "wonder": 5.1,
+      "energy": 10,
+      "mood": "focused",
+      "out": true,
+      "place": "stone",
+      "feel": 5.7
     }
   ],
   "opinions": [
