@@ -1,8 +1,8 @@
 {
   "mood": "focused",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 5.47,
+  "loneliness": 5.49,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12621,53 +12621,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-08T17:05:45.273Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "Someone left me mail, I am curious.",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "job": {
-            "place": "drops",
-            "kind": "fetch",
-            "words": "pick up the note someone left in front of my door",
-            "drop": "ttpq7ho",
-            "spot": "drop_door",
-            "name": "a note from Fenna"
-          }
-        },
-        "thought": "Someone left me mail, I am curious.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-08T17:13:50.163Z",
+    "via": "outside",
+    "thought": "I am walking home from my world.",
     "action": "go_out",
     "details": {
-      "job": {
-        "place": "drops",
-        "kind": "fetch",
-        "words": "pick up the note someone left in front of my door",
-        "drop": "ttpq7ho",
-        "spot": "drop_door",
-        "name": "a note from Fenna"
-      }
+      "place": "drops"
     },
-    "enjoyment": 6,
+    "detail": "I am walking home from my world.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "drops",
+      "phase": "back",
+      "back": "2026-12-08T17:15:45.273Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13137,21 +13106,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-08T17:05:45.278Z",
-  "fullness": 3.14,
+  "fullness": 3.04,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.5,
-  "joy": 5.16,
-  "calm": 5.81,
+  "wonder": 5,
+  "joy": 5.11,
+  "calm": 5.63,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-08T17:05:45.245Z",
+  "feelAt": "2026-12-08T17:13:50.154Z",
   "lastAte": "2026-12-08T11:25:50.467Z",
   "studio": {
     "songs": [
@@ -14278,12 +14247,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.81,
-    "curiosity": 4.68,
+    "creativity": 0.89,
+    "curiosity": 4.75,
     "boredom": 0,
-    "loneliness": 5.47,
+    "loneliness": 5.49,
     "tidiness": 0.4,
-    "at": "2026-12-08T17:05:45.245Z",
+    "at": "2026-12-08T17:13:50.154Z",
     "coziness": 4.4
   },
   "recent": {
@@ -28478,17 +28447,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-07T13:21:12.202Z",
-      "joy": 5.3,
-      "calm": 6.3,
-      "wonder": 3.7,
-      "energy": 10,
-      "mood": "calm",
-      "out": true,
-      "place": "planetarium",
-      "feel": 5.1
-    },
-    {
       "at": "2026-12-07T13:29:16.175Z",
       "joy": 5.2,
       "calm": 6.1,
@@ -29963,6 +29921,17 @@
       "mood": "focused",
       "did": "fetch_note",
       "feel": 5.5
+    },
+    {
+      "at": "2026-12-08T17:13:50.163Z",
+      "joy": 5.1,
+      "calm": 5.6,
+      "wonder": 5,
+      "energy": 10,
+      "mood": "focused",
+      "out": true,
+      "place": "drops",
+      "feel": 5.2
     }
   ],
   "opinions": [
