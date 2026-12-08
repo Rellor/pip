@@ -104,7 +104,7 @@ console.log('stars: ok');
   assert.ok(whereIs(star(met), new Date(now - 3_600_000 - 60_000 - 20 * 60_000)).alt > 0, 'the star he found was really up');
   const [t3, d3] = go('work on my star machine: fit one more gear');
   assert.deepEqual([t3, s.planetarium.gears, s.bigDream.steps.length], ['gear', 3, 1]);
-  assert.match(d3, /gear number 3/);
+  assert.match(d3, /gear number 3/i);
   assert.match(go('fit another gear')[1], /already fitted a gear to my star machine today/);
   assert.equal(s.planetarium.gears, 3, 'one gear a day');
   now += 30 * 3_600_000;

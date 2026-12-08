@@ -89,6 +89,7 @@ import { showInMuseum, markForMuseum, carryToMuseum, museumLines, toMuseum } fro
 import { startSittings, buildOn, sittingLines } from './sittings.js';
 import { paceMin } from './pace.js';
 import { findMade, setView, takeApart, unviewed } from './views.js';
+import { againLines } from './world.js';
 import { ownWeatherNow, stepPond, codeWeather, weatherLines, weatherPrompt, weatherSchema, fakeWeather, iceWord } from './weather.js';
 import { cannotPlay } from './moves.js';
 import { nameDream, dreamStep, endDream, dreamLines } from './dream.js';
@@ -622,6 +623,16 @@ function paceLines(s, now = Date.now()) {
 const stuffLines = (s) => (roomHasPlenty(s.decor) && !roomIsFull(s.decor) ? [`My room has ${roomThings(s.decor).length} things already, and I hardly use them. One good thing I really use beats ten small ones standing around. And there is more to a day than making.`] : []);
 // For his prompt: the kinds of things he has enough of (decor.js), so he does not plan one more.
 const enoughLines = (s) => { const full = fullKinds(s.decor); return full.length ? [`I have enough of these in my room, so I make no more of them: ${full.map(({ kind, n }) => `${n} ${kindsWord(kind)}`).join(', ')}. I change one (change_thing), put one in my chest, or make something else.`] : []; };
+// A message from Bas he read and did not answer: it is put in front of him a few more times (three wake-ups, a day and
+// a half at most), and then it is let go.
+export const OWED_SHOWN = 3;
+function owedLines(s, now = Date.now()) {
+  const o = s.owed;
+  if (!o || (o.shown ?? 0) >= OWED_SHOWN || now - Date.parse(o.at) > 36 * 3_600_000) return [];
+  const h = Math.max(1, Math.round((now - Date.parse(o.at)) / 3_600_000));
+  const said = (s.inbox ?? []).filter((m) => m.readAt === o.at).map((m) => `"${String(m.text ?? '').slice(0, 260)}"`).join(' and '); // (read from his inbox each time: nothing of a private message is kept anywhere else)
+  return [`Bas wrote to me ${h === 1 ? 'an hour' : `${h} hours`} ago${said ? `: ${said}` : ''}. I have not answered him. He cannot see what I think unless I tell him. If I have anything to say about it (a thank you, a no, what I did with it), I say it now with tell, in my own words.`];
+}
 function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWork = null }) {
   const when = new Date().toLocaleString('en-GB', { timeZone: TZ, weekday: 'long', hour: '2-digit', minute: '2-digit' });
   const sky = [isNight() ? 'night' : null, weatherText(s.weather)].filter(Boolean).join(', ');
@@ -645,7 +656,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...owedLines(s), ...againLines(s), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -1573,6 +1584,7 @@ async function wakeUp() {
       if (process.env.PIP_FAKE_DOWN) throw new Error('the model is busy (pretend, for testing)'); // for tests: a day on which the model never answers
       const ctx = brainContext(state, { soul, offered, reasons, unread, looking, grew, ownWork });
       askedOf = ctx.unviewed ?? [];
+      if (state.owed && owedLines(state).length) state.owed.shown = (state.owed.shown ?? 0) + 1; // (it was put in front of him this time)
       const prompt = brainPrompt(ctx);
       if (state.street) state.street.happened = []; // told once
       if (process.env.PIP_DUMP) await writeFile(process.env.PIP_DUMP, prompt);
@@ -2313,6 +2325,10 @@ async function wakeUp() {
 
   if (unread.length) felt(state, 'message');
   const readAt = new Date().toISOString();
+  // Did he answer? He read Bas's message about the planetarium, went there at once, and never said a word back. A message
+  // he has not answered stays with him for a while (owedLines): he may still say nothing, but he does not simply forget.
+  if (sent.length) state.owed = null;
+  else if (unread.length) state.owed = { at: readAt, shown: 0 };
   unread.forEach((m) => {
     m.read = true;
     m.readAt = readAt;

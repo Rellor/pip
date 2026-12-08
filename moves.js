@@ -118,8 +118,24 @@ export function askReason(s, now = Date.now()) {
   return null;
 }
 
+// A message from Bas he read and has not answered yet (pip.js keeps it for a day and a half).
+const owes = (s, now = Date.now()) => Boolean(s.owed) && now - Date.parse(s.owed.at) < 36 * 3_600_000;
 // What he may do all day long if he likes: these never drop off his list for having been done a lot.
-const FREE = ['eat', 'rest', 'water', 'harvest', 'go_out', 'quiet', 'play', 'play_game', 'play_piano', 'read_book', 'check_board'];
+const FREE = ['eat', 'rest', 'water', 'harvest', 'go_out', 'quiet', 'play', 'play_game', 'play_piano', 'read_book', 'check_board', 'search_web', 'browse'];
+// What he came across lately (a star he found, something on the square, a word in a book) and has not looked up yet: at most three.
+export function wondering(s, now = Date.now()) {
+  const looked = (s.log ?? []).filter((e) => ['search_web', 'read_book'].includes(e.action) && !e.failed && now - Date.parse(e.at) < 4 * 86_400_000).map((e) => `${e.query ?? ''} ${e.topic ?? ''}`.toLowerCase());
+  const out = [];
+  for (const sp of [...(s.curious?.sparks ?? [])].sort((x, y) => Date.parse(y.at ?? 0) - Date.parse(x.at ?? 0))) { // the newest first
+    if (now - Date.parse(sp.at ?? 0) > 36 * 3_600_000 || ['browse', 'news'].includes(sp.from)) continue; // (what he read online he has read already)
+    const topic = String(sp.topic ?? '').trim();
+    const word = topic.toLowerCase().replace(/^the (star )?/, '').split(' ')[0];
+    if (!topic || word.length < 3 || looked.some((q) => q.includes(word)) || out.some((x) => x.toLowerCase() === topic.toLowerCase())) continue;
+    out.push(topic);
+    if (out.length >= 3) break;
+  }
+  return out;
+}
 // What he can go out with right now: skates need ice that holds, a boat needs open water (weather.js).
 export const cannotPlay = (s, p) => (needsIce(p) && !iceHolds(s) ? `the pond is not frozen: ${iceWord(s.pond?.ice ?? 0)}` : needsWater(p) && iceHolds(s) ? 'the pond is frozen over' : null);
 const playable = (s) => playthings(s).filter((p) => !cannotPlay(s, p));
@@ -137,7 +153,7 @@ export const MOVES = [
   { name: 'revise_song', maker: true, line: (s) => `rewrite one section of a song I made (${names((s.studio?.songs ?? []).filter((x) => x.pattern).slice(-3).map((x) => x.name))}): {name, section, why}`, when: (s, n) => (s.studio?.songs ?? []).some((x) => x.pattern) && can(s, 'record_song', n) && instruments(s).length > 0, score: (s) => 0.5 + s.body.creativity / 6 },
   { name: 'play_piano', line: (s) => `${instruments(s).length === 1 ? 'hum or sing a tune' : 'make music'}: {notes like "C4 E4 G4:2 E4:4", instrument: ${instruments(s).join(' or ')}}`, when: (s) => instruments(s).length > 0, score: (s) => 0.8 + s.calm / 10 },
   // --- learning ---
-  { name: 'search_web', line: () => 'look something up online: {query}', when: () => true, score: (s) => 0.8 + s.body.curiosity / 3 },
+  { name: 'search_web', line: (s, n) => `look something up online${wondering(s, n).length ? ` (I came across these and know little about them: ${wondering(s, n).join(', ')})` : ''}: {query}`, when: () => true, score: (s, n) => 0.8 + s.body.curiosity / 3 + (wondering(s, n).length ? 1.0 : 0) },
   { name: 'browse', line: (s) => `browse the web for a while: the game opens something for me (today's news, a page near what I like, or something new): {}`, when: (s, n) => canBrowse(s, n), score: (s) => 0.7 + s.body.curiosity / 3 + s.body.boredom / 6 + (interests(s).length ? 0 : 1) },
   { name: 'read_book', line: () => 'read about something: {topic}', when: () => true, score: (s) => 0.8 + s.body.curiosity / 4 },
   { name: 'find_picture', line: () => 'find a picture of something online: {query}', when: (s, n) => left(s, 'find_picture', n) > 0, score: (s) => 0.3 + s.body.curiosity / 6 },
@@ -164,7 +180,9 @@ export const MOVES = [
   { name: 'wear', line: (s) => `wear something (${names((s.wardrobe ?? []).filter((c) => !c.worn).map((c) => c.name))}): {name}`, when: (s) => (s.wardrobe ?? []).some((c) => !c.worn), score: () => 0.3 },
   // --- writing and people ---
   { name: 'write_diary', line: () => 'write in my diary: {text}', when: () => true, score: (s, n) => 0.3 + (new Date(n).getHours() >= 20 ? 1 : 0) },
-  { name: 'tell', line: () => 'write a message to Bas: {text}', when: (s, n) => s.plan?.unread > 0 || (s.body.loneliness >= 7 && daysSince(s.outbox?.filter((m) => m.kind === 'tell').at(-1)?.at, n) >= 1), score: (s) => (s.plan?.unread ? 5 : 1) },
+  // (He can write to Bas when Bas wrote, when he still owes him an answer, or when he is lonely. It used to drop off his list the
+  // moment he had read a message: he could not answer afterwards even if he wanted to.)
+  { name: 'tell', line: (s, n) => `write a message to Bas${owes(s, n) ? ' (I have not answered what he wrote yet)' : ''}: {text}`, when: (s, n) => s.plan?.unread > 0 || owes(s, n) || (s.body.loneliness >= 7 && daysSince(s.outbox?.filter((m) => m.kind === 'tell').at(-1)?.at, n) >= 1), score: (s, n) => (s.plan?.unread ? 5 : owes(s, n) ? 3.5 : 1) },
   { name: 'answer_visitor', line: (s) => `answer a note from a visitor or a traveller (${names((s.visitors ?? []).filter((v) => !v.answer).slice(-2).map((v) => v.id))}): {id, text, keep: true or false}`, when: (s) => (s.visitors ?? []).some((v) => !v.answer), score: () => 2 },
   { name: 'buy', line: (s) => `walk to the grocery store and take something home (nothing costs anything in my world: I take what I need): ${shopLine(s)}: {item}`, when: (s, n) => shopOpen(n) && canTake(s, n) && wantsToBuy(s), score: (s) => 0.5 + ((s.fullness ?? 10) <= 5 && !(s.pantry ?? []).some((p) => p.qty > 0) ? 3.5 : 0) + ((s.projects ?? []).some((p) => p.status === 'working' && (p.needs ?? []).length) ? 0.8 : 0) },
   { name: 'check_board', line: (s, n) => `walk to the notice board on the square and read what people in the village are up to${boardNotes(s, n).some((w) => !w.seen) ? ' (there is something new on it)' : ''}. Nobody asks me for anything there: {}`, when: (s, n) => !process.env.PIP_NO_OUT && Boolean(canGo(s, 'board', n).ok) && boardCalls(s, n), score: (s, n) => (boardNotes(s, n).some((w) => !w.seen) ? 1.4 : 0.5) },

@@ -222,6 +222,32 @@ export function startHobby(s, what, why, now = Date.now()) {
 }
 // After a wake-up: what he really did for a hobby of his own idea counts (once per hobby per wake-up). Returns
 // [{ hobby, became }] where became is 'real' when it has just turned into a real hobby, or 'mastered'.
+// ---- A hobby nobody planned: what he keeps coming back to becomes one by itself.
+// He went to the planetarium every day and skated every day, and "building clocks" stayed his only hobby, because a
+// hobby could only start when he chose the move for it. Now the game counts the days he does a thing outside (world.js
+// tells it). On the fourth day within a week it is a hobby of his, in his own words: "I kept doing it".
+export const DOING_DAYS = 4; // done on this many different days within a week: it is a hobby
+export const HOBBIES_MAX = 4; // (one or two deep, a few on the side)
+export function noteDoing(s, doingKey, label, now = Date.now()) {
+  const c = ensureCurious(s);
+  c.doing ??= {};
+  const today = dayKey(now);
+  const d = (c.doing[doingKey] ??= { label, days: [] });
+  const first = !d.days.includes(today);
+  if (first) d.days = [...d.days, today].slice(-14);
+  const hobby = c.interests.find((i) => i.own && i.doing === doingKey);
+  if (hobby) { // he has it: a day he does it is a day of practice
+    hobby.goes = (hobby.goes ?? 0) + 1;
+    hobby.last = new Date(now).toISOString();
+    if (first) { hobby.practice = (hobby.practice ?? 0) + 1; hobby.practisedAt = hobby.last; hobby.score = Math.round(Math.min(12, Math.max(hobby.score, HOBBY_AT) + 0.5) * 10) / 10; }
+    return null;
+  }
+  const week = d.days.filter((k) => (Date.parse(today) - Date.parse(k)) / DAY < 7);
+  if (!first || week.length < DOING_DAYS || ownHobbies(s).length >= HOBBIES_MAX || (c.pastHobbies ?? []).some((h) => h.doing === doingKey && now - Date.parse(h.endedAt ?? 0) < 14 * DAY)) return null;
+  const at = new Date(now).toISOString();
+  c.interests.push({ topic: label, score: 8, own: true, doing: doingKey, why: 'Nobody planned it. I kept doing it.', since: at, practice: week.length, goes: week.length, practisedAt: at, last: at, moves: [] });
+  return { topic: label, days: week.length };
+}
 export function practiseHobby(s, entries, now = Date.now()) {
   const out = [];
   for (const h of ownHobbies(s)) {

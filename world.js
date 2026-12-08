@@ -6,12 +6,12 @@
 // every step wandered into closed shops and walked in circles. Travel Frog and Finch showed how nice it is when a
 // creature goes off by itself and comes back with something.)
 import { PLACES, placeOf, findPlace, isGone, hoursOf, openNow, isFrozen, isWet, isStorm, FINDS } from './web/world.js';
-import { brightUp, skyNow, starWords } from './web/stars.js';
+import { brightUp, skyNow, starWords, compass, heightWord } from './web/stars.js';
 import { dreamStep } from './dream.js';
 export const MAX_GEARS = 12; // how many gears his star machine holds
 import { hourNL, moonPhase, moonWord } from './web/street.js';
 import { seasonInfo } from './web/season.js';
-import { noteSpark } from './curiosity.js';
+import { noteSpark, noteDoing } from './curiosity.js';
 import { giveForAsk } from './gifts.js';
 import { readBoard } from './board.js';
 import { playDone } from './play.js';
@@ -92,7 +92,19 @@ export function wantsOut(s, now = Date.now()) {
   if (!goOptions(s, now).length) return 0;
   const inside = hoursInside(s, now);
   const nice = !isWet(s.weather) && (s.weather?.temp ?? 10) > 3 && (s.weather?.cloud ?? 0) < 0.7;
-  return 0.5 + (s.body?.boredom ?? 0) / 5 + Math.min(2.4, inside / 2.2) + (nice ? 0.5 : 0) + (lastReal(s) ? 0 : 0.8); // (it grows a little faster than it did: after three hours inside it is hard to say no)
+  return Math.max(0.3, 0.5 + (s.body?.boredom ?? 0) / 5 + Math.min(2.4, inside / 2.2) + (nice ? 0.5 : 0) + (lastReal(s) ? 0 : 0.8) - Math.max(0, realToday(s, now) - 5) * 0.3); // (after many trips in one day the pull gets weaker) // (it grows a little faster than it did: after three hours inside it is hard to say no)
+}
+const ORDINAL = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
+// "skate" + "pair of ice skates" -> "skating"; "fly" + "kite" -> "flying my kite"
+const gerund = (verb, name) => { const v = String(verb || 'play').toLowerCase().trim().split(' ')[0]; const g = /ie$/.test(v) ? `${v.slice(0, -2)}ying` : /e$/.test(v) && !/ee$/.test(v) ? `${v.slice(0, -1)}ing` : /^[^aeiou]*[aeiou][bdgmnprt]$/.test(v) ? `${v}${v.at(-1)}ing` : `${v}ing`; return new RegExp(v.slice(0, 4), 'i').test(String(name)) ? g : `${g} my ${name}`; };
+// For his prompt: where he has been a lot today, so he chooses knowingly.
+export function againLines(s, now = Date.now()) {
+  const counts = {};
+  for (const o of s.outings ?? []) if (!o.errand && dayNL(Date.parse(o.leftAt)) === dayNL(now)) counts[o.place] = (counts[o.place] ?? 0) + 1;
+  const much = Object.entries(counts).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1])[0];
+  if (!much) return [];
+  const other = goOptions(s, now).filter((o) => !counts[o.key]).slice(0, 3).map((o) => o.name);
+  return [`Today I was at ${placeOf(much[0])?.name ?? much[0]} ${much[1]} times already. It gives me less each time I go back on the same day.${other.length ? ` Where I have not been today: ${other.join(', ')}.` : ''} I can also just stay in.`];
 }
 // For his prompt: after a few hours inside (by day) his legs want out, and he hears what there is to do out there.
 export const INSIDE_LONG_H = 3;
@@ -166,7 +178,12 @@ export function hurryHome(s, now = Date.now()) {
   return finishOuting(s, now);
 }
 
-const up = (s, key, by) => { if (Number.isFinite(s[key])) s[key] = Math.round(clamp(s[key] + by) * 100) / 100; if (Number.isFinite(s.body?.[key])) s.body[key] = Math.round(clamp(s.body[key] + by) * 100) / 100; }; // (boredom and loneliness live in his body, body.js: an outing changes them there too)
+// The same place again and again on one day gives him less each time, like anyone: the third visit is most of a visit,
+// the fifth hardly one. (He went to the pond seven times a day: every time it gave him as much as the first.)
+const AGAIN = [1, 1, 0.7, 0.45, 0.3, 0.2];
+let gain = 1; // how much of the good an outing gives right now (set while one is worked out)
+export const timesToday = (s, key, now = Date.now()) => (s.outings ?? []).filter((o) => o.place === key && !o.errand && dayNL(Date.parse(o.leftAt)) === dayNL(now)).length;
+const up = (s, key, by0) => { const by = by0 > 0 && ['joy', 'wonder', 'calm'].includes(key) ? by0 * gain : by0; if (Number.isFinite(s[key])) s[key] = Math.round(clamp(s[key] + by) * 100) / 100; if (Number.isFinite(s.body?.[key])) s.body[key] = Math.round(clamp(s.body[key] + by) * 100) / 100; }; // (boredom and loneliness live in his body, body.js: an outing changes them there too)
 
 // What happened on the outing: decided here, once, when he comes home. Changes his state (how he feels, what he has)
 // and returns the outing: { id, place, thing, leftAt, homeAt, did, found, met, gift, read, saw, cut, errand, weather }.
@@ -182,6 +199,8 @@ export function finishOuting(s, now = Date.now()) {
   const wet = isWet(s.weather);
   const o = { id: w.id, place: p.key, thing: w.thing, leftAt: w.leftAt, homeAt: at, weather: { kind: s.weather?.kind ?? null, temp: s.weather?.temp ?? null }, did: '', found: [], met: null, gift: null, read: null, saw: null, cut: w.cut ?? null, ...(w.errand ? { errand: w.errand } : {}) };
   const reached = w.cut ? Boolean(w.reached) : true;
+  const again = w.errand ? 0 : timesToday(s, p.key, now); // how often he was here already today
+  gain = AGAIN[Math.min(again, AGAIN.length - 1)];
   const find = (always) => {
     const table = (FINDS[p.key] ?? []).filter(([name, , months]) => (!months || months.includes(month)) && !(s.finds ?? []).some((f) => f.name === name));
     if (!table.length || (!always && rnd() > 0.4)) return;
@@ -241,7 +260,7 @@ export function finishOuting(s, now = Date.now()) {
       else {
         P.gears = (P.gears ?? 2) + 1;
         P.gearAt = new Date(now).toISOString();
-        o.did = pick(rnd, [`I fitted gear number ${P.gears} to my star machine. It took three tries to make the teeth meet. Now it turns with the others.`, `I cut a new gear for my star machine and set it in: number ${P.gears}. It ticks a little out of step. I like that it does.`, `Gear number ${P.gears} is in my star machine. I turned the ring by hand and every gear went along.`]);
+        o.did = [`I fitted gear number ${P.gears} to my star machine. It took three tries to make the teeth meet. Now it turns with the others.`, `I cut a new gear for my star machine and set it in: number ${P.gears}. It ticks a little out of step. I like that it does.`, `Gear number ${P.gears} is in my star machine. I turned the ring by hand and every gear went along.`, `Gear number ${P.gears} went into my star machine today. It is smaller than the last one and turns faster. The machine sounds busier now.`, `I filed the teeth of gear number ${P.gears} until they stopped catching, and fitted it to my star machine. ${MAX_GEARS - P.gears} to go, if I want it full.`, `Gear number ${P.gears}: in. I counted the teeth twice and still had one too many. My star machine runs anyway, with a small limp.`][(P.gears + Math.floor(rnd() * 2)) % 6];
         if (s.bigDream) dreamStep(s, `I fitted gear number ${P.gears} to the star machine in the planetarium.`, now);
         up(s, 'joy', 1.0);
       }
@@ -249,13 +268,39 @@ export function finishOuting(s, now = Date.now()) {
       up(s, 'wonder', 0.8); up(s, 'creativity', -1);
     } else if (w.thing === 'find') {
       const fresh = skyNow(new Date(now)).filter((x) => x.alt > 8 && !(P.met ?? []).includes(x.name)).sort((a, b) => a.mag - b.mag)[Math.floor(rnd() * 3)] ?? null;
-      if (fresh) { P.met = [...(P.met ?? []), fresh.name].slice(-90); o.did = `I looked for a star I did not know yet and found ${starWords(fresh)}. It belongs to ${fresh.group}. That makes ${P.met.length} I know by name.`; noteSpark(s, { topic: `the star ${fresh.name}`, text: `${fresh.name} is a bright star in ${fresh.group}. I found it on the dome of the planetarium.`, from: 'planetarium' }, now); }
+      if (fresh) { P.met = [...(P.met ?? []), fresh.name].slice(-90); o.did = pick(rnd, [`I looked for a star I did not know yet and found ${starWords(fresh)}. It belongs to ${fresh.group}. That makes ${P.met.length} I know by name.`, `A new one for me today: ${fresh.name}. It stood ${heightWord(fresh.alt)} in the ${compass(fresh.az)}, in ${fresh.group}. I said its name three times so it stays. ${P.met.length} now.`, `I followed the letters on the wall to the ${compass(fresh.az)} and there was a star I had no name for. The dome says ${fresh.name}, of ${fresh.group}. Number ${P.met.length} on my list.`, `${fresh.name}. I did not know it this morning. It is part of ${fresh.group} and it was ${heightWord(fresh.alt)} in the ${compass(fresh.az)} when I found it. That is ${P.met.length} I can greet by name.`]); noteSpark(s, { topic: `the star ${fresh.name}`, text: `${fresh.name} is a bright star in ${fresh.group}. I found it on the dome of the planetarium.`, from: 'planetarium' }, now); }
       else o.did = `I looked for a star I did not know yet. I know every one that is up right now: ${P.met?.length ?? 0} by name. I waited for the sky to turn.`;
       o.saw = fresh ? `${fresh.name} on my dome` : 'a dome of stars I know';
       up(s, 'wonder', 1.5); up(s, 'curiosity', -1.5);
     } else {
-      const a = bright[0], b = bright[1 + Math.floor(rnd() * Math.max(1, bright.length - 1))] ?? bright[0];
-      o.did = pick(rnd, [`I sat under my dome. ${a ? `${starWords(a)}. ${b && b !== a ? `${starWords(b)}.` : ''}` : 'Few bright stars were up.'} ${dayOut ? 'Outside it was broad daylight. In here the stars do not care.' : 'Outside the same stars stood over the pond. I checked on the way home.'}`, `I lay on the floor of the planetarium and watched the sky turn. It is too slow to see and I saw it anyway: ${a ? a.name : 'one star'} had moved a hand's width when I got up.`, `I sat by my star machine in the dark. ${a ? `${starWords(a)}.` : ''} The brass ring went round without a sound. I stayed until I stopped thinking.`]);
+      // What he tells is put together from what is really there: which stars are up and where, the hour, the weather
+      // outside, his own machine. Many ways to say it, and never one he used the last few times.
+      const a = bright[0] ?? null, b = bright.find((x) => x !== a && x.group !== a?.group) ?? bright[1] ?? null;
+      const low = [...skyNow(new Date(now))].filter((x) => x.alt > 2 && x.alt < 14 && x.mag < 2.2).sort((x, y) => x.mag - y.mag);
+      const rising = low.find((x) => x.az < 180) ?? null, setting = low.find((x) => x.az >= 180) ?? null;
+      const cold = (s.weather?.temp ?? 8) <= 0, snow = /snow/.test(String(s.weather?.kind ?? '')), wetOut = isWet(s.weather);
+      const gears = P.gears ?? 2, knows = (P.met ?? []).length;
+      const pool = [
+        a && `I sat under my dome. ${starWords(a)}.${b ? ` ${starWords(b)}.` : ''} ${dayOut ? 'Outside it was broad daylight. In here the stars do not care.' : 'Outside the same stars stood over the pond. I checked on the way home.'}`,
+        a && `I lay on the floor of the planetarium and watched the sky turn. It is too slow to see and I saw it anyway: ${a.name} had moved a hand's width when I got up.`,
+        `I sat by my star machine in the dark.${a ? ` ${starWords(a)}.` : ''} The brass ring went round without a sound. I stayed until I stopped thinking.`,
+        rising && `I waited in the planetarium for ${rising.name} to come up over the ${compass(rising.az)} wall. It did, on time, like it has for longer than I can count. I had nothing to do with it and felt proud anyway.`,
+        setting && `${setting.name} was going down in the ${compass(setting.az)} when I came into the planetarium. I watched it until the wall took it. Tomorrow it does that four minutes earlier.`,
+        a && b && `Under the dome I drew a line with my finger from ${a.name} to ${b.name}: from ${a.group} to ${b.group}. It is a long way. I did it in one breath.`,
+        a && `On the dome I picked ${a.name} and looked at nothing else for as long as I could. It is the brightest one up right now. After a while it looked back, or I got tired.`,
+        dayOut && `It was the middle of the day and I went to the planetarium to look at the night. ${a ? `${a.name} was right there, ${heightWord(a.alt)} in the ${compass(a.az)}, behind all that daylight.` : ''} The stars are always up. The sun is just loud.`,
+        !dayOut && `I looked at the dome, went out and looked at the real sky, and went back in. ${wetOut || snow ? 'Outside there were only clouds. In here it was clear, as always.' : `They match.${a ? ` ${a.name} is where the dome says it is.` : ''} I do not know why that pleases me so much.`}`,
+        (cold || snow) && `${snow ? 'It snowed outside.' : 'It was freezing outside.'} Under the dome it was still and dark and no warmer. I sat with my hands under me and counted stars until I lost count${a ? ` near ${a.name}` : ''}.`,
+        `I listened more than I looked this time. ${gears} gear${gears === 1 ? '' : 's'} on my star machine, each with its own tick. ${gears < 12 ? 'There is room for more.' : 'It is full, and it sounds full.'} The stars make no sound at all.`,
+        knows >= 2 && a && `I went round the dome and said the names I know out loud: ${(P.met ?? []).slice(-3).join(', ')}. ${knows} so far. The rest I greeted without names${(P.met ?? []).includes(a.name) ? '' : `, ${a.name} too`}.`,
+        P.visits > 6 && `I have been under this dome ${P.visits} times now. It still shows me something I had not seen: ${b ? `today it was how ${b.name} sits ${heightWord(b.alt)} in the ${compass(b.az)}` : 'today it was how dark the dark is between the stars'}.`,
+        a && `Under the dome I tried to see the sky turn by not blinking. I blinked. ${a.name} had not moved, as far as I could tell, and yet nothing was where it was when I came in.`,
+      ].filter(Boolean);
+      const said = P.said ?? [];
+      const fresh = pool.map((text, k) => ({ text, k: text.slice(0, 28) })).filter((x) => !said.includes(x.k));
+      const one = pick(rnd, fresh.length ? fresh : pool.map((text) => ({ text, k: text.slice(0, 28) })));
+      P.said = [...said, one.k].slice(-6); // the last six ways he said it do not come back yet
+      o.did = one.text.replace(/\s+/g, ' ').trim();
       o.saw = 'the real stars on my dome';
       up(s, 'wonder', 1.3); up(s, 'calm', 1.0);
     }
@@ -316,6 +361,14 @@ export function finishOuting(s, now = Date.now()) {
   up(s, 'boredom', -2.5);
   for (const f of o.found) { (s.finds ??= []).push({ name: f.name, emoji: f.emoji, from: p.key, at }); if (f.topic) noteSpark(s, { topic: f.topic, text: `I found ${f.name} at ${p.name}.`, from: 'outing' }, now); }
   s.finds = (s.finds ?? []).slice(-60);
+  gain = 1;
+  if (reached && !w.errand && o.did) {
+    if (again >= 3) { o.again = again + 1; o.did += ` ${pick(rnd, [`That was my ${ORDINAL[Math.min(again + 1, 9)]} time ${p.key === 'pond' ? 'at the pond' : p.key === 'planetarium' ? 'in the planetarium' : `at ${p.name}`} today. It gives me less each time.`, `${ORDINAL[Math.min(again + 1, 9)].replace(/^./, (c) => c.toUpperCase())} time today. I know every corner of it by now. Enough for one day.`, `I have been here ${again + 1} times today. The place has not changed. I have, a little: I got used to it.`])}`; }
+    // what he keeps coming back to becomes a hobby by itself (curiosity.js)
+    const doing = p.key === 'planetarium' ? ['stars', 'watching the stars'] : w.play ? [`play:${w.play.id}`, gerund(w.play.verb, w.play.name)] : null;
+    const hobby = doing ? noteDoing(s, doing[0], doing[1], now) : null;
+    if (hobby) { o.hobby = hobby.topic; o.did += ` I have done this on ${hobby.days} days this week. Nobody planned it. It is a hobby of mine now: ${hobby.topic}.`; }
+  }
   s.outings = [...(s.outings ?? []), o].slice(-30);
   if (!w.errand && reached) world(s).count += 1;
   s.where = null;
