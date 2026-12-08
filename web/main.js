@@ -4643,6 +4643,7 @@ function dayCard(e) {
   } else if (kind === 'cook') {
     card.append(el('h3', e.dish || 'a meal', 'title'));
     if (e.ingredients?.length) card.append(el('p', e.ingredients.join(', '), 'muted'));
+    if (e.fetched?.length) card.append(el('p', 'He got the ' + e.fetched.join(' and ') + ' from the grocery store first.', 'muted'));
     if (e.failed) card.append(el('p', 'It did not work out: ' + humanFail(e.failed), 'muted'));
   } else if (kind === 'print') {
     card.append(el('h3', e.name || 'a photo', 'title'));

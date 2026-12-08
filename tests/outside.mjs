@@ -84,6 +84,7 @@ ok('an outing turns out the same way when it is told twice');
   const FIVE = /\b(Mo|Lina|Oma Jo|Dot|Kees)\b/;
   const told = new Set();
   const trips = [...['ducks', 'find', 'sketch', 'ice'].map((thing) => ['pond', thing]), ['doorstep', 'watch'], ['doorstep', 'chat'], ['walls', null], ['library', 'read'], ['board', null]];
+  process.env.PIP_AWAKE = '1'; // (every hour of the day here: bedtime is not what this is about)
   for (let seed = 0; seed < 60; seed++) for (const [place, thing] of trips) for (const weather of [{ kind: 'clear', temp: 8 }, { kind: 'rain', temp: 9 }, { kind: 'clear', temp: -3 }]) {
     const t = noon + seed * 37 * MIN; // other minutes: other dice, other hours of the day
     const x = fresh({ weather, wishes: [], pantry: seed % 2 ? [{ name: 'bread', qty: 2 }] : [], street: { people: { Mo: { warmth: 9 }, Dot: { warmth: 9 }, Lina: { warmth: 9 }, 'Oma Jo': { warmth: 9 }, Kees: { warmth: 9 } } } }); // however fond they once were
@@ -100,6 +101,7 @@ ok('an outing turns out the same way when it is told twice');
   assert.ok(told.size >= 20, `the outings still turn out in many ways (${told.size})`);
   assert.ok([...told].some((d) => /sat on my doorstep/.test(d)) && [...told].some((d) => /I painted "giant fox" on the wall in the park/.test(d)) && [...told].some((d) => /ducks/.test(d)));
   ok('at the pond, on his doorstep and at the walls nobody is named, over many outings');
+  delete process.env.PIP_AWAKE;
 }
 
 // ---- he always comes home
@@ -136,7 +138,23 @@ assert.ok(bed.where === null && /bedtime/.test(hurried.did), 'at bedtime he is h
 const stale = fresh();
 startOuting(stale, { place: 'pond' }, noon);
 assert.equal(outingTick(stale, noon + 30 * 60 * 60 * MIN).home, true, 'a loop that stood still for a day does not leave him outside');
-ok('he comes home: when very tired or hungry, at bedtime, always');
+// late in the evening: a short trip that still fits is a real trip (he used to set out at 22:50 and turn around on the way), and one that does not fit he does not start
+{ const at = (h, m) => Date.parse(`2026-11-23T${String(h - 1).padStart(2, '0')}:${String(m).padStart(2, '0')}:00Z`); // Dutch winter time
+  const x = fresh();
+  assert.ok(canGo(x, 'pond', at(22, 30)).ok && canGo(x, 'square', at(22, 48)).ok);
+  assert.match(canGo(x, 'pond', at(22, 45)).why, /almost bedtime: too late to walk to the pond/);
+  assert.match(canGo(x, 'library', at(22, 51)).why, /almost bedtime/);
+  assert.ok(!goOptions(x, at(22, 48)).some((o) => ['pond', 'library', 'planetarium'].includes(o.key)) && goOptions(x, at(22, 48)).some((o) => o.key === 'square'), 'only what is near is still on his list');
+  assert.match(startOuting(x, { place: 'library' }, at(22, 51)).failed, /almost bedtime/);
+  const went = startOuting(x, { place: 'pond' }, at(22, 30));
+  assert.ok(went.ok && Date.parse(x.where.homeAt) < at(23, 0), 'home before bedtime');
+  assert.equal(outingTick(x, at(22, 36)).away, true);
+  assert.ok(!x.where.cut, 'a late trip that fits is not cut short for being late');
+  const back = outingTick(x, Date.parse(x.where.homeAt) + MIN);
+  assert.ok(back.home && !/turned around|got late/.test(back.outing.did), back.outing.did);
+  { const y = fresh(); startOuting(y, { place: 'pond' }, at(22, 30)); const h = hurryHome(y, Date.parse(y.where.homeAt) - 2 * MIN); assert.ok(!/bedtime|early/.test(h.did) && !h.cut, `a few steps from his door at bedtime is just coming home: ${h.did}`); }
+  assert.ok(canGo(fresh(), 'pond', at(9, 0)).ok && canGo(fresh(), 'stone', at(21, 0)).ok, 'by day and in the evening every place is open'); }
+ok('he comes home: when very tired or hungry, at bedtime, always; late in the evening only trips that fit');
 
 // ---- every place is his from the start
 const g = fresh({ world: { count: 1 } });

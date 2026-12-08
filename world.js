@@ -22,6 +22,9 @@ import { dropFound } from './strangers.js';
 // (Bas, 2026-11-23: "He wants to do it? He can.") The only things that send him home are his own body and his bedtime.
 export const MAX_OUTINGS_PER_DAY = Infinity;
 export const CURFEW = 22.75; // he is home by bedtime (Dutch time)
+const BEDTIME = 23; // (pip.js puts him to bed at this hour)
+const MIN_STAY = 4; // minutes: shorter than this is not being there
+const LAST_HOME = BEDTIME - 0.05; // a late trip is planned to end a few minutes before bed
 export const MAX_AWAY_MIN = 100;
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -49,10 +52,14 @@ export const checkUnlocks = () => []; // (places used to open up one by one; now
 const lastReal = (s) => (s.outings ?? []).filter((o) => !o.errand && !['drops', 'board'].includes(o.place)).at(-1) ?? null; // (a quick trip for a note or to the notice board is not "having been out")
 const realToday = (s, now) => (s.outings ?? []).filter((o) => !o.errand && dayNL(Date.parse(o.leftAt)) === dayNL(now)).length + (s.where && !s.where.errand ? 1 : 0);
 // May he go there now? { ok: true } or { why, gear } (gear: what would make it possible).
-export function canGo(s, key) {
+export function canGo(s, key, now = Date.now()) {
   const p = placeOf(key);
   if (!p || p.key === 'home' || isGone(p.key)) return { why: 'that is not a place I can go to' };
   if (s.where) return { why: 'I am out already' };
+  // Every place is open at every hour. Only: he sleeps at home, so a trip has to fit before bedtime (he used to set out at
+  // 22:50 and turn around on the way: "it got late").
+  const h = hourNL(now);
+  if (!process.env.PIP_AWAKE && h >= 12 && h + (2 * p.walk + MIN_STAY) / 60 > LAST_HOME) return { why: `it is almost bedtime: too late to walk to ${p.name} and back today` };
   return { ok: true };
 }
 // What there is to do at a place right now (the things that fit the weather and what he has). What only this moment
@@ -138,9 +145,9 @@ export function startOuting(s, details = {}, now = Date.now()) {
   const rnd = dice(`${p.key}${Math.floor(now / MIN)}`);
   const [a, b] = p.stay ?? [5, 5];
   let stay = Math.round(a + rnd() * (b - a));
-  const latest = Math.max(CURFEW, hourNL(now) + (2 * p.walk + 6) / 60); // home by bedtime (and when it is late already, a short stay)
+  const latest = hourNL(now) < CURFEW - (2 * p.walk + 10) / 60 ? CURFEW : Math.max(LAST_HOME, hourNL(now) + (2 * p.walk + MIN_STAY) / 60); // home by bedtime (late in the evening: a short stay, and straight to bed)
   const room = (latest - hourNL(now)) * 60 - 2 * p.walk;
-  stay = Math.max(4, Math.min(stay, Math.floor(room), MAX_AWAY_MIN - 2 * p.walk));
+  stay = Math.max(MIN_STAY, Math.min(stay, Math.floor(room), MAX_AWAY_MIN - 2 * p.walk));
   // On a trip he comes from the place he was at, not from home: the walk is as long as the two places lie apart.
   const from = s.onTheWay && now - Date.parse(s.onTheWay.at) < 12 * MIN && placeOf(s.onTheWay.from) ? placeOf(s.onTheWay.from) : null;
   const walkThere = from ? Math.max(2, Math.round(Math.abs((from.walk ?? 4) - p.walk) + 2)) : p.walk;
@@ -159,7 +166,7 @@ export function outingTick(s, now = Date.now()) {
   const p = placeOf(w.place);
   const t = (k) => Date.parse(w[k]);
   if (now < t('leaveAt') && !w.cut) { // homing: something sends him home early
-    const why = (s.energy ?? 10) <= 2 ? 'I got very tired' : (s.fullness ?? 10) <= 1.3 ? 'I got very hungry' : hourNL(now) >= CURFEW - p.walk / 60 ? 'it got late' : null; // (rain and storms no longer send him home)
+    const why = (s.energy ?? 10) <= 2 ? 'I got very tired' : (s.fullness ?? 10) <= 1.3 ? 'I got very hungry' : hourNL(now) >= CURFEW - p.walk / 60 && hourNL(now) + (t('homeAt') - now) / HOUR > BEDTIME + 0.1 ? 'it got late' : null; // (rain and storms no longer send him home; late only when his plan would bring him home after bedtime: a short evening trip is planned to fit)
     if (why) {
       const walked = Math.min(p.walk * MIN, Math.max(0, now - t('leftAt'))); // he walks back the way he came
       Object.assign(w, { cut: why, reached: now >= t('arriveAt'), leaveAt: new Date(now).toISOString(), homeAt: new Date(now + walked).toISOString() });
@@ -173,7 +180,7 @@ export function outingTick(s, now = Date.now()) {
 // He has to be home now (bedtime): wherever he is, he is brought home.
 export function hurryHome(s, now = Date.now()) {
   if (!s.where) return null;
-  s.where.cut ??= 'it was bedtime';
+  if (Date.parse(s.where.homeAt) - now > 5 * MIN) s.where.cut ??= 'it was bedtime'; // (a few steps from his door he was coming home anyway)
   s.where.reached ??= now >= Date.parse(s.where.arriveAt);
   return finishOuting(s, now);
 }

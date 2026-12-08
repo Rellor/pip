@@ -7,11 +7,12 @@
 //  - Wishes: something someone would like made, with a reward in coins (s.wishes). Today only the notice board pins
 //    them (board.js, with board: true). keepWishes notices when he made one, and pays him.
 import { researched } from './board.js';
+import { openNotes } from './strangers.js';
 const clip = (t, n) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 
-// For the brain: the unanswered notes of the made-up people of his world (the travellers), the oldest first.
-export function noteLines(s) {
-  return (s.visitors ?? []).filter((v) => v.npc && !v.answer).slice(0, 3).map((v) => {
+// For the brain: the notes of travellers he can still answer (strangers.js), the newest two.
+export function noteLines(s, now = Date.now()) {
+  return openNotes(s, now).filter((v) => v.npc).slice(-2).map((v) => { // (the same two the move names: he used to be shown the three oldest and offered the two newest)
     const w = (s.wishes ?? []).find((x) => x.id === v.id && x.status === 'open');
     return `[${v.id}] ${v.name || 'someone'}${v.kind === 'ask' ? ` asks${w ? ` (and would give me ${w.reward} coins for it)` : ''}` : v.kind === 'share' ? ' tells me about something' : ''}: "${v.text}"`;
   });

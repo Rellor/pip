@@ -26,7 +26,7 @@ import { planRetry, startRetry, retryLines } from './retry.js';
 import { challengeLines, challengeSteps } from './curriculum.js';
 import { letterDue, weekDigest, letterPrompt, letterSchema, fakeLetter, sendLetter } from './letters.js';
 import { noteLines, noteAnswer, keepWishes, wishLines } from './neighbours.js';
-import { buy } from './shop.js';
+import { buy, CATALOGUE } from './shop.js';
 import { storyTick } from './story.js';
 import { browse, noteSpark, feel, noteOpinion, practiseInterest, fade as fadeInterests, curiosityLines, startHobby, practiseHobby, dropUntriedHobbies, letGoStale, hobbyLines } from './curiosity.js';
 import { applyLight } from './web/lights.js';
@@ -73,7 +73,7 @@ import { TIMBRES, cleanTracks } from './songs.js';
 import { grantInstruments, instrumentNeeds } from './instruments.js';
 import { moveMusicToStudio, moveMusicBack, keepWindowsClear, HAS_STUDIO } from './web/house.js';
 import { findPicture } from './found.js';
-import { cook, addIngredient, eatFromPantry, mealGain, hungerFirst, anyFood, PLAIN_GAIN } from './food.js';
+import { cook, kitchenIn, missingFor, plainRecipe, addIngredient, eatFromPantry, mealGain, hungerFirst, anyFood, PLAIN_GAIN } from './food.js';
 import { makeClothes, wear, takeOff, SLOTS, garmentList, MAX_EXTRAS } from './clothes.js';
 const MAX_APP_UPDATES_PER_DAY = 4;
 import { pictureType, pictureSize, ntfyPoll, isFromBas, ntfyText, downloadAttachment } from './inbox.js';
@@ -532,7 +532,7 @@ ${movesGuide()}
 CAMERA AND PICTURES\nI have a camera. With take_photo {target, caption} I take a picture of what I want: \"window\" (the view outside; it follows the real time of day), \"room\", \"myself\" (a selfie), a place like piano, bookshelf, computer, plant, bed, frame or chest, or the name of something I made. It is a picture of my little world. I take at most 4 a day, and anyone can see my photos on the Photos page. I can put one on a wall with place_picture {id, wall, along, height}: wall is left or back, along is where on that wall (x on the back wall, z on the left wall) and height is the middle of the picture, from the floor. It is my wall, so I decide where each picture hangs, and move_thing {name, wall, along, height} moves one later. If I leave the spot out, one is chosen for me in a row at eye height. It is nice to look up how to hang pictures well (a height around 1.5 m to the middle, a spacing, a group of them). Things I stand on shelves, the desk or the piano need room above them: a picture that hangs right above a shelf hides what I put on it, so I keep about half a metre free above them. I am told when I hang one too close. With find_picture {query, caption} I look for a free picture online (from Wikimedia Commons) and keep it in my collection, at most 6 a day. A good query is a few keywords, like \"aurora borealis\". I use them when I really want a picture, not out of habit.\n\nPHOTO PRINTER
 I have a photo printer on my desk. With print_photo {id} I print a small paper copy of one of my pictures: a photo I took (like pic2), a picture someone gave me, a picture I found online (its id starts with f) or a drawing of mine. The print is pinned on my little photo wall above the desk. The wall has room for ${MAX_WALL_PRINTS} prints, and I can print at most ${MAX_PRINTS_PER_DAY} a day. If I name another small spot with "where" (like the piano), it goes there instead. When the wall is full I take one down with take_down_print {id}.
 COOKING
-I have a pantry. No food appears by itself: what is in it I grew (plant, water, harvest), bought at the grocery store, cooked or was given. With cook I make a dish from 1 to 4 ingredients that are in my pantry RIGHT NOW (never one I do not have), but only once I have a kitchen in my room. I build my kitchen myself with decorate (a stove, a counter, an oven, whatever I like: I design it, choose where it goes and say in its uses that I can cook with it). A dish fills me up more than a plain snack. I can cook at most 4 times a day. cook {dish, ingredients}. If I want an ingredient that is not in my pantry, I ask for it with asks_add. When it has been given to me, I mark the ask as done and write its name in pantry_add.
+I have a pantry. No food appears by itself: what is in it I grew (plant, water, harvest), bought at the grocery store, cooked or was given. With cook I make a dish from 1 to 4 ingredients: what is in my pantry, and what I miss I fetch at the grocery store on the way (simple food: bread, eggs, flour, milk, cheese, butter, rice, tomatoes, apples, potatoes, carrots, onions). I can cook only once I have a kitchen in my room. I build my kitchen myself with decorate (a stove, a counter, an oven, whatever I like: I design it, choose where it goes and say in its uses that I can cook with it). A dish fills me up more than a plain snack. I can cook at most 4 times a day. cook {dish, ingredients}. If I want an ingredient that is not in my pantry, I ask for it with asks_add. When it has been given to me, I mark the ask as done and write its name in pantry_add.
 
 BIGGER AND OTHER THINGS I CAN MAKE
 - What my things are for: when I make something I also think about what it is for, because things in my room can be used. A use is a button anyone can press, and I can use it myself with use(name, label). In decorate I add "uses": [{"label": "Look through it", "text": "I see the rings of Saturn, tiny and sharp.", "view": "<svg viewBox=\"0 0 400 300\">...</svg>", "effect": "wonder"}]. A use has a label (up to 30 characters) and what happens (1 to 3 sentences). It can also have a small picture of what I see (view, an SVG under 6000 characters), a song, one of my apps (app: its name), and the feeling it gives me when I use it (effect: wonder, joy, calm or fullness). Up to 3 uses per thing. If I made something without a use, add_use(name, use) gives it one. Using my own things is part of my day.
@@ -1300,7 +1300,7 @@ function applyInnerLife(s, r, detail, replying = false) {
     if (j?.done) { felt(s, 'projectDone'); addMemory(s, `I finished my project "${j.project}" and I am proud of it: ${r.project_judged.why}`, 8, 'memory', at); }
     else if (j) console.log(`   🔁 not proud of "${j.project}" yet: ${j.note}`);
   }
-  s.projects = [...s.projects.filter((x) => x.status === 'working'), ...s.projects.filter((x) => x.status !== 'working').slice(-10)];
+  s.projects = [...s.projects.filter((x) => x.status === 'working'), ...s.projects.filter((x) => x.status !== 'working').sort((a, b) => Date.parse(a.updatedAt ?? a.since ?? 0) - Date.parse(b.updatedAt ?? b.since ?? 0)).slice(-10)]; // the ten he finished last (a project he had just finished stood in front, and was the one that fell off: his wooden whistle)
 
   // A message in his own words, at most once every 3 hours unless he is answering Bas.
   const message = text(r.tell ?? r.tell_bas, 500);
@@ -1906,11 +1906,17 @@ async function wakeUp() {
     if (st.action === 'go_out' && !st.made?.failed) st.made = startOuting(state, st.details, stepStart);
     if (st.action === 'cook') {
       const d0 = st.details ?? {};
-      if (!text(d0.dish ?? d0.name, 60) || !(Array.isArray(d0.ingredients) && d0.ingredients.length)) { // he only said "cook": a simple dish from what is there
+      if (!text(d0.dish ?? d0.name, 60) || !(Array.isArray(d0.ingredients) && d0.ingredients.length)) { // he only said "cook", or "soup": what such a dish is made of, or else a simple dish from what is there
         const have = state.pantry.filter((x) => x.kind === 'ingredient' && x.qty > 0).map((x) => x.name).slice(0, 2);
-        if (have.length) st.details = { ...d0, dish: text(d0.dish ?? d0.name, 60) || `simple ${have.join(' and ')}`, ingredients: Array.isArray(d0.ingredients) && d0.ingredients.length ? d0.ingredients : have };
+        const named = text(d0.dish ?? d0.name, 60);
+        const with_ = plainRecipe(named, have.length ? have : undefined); // (a soup from potatoes, carrots and onions, not from the mint that happened to be there; what he misses he fetches below)
+        st.details = { ...d0, dish: named || `simple ${with_.join(' and ')}`, ingredients: Array.isArray(d0.ingredients) && d0.ingredients.length ? d0.ingredients : with_ };
       }
+      const fetched = []; // what the dish asks for and he does not have, he gets at the grocery store first (nothing costs anything there; he named potatoes and carrots for a soup, had none, and that was the end of the soup)
+      if (kitchenIn(state.decor)) for (const w of missingFor(state, st.details)) { const b = buy(state, w, stepStart, { cooking: true }); if (b.bought) fetched.push(b.bought); }
       st.made = cook(state, st.details, stepStart);
+      if (fetched.length) st.made.fetched = fetched;
+      if (st.made.failed && /in my pantry/.test(st.made.failed)) st.made.failed += `. The grocery store has ${CATALOGUE.filter((c) => c.kind === 'food').map((c) => c.item).join(', ')}: what I name of those I fetch on the way`;
     }
     if (st.action === 'wear') st.made = wear(state.wardrobe, st.details.name, stepStart);
     if (st.action === 'take_off') st.made = takeOff(state.wardrobe, st.details.name);
@@ -2432,7 +2438,7 @@ async function wakeUp() {
     if (st.action === 'make_clothes' || st.action === 'wear' || st.action === 'take_off') Object.assign(entry, { name: st.made?.entry?.name ?? st.made?.name ?? text(d.name, 60), slot: st.made?.entry?.slot ?? st.made?.slot ?? null, why: text(d.why, 200), failed: st.made?.failed ?? null });
     if (st.action === 'go_out') Object.assign(entry, { place: st.made?.place ?? null, placeName: st.made?.name ?? text(d.place, 40), what: st.made?.words ?? null, back: st.made?.back ?? null, failed: st.made?.failed ?? null });
     if (st.action === 'buy') Object.assign(entry, { item: st.made?.bought ?? text(d.item ?? d.name, 40), failed: st.made?.failed ?? null });
-    if (st.action === 'cook') Object.assign(entry, { dish: text(d.dish ?? d.name, 60), ingredients: (Array.isArray(d.ingredients) ? d.ingredients : []).slice(0, 4).map((x) => text(x, 40)), failed: st.made?.failed ?? null });
+    if (st.action === 'cook') Object.assign(entry, { dish: text(d.dish ?? d.name, 60), ingredients: (Array.isArray(d.ingredients) ? d.ingredients : []).slice(0, 4).map((x) => text(x, 40)), failed: st.made?.failed ?? null, ...(st.made?.fetched ? { fetched: st.made.fetched } : {}) });
     if (st.action === 'take_photo') Object.assign(entry, { target: text(d.target, 60), caption: text(d.caption, 300), image: st.made?.picture?.image ?? null, failed: st.made?.failed ?? null });
     if (st.action === 'find_picture') Object.assign(entry, { query: text(d.query, 80), caption: text(d.caption, 200), picture: st.made?.found?.image ?? null, title: st.made?.found?.title ?? null, failed: st.made?.failed ?? null });
     if (st.action === 'remove_decoration') Object.assign(entry, { name: text(d.name, 60), stored: st.made?.stored ?? null, failed: st.made?.failed ?? null });
@@ -2714,7 +2720,7 @@ async function wakeUp() {
     if (st.action === 'wear' && st.made?.name) console.log(`      👕 put on "${st.made.name}"`);
     if (st.action === 'take_off' && st.made?.name) console.log(`      👕 took off "${st.made.name}"`);
     if (st.made?.stored) console.log(`      📦 put "${st.made.stored}" in the chest`);
-    if (st.action === 'cook') console.log(st.made?.ok ? `      🍳 cooked "${st.made.dish}"` : `      🍳 did not work out: ${st.made?.failed}`);
+    if (st.action === 'cook') console.log(st.made?.ok ? `      🍳 cooked "${st.made.dish}"${st.made.fetched ? ` (fetched from the store first: ${st.made.fetched.join(', ')})` : ''}` : `      🍳 did not work out: ${st.made?.failed}`);
     if (st.action === 'take_photo') console.log(st.made?.picture ? `      📷 took a photo of ${st.made.picture.target}` : `      📷 did not work out: ${st.made?.failed}`);
     if (st.action === 'find_picture') console.log(st.made?.found ? `      🔎 found "${st.made.found.title}" (${st.made.found.license})` : `      🔎 did not work out: ${st.made?.failed}`);
     if (st.ate?.failed) console.log(`      🍽️  not hungry yet: ${st.ate.failed}`);

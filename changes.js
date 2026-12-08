@@ -556,6 +556,19 @@ export const CHANGES = [
     },
   },
   {
+    id: '2026-12-08 the whistle is a finished project',
+    run(s) { // he started, made and finished "Carve a wooden whistle" in one afternoon, and the list of finished projects dropped it (it kept the ten that stood last, and the newest stood first). The record is his own, put back as it was.
+      const made = (s.decor ?? []).some((d) => d.project === 'Carve a wooden whistle') || (s.museum ?? []).some((d) => d.project === 'Carve a wooden whistle');
+      if (!made || (s.projects ?? []).some((p) => p.id === 'mxeotr94' || p.title === 'Carve a wooden whistle')) return null;
+      const step = (text) => ({ text, done: true });
+      (s.projects ??= []).push({ id: 'mxeotr94', title: 'Carve a wooden whistle', why: 'I want a dry quiet sound in the room.', next: 'look up how to carve a wooden whistle', nextStep: 'look up how to carve a wooden whistle',
+        steps: [step('look up how to carve a wooden whistle'), step('Carve a wooden whistle: a first version'), step('look at it and improve one thing')], needs: [],
+        versions: [{ v: 1, kind: 'decorate', name: 'carved wooden whistle', ref: 'dmxet114k24qj', at: '2026-12-08T14:38:30.660Z' }, { v: 2, kind: 'change_thing', name: 'carved wooden whistle', ref: 'dmxet114k24qj', at: '2026-12-08T14:47:01.686Z' }],
+        notes: [], status: 'done', since: '2026-12-08T12:40:52.789Z', updatedAt: '2026-12-08T14:47:01.686Z', stuck: null, proud: true, proudOf: 'all my steps are done and I made it 2 times: it works', doneAt: '2026-12-08T14:47:01.686Z' });
+      return null;
+    },
+  },
+  {
     id: '2026-12-03 a planetarium',
     run(s, at) { // Bas: "create the thing for Pip: a sky viewing building, for Pip to watch the stars". Pip dreamed of it and built a small one himself; this is the big one. The star machine in it is his to finish.
       s.planetarium ??= { since: at, gears: 2, met: [], visits: 0 };

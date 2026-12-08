@@ -66,8 +66,9 @@ export const PARCELS = [
 ];
 // Where a note can lie (the spots are in web/town.js: drop_<key>).
 export const DROP_PLACES = [['square', 'on the square'], ['pond', 'by the pond'], ['door', 'in front of my door'], ['wall', 'by the wall next to the art workshop']];
-export const MAX_LYING = 2;
-const DROP_EVERY_H = 4; // about this long after the last one, a new note is left (while he is awake)
+export const MAX_LYING = 1;
+export const DROP_EVERY_H = 20; // about one note a day (it was one every four hours: three a day, and none of them special any more)
+export const NOTE_WAITS_DAYS = 3; // a traveller's note he did not answer in this time has had its turn (a note from a real person waits for ever)
 const FOUND_AFTER_H = 6; // a note he does not fetch is blown to his door after this long
 
 const drops = (s) => (s.drops ??= []);
@@ -88,6 +89,8 @@ export function postDrop(s, now = Date.now()) {
   s.drops = [...drops(s), drop].slice(-30);
   return drop;
 }
+// The notes he can still answer: every note from a real person, and a traveller's note of the last few days.
+export const openNotes = (s, now = Date.now()) => (s.visitors ?? []).filter((v) => !v.answer && (!v.npc || now - Date.parse(v.at ?? 0) < NOTE_WAITS_DAYS * 24 * HOUR));
 // For the brain: something lies there for him.
 export function dropLines(s) {
   const l = lying(s);

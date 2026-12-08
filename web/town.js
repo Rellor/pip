@@ -52,6 +52,8 @@ const doorOf = (key, out = 1.3) => { const b = bOf(key); const f = b.face === 18
 // leftover walls in a town that get tagged. Each is turned its own way and has its own size. `at` is its middle, `len`
 // how long, `turn` how it is turned (degrees; 0 runs east-west), `h` how high. No path leads to them.
 const rad = (deg) => (deg * Math.PI) / 180;
+// A traveller's note that still waits for his answer (after three days it has had its turn: strangers.js).
+const noteWaits = (v) => v.npc && !v.answer && Date.now() - Date.parse(v.at ?? 0) < 3 * 86_400_000;
 export const WALLS = [
   { key: 'wall_1', name: 'the wall beside my house', at: [-7.4, -1.6], len: 5, turn: -28, h: 3.2 },
   { key: 'wall_2', name: 'the wall by the internet café', at: [-11.5, -5], len: 4.6, turn: 22, h: 3.8 },
@@ -824,7 +826,7 @@ export function buildTown(THREE) {
     const dark = h < se.sunrise - 0.4 || h > se.sunset + 0.3;
     const dusk = dark || h > se.sunset - 0.9;
     const away = Boolean(s?.where && s.where.place !== 'home' && now >= Date.parse(s.where.leftAt));
-    const key = `${Math.floor(h * 4)}${dark}${dusk}${away}${shopOpen(now)}${snowy()}${Math.round((s?.weather?.ice ?? -1) * 10)}${s?.weather?.kind ?? ''}${(s?.visitors ?? []).filter((v) => v.npc && !v.answer).length}${new Date(now).getDay()}${insideNow}`;
+    const key = `${Math.floor(h * 4)}${dark}${dusk}${away}${shopOpen(now)}${snowy()}${Math.round((s?.weather?.ice ?? -1) * 10)}${s?.weather?.kind ?? ''}${(s?.visitors ?? []).filter(noteWaits).length}${new Date(now).getDay()}${insideNow}`;
     if (key === said && !shaped) return;
     said = key;
     fogColor = paintSky(h);
@@ -858,7 +860,7 @@ export function buildTown(THREE) {
     for (const m of skins) { m.emissive.set(m.userData.tint ?? 0xffffff); if (dark) m.emissive.lerp(nightBlue, 0.3); m.emissiveIntensity = glowLevel * (m.userData.k ?? 1); }
     field.material.color.set(white ? 0xf4f8fa : se.name === 'autumn' ? 0xc9c98a : se.name === 'winter' ? 0xb9c6a4 : 0xb4dc9a);
     for (const r of roofs) r.m.material.color.set(white ? 0xffffff : r.color);
-    letter.visible = !insideHid && (s?.visitors ?? []).some((v) => v.npc && !v.answer);
+    letter.visible = !insideHid && (s?.visitors ?? []).some(noteWaits);
   }
 
   // ---- far away (only seen when you walk): the grid goes on to a horizon with hills, under a real sky
