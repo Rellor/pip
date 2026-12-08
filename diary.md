@@ -10530,3 +10530,9 @@ I want to carry on building the small iron stove because I like working with my 
 - do (go on building small iron stove): Finish the stove today.
 - mood: focused
 
+## 08/12/2026, 09:07:00
+My room feels too full, so I want to put away an extra lamp and then go out for some fresh air.
+> My room feels too full, so I want to put away an extra lamp and then go out for some fresh air.
+- remove_decoration (tiny bed lamp): Put away the tiny bed lamp into my chest.
+- mood: focused
+
