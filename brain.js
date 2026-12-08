@@ -100,7 +100,9 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
   for (const m of (Array.isArray(reply?.moves) ? reply.moves : []).slice(0, MAX_PICK)) {
     let name = String(m?.move ?? '');
     if (!ok.has(name)) continue;
-    const d = m.details && typeof m.details === 'object' ? m.details : {};
+    let d = m.details && typeof m.details === 'object' ? m.details : {};
+    { const typed = name === 'do' ? /^\s*start[_ ]project\b[\s:"“”']*(.*?)["“”'.]*\s*$/i.exec(String(d.what ?? '')) : null; // he wrote the move's name inside a free step ("do: start_project: Build a clock"): five times in a week, and no project came of it
+      if (typed) { name = 'start_project'; d = { ...d, title: clip(d.title, 80) || typed[1], what: undefined }; } }
     if (name === 'make_clothes' && /\b(blanket|quilt|pillow|cushion|rug|curtain|throw|tapestry|banner|plush|doll)\b/i.test(`${d.what ?? ''} ${d.name ?? ''}`)) name = 'decorate'; // sewn or knitted, but not to wear: a thing for his room
     const thought = clip(m.thought, 160) || clip(d.why, 160) || '';
     if (name === 'tell') {
@@ -109,10 +111,12 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
       continue;
     }
     if (name === 'start_project') {
-      const st = planSteps(d, clip(d.title, 80));
+      const title = (clip(d.title, 80) || clip(d.project, 80) || clip(d.name, 80) || clip(d.what, 80)).replace(/^(plan |start )?(my |a )?(new )?project:?\s*/i, '');
+      if (!title) continue; // (a project with no name is no project: no pretend step for it either)
+      const st = planSteps(d, title);
       const needs = (Array.isArray(d.needs) ? d.needs : []).map((x) => clip(x, 40)).filter(Boolean).slice(0, 4);
-      if (clip(d.title, 80)) answer.projects_add.push({ title: clip(d.title, 80), why: clip(d.why, 160), next: st[0] ?? '', steps: st, needs });
-      steps.push({ action: 'do', as: 'start_project', details: { what: `plan my new project: ${clip(d.title, 80)}` }, thought, enjoyment: 7 });
+      answer.projects_add.push({ title, why: clip(d.why, 160) || clip(m.thought, 160), next: st[0] ?? '', steps: st, needs });
+      steps.push({ action: 'do', as: 'start_project', details: { what: `plan my new project: ${title}` }, thought, enjoyment: 7 });
       continue;
     }
     if (name === 'answer_visitor') {

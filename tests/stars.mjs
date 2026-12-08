@@ -91,8 +91,9 @@ console.log('stars: ok');
   assert.deepEqual([s.planetarium.gears, s.asks.map((a) => a.status), s.inbox.length, Boolean(s.bigDream)], [2, ['done', 'done', 'open'], 1, true], 'both asks about the night sky are answered, another ask is left alone; the dream stays his');
   assert.match(note, /what I asked Bas for is answered: "Build a mechanical room that mirrors the real night sky" and "Build a little simulation of night sky: something that moves by itself"/);
   assert.match(s.inbox[0].text, /a night sky that moves by itself/);
-  assert.ok(canGo(s, 'planetarium').ok && goOptions(s).some((o) => o.key === 'planetarium'));
+  { const eve = Date.parse('2026-12-03T20:00:00Z'); assert.ok(canGo(s, 'planetarium', eve).ok && goOptions(s, eve).some((o) => o.key === 'planetarium'), 'also at nine in the evening, when the stars are out'); }
   let now = Date.parse('2026-12-03T20:00:00Z'); // nine in the evening: Orion is rising, Vega is in the west
+  process.env.PIP_AWAKE = '1'; // (visit after visit, into the night: bedtime is not what this is about)
   const go = (what) => { const r = startOuting(s, { place: 'planetarium', what }, now); assert.ok(!r.failed, r.failed); const w = s.where; now = Date.parse(w.homeAt) + 60_000; outingTick(s, now); now += 3_600_000; return [w.thing, s.outings.at(-1).did]; };
   const [t1, d1] = go('sit under the dome and watch the stars turn');
   assert.equal(t1, 'watch');

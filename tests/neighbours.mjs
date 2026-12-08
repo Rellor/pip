@@ -26,7 +26,7 @@ ok('no neighbours, and no model call that writes their notes');
 const s = { visitors: [{ id: 'v1', at: iso(noon), name: 'Ann', text: 'hello', answer: null }], wishes: [], curious: { sparks: [], interests: [] }, log: [] };
 const drop = postDrop(s, noon);
 dropFound(s, drop.id, noon + HOUR);
-const lines = noteLines(s);
+const lines = noteLines(s, noon + HOUR);
 assert.equal(lines.length, 1, 'only the made-up people of his world: a real visitor has its own list');
 assert.ok(lines[0].startsWith(`[${drop.id}] ${drop.from} (${drop.who}) tells me about something: "`) && lines[0].includes(drop.text), lines[0]);
 assert.equal(s.curious.sparks.every((x) => x.from === 'traveller'), true, 'what a traveller tells him is marked as a traveller\'s');
@@ -42,7 +42,7 @@ noteAnswer(s, note);
 noteAnswer(s, s.visitors[0]);
 noteAnswer(s, null);
 assert.equal(s.street, undefined, 'answering a traveller keeps no score of friendship');
-assert.deepEqual(noteLines(s), [], 'an answered note is not shown again');
+assert.deepEqual(noteLines(s, noon + HOUR), [], 'an answered note is not shown again');
 ok('a traveller\'s note is shown to the brain, he answers it like a visitor, and nothing else happens');
 
 // ---- the one-time change: the neighbours moved away
@@ -79,7 +79,7 @@ assert.deepEqual(old.archive.filter((x) => x.group === 'note').map((x) => x.item
 assert.equal(old.coins, 4);
 assert.deepEqual(applyChanges(old, noon + HOUR), [], 'only once');
 assert.deepEqual(wishLines(old, noon), [], 'no wish of a neighbour is told to the brain');
-assert.ok(noteLines(old).length === 1 && noteLines(old)[0].startsWith('[t1] Sam (a sailor)') && !FIVE.test(noteLines(old).join(' ')), 'only the traveller\'s note is left to answer');
+assert.ok(noteLines(old, noon).length === 1 && noteLines(old, noon)[0].startsWith('[t1] Sam (a sailor)') && !FIVE.test(noteLines(old, noon).join(' ')), 'only the traveller\'s note is left to answer');
 assert.deepEqual(keepWishes(old, [{ action: 'draw', name: 'the cat with the big tail', why: 'for Dot' }], noon), [], 'a drawing for someone who is gone earns nothing');
 assert.match(keepWishes(old, [{ action: 'draw', name: 'the old tree by the pond' }], noon)[0], /as the note on the notice board asked\. I took the note down and got 2 coins\. I have 6 coins now\./);
 assert.equal(openWishes(old, noon).length, 0);

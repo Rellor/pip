@@ -56,6 +56,13 @@ export function mealGain(pantry, food) {
   return ing ? { item: ing, gain: INGREDIENT_GAIN } : null;
 }
 
+// What a dish asks for that is not in his pantry now (he gets it at the grocery store on the way: pip.js).
+export const missingFor = (s, d) => [...new Set((Array.isArray(d?.ingredients) ? d.ingredients : []).map((x) => clean(x, 40)).filter(Boolean).slice(0, 4).filter((w) => !find(s.pantry ?? [], w, 'ingredient')))];
+
+// What a plain dish of that name is made of, when he names no ingredients and has none (all of it is at the grocery store).
+const PLAIN = [[/soup|stew|broth/, ['potatoes', 'carrots', 'onions']], [/bread|loaf|bun|roll/, ['flour', 'butter']], [/pancake|cake|pie|tart|crumble/, ['flour', 'eggs', 'milk']], [/omelet|egg/, ['eggs', 'cheese']], [/rice|risotto/, ['rice', 'tomatoes']], [/toast|sandwich/, ['bread', 'cheese']], [/apple/, ['apples', 'butter']], [/potato|mash|chips|fries/, ['potatoes', 'butter']]];
+export const plainRecipe = (dish, other = ['bread', 'cheese']) => (PLAIN.find(([re]) => re.test(String(dish ?? '').toLowerCase())) ?? [null, other])[1];
+
 // Cooks a dish from ingredients in the pantry. Needs a kitchen. Returns { ok, dish } or { failed }.
 export function cook(s, d, now = Date.now()) {
   s.pantry ??= [];

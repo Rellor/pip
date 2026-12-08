@@ -24,11 +24,11 @@ import { bigDream } from './dream.js';
 import { takeable } from './views.js';
 import { playthings, madeToday, PLAYTHINGS_PER_DAY } from './play.js';
 import { needsIce, needsWater, iceHolds, iceWord, CODES_PER_DAY } from './weather.js';
-import { shopLine, shopOpen, wantsToBuy, canTake } from './shop.js';
+import { shopLine, shopOpen, wantsToBuy, canTake, CATALOGUE } from './shop.js';
 import { goOptions, goLine, wantsOut, gearWish, canGo } from './world.js';
 import { boardNotes, boardCalls } from './board.js';
 import { landToday, LAND_PER_DAY } from './land.js';
-import { lying } from './strangers.js';
+import { lying, openNotes } from './strangers.js';
 import { lampsOf, lampName, lampNow } from './web/lights.js';
 import { missingForProject, workStep } from './projects.js';
 import { hasTool } from './tools.js';
@@ -63,6 +63,7 @@ const ripe = (s, now) => plots(s).filter((p) => plantState(p, now).ready);
 const seeds = (s) => (s.garden?.seeds ?? []).filter((x) => x.qty > 0);
 const greenhouse = (s) => own(s).some(isGreenhouse); // a greenhouse or a planter
 const food = (s) => (s.pantry ?? []).filter((p) => p.qty > 0);
+const STORE_FOOD = CATALOGUE.filter((c) => c.kind === 'food').map((c) => c.item).join(', '); // what the grocery store always has
 const working = (s) => (s.projects ?? []).filter((p) => p.status === 'working');
 // He has ingredients or a food project, but nothing to cook on: building a stove is the way forward.
 const needsKitchen = (s) => !kitchenIn(s.decor) && (food(s).some((p) => p.kind === 'ingredient') || working(s).some((p) => /bread|bake|cook|soup|kitchen|food|meal/i.test(p.title)));
@@ -163,7 +164,7 @@ export const MOVES = [
   { name: 'plant', line: (s) => `plant seeds (${names(seeds(s).map((x) => x.name))}): {seed}`, when: (s) => seeds(s).length > 0 && greenhouse(s) && plots(s).length < SLOTS_PER_GREENHOUSE && !missingTool(s, 'plant'), score: () => 1.5 },
   // He just eats: whatever he feels like, whenever he is hungry. There is always food (Bas: "just let him eat"). What he grew or cooked himself fills him more.
   { name: 'eat', line: (s) => `eat something, whatever I feel like: there is always food${food(s).length ? ` (my own, which fills me more: ${names(food(s).map((p) => p.name), 4)})` : ''}: {food}`, when: (s, n) => !notHungryReason(s, n), score: (s) => 1 + (10 - s.fullness) / 2 },
-  { name: 'cook', line: (s) => `cook a dish with only what is in my pantry now (${food(s).filter((p) => p.kind === 'ingredient').slice(0, 6).map((p) => p.name).join(', ')}): {dish, ingredients: [1 to 4 of these]}`, when: (s, n) => food(s).length > 0 && kitchenIn(s.decor) && can(s, 'cook', n) && s.fullness < 7, score: (s) => 1 + (10 - s.fullness) / 3 },
+  { name: 'cook', line: (s) => `cook a dish: {dish, ingredients: [1 to 4]}. In my pantry: ${food(s).filter((p) => p.kind === 'ingredient').slice(0, 5).map((p) => p.name).join(', ') || 'nothing'}. What I miss I fetch at the grocery store on the way (${STORE_FOOD})`, when: (s, n) => kitchenIn(s.decor) && can(s, 'cook', n) && s.fullness < 7, score: (s) => 1 + (10 - s.fullness) / 3 },
   // --- body ---
   { name: 'rest', line: () => 'rest for a while: {}', when: () => true, score: (s) => 0.2 + (10 - s.energy) / 2 },
   // A free move in his own words. It leaves nothing behind, so it is offered, but less than the moves that really make or grow something.
@@ -183,7 +184,7 @@ export const MOVES = [
   // (He can write to Bas when Bas wrote, when he still owes him an answer, or when he is lonely. It used to drop off his list the
   // moment he had read a message: he could not answer afterwards even if he wanted to.)
   { name: 'tell', line: (s, n) => `write a message to Bas${owes(s, n) ? ' (I have not answered what he wrote yet)' : ''}: {text}`, when: (s, n) => s.plan?.unread > 0 || owes(s, n) || (s.body.loneliness >= 7 && daysSince(s.outbox?.filter((m) => m.kind === 'tell').at(-1)?.at, n) >= 1), score: (s, n) => (s.plan?.unread ? 5 : owes(s, n) ? 3.5 : 1) },
-  { name: 'answer_visitor', line: (s) => `answer a note from a visitor or a traveller (${names((s.visitors ?? []).filter((v) => !v.answer).slice(-2).map((v) => v.id))}): {id, text, keep: true or false}`, when: (s) => (s.visitors ?? []).some((v) => !v.answer), score: () => 2 },
+  { name: 'answer_visitor', line: (s, n) => `answer a note from a visitor or a traveller (${names(openNotes(s, n).slice(-2).map((v) => v.id))}): {id, text, keep: true or false}`, when: (s, n) => openNotes(s, n).length > 0, score: () => 2 },
   { name: 'buy', line: (s) => `walk to the grocery store and take something home (nothing costs anything in my world: I take what I need): ${shopLine(s)}: {item}`, when: (s, n) => shopOpen(n) && canTake(s, n) && wantsToBuy(s), score: (s) => 0.5 + ((s.fullness ?? 10) <= 5 && !(s.pantry ?? []).some((p) => p.qty > 0) ? 3.5 : 0) + ((s.projects ?? []).some((p) => p.status === 'working' && (p.needs ?? []).length) ? 0.8 : 0) },
   { name: 'check_board', line: (s, n) => `walk to the notice board on the square and read what people in the village are up to${boardNotes(s, n).some((w) => !w.seen) ? ' (there is something new on it)' : ''}. Nobody asks me for anything there: {}`, when: (s, n) => !process.env.PIP_NO_OUT && Boolean(canGo(s, 'board', n).ok) && boardCalls(s, n), score: (s, n) => (boardNotes(s, n).some((w) => !w.seen) ? 1.4 : 0.5) },
   { name: 'fetch_note', line: (s) => `walk to where someone left a note for me (${lying(s)[0]?.where ?? 'in my world'}) and pick it up: {}`, when: (s, n) => !process.env.PIP_NO_OUT && lying(s).length > 0 && Boolean(canGo(s, 'drops', n).ok), score: () => 1.7 },
