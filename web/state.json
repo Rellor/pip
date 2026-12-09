@@ -1,8 +1,8 @@
 {
   "mood": "grumpy",
-  "energy": 8.5,
+  "energy": 9.64,
   "boredom": 0,
-  "loneliness": 4.38,
+  "loneliness": 4.4,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12670,57 +12670,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-09T15:33:04.019Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3849,
-      "output": 379,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My room is too full, so I want to fetch a note from the square and then have some quiet time.",
-    "inner": "My room is too full, so I want to fetch a note from the square and then have some quiet time.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "job": {
-            "place": "drops",
-            "kind": "fetch",
-            "words": "pick up the note someone left on the square",
-            "drop": "ttps565",
-            "spot": "drop_square",
-            "name": "a note from Idris"
-          }
-        },
-        "thought": "Let's see what note was left on the square.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-09T15:41:09.418Z",
+    "via": "outside",
+    "thought": "I am walking home from my world.",
     "action": "go_out",
     "details": {
-      "job": {
-        "place": "drops",
-        "kind": "fetch",
-        "words": "pick up the note someone left on the square",
-        "drop": "ttps565",
-        "spot": "drop_square",
-        "name": "a note from Idris"
-      }
+      "place": "drops"
     },
-    "enjoyment": 6,
+    "detail": "I am walking home from my world.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "drops",
+      "phase": "back",
+      "back": "2026-12-09T15:43:04.019Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13188,21 +13153,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-09T15:33:04.026Z",
-  "fullness": 2.15,
+  "fullness": 2.04,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.6,
-  "joy": 4.64,
-  "calm": 5.94,
+  "wonder": 5.08,
+  "joy": 4.75,
+  "calm": 5.73,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.02
+    "excited": 0.01
   },
-  "feelAt": "2026-12-09T15:31:37.071Z",
+  "feelAt": "2026-12-09T15:41:09.411Z",
   "lastAte": "2026-12-09T08:30:06.175Z",
   "studio": {
     "songs": [
@@ -14329,12 +14294,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 2.14,
-    "curiosity": 7.01,
+    "creativity": 2.24,
+    "curiosity": 7.09,
     "boredom": 0,
-    "loneliness": 4.38,
+    "loneliness": 4.4,
     "tidiness": 1,
-    "at": "2026-12-09T15:31:37.071Z",
+    "at": "2026-12-09T15:41:09.411Z",
     "coziness": 4.1
   },
   "recent": {
@@ -28769,16 +28734,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-08T11:52:28.726Z",
-      "joy": 4.2,
-      "calm": 5.5,
-      "wonder": 3.2,
-      "energy": 9.5,
-      "mood": "focused",
-      "did": "do",
-      "feel": 4.3
-    },
-    {
       "at": "2026-12-08T12:00:34.419Z",
       "joy": 4.3,
       "calm": 6.2,
@@ -30246,6 +30201,17 @@
       "mood": "grumpy",
       "did": "fetch_note",
       "feel": 5.4
+    },
+    {
+      "at": "2026-12-09T15:41:09.418Z",
+      "joy": 4.8,
+      "calm": 5.7,
+      "wonder": 5.1,
+      "energy": 9.6,
+      "mood": "grumpy",
+      "out": true,
+      "place": "drops",
+      "feel": 5.2
     }
   ],
   "opinions": [
