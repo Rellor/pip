@@ -1,8 +1,8 @@
 {
   "mood": "hungry",
-  "energy": 8.5,
+  "energy": 9.57,
   "boredom": 0,
-  "loneliness": 3.63,
+  "loneliness": 3.65,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12637,51 +12637,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-09T07:04:15.500Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.8-flash": 1,
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 2,
-      "input": 5018,
-      "output": 1107,
-      "models": {
-        "gemini-3.8-flash": 1,
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I am hungry and my legs want out, so I will go outside for a walk to the green stone and then cook some potatoes.",
-    "inner": "I am hungry and my legs want out, so I will go outside for a walk to the green stone and then cook some potatoes.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the green stone",
-          "what": "walk to the green stone and look at the grass",
-          "name": "walk to the green stone and look at the grass"
-        },
-        "detail": "the green stone",
-        "thought": "stretch my legs",
-        "enjoyment": 3,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-09T07:12:19.248Z",
+    "via": "outside",
+    "thought": "I am walking to the green stone.",
     "action": "go_out",
     "details": {
-      "place": "the green stone",
-      "what": "walk to the green stone and look at the grass",
-      "name": "walk to the green stone and look at the grass"
+      "place": "stone"
     },
-    "detail": "the green stone",
-    "enjoyment": 3,
+    "detail": "I am walking to the green stone.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "stone",
+      "phase": "going",
+      "back": "2026-12-09T07:58:15.500Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13153,21 +13124,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-09T07:04:15.508Z",
-  "fullness": 2.99,
+  "fullness": 2.88,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 6.87,
-  "joy": 4.64,
-  "calm": 7.3,
+  "wonder": 6.1,
+  "joy": 4.75,
+  "calm": 6.79,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 1.26
+    "excited": 0.76
   },
-  "feelAt": "2026-12-09T07:03:22.476Z",
+  "feelAt": "2026-12-09T07:12:19.232Z",
   "lastAte": "2026-12-08T20:57:27.549Z",
   "studio": {
     "songs": [
@@ -14294,12 +14265,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 5.46,
-    "curiosity": 5.65,
+    "creativity": 5.55,
+    "curiosity": 5.72,
     "boredom": 0,
-    "loneliness": 3.63,
+    "loneliness": 3.65,
     "tidiness": 0.4,
-    "at": "2026-12-09T07:03:22.476Z",
+    "at": "2026-12-09T07:12:19.232Z",
     "coziness": 3.8
   },
   "recent": {
@@ -28501,17 +28472,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-07T18:44:27.226Z",
-      "joy": 4.6,
-      "calm": 6.1,
-      "wonder": 4,
-      "energy": 10,
-      "mood": "hungry",
-      "out": true,
-      "place": "pond",
-      "feel": 4.9
-    },
-    {
       "at": "2026-12-07T18:52:31.324Z",
       "joy": 4.7,
       "calm": 5.9,
@@ -29982,6 +29942,17 @@
       "mood": "hungry",
       "did": "go_out",
       "feel": 6.3
+    },
+    {
+      "at": "2026-12-09T07:12:19.248Z",
+      "joy": 4.8,
+      "calm": 6.8,
+      "wonder": 6.1,
+      "energy": 9.6,
+      "mood": "hungry",
+      "out": true,
+      "place": "stone",
+      "feel": 5.9
     }
   ],
   "opinions": [
