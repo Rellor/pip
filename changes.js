@@ -558,6 +558,13 @@ export const CHANGES = [
     },
   },
   {
+    id: '2026-12-09 a word from Bas: my search reaches the whole web',
+    run(s) { // Bas: "can you nudge Pip one time to use that". One line at his next thought, with looking something up on his list; what he asks, and whether he asks, is his own.
+      s.nudge = { move: 'search_web', left: 1, line: 'A word from Bas: my search at the internet café reaches the whole web now, not only the encyclopedia. A question like "how do I ..." or "why does ..." finds a real page now. I could try it once with something I really want to know (search_web). I do not have to.' };
+      return 'Bas gave my search more reach: it finds pages on the whole web now, not only the encyclopedia.';
+    },
+  },
+  {
     id: '2026-12-09 every drawing in his album keeps its reason',
     run(s) { // a description and a reason on everything, always: his album only kept the picture. What he said about his newest drawings is copied in (keepInAlbum); for the older ones his real reason is read back from the saved days (web/archive), by name and by the day he drew it (also when the drawing found no room on a wall that day: it was drawn all the same). Nothing is made up: a drawing whose reason is not found stays without one.
       keepInAlbum(s);

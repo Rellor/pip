@@ -164,6 +164,21 @@ export function untriedLines(s, offered = [], now = Date.now()) {
   return [`Once a week I look at what I can do and never do. This week: ${moves.map((m) => `${UNTRIED_WORDS[m]} (${m}: ${timesWord(s.ever?.[m] ?? 0)} so far)`).join('; ')}. They are on my list now. I do not have to. I only want to know they are there.`];
 }
 
+// ---- A nudge from Bas: one line, one time. Bas points at something Pip can do ("your search reaches the whole web now").
+// It is put in front of him at his next thought, with the move on his list, and then it is gone. He still decides: he
+// does not have to. State: s.nudge = { move, line, left } (set by a one-time change, changes.js).
+export const nudgeNow = (s) => (s.nudge?.move && (s.nudge.left ?? 0) > 0 ? [s.nudge.move] : []);
+export function nudgeLines(s, offered = []) {
+  const n = s.nudge;
+  if (!n) return [];
+  if ((n.left ?? 0) <= 0) { delete s.nudge; return []; }
+  if (!offered.includes(n.move)) return []; // (not possible right now: it waits for a thought where it is)
+  n.left -= 1;
+  return [n.line];
+}
+// He did it: the nudge has done its work.
+export function nudgeDone(s, actions = []) { if (s.nudge && actions.includes(s.nudge.move)) delete s.nudge; }
+
 // ---- Light: he notices when the places he uses are dark (evening, a grey day), and that a lamp of his own would help.
 // Plain code from the light model (real time, weather, windows, his lamps). Dim is cozy; only really dark places count.
 import { lightAt, placeFor, isLamp, levelWord } from './web/lighting.js';

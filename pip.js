@@ -42,7 +42,7 @@ import { postDrop, sweepDrops, dropLines, fetchJob, learnFrom, takeDeed, findDee
 import { placeOf } from './web/world.js';
 import { bestHits, searchPlan, thinHits, NO_USE } from './research.js';
 import { webKey, webLeft, countWeb, webSearch } from './websearch.js';
-import { noteLesson, noteWorked, lessonsFor, lessonLines, saveRecipe, markProud, recipesFor, freshLines, untriedLines, darkLines, storageLines, placeLines, roomLines, noteResearch, notesFor, habitCap, habitLines } from './growth.js';
+import { noteLesson, noteWorked, lessonsFor, lessonLines, saveRecipe, markProud, recipesFor, freshLines, untriedLines, nudgeLines, nudgeDone, darkLines, storageLines, placeLines, roomLines, noteResearch, notesFor, habitCap, habitLines } from './growth.js';
 import { warn } from './warn.js';
 import { ensureSkills, practise, skillOf, level, skillLine, maxParts, maxBars } from './skills.js';
 import { ensureIntentions, markIntentions, letGoGoals } from './intent.js';
@@ -659,7 +659,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...owedLines(s), ...againLines(s), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -2615,6 +2615,7 @@ async function wakeUp() {
     const hit = says ? setView(state, name, says, Date.now(), kind) : null;
     if (hit) console.log(`   💬 what he thinks of it: ${says}`);
   }
+  nudgeDone(state, steps.flatMap((st) => [st.action, st.as]).filter(Boolean)); // (a nudge from Bas he acted on is done)
   keepInAlbum(state); // (his album keeps it too, for when the drawing is no longer one of his newest)
   { // next time he looks at what he made now (his newest drawing, program or thing)
     const made = [...steps].reverse().find((st) => st.made && !st.made.failed && ['draw', 'make_app', 'update_app', 'decorate', 'change_thing', 'extend_thing'].includes(st.action));
