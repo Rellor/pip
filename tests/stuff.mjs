@@ -65,7 +65,7 @@ ok('the urge to make steers: quiet right after making, pulling hours later');
 ok('with plenty of things he is nudged to use and improve them; his hobby moves up');
 
 // ---- his goals: a day does not need a new thing
-assert.match(goalPrompt({ soul: 'x', feelings: [], projects: [], skills: '', interests: [] }), /Not every day needs a new thing\./);
+assert.match(goalPrompt({ soul: 'x', feelings: [], projects: [], skills: '', interests: [] }), /using and improving what I already have: it all counts\./); // (it used to say "not every day needs a new thing": he stopped making, tests/lessboring.mjs)
 {
   let make = 0;
   for (let i = 0; i < 30; i++) { const s = { projects: [], interests: [] }; ensureIntentions(s, now + i * DAY); if (s.intent.items.some((x) => x.cat === 'make')) make++; assert.ok(s.intent.items.some((x) => x.cat === 'outside')); }

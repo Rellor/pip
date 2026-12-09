@@ -52,6 +52,61 @@ export function noteOpinion(s, { topic, how, says }, now = Date.now()) {
   s.opinions = [...(s.opinions ?? []).filter((o) => !same(o.topic, op.topic)), op].slice(-30);
   return op;
 }
+// ---- What he thinks of what he read: asked at once, every time (it used to be an extra he could leave out, and he
+// left it out 148 times out of 151).
+export const HOWS = ['love', 'like', 'meh', 'dislike', 'doubt'];
+export const viewSchema = { type: 'OBJECT', properties: { says: { type: 'STRING' }, how: { type: 'STRING', enum: HOWS } }, required: ['says', 'how'], propertyOrdering: ['says', 'how'] };
+// The question, right after reading: { asked: what he looked for, why, title, site, text, by: 'search' | 'read' | 'browse' }.
+export function viewPrompt({ soul = '', asked = '', why = '', title = '', site = '', text = '', by = 'search' }) {
+  const how = by === 'browse' ? 'I was browsing the web and came across this.' : `I ${by === 'read' ? 'wanted to read about' : 'looked up'} "${clip(asked, 120)}"${why ? `, because: ${clip(why, 160)}` : ''}.`;
+  return `${soul}
+
+I JUST READ SOMETHING
+${how}
+What I read: "${clip(title, 100)}"${site ? ` (${site})` : ''}: ${clip(text, 900)}
+
+What do I honestly think of it? Not what it says: what I make of it. It can bore me, let me down, surprise me, make me want to try something, or I can doubt it or disagree with it. Was it what I was looking for?
+I answer in JSON: {"says": "one or two short sentences, dry and plain, in my own words", "how": "love, like, meh, dislike or doubt"}`;
+}
+export const fakeView = () => ({ says: process.env.PIP_FAKE_VIEW ?? '(fake) Thinner than I hoped, but I know more now.', how: process.env.PIP_FAKE_HOW ?? 'meh' });
+// A usable answer, or null.
+export function toView(reply) {
+  const says = clip(reply?.says, 200);
+  if (says.length < 6) return null;
+  return { how: HOWS.includes(reply?.how) ? reply.how : 'meh', says };
+}
+// His view is kept with what he read (a day entry), and in the short list of what he thinks about things.
+export function keepView(s, entry, view, now = Date.now()) {
+  if (!entry || !view?.says) return null;
+  entry.opinion = { how: view.how, says: view.says };
+  const op = { topic: clip(entry.opened?.title ?? entry.query ?? entry.topic ?? '', 80), how: view.how, says: view.says, at: new Date(now).toISOString() };
+  if (op.topic) s.opinions = [...(s.opinions ?? []).filter((o) => !same(o.topic, op.topic)), op].slice(-30);
+  // a hobby or interest of his that this was about feels it too: reading something dull about clocks cools the clocks a little
+  const about = key(`${entry.query ?? ''} ${entry.topic ?? ''} ${entry.opened?.title ?? ''}`);
+  const hit = (s.curious?.interests ?? []).find((i) => key(i.topic).split(' ').filter((w) => w.length > 3).some((w) => about.includes(w)));
+  if (hit) feel(s, hit.topic, view.how === 'love' ? 1 : view.how === 'like' ? 0.5 : view.how, now);
+  return op;
+}
+// What he read in the last two days and never said anything about (the question right after reading got no answer):
+// he catches up at his next thought, two at a time, and each is asked at most three times.
+export function unsaidReads(s, now = Date.now(), n = 2) {
+  return [...(s.log ?? [])].reverse().filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed && !e.dup && e.opened?.title && !e.opinion?.says && (e.askedView ?? 0) < 3 && now - Date.parse(e.at) < 48 * 3_600_000).slice(0, n);
+}
+export const unsaidLine = (e) => ({ title: clip(e.opened.title, 80), asked: clip(e.query ?? e.topic ?? '', 80), why: clip(e.why ?? '', 120), text: clip(e.opened.text ?? '', 260) });
+// His answers ("read_views") go to what was asked, by title, else in order.
+export function keepUnsaid(s, asked, views, now = Date.now()) {
+  const left = [...asked];
+  const out = [];
+  for (const v of views ?? []) {
+    const i = left.findIndex((e) => same(e.opened.title, v.topic) || key(e.opened.title).includes(key(v.topic)) || key(v.topic).includes(key(e.opened.title)));
+    const entry = left.splice(i >= 0 ? i : 0, 1)[0];
+    const view = toView(v);
+    if (!entry || !view) continue;
+    out.push(keepView(s, entry, view, now));
+  }
+  return out.filter(Boolean);
+}
+
 // He felt something about a topic: love, like or meh (or a number).
 export function feel(s, topic, how, now = Date.now()) {
   const c = ensureCurious(s);
@@ -148,7 +203,8 @@ export function curiosityLines(s, projects = [], now = Date.now()) {
   const fresh = c.sparks.filter((x) => x.shown < 2 && now - Date.parse(x.at) < 12 * 3_600_000).slice(-2);
   for (const x of fresh) {
     x.shown += 1;
-    out.push(`I came across ${x.topic}${x.via ? ` (while reading about ${x.via})` : ''}: ${clip(x.text, 220)} In "spark" I say what I really think of it: love, like, meh, dislike or doubt, and one honest sentence of my own (says).`);
+    const said = (s.opinions ?? []).some((o) => same(o.topic, x.topic)); // (what he read he has spoken about already, right after reading)
+    out.push(`I came across ${x.topic}${x.via ? ` (while reading about ${x.via})` : ''}: ${clip(x.text, 220)}${said ? '' : ' In "spark" I say what I really think of it: love, like, meh, dislike or doubt, and one honest sentence of my own (says).'}`);
   }
   const into = interests(s).slice(0, 4);
   if (into.length) out.push(`Things I am into lately: ${into.map((i) => `${i.topic}${i.score >= HOBBY_AT ? ' (I love it)' : ''}`).join(', ')}.`);

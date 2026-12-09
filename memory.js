@@ -134,6 +134,18 @@ export function touch(s, focus, now = Date.now()) {
 
 // The k memories that matter most right now. recency fades by 1% an hour, importance is his own rating,
 // relevance is how many words they share with what he is busy with. Each part is scaled 0..1 and they are added.
+// Two memories that say the same thing in other words ("Quiet time settles me", "Quiet moments settle the mind"): the
+// same word stems, mostly. Five of those in a row was all he remembered, and it kept him sitting by the window.
+const stems = (t) => new Set([...words(t)].filter((w) => w.length >= 5).map((w) => w.slice(0, 5))); // (the longer words carry what it is about)
+export function alikeMemory(a, b, share = 0.34) {
+  const x = stems(a);
+  const y = stems(b);
+  let n = 0;
+  for (const w of x) if (y.has(w)) n++;
+  return n >= 2 && n / Math.max(1, Math.min(x.size, y.size)) >= share;
+}
+// He wanted to remember something he already remembers in nearly the same words.
+export const saidBefore = (s, text) => (s.memories ?? []).some((m) => alikeMemory(m.text, text, 0.5));
 export function recall(s, focus, k = 8, now = Date.now()) {
   const f = words(focus);
   const rows = s.memories.map((m) => {
@@ -151,12 +163,13 @@ export function recall(s, focus, k = 8, now = Date.now()) {
   const nr = norm('rec');
   const ni = norm('imp');
   const nl = norm('rel');
-  return rows
-    .map((r) => ({ m: r.m, score: nr(r.rec) + ni(r.imp) + nl(r.rel) }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, k)
-    .map((r) => r.m)
-    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const best = rows.map((r) => ({ m: r.m, score: nr(r.rec) + ni(r.imp) + nl(r.rel) })).sort((a, b) => b.score - a.score);
+  const out = [];
+  for (const r of best) { // the best ones, but not the same thought twice
+    if (out.length >= k) break;
+    if (!out.some((m) => alikeMemory(m.text, r.m.text))) out.push(r.m);
+  }
+  return out.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 }
 
 // Recalling a memory keeps it alive: it gets a little heavier (at most once per 6 hours) and lastUsed is now.

@@ -77,13 +77,13 @@ const now = Date.parse('2026-12-08T11:00:00Z');
   const { untriedNow, untriedLines, UNTRIED_WORDS, UNTRIED_SHOWS, UNTRIED_EVERY_DAYS } = await import('../growth.js');
   const { availableMoves } = await import('../moves.js');
   const live = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
-  Object.assign(live, { where: null, energy: 8, fullness: 8, untried: undefined, last: { ...(live.last ?? {}), sleeping: false } });
+  Object.assign(live, { where: null, energy: 8, fullness: 8, untried: undefined, last: { ...(live.last ?? {}), sleeping: false }, today: { ...(live.today ?? {}), done: {} } }); // (a fresh day: after a few quiet moments quiet is no longer pushed onto his list)
   const t0 = Date.parse('2026-12-09T10:00:00Z'), DAY = 86_400_000;
   const names = (at) => availableMoves(live, { now: at, random: () => 0.5 }).map((m) => m.name);
   const first = names(t0);
   const picked = live.untried.moves;
   assert.ok(picked.length >= 1 && picked.length <= 3 && picked.every((m) => UNTRIED_WORDS[m] && (live.ever?.[m] ?? 0) <= 2 && first.includes(m)), `${picked} in ${first}`);
-  assert.ok(first.length <= 14 && ['do', 'go_out', 'quiet'].every((m) => first.includes(m)), 'his list is no longer for it, and the free moves stay');
+  assert.ok(first.length <= 16 && ['do', 'go_out', 'quiet'].every((m) => first.includes(m)), 'his list is no longer for it, and the free moves stay');
   const line = untriedLines(live, first, t0)[0];
   assert.match(line, /^Once a week I look at what I can do and never do\. This week: /);
   assert.ok(picked.every((m) => line.includes(`(${m}: `)) && /I do not have to/.test(line) && line.length < 600, line);

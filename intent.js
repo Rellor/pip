@@ -2,8 +2,10 @@
 // something to look after, music, an old thing to go back to, a place to explore). The game ticks them off when a step really did one.
 // It is a plan he can ignore, never an order. Ticking one off gives a small lift, a few times a day at most, so it cannot be farmed.
 const MAKE = ['decorate', 'extend_thing', 'change_thing', 'draw', 'make_app', 'update_app', 'make_clothes', 'make_move', 'blueprint'];
+const MAKE_NEW = ['decorate', 'draw', 'make_app', 'make_clothes', 'make_move', 'blueprint', 'record_song', 'build_outside', 'print_thing', 'make_plaything', 'paint_wall'];
+const NEW_THING = /^\s*(?:(?:build|carve|sculpt|craft|draw|paint|sew|knit|compose|record|print)\b|(?:make|write)\s+(?:a|an|one|some|something)\b)/i; // a goal that names a new thing to make
 const MATCH = {
-  make: (e, s, i) => (i.big ? (s.projects ?? []).some((p) => Date.parse(p.since ?? 0) >= Date.parse(`${s.intent.day}T00:00:00Z`)) : MAKE.includes(e.action)),
+  make: (e, s, i) => (i.big ? (s.projects ?? []).some((p) => Date.parse(p.since ?? 0) >= Date.parse(`${s.intent.day}T00:00:00Z`)) : NEW_THING.test(i.text ?? '') ? MAKE_NEW.includes(e.action) || MAKE_NEW.includes(e.as) : MAKE.includes(e.action)), // ("build a rack" was ticked off when he moved another thing to the bench)
   learn: (e) => ['search_web', 'read_book'].includes(e.action),
   tend: (e) => ['water', 'plant', 'harvest', 'cook'].includes(e.action),
   music: (e) => ['play_piano', 'record_song', 'compose'].includes(e.action),

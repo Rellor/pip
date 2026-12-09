@@ -27,7 +27,7 @@ export const webKey = (env = process.env) => String(env.TAVILY_API_KEY ?? '').tr
 
 // The text of a page as it comes back: menus, link lists and cookie lines go, sentences stay.
 export function pageText(raw) {
-  const lines = String(raw ?? '').replace(/\r/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_`>|]+/g, ' ').split('\n').map((l) => l.replace(/\s+/g, ' ').trim());
+  const lines = String(raw ?? '').replace(/\r/g, '').replace(/\[\\?\[[^\]]{1,8}\]\]\([^)]*\)/g, '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_`>|]+/g, ' ').split('\n').map((l) => l.replace(/\s+/g, ' ').trim());
   const kept = lines.filter((l) => l.length >= 60 && /[.!?:]/.test(l) && !/cookie|subscribe|newsletter|sign in|log in|privacy policy|all rights reserved|advertis/i.test(l));
   return kept.join('\n').trim();
 }
