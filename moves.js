@@ -37,7 +37,7 @@ import { headRests as resting } from './models.js';
 import { canStartHobby, hobbyIdeas } from './curiosity.js';
 
 export const MIN_MOVES = 6;
-export const MAX_MOVES = 14; // (he has more ways to spend a day now: a wider menu, so looking things up and reading do not fall off it)
+export const MAX_MOVES = 16; // (he has more ways to spend a day now: a wider menu, so looking things up and reading do not fall off it)
 export const ASKS_PER_DAY = 2;
 export const WANTS_MAX = 5; // wants on his list at one time
 const openWants = (s) => (s.asks ?? []).filter((a) => a.status === 'open');
@@ -123,6 +123,12 @@ export function askReason(s, now = Date.now()) {
 const owes = (s, now = Date.now()) => Boolean(s.owed) && now - Date.parse(s.owed.at) < 36 * 3_600_000;
 // What he may do all day long if he likes: these never drop off his list for having been done a lot.
 const FREE = ['eat', 'rest', 'water', 'harvest', 'go_out', 'quiet', 'play', 'play_game', 'play_piano', 'read_book', 'check_board', 'search_web', 'browse'];
+// Making at home: one of these is always on his list (when it can work now), so he never has to pretend in a free step.
+export const HOME_MAKING = ['decorate', 'draw', 'record_song', 'make_app', 'make_clothes'];
+export const WILD = 3; // places on his list that go to a different move each time, drawn from everything he could do now
+const KEEP_TOP = 4; // the best moves that are never swapped out for one of those
+const DULL = ['rest', 'end_dream', 'wear', 'take_out', 'drop_want', 'phone', 'move_thing', 'remove_decoration', 'extend_thing', 'find_picture', 'take_tool', 'tell'];
+export const QUIET_PUSHED = 4; // quiet moments a day that are always on his list; after that quiet has to earn its place like any move
 // What he came across lately (a star he found, something on the square, a word in a book) and has not looked up yet: at most three.
 export function wondering(s, now = Date.now()) {
   const looked = (s.log ?? []).filter((e) => ['search_web', 'read_book'].includes(e.action) && !e.failed && now - Date.parse(e.at) < 4 * 86_400_000).map((e) => `${e.query ?? ''} ${e.topic ?? ''}`.toLowerCase());
@@ -142,7 +148,7 @@ export const cannotPlay = (s, p) => (needsIce(p) && !iceHolds(s) ? `the pond is 
 const playable = (s) => playthings(s).filter((p) => !cannotPlay(s, p));
 export const MOVES = [
   // --- making (a maker fills in the design) ---
-  { name: 'decorate', maker: true, line: (s, n) => roomIsFull(s.decor) ? `make a sculpture, a machine, a model or another thing from simple shapes. My room is full, so it goes on a plinth in my museum for everyone to see: {what, why${working(s).length ? ', project' : ''}}` : `make a sculpture, a piece of furniture or a thing for my room from simple shapes${needsKitchen(s) ? ' (I have no kitchen yet: a small stove or oven would let me cook)' : storageFull(s) ? ' (my desk is full: a shelf within reach, a small table or a stand would give my things a place)' : roomIsDark(s, n) ? ` (no lamp of mine reaches the ${needLampSpots(s, n)[0].name}: a lamp there would help)` : ' (a big thing, even bigger than a house, can stand outside at a place I pick: where "outside by the pond")'}: {what, why${working(s).length ? ', project' : ''}}`, when: (s, n) => can(s, 'decorate', n), score: (s, n) => (itch(s, 0.2, 2.6) + (roomThings(s.decor).length < 8 ? 0.9 : 0) + (needsKitchen(s) ? 1.5 : 0) + (roomHasPlenty(s.decor) ? 0 : (roomIsDark(s, n) ? 0.6 : 0) + (storageFull(s) ? 0.6 : 0))) * (roomHasPlenty(s.decor) ? 0.5 : 1) }, // (a full room: what he makes goes to his museum, museum.js) // his urge to make decides (body.js): right after making it is quiet, hours later it pulls. A full room pulls a little less
+  { name: 'decorate', maker: true, line: (s, n) => roomIsFull(s.decor) ? `make a sculpture, a machine, a model or another thing from simple shapes. My room is full, so it goes on a plinth in my museum for everyone to see: {what, why${working(s).length ? ', project' : ''}}` : `make a sculpture, a piece of furniture or a thing for my room from simple shapes${needsKitchen(s) ? ' (I have no kitchen yet: a small stove or oven would let me cook)' : storageFull(s) ? ' (my desk is full: a shelf within reach, a small table or a stand would give my things a place)' : roomIsDark(s, n) ? ` (no lamp of mine reaches the ${needLampSpots(s, n)[0].name}: a lamp there would help)` : ' (a big thing, even bigger than a house, can stand outside at a place I pick: where "outside by the pond")'}: {what, why${working(s).length ? ', project' : ''}}`, when: (s, n) => can(s, 'decorate', n), score: (s, n) => (itch(s, 0.2, 2.6) + (roomThings(s.decor).length < 8 ? 0.9 : 0) + (needsKitchen(s) ? 1.5 : 0) + (roomHasPlenty(s.decor) ? 0 : (roomIsDark(s, n) ? 0.6 : 0) + (storageFull(s) ? 0.6 : 0))) * (roomHasPlenty(s.decor) ? 0.5 : 1) }, // (a full room: what he makes goes to his museum, museum.js) // his urge to make decides (body.js): right after making it is quiet, hours later it pulls. A full room pulls a little less (but one way to make something at home is always on his list: HOME_MAKING)
   { name: 'draw', maker: true, line: (s) => `draw a picture: {what, why${working(s).length ? ', project' : ''}}`, when: (s, n) => can(s, 'draw', n), score: (s) => 0.8 + s.body.creativity / 4 },
   { name: 'record_song', maker: true, line: (s) => `write and record a song (with ${instruments(s).join(', ')}${instruments(s).length ? ' and drums' : ''}): {what, why${working(s).length ? ', project' : ''}}`, when: (s, n) => can(s, 'record_song', n) && instruments(s).length > 0, score: (s) => 0.8 + s.body.creativity / 4 },
   { name: 'make_app', maker: true, line: (s) => `write a little program or game on my computer (start small: a game I can grow a bit every day as a project): {what, why${working(s).length ? ', project' : ''}}`, when: (s, n) => can(s, 'make_app', n), score: (s) => 0.4 + s.body.creativity / 6 },
@@ -259,7 +265,7 @@ export function availableMoves(s, { now = Date.now(), random = Math.random } = {
     // Doing the same thing again and again makes it less inviting. But what he is free to do all day if he likes (going
     // out, quiet time, music, playing) only gets a little less so: it never drops off his list. When it did, he said he
     // "walked to the pond" in a free step and never left his room.
-    const free = FREE.includes(m.name);
+    const free = FREE.includes(m.name) && !(m.name === 'quiet' && (s.today?.done?.quiet ?? 0) >= QUIET_PUSHED); // (after a few quiet moments in a day, one more is a choice like any other: he had 13 a day)
     score *= (free ? 0.85 : 0.5) ** recent.filter((x) => x === m.name).length;
     if ((s.today?.done?.[m.name] ?? 0) >= 4 && !free) score *= 0.2;
     score *= 0.8 ** recentKinds.filter((k) => k === kindOf(m.name)).length;
@@ -270,13 +276,25 @@ export function availableMoves(s, { now = Date.now(), random = Math.random } = {
   }
   scored.sort((a, b) => b.score - a.score);
   const pick = scored.slice(0, MAX_MOVES);
-  const MUST = ['do', 'tell', 'want', 'go_out', 'quiet', ...(s.fullness <= 4 ? ['eat'] : []), ...untriedNow(s, scored.map((x) => x.m.name), now), ...nudgeNow(s)]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry
+  const had = (m) => s.today?.done?.[m] ?? 0;
+  const makeAtHome = scored.find((x) => HOME_MAKING.includes(x.m.name))?.m.name; // the one he would like most right now
+  const MUST = ['do', 'tell', 'want', 'go_out', ...(had('quiet') < QUIET_PUSHED ? ['quiet'] : []), ...(makeAtHome ? [makeAtHome] : []), ...(working(s).length ? [] : ['start_project']), 'build_on', 'dream_step', 'water', ...(s.fullness <= 4 ? ['eat'] : []), ...untriedNow(s, scored.map((x) => x.m.name), now), ...nudgeNow(s)]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry; a way to make something at home, to start a project when he has none, to go on with a big thing, to do something for his dream, and to water dry plants
   for (const must of MUST) {
     const hit = scored.find((x) => x.m.name === must);
     if (!hit || pick.includes(hit)) continue;
     const out = pick.findLastIndex((x) => !MUST.includes(x.m.name)); // one must-have never pushes out another
     if (out >= 0) pick[out] = hit;
     else pick.push(hit);
+  }
+  // A few places on his list go to something else each time: his list used to be the same fourteen moves at every thought
+  // (drawing, a song, a game, a book and a photo were hardly ever on it), so every day looked like the one before.
+  const rest = scored.filter((x) => !pick.includes(x) && !DULL.includes(x.m.name) && process.env.PIP_FAKE_MOVE !== x.m.name);
+  for (let n = 0; n < WILD && rest.length; n++) {
+    const plain = pick.filter((x) => !MUST.includes(x.m.name) && !x.wild && process.env.PIP_FAKE_MOVE !== x.m.name);
+    if (plain.length <= KEEP_TOP) break; // what he needs or wants most stays
+    let r = random() * rest.reduce((a, x) => a + x.score, 0);
+    const i = Math.max(0, rest.findIndex((x) => (r -= x.score) <= 0));
+    pick[pick.indexOf(plain.at(-1))] = { ...rest.splice(i, 1)[0], wild: true };
   }
   while (pick.length < MIN_MOVES && scored.length > pick.length) pick.push(scored[pick.length]);
   return pick.map(({ m }) => ({ name: m.name, line: m.line(s, now), maker: Boolean(m.maker) }));

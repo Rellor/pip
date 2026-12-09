@@ -361,8 +361,15 @@ export function finishOuting(s, now = Date.now()) {
     find(false);
     up(s, 'wonder', 1.4); up(s, 'calm', 0.7); up(s, 'boredom', -2); up(s, 'energy', -1);
   } else if (p.key === 'library') {
-    const topic = (s.curious?.interests ?? [])[0]?.topic ?? (s.curious?.sparks ?? []).at(-1)?.topic ?? pick(rnd, ['Constellation', 'Origami', 'Lighthouse', 'Hedgehog', 'Kite', 'Clockwork']);
+    // Not the same book every time: it used to be about his first interest, so nine visits in ten days were nine books about clocks.
+    const lately = (s.world?.read ?? []).map((t) => t.toLowerCase());
+    const plain = (t) => t && t.length <= 40 && !/[|—–:]/.test(t); // (a page title he once opened is not a topic)
+    const pool = [...(s.curious?.interests ?? []).map((i) => i.topic), ...(s.curious?.sparks ?? []).slice(-5).reverse().map((x) => x.topic)].filter(plain);
+    const other = ['Constellation', 'Origami', 'Lighthouse', 'Hedgehog', 'Kite', 'Clockwork', 'Volcano', 'Bridge', 'Whale', 'Glassblowing', 'Windmill', 'Cave painting', 'Submarine', 'Beekeeping'].filter((t) => !lately.includes(t.toLowerCase()));
+    const topic = pool.find((t) => !lately.includes(t.toLowerCase())) ?? pick(rnd, other);
     o.read = topic;
+    s.world ??= {};
+    s.world.read = [...(s.world.read ?? []), topic].slice(-4);
     o.did = `At the library I found a book about ${topic.toLowerCase()} and read it at the big table by the window. It was so quiet I could hear the pages.`;
     o.saw = 'the reading table at the library';
     up(s, 'wonder', 1.5); up(s, 'calm', 0.8); up(s, 'energy', -0.6); up(s, 'boredom', -2); up(s, 'loneliness', -1.5); // (people read at the other tables: he is not alone there)

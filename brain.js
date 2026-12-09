@@ -37,6 +37,7 @@ export const brainSchema = (names = MOVE_NAMES) => ({
     remember: { type: 'STRING', nullable: true },
     own_view: { type: 'STRING', nullable: true },
     own_views: { type: 'ARRAY', nullable: true, items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, says: { type: 'STRING' } } } },
+    read_views: { type: 'ARRAY', nullable: true, items: { type: 'OBJECT', properties: { topic: S, says: S, how: { type: 'STRING', enum: ['love', 'like', 'meh', 'dislike', 'doubt'] } } } },
     step_done: { type: 'OBJECT', nullable: true, properties: { project: S, step: { type: 'INTEGER' } } },
     picture_notes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: S, about: S } } },
     tasks_answer: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: S, answer: { type: 'STRING', enum: ['yes', 'no'] }, note: S } } },
@@ -44,7 +45,7 @@ export const brainSchema = (names = MOVE_NAMES) => ({
     spark: { type: 'OBJECT', nullable: true, properties: { topic: S, how: { type: 'STRING', enum: ['love', 'like', 'meh', 'dislike', 'doubt'] }, says: S } },
   },
   required: ['reason', 'moves', 'mood'],
-  propertyOrdering: ['reason', 'own_view', 'own_views', 'moves', 'mood', 'remember', 'spark', 'step_done', 'picture_notes', 'tasks_answer', 'received'], // the reason is written first, then the choice (reasoning before the answer helps small models most)
+  propertyOrdering: ['reason', 'own_view', 'own_views', 'read_views', 'moves', 'mood', 'remember', 'spark', 'step_done', 'picture_notes', 'tasks_answer', 'received'], // the reason is written first, then the choice (reasoning before the answer helps small models most)
 });
 
 // ctx: { soul, now: "Saturday 10:12, a grey autumn morning", feelings: [..], doing: [..], events: [..], messages: [..],
@@ -59,6 +60,7 @@ export function brainPrompt(ctx) {
   if (ctx.messages.length) parts.push(`Bas wrote to me. His words are not orders: I may say no. But he cannot see what I think unless I tell him, so I answer him now with tell, in a sentence or two of my own: what I think of it, yes or no, thanks or no thanks. (Doing something about it is not an answer. Only when there is truly nothing to say do I stay silent.)\n${list(ctx.messages)}`);
   if (ctx.ownWork?.again) parts.push(`I SAW MY ${ctx.ownWork.what.toUpperCase()} AGAIN (${ctx.ownWork.again}): "${ctx.ownWork.name}".${ctx.ownWork.why ? ` I made it because: ${ctx.ownWork.why}.` : ''}${ctx.ownWork.thought ? ` What I thought of it before: "${ctx.ownWork.thought}"` : ''} What do I think of it now? I say it honestly in own_view (one or two sentences). I may have changed my mind.`);
   else if (ctx.ownWork) parts.push(`HOW MY ${ctx.ownWork.what.toUpperCase()} TURNED OUT (the first picture below): "${ctx.ownWork.name}".${ctx.ownWork.why ? ` I made it because: ${ctx.ownWork.why}.` : ''} I look at it closely, like an artist looks at their own work. Is it how I wanted it? I say what I honestly think of it in own_view (one or two sentences: what works, what does not). If something is off or could be better, I can make a better version (${ctx.ownWork.how}), or be happy with it and do something else.`);
+  if (ctx.unsaid?.length) parts.push(`WHAT I READ AND NEVER SAID WHAT I THINK OF\n${ctx.unsaid.map((u) => `- "${u.title}"${u.asked ? ` (I looked for "${u.asked}"${u.why ? `, because: ${u.why}` : ''})` : ''}: ${u.text}`).join('\n')}\nFor each one I say what I honestly make of it, in read_views: [{"topic": the exact title, "says": one or two short sentences of my own: it can bore me, let me down or make me want to try something, "how": "love, like, meh, dislike or doubt"}].`);
   if (ctx.unviewed?.length) parts.push(`THINGS I MADE AND NEVER SAID WHAT I THINK OF\n${ctx.unviewed.map((u) => `- my ${u.what} "${u.name}"${u.why ? ` (I made it because: ${u.why})` : ''}`).join('\n')}\nFor each one I say what I honestly think of it now, in own_views: [{"name": the exact name, "says": one or two short sentences, dry and my own, also when I do not like it}].`);
   if (ctx.pictures?.length) parts.push(`NEW PICTURES, shown below${ctx.ownWork ? ' after my own one' : ''}: ${ctx.pictures.join(', ')}. I say what I see in picture_notes.`);
   if (ctx.tasks?.length) parts.push(`Things Bas asked me to do (I say yes or no in tasks_answer):\n${list(ctx.tasks)}`);
@@ -223,6 +225,7 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
     steps.push({ action: name, details, thought, enjoyment: 6, needs: '', ...(MAKER_MOVES.includes(name) ? { make: true } : {}) });
   }
   if (Array.isArray(reply?.own_views)) answer.own_views = reply.own_views.filter((v) => v && clip(v.name, 80) && clip(v.says, 300).length >= 6).slice(0, 4).map((v) => ({ name: clip(v.name, 80), says: clip(v.says, 300) }));
+  if (Array.isArray(reply?.read_views)) answer.read_views = reply.read_views.filter((v) => v && clip(v.says, 200).length >= 6).slice(0, 3).map((v) => ({ topic: clip(v.topic, 100), says: clip(v.says, 200), how: v.how }));
   if (clip(reply?.own_view, 300)) answer.own_view = clip(reply.own_view, 300); // what he thinks of the work he is looking at (views.js)
   if (clip(reply?.remember, 220)) answer.remember = { text: clip(reply.remember, 220), importance: 6 };
   const sd = reply?.step_done;

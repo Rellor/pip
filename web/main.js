@@ -4658,6 +4658,7 @@ function dayCard(e) {
     if (!e.errand && e.did) card.append(el('p', e.did, 'thought'));
     if (e.found?.length) { const row = el('div', null, 'chips'); for (const f of e.found) row.append(el('span', `${f.emoji || '✨'} ${f.name}`, 'chip')); row.style.marginTop = '8px'; card.append(row); }
     if (e.book?.title) card.append(el('p', `📖 He read: ${e.book.title}`, 'muted'));
+    if (e.book?.opinion?.says) card.append(el('p', `${{ love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }[e.book.opinion.how] ?? '💭'} Pip: “${e.book.opinion.says}”`, 'opinion'));
   } else if (kind === 'shop') {
     card.append(el('h3', e.item || '', 'title'));
     card.append(el('p', e.failed ? `It did not work out: ${humanFail(e.failed)}.` : 'He fetched it at the grocery store. Nothing costs anything in his world.', 'muted'));
