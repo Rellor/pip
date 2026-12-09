@@ -2726,6 +2726,7 @@ const PLAY_LEVEL = (p) => ((p.goes ?? 0) === 0 ? 'never tried yet' : p.goes < 3 
 const PLAY_AT = { square: 'on the square', pond: 'on the pond', field: 'on his field', stone: 'out by the green stone', doorstep: 'in front of his door' };
 function playInfo(p) {
   return { title: p.name.replace(/^./, (c) => c.toUpperCase()), icon: '🪁', subtitle: `${p.made === 'given' ? 'He asked for it, and it was given to him' : 'He built it himself'} · ${when(p.createdAt)}`, image: decorThumb(p, 320), sections: [
+    ...whatItIs('plaything', p),
     { heading: 'What he does with it', quote: p.how },
     { heading: 'So far', lines: [p.goes ? `He went out with it ${p.goes} time${p.goes === 1 ? '' : 's'}${p.lastAt ? `, last ${when(p.lastAt)}` : ''}.` : 'It still waits for its first go.', `By now he is ${PLAY_LEVEL(p)}.`], chips: [`${p.verb} it ${PLAY_AT[p.where] ?? 'outside'}`] },
     ...(p.why ? [{ heading: 'Why he wanted it', quote: p.why }] : []),
@@ -2841,6 +2842,7 @@ const museumTouch = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0,
 town.group.add(museumModels);
 function pieceInfo(p) {
   return { title: p.name, icon: '🏛️', subtitle: `In his museum · made ${when(p.createdAt)}`, image: decorThumb(p, 320), sections: [
+    ...whatItIs('thing', p),
     ...(p.why ? [{ heading: 'Why he made it', quote: p.why }] : []),
     ...thinks(p),
     ...(p.shown ? [{ heading: 'Why it stands here', quote: p.shown }] : []),
@@ -3054,7 +3056,7 @@ function decorInfo(d) {
     return { title: d.name, icon: '🔨', subtitle: `Pip is building this · ${d.label}`, sections: [{ lines: [`It is ${Math.round(sitePart(d) * 100)}% built. It grows while he works on it, and stands around ${ready}.`] }, ...(d.why ? [{ heading: 'Why he builds it', quote: `“${d.why}”` }] : [])], refresh: () => decorInfo(d) };
   }
   if (d.stages > 1 && (d.stage ?? d.stages) < d.stages) return { title: d.name, icon: '🔨', subtitle: `Pip is still building this · ${d.label}`, sections: [{ lines: [`Sitting ${d.stage} of ${d.stages} is done: ${d.stage === 1 ? 'only the frame stands' : 'it is getting there'}. He goes on with it when he feels like it.`] }, ...(d.why ? [{ heading: 'Why he builds it', quote: `“${d.why}”` }] : [])] };
-  if (d.art) { const art = (lastState?.art ?? []).find((a) => a.id === d.art) ?? d; return { title: d.name, icon: '🎨', subtitle: `A drawing by Pip · ${d.label}`, image: d.image, sections: [...(d.why ? [{ heading: 'Why he drew it', quote: `“${d.why}”` }] : []), ...thinks(art)] }; }
+  if (d.art) { const art = (lastState?.art ?? []).find((a) => a.id === d.art) ?? d; return { title: d.name, icon: '🎨', subtitle: `A drawing by Pip · ${d.label}`, image: d.image, sections: [...whatItIs('drawing', art), ...(d.why ? [{ heading: 'Why he drew it', quote: `“${d.why}”` }] : []), ...thinks(art)] }; }
   if (d.print) return { title: d.name, icon: '🖨️', subtitle: `A print from Pip's photo printer · ${d.label}`, image: d.image };
   const pic = (lastState?.pictures || []).find((p) => p.id === d.picture);
   if (d.image) {
@@ -3067,7 +3069,7 @@ function decorInfo(d) {
   }
   const lamp = isLamp(d);
   const house = isGreenhouse(d);
-  const sections = [];
+  const sections = [...whatItIs('thing', d)];
   if (d.why) sections.push({ heading: 'Why he made it', quote: `“${d.why}”` });
   sections.push(...thinks(d));
   const proj = (lastState?.projects || []).find((p) => (p.versions || []).some((v) => v.ref === d.id));
@@ -3922,8 +3924,26 @@ function el(tag, text, cls) {
 function fill(node, children) {
   node.replaceChildren(...children);
 }
-// What he thinks of something he made, for its card: his newest view, and when he said it.
-function thinks(x) { return x?.thinks ? [{ heading: `What he thinks of it${x.thinksAt ? ` (${when(x.thinksAt)})` : ''}`, quote: x.thinks }, ...((x.views ?? []).length > 1 ? [{ heading: 'What he thought before', lines: x.views.slice(0, -1).reverse().map((v) => `${when(v.at)}: “${v.text}”`) }] : [])] : [{ heading: 'What he thinks of it', lines: ['He has not said yet. He made this before he started saying it right away. He is catching up, a few things each time he thinks.'] }]; }
+// What something he made IS, for its card: always there, as the first thing. His own sentence when he gave one (he
+// does since 9 Dec, the moment he makes it), else what the thing itself shows: plain facts read from it, never made up.
+const listOf = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+function plainFacts(kind, x) {
+  const n = Array.isArray(x.parts) ? x.parts.length : 0;
+  if (kind === 'drawing') return `A drawing${x.wall ? ', painted on a wall outside' : ''}${x.mood ? `. He was ${x.mood} when he made it` : ''}.`;
+  if (kind === 'program') return `A small program${x.title && x.title !== x.name ? ` called “${x.title}”` : ''} that runs on his computer${x.v > 1 ? `. This is version ${x.v}` : ''}.`;
+  if (kind === 'song') { const ins = [...new Set((x.tracks ?? []).map((k) => k.instrument).filter(Boolean))]; const form = x.pattern?.form ?? []; return `A song${ins.length ? ` for ${listOf(ins)}` : ''}${x.tempo ? `, at ${x.tempo} beats a minute` : ''}${form.length ? `. Its parts go ${form.join(' ')}` : ''}.`; }
+  if (kind === 'clothes') return `${x.garment ? `A ${String(x.garment).replace(/_/g, ' ')}` : 'Something to wear'}${x.pattern && x.pattern !== 'plain' ? ` with ${x.pattern}` : ''}, worn ${WEAR_PLACE[x.slot] ?? 'on him'}.`;
+  if (kind === 'print') return `A small model from the 3D printer${n ? `, made of ${n} part${n === 1 ? '' : 's'}` : ''}.`;
+  if (kind === 'site') return 'His own website: a page on the internet that he wrote himself.';
+  if (kind === 'move') return `A move he thought up${x.duration ? `, ${x.duration} second${x.duration === 1 ? '' : 's'} long` : ''}.`;
+  if (kind === 'plaything') return `Something to ${x.verb || 'use'} outside${n ? `, built from ${n} part${n === 1 ? '' : 's'}` : ''}.`;
+  const can = (x.uses ?? []).map((u) => String(u.label ?? '').toLowerCase()).filter(Boolean);
+  return `A thing he built${n ? ` from ${n} part${n === 1 ? '' : 's'}` : ''}${x.project ? ` for his project “${x.project}”` : ''}${can.length ? `. He can: ${listOf(can.slice(0, 3))}` : ''}.`;
+}
+function whatItIs(kind, x) { return x ? [{ heading: 'What it is', lines: [x.about || plainFacts(kind, x)] }] : []; }
+// What he thinks of something he made, for its card: his newest view, and when he said it. (Nothing when he has not
+// said it: no "he will say it later" on a card.)
+function thinks(x) { return x?.thinks ? [{ heading: `What he thinks of it${x.thinksAt ? ` (${when(x.thinksAt)})` : ''}`, quote: x.thinks }, ...((x.views ?? []).length > 1 ? [{ heading: 'What he thought before', lines: x.views.slice(0, -1).reverse().map((v) => `${when(v.at)}: “${v.text}”`) }] : [])] : []; }
 function when(iso) {
   const d = new Date(iso);
   const hm = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -4519,6 +4539,10 @@ function dayEntries(s) {
   }));
 }
 
+// Why he looked something up, made something or did something: what he said with it, or (before he always said it)
+// what he thought at that moment. Always something: no card without its reason.
+const reasonOf = (e) => String(e?.why || e?.details?.why || e?.thought || '').trim();
+const reasonLine = (e, lead) => (reasonOf(e) ? [el('p', `${lead} “${reasonOf(e)}”`, 'why')] : []);
 function pageBlock(opened, label) {
   const box = el('div', null, 'opened');
   const l = el('div', null, 'label');
@@ -4574,6 +4598,7 @@ function dayCard(e) {
 
   if (kind === 'search') {
     card.append(el('h3', `“${e.query || ''}”`, 'title'));
+    if (e.why) card.append(...reasonLine(e, 'Why he looked it up:'));
     if (e.results?.length) {
       const ol = el('ol', null, 'results');
       e.results.forEach((r) => {
@@ -4583,13 +4608,14 @@ function dayCard(e) {
       });
       card.append(ol);
     }
-    if (e.opened) card.append(pageBlock(e.opened, 'He opened:'));
-    else if (e.results && !e.results.length) card.append(el('p', 'He found nothing.', 'muted'));
+    if (e.opened) card.append(pageBlock(e.opened, e.web ? 'On the web he opened:' : 'He opened:'));
+    else if (e.results && !e.results.length) card.append(el('p', 'He found no page that is really about it.', 'muted'));
     if (e.opinion?.says) card.append(el('p', `${{ love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }[e.opinion.how] ?? '💭'} Pip: “${e.opinion.says}”`, 'opinion'));
   } else if (kind === 'read') {
     card.append(el('h3', e.opened?.title || e.topic || '', 'title'));
     if (e.topic && e.opened) card.append(el('p', e.action === 'browse' ? `He came across it while browsing near “${e.topic}”.` : `He wanted to know about “${e.topic}”.`, 'muted'));
     else if (e.action === 'browse' && e.opened) card.append(el('p', 'He came across it while browsing.', 'muted'));
+    if (e.why) card.append(...reasonLine(e, e.action === 'browse' ? 'Why he went browsing:' : 'Why he wanted to read it:'));
     if (e.opened) card.append(pageBlock(e.opened, e.action === 'browse' ? 'He found:' : 'He read:'));
     else card.append(el('p', e.action === 'browse' ? 'The pages did not load.' : 'He could not find anything to read about this.', 'muted'));
     if (e.opinion?.says) card.append(el('p', `${{ love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }[e.opinion.how] ?? '💭'} Pip: “${e.opinion.says}”`, 'opinion'));
@@ -4737,7 +4763,8 @@ function dayCard(e) {
     } else {
       card.append(el('p', e.failed ? `It did not work out: ${humanFail(e.failed)}.` : `He made it and put it ${e.place}.`, 'muted'));
     }
-    if (e.why && !e.failed) card.append(el('p', e.why));
+    if (e.about && !e.failed) card.append(el('p', `What it is: ${e.about}`));
+    if (e.why && !e.failed) card.append(el('p', `Why he made it: “${e.why}”`, 'why'));
     if (e.project && !e.failed) card.append(el('p', `For his project: ${e.project}`, 'muted'));
     if (e.uses?.length && !e.failed) card.append(el('p', `It can: ${e.uses.join(' · ')}`, 'muted'));
     if (e.song && !e.failed) card.append(songButton(e.song));
@@ -4745,13 +4772,17 @@ function dayCard(e) {
   } else if (kind === 'walk') {
     card.append(el('h3', `To the ${e.object || 'room'}`, 'title'));
   } else {
-    const SKIP = new Set(['at', 'action', 'thought', 'enjoyment', 'emoji', 'failed']);
+    const SKIP = new Set(['at', 'action', 'thought', 'enjoyment', 'emoji', 'failed', 'why', 'about']);
     const parts = Object.entries(e).filter(([k, v]) => !SKIP.has(k) && typeof v === 'string' && v.trim());
     const [, main] = parts.find(([k]) => ['what', 'name', 'title', 'dish', 'target', 'query', 'item', 'object', 'text'].includes(k)) ?? parts[0] ?? [0, ''];
     if (main) card.append(el('h3', main.slice(0, 160), 'title'));
     for (const [, v] of parts.filter(([, v]) => v !== main).slice(0, 2)) card.append(el('p', v.slice(0, 200), 'muted'));
   }
-  if (e.thought) card.append(el('p', `“${plainText(e.thought)}”`, 'thought'));
+  if (!['make', 'search', 'read'].includes(kind) && !e.failed) { // (those three show it above, with their own words)
+    if (e.about) card.append(el('p', `What it is: ${e.about}`));
+    if (e.why && e.why !== e.thought) card.append(el('p', `Why: “${e.why}”`, 'why'));
+  }
+  if (e.thought && e.thought !== e.why) card.append(el('p', `“${plainText(e.thought)}”`, 'thought'));
   return card;
 }
 
@@ -4975,31 +5006,32 @@ function madeItems(s) {
   const why = (t) => (t ? [{ heading: 'Why he made it', quote: t }] : []);
   const thinksOf = (x) => thinks(x);
   const thing = (d, where) => add({ type: 'thing', icon: '🛠️', img: () => decorThumb(d), label: d.name, sub: where, at: d.createdAt ?? d.at,
-    info: () => ({ title: d.name, icon: '🛠️', subtitle: `Made ${when(d.createdAt ?? d.at)} · ${where}`, image: decorThumb(d, 320), sections: [...why(d.why), ...(d.goneAt && !d.thinks ? [] : thinksOf(d)), ...(d.said ? [{ heading: `Why he took it apart (${when(d.goneAt)})`, quote: d.said }] : []), ...(d.uses?.length ? [{ heading: 'What it is for', chips: d.uses.map((u) => u.label) }] : [])] }) });
+    info: () => ({ title: d.name, icon: '🛠️', subtitle: `Made ${when(d.createdAt ?? d.at)} · ${where}`, image: decorThumb(d, 320), sections: [...whatItIs(d.verb ? 'plaything' : 'thing', d), ...why(d.why), ...thinksOf(d), ...(d.said ? [{ heading: `Why he took it apart (${when(d.goneAt)})`, quote: d.said }] : []), ...(d.uses?.length ? [{ heading: 'What it is for', chips: d.uses.map((u) => u.label) }] : [])] }) });
   for (const d of s.decor ?? []) if (!d.image && Array.isArray(d.parts) && d.parts.length) thing(d, d.kind === 'outside' ? (d.readyAt && now < Date.parse(d.readyAt) ? 'being built outside' : 'stands outside') : 'in his room');
   for (const d of s.stored ?? []) if (!d.image && Array.isArray(d.parts) && d.parts.length) thing(d, 'in his chest');
   for (const d of s.playthings ?? []) if (Array.isArray(d.parts) && d.parts.length) thing(d, `to ${d.verb} outside`);
   for (const d of s.gone ?? []) if (Array.isArray(d.parts) && d.parts.length) thing({ ...d, createdAt: d.goneAt }, 'taken apart');
   for (const d of s.museum ?? []) if (Array.isArray(d.parts) && d.parts.length) thing(d, 'in his museum');
   for (const d of s.depot ?? []) if (Array.isArray(d.parts) && d.parts.length) thing(d, 'in the depot of his museum');
-  for (const a of s.gallery ?? s.art ?? []) if (a.file) add({ type: 'drawing', icon: '🎨', img: a.file, label: a.name, sub: a.wall ? 'painted on a wall' : 'a drawing', at: a.at ?? a.createdAt,
-    info: () => ({ title: a.name, icon: '🎨', subtitle: `${a.wall ? 'Painted on a wall' : 'Drawn'} ${when(a.at ?? a.createdAt)}`, image: a.file, sections: [...why(a.why), ...thinksOf(a)] }) });
+  const newest = new Map((s.art ?? []).map((a) => [a.id, a])); // (what he said about a drawing is with his newest ones, and in his album)
+  for (const g of s.gallery ?? s.art ?? []) { const a = { ...g, ...(newest.get(g.id) ?? {}) }; if (a.file) add({ type: 'drawing', icon: '🎨', img: a.file, label: a.name, sub: a.wall ? 'painted on a wall' : 'a drawing', at: a.at ?? a.createdAt,
+    info: () => ({ title: a.name, icon: '🎨', subtitle: `${a.wall ? 'Painted on a wall' : 'Drawn'} ${when(a.at ?? a.createdAt)}`, image: a.file, sections: [...whatItIs('drawing', a), ...why(a.why), ...thinksOf(a)] }) }); }
   if (s.site?.file) add({ type: 'website', icon: '🌐', label: s.site.title, sub: `his website · version ${s.site.v}`, at: s.site.updatedAt,
-    info: () => ({ title: s.site.title, icon: '🌐', subtitle: `His own website · started ${when(s.site.createdAt)} · version ${s.site.v}`, sections: [...why(s.site.why), { heading: 'What he changed last', lines: (s.site.changes ?? []).slice(-4).reverse().map((c) => `Version ${c.v}: ${c.change}`) }, { buttons: [{ label: '🌐 Open his website', run: () => { hideInfo(); openSite(); } }] }] }) });
+    info: () => ({ title: s.site.title, icon: '🌐', subtitle: `His own website · started ${when(s.site.createdAt)} · version ${s.site.v}`, sections: [...whatItIs('site', s.site), ...why(s.site.why), { heading: 'What he changed last', lines: (s.site.changes ?? []).slice(-4).reverse().map((c) => `Version ${c.v}: ${c.change}`) }, { buttons: [{ label: '🌐 Open his website', run: () => { hideInfo(); openSite(); } }] }] }) });
   for (const a of s.apps ?? []) add({ type: 'program', icon: '💻', label: a.name, sub: a.v > 1 ? `version ${a.v}` : 'a program', at: a.createdAt,
-    info: () => ({ title: a.name, icon: '💻', subtitle: `Written ${when(a.createdAt)}${a.updatedAt && a.updatedAt !== a.createdAt ? ` · changed ${when(a.updatedAt)}` : ''}`, sections: [...why(a.why), ...thinksOf(a), { buttons: [{ label: '▶ Open the program', run: () => openApp(a) }] }] }) });
+    info: () => ({ title: a.name, icon: '💻', subtitle: `Written ${when(a.createdAt)}${a.updatedAt && a.updatedAt !== a.createdAt ? ` · changed ${when(a.updatedAt)}` : ''}`, sections: [...whatItIs('program', a), ...why(a.why), ...thinksOf(a), { buttons: [{ label: '▶ Open the program', run: () => openApp(a) }] }] }) });
   for (const r of s.studio?.songs ?? []) add({ type: 'song', icon: '🎵', label: r.name, sub: `${(r.tracks ?? []).length || 1} part${(r.tracks ?? []).length === 1 ? '' : 's'}`, at: r.createdAt,
-    info: () => ({ title: r.name, icon: '🎵', subtitle: `Recorded ${when(r.createdAt)}`, sections: [...why(r.why), ...thinksOf(r), { buttons: [{ label: '▶ Listen', run: () => { const song = trackSong({ tempo: r.tempo, tracks: r.tracks }); if (song) playSong(song); } }] }] }) });
+    info: () => ({ title: r.name, icon: '🎵', subtitle: `Recorded ${when(r.createdAt)}`, sections: [...whatItIs('song', r), ...why(r.why), ...thinksOf(r), { buttons: [{ label: '▶ Listen', run: () => { const song = trackSong({ tempo: r.tempo, tracks: r.tracks }); if (song) playSong(song); } }] }] }) });
   for (const p of s.prints ?? []) if (Array.isArray(p.parts) && p.parts.length) { const d = { id: `print-${p.id}`, name: p.name, parts: p.parts, at: p.at }; add({ type: 'print', icon: '🖨️', img: () => decorThumb(d), label: p.name, sub: 'on the shelf of prints', at: p.at,
-    info: () => ({ title: p.name, icon: '🖨️', subtitle: `Printed ${when(p.at)} · on the shelf at the print workshop`, image: decorThumb(d, 320), sections: why(p.why) }) }); }
+    info: () => ({ title: p.name, icon: '🖨️', subtitle: `Printed ${when(p.at)} · on the shelf at the print workshop`, image: decorThumb(d, 320), sections: [...whatItIs('print', p), ...why(p.why)] }) }); }
   for (const c of s.wardrobe ?? []) add({ type: 'clothes', icon: '👕', img: () => clothesThumb(c), label: c.name, sub: c.worn ? 'wearing it now' : 'in his wardrobe', at: c.madeAt || c.createdAt,
-    info: () => ({ title: c.name, icon: '👕', subtitle: `Made ${when(c.madeAt || c.createdAt)} · ${c.worn ? 'he is wearing it now' : 'in his wardrobe'}`, image: clothesThumb(c), sections: why(c.why) }) });
+    info: () => ({ title: c.name, icon: '👕', subtitle: `Made ${when(c.madeAt || c.createdAt)} · ${c.worn ? 'he is wearing it now' : 'in his wardrobe'}`, image: clothesThumb(c), sections: [...whatItIs('clothes', c), ...why(c.why), ...thinksOf(c)] }) });
   for (const p of s.pictures ?? []) if (p.by === 'pip' && p.image) add({ type: 'photo', icon: '📷', img: p.image, label: p.target ? `Photo of ${p.target}` : 'A photo', sub: 'a photo he took', at: p.at,
     info: () => ({ title: p.target ? `Photo of ${p.target}` : 'A photo', icon: '📷', subtitle: `Taken ${when(p.at)}`, image: p.image, sections: p.caption ? [{ heading: 'What he says about it', quote: p.caption }] : [] }) });
   for (const l of s.land ?? []) add({ type: 'land', icon: l.kind === 'hole' ? '🕳️' : '⛰️', label: l.name || (l.kind === 'hole' ? 'a hole' : 'a hill'), sub: `${2 * l.r} m wide`, at: l.at,
     info: () => ({ title: l.name || (l.kind === 'hole' ? 'A hole' : 'A hill'), icon: l.kind === 'hole' ? '🕳️' : '⛰️', subtitle: `Shaped ${when(l.at)}`, sections: [{ lines: [`${2 * l.r} metres wide and ${l.h} metres ${l.kind === 'hole' ? 'deep' : 'high'}. It is out in his world: you can walk over it.`] }] }) });
   for (const m of s.moves ?? []) add({ type: 'move', icon: '🕺', label: m.name, sub: 'a move', at: m.createdAt,
-    info: () => ({ title: m.name, icon: '🕺', subtitle: `Thought up ${when(m.createdAt)}`, sections: [...why(m.why), { buttons: [{ label: '▶ Show the move', run: () => { preview = { move: m, start: performance.now(), until: performance.now() + Math.max(3000, (m.duration || 2) * 2000) }; hideInfo(); } }] }] }) });
+    info: () => ({ title: m.name, icon: '🕺', subtitle: `Thought up ${when(m.createdAt)}`, sections: [...whatItIs('move', m), ...why(m.why), { buttons: [{ label: '▶ Show the move', run: () => { preview = { move: m, start: performance.now(), until: performance.now() + Math.max(3000, (m.duration || 2) * 2000) }; hideInfo(); } }] }] }) });
   return out.sort((a, b) => Date.parse(b.at ?? 0) - Date.parse(a.at ?? 0));
 }
 // A grid of pictures with a name under each. A tap opens the card of that thing.
@@ -6258,7 +6290,7 @@ function worldCard(kind, key) {
   }
   if (key === 'pond' && pondWord(s)) so.push(`Now: ${pondWord(s)}.${s.myWeather ? ` It follows the weather Pip wrote himself (“${s.myWeather.name}”).` : ' It follows the cold: a few hours of frost and the ice holds.'}${(s.playthings ?? []).some((p) => /skat/i.test(`${p.name} ${p.verb}`)) ? ' His skates only work on ice that holds.' : ''}`);
   if (key === 'cafe') so.push(s.site ? `🌐 His own website, “${s.site.title}”, is at version ${s.site.v}. Last worked on ${ago(s.site.updatedAt)}.` : 'He has no website of his own yet. He can make one here.');
-  if (key === 'cafe') { const face = { love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }; const reads = [...(s.log ?? [])].reverse().filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed && (e.query || e.opened?.title || e.topic)).slice(0, 4); if (reads.length) so.push(...reads.map((e) => `${e.action === 'search_web' ? '🔎' : '📖'} ${e.query || e.opened?.title || e.topic}${e.opinion ? ` ${face[e.opinion.how] ?? ''} “${e.opinion.says}”` : ''}`)); else so.push('He has not looked anything up yet.'); }
+  if (key === 'cafe') { const face = { love: '😍', like: '🙂', meh: '😐', dislike: '😒', doubt: '🤨' }; const reads = [...(s.log ?? [])].reverse().filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed && (e.query || e.opened?.title || e.topic)).slice(0, 4); if (reads.length) so.push(...reads.map((e) => `${e.action === 'search_web' ? '🔎' : '📖'} ${e.query || e.opened?.title || e.topic}${reasonOf(e) ? `. Why: “${reasonOf(e)}”` : ''}${e.opinion ? ` ${face[e.opinion.how] ?? ''} “${e.opinion.says}”` : ''}`)); else so.push('He has not looked anything up yet.'); }
   if (key === 'land') { const l = s.land ?? []; so.push(l.length ? `He made ${l.filter((x) => x.kind !== 'hole').length} hill${l.filter((x) => x.kind !== 'hole').length === 1 ? '' : 's'} and ${l.filter((x) => x.kind === 'hole').length} hole${l.filter((x) => x.kind === 'hole').length === 1 ? '' : 's'}: ${l.slice(-4).map((x) => x.name).join(', ')}.` : 'He has not shaped the land yet. It is all flat.'); }
   if (['plot', 'flats'].includes(key)) { const wishes = (s.asks ?? []).filter((a) => a.status === 'open' && /^Dream:/i.test(a.item ?? '')).map((a) => String(a.item).replace(/^Dream:\s*/i, '')); if (wishes.length) so.push(`✨ Pip wishes for: ${wishes.slice(-3).join('; ')}. (You find his wishes under Asks.)`); }
   if (key === 'plot') { const mine = (s.decor ?? []).filter((d) => d.kind === 'outside' && (d.spot ?? 'plot') === 'plot'); so.push(mine.length ? `${mine.length} thing${mine.length === 1 ? '' : 's'} he made stand here.` : 'Nothing stands here yet.'); }
@@ -6353,8 +6385,10 @@ function showReading() {
   const ago = m < 2 ? 'just now' : m < 90 ? `${m} minutes ago` : m < 2880 ? `${Math.round(m / 60)} hours ago` : `${Math.round(m / 1440)} days ago`;
   const head = live ? (typing ? '🔎 Pip is searching the web right now' : live.st.action === 'browse' ? '💻 Pip is browsing right now' : '📖 Pip is reading right now') : `💻 The last thing Pip ${e.action === 'search_web' ? 'looked up' : e.action === 'browse' ? 'came across' : 'read'} (${ago})`;
   const text = typing ? 'He is typing his question…' : e?.opened?.text ? (e.opened.text.length > 240 ? `${e.opened.text.slice(0, 240).replace(/\s+\S*$/, '')} …` : e.opened.text) : live ? 'The page is loading…' : 'He found nothing to read about it.';
-  const opinion = e?.opinion?.says ? `${OPINION_FACES[e.opinion.how] ?? '💭'} Pip: “${e.opinion.says}”` : live ? 'What he thinks of it comes when he is done reading.' : 'He has not said what he thinks of it yet.';
-  const key = [id, head, what, text, opinion].join('|');
+  const opinion = e?.opinion?.says ? `${OPINION_FACES[e.opinion.how] ?? '💭'} Pip: “${e.opinion.says}”` : '';
+  const reason = reasonOf(live && !e ? live.st : e) || (live ? reasonOf(live.st) : '');
+  const why = reason ? `Why: “${reason}”` : '';
+  const key = [id, head, what, text, why, opinion].join('|');
   box.hidden = false;
   if (key === readingKey) return; // (not drawn again every half second: the link stays clickable)
   readingKey = key;
@@ -6363,8 +6397,10 @@ function showReading() {
   const body = $('rtext');
   body.replaceChildren(document.createTextNode(`${text} `));
   if (!typing && e?.opened?.url) body.append(link(e.opened.url, 'Open the page'));
+  $('rwhy').textContent = why;
+  $('rwhy').hidden = !why;
   $('rop').textContent = opinion;
-  $('rop').classList.toggle('none', !e?.opinion?.says);
+  $('rop').hidden = !opinion;
   $('readingx').onclick = () => { readingClosed = id; box.hidden = true; };
 }
 

@@ -41,6 +41,26 @@ export function setView(s, name, text, now = Date.now(), kind = null) {
   return hit;
 }
 
+// What it is, in one plain sentence, kept with the thing from the moment it is made (its card shows it first). Said
+// once: a later word about it is a view (setView), not a new description. Returns the thing, or null.
+export function setAbout(s, name, text, kind = null) {
+  const words = clip(text, 220);
+  const hit = findMade(s, name, kind);
+  if (!hit || words.length < 6 || hit.item.about) return null;
+  hit.item.about = words;
+  return hit;
+}
+
+// His album (s.gallery) keeps every drawing he ever made, long after it left the short list of his newest ones (s.art).
+// So what belongs to a drawing goes into the album with it: what it is, why he made it, what he thinks of it.
+export function keepInAlbum(s) {
+  const album = new Map((s.gallery ?? []).map((g) => [g.id, g]));
+  for (const a of s.art ?? []) {
+    const g = album.get(a.id);
+    if (g) for (const k of ['about', 'why', 'thinks', 'thinksAt', 'mood']) if (a[k] && g[k] !== a[k]) g[k] = a[k];
+  }
+}
+
 // He takes something apart (or throws it away, or destroys it). `why` is his reason: without one it stays.
 // Returns { gone } (the record that is kept) or { failed }.
 export function takeApart(s, name, why, now = Date.now()) {
@@ -55,7 +75,7 @@ export function takeApart(s, name, why, now = Date.now()) {
     if (!d) continue;
     if (key === 'decor') for (const x of s.decor) if (String(x.base ?? '').split('#')[0] === d.id) delete x.base; // what stood on it stays
     s[key] = list.filter((x) => x.id !== d.id);
-    const gone = { id: d.id, name: d.name, why: clip(d.why, 200), thinks: d.thinks ?? null, parts: d.parts ?? [], createdAt: d.createdAt ?? d.at ?? null, goneAt: new Date(now).toISOString(), said: reason, from: where };
+    const gone = { id: d.id, name: d.name, ...(d.about ? { about: d.about } : {}), why: clip(d.why, 200), thinks: d.thinks ?? null, parts: d.parts ?? [], createdAt: d.createdAt ?? d.at ?? null, goneAt: new Date(now).toISOString(), said: reason, from: where };
     s.gone = [...(s.gone ?? []), gone].slice(-GONE_KEPT);
     return { gone };
   }

@@ -14,6 +14,8 @@ import { noteResearch } from './growth.js';
 import { addIngredient } from './food.js';
 import { wantsOneMore, kindsWord, roomThings, ROOM_FULL } from './decor.js';
 import { hobbyMoves } from './curiosity.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { keepInAlbum } from './views.js';
 import { showInMuseum } from './museum.js';
 import { letGoGoals } from './intent.js';
 
@@ -553,6 +555,28 @@ export const CHANGES = [
       if (!s.tools.some((t) => /watercolou?r paper/i.test(t.name))) s.tools.push({ id: `t${Date.parse(at).toString(36)}${s.tools.length}`, name: 'watercolor paper', kind: 'drawing supplies', source: 'given', at });
       if (ask) Object.assign(ask, { status: 'done', doneAt: at, given: ['watercolor paper'] });
       return 'Bas gave me the new watercolor paper I asked for: a fresh pad of thick white sheets. Now I can paint a new view.';
+    },
+  },
+  {
+    id: '2026-12-09 every drawing in his album keeps its reason',
+    run(s) { // a description and a reason on everything, always: his album only kept the picture. What he said about his newest drawings is copied in (keepInAlbum); for the older ones his real reason is read back from the saved days (web/archive), by name and by the day he drew it (also when the drawing found no room on a wall that day: it was drawn all the same). Nothing is made up: a drawing whose reason is not found stays without one.
+      keepInAlbum(s);
+      const open = (s.gallery ?? []).filter((g) => !g.why && g.name);
+      if (!open.length) return null;
+      const said = [];
+      try {
+        const dir = new URL('./web/archive/', import.meta.url);
+        for (const f of readdirSync(dir).filter((x) => /^\d{4}-\d\d-\d\d\.json$/.test(x))) {
+          let day; try { day = JSON.parse(readFileSync(new URL(f, dir), 'utf8')); } catch { continue; }
+          for (const e of (Array.isArray(day) ? day : day.log ?? [])) if (e?.action === 'draw' && e.why && e.name) said.push({ name: String(e.name).toLowerCase(), why: String(e.why).slice(0, 200), at: Date.parse(e.at) || 0 });
+        }
+      } catch { return null; } // (no saved days here: nothing to read back)
+      for (const g of open) {
+        const at = Date.parse(g.at) || 0;
+        const hit = said.filter((x) => x.name === String(g.name).toLowerCase() && Math.abs(x.at - at) < 36 * 3_600_000).sort((a, b) => Math.abs(a.at - at) - Math.abs(b.at - at))[0];
+        if (hit) g.why = hit.why;
+      }
+      return null;
     },
   },
   {

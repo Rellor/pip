@@ -89,7 +89,7 @@ import { noteArc } from './arc.js';
 import { showInMuseum, markForMuseum, carryToMuseum, museumLines, toMuseum } from './museum.js';
 import { startSittings, buildOn, sittingLines } from './sittings.js';
 import { paceMin } from './pace.js';
-import { findMade, setView, takeApart, unviewed } from './views.js';
+import { findMade, setView, setAbout, keepInAlbum, takeApart, unviewed } from './views.js';
 import { againLines } from './world.js';
 import { ownWeatherNow, stepPond, codeWeather, weatherLines, weatherPrompt, weatherSchema, fakeWeather, iceWord } from './weather.js';
 import { cannotPlay } from './moves.js';
@@ -176,6 +176,8 @@ const freshState = () => ({
 });
 
 const text = (v, max = 280) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+// What he looks up or makes always carries why he did it (and, for a thing, what it is): see the day log below.
+const SAYS_WHY = new Set(['search_web', 'read_book', 'browse', 'draw', 'decorate', 'record_song', 'revise_song', 'make_app', 'update_app', 'make_clothes', 'make_move', 'make_site', 'update_site', 'take_photo', 'change_thing', 'paint_wall', 'print_thing', 'make_plaything', 'build_outside', 'code_weather']);
 const strings = (v, max = 3) => (Array.isArray(v) ? v : []).map((x) => text(x, 160)).filter(Boolean).slice(0, max);
 const minutesSince = (iso) => (iso ? (Date.now() - new Date(iso).getTime()) / 60000 : Infinity);
 function ago(iso) {
@@ -2470,6 +2472,12 @@ async function wakeUp() {
     if (st.action === 'measure') Object.assign(entry, { name: text(d.name, 60), result: st.made?.text ?? null, failed: st.made?.failed ?? null });
     if (st.action === 'take_tool') Object.assign(entry, { name: st.made?.name ?? text(d.name, 60), failed: st.made?.failed ?? null });
     if (st.action === 'take_out') Object.assign(entry, { name: text(d.name, 60), place: withWarn(st.made?.entry?.label ?? null, st.made), failed: st.made?.failed ?? null });
+    // A description and a reason, always, from the moment itself: what he looked up or made, and why, in his own words.
+    // When he gave no reason with the move, it is what he said he wanted when he chose it (his answer starts with that).
+    if (SAYS_WHY.has(st.action) || SAYS_WHY.has(st.as)) {
+      if (!entry.why) entry.why = text(d.why, 200) || text(answer.thought, 200) || text(st.thought, 200);
+      if (!entry.about && text(d.about, 220)) entry.about = text(d.about, 220);
+    }
     if (entry.failed && entry.thought) entry.thought = `I wanted to, but ${clip(String(entry.failed).replace(/^[A-Z]/, (c) => c.toLowerCase()).replace(/[.\s]+$/, ''), 160)}. (${clip(entry.thought, 120)})`; // what I wrote before it happened is a wish, not a result
     state.log.push(entry);
     observeStep(state, entry);
@@ -2588,14 +2596,26 @@ async function wakeUp() {
   { const w = planRetry(state, state.log.filter((x) => Date.parse(x.at) >= startedAt - 1000)); if (w) console.log(`⏰ ${w.action} did not work: Pip wakes again at ${w.at.slice(11, 19)} to try another way`); }
   // What he thinks of what he just made is kept with it at once (it came with the design, maker.js): the card shows it
   // from the first minute. When he looks at it again later he may think something new.
+  // The same goes for what it is: one plain sentence, from the design (maker.js), or else what he set out to make in his
+  // own words. Description and reason are there from the first minute, never "later".
   for (const st of steps) {
-    const says = text(st.details?.thinks, 300);
-    if (!says || !st.made || st.made.failed) continue;
+    if (!st.made || st.made.failed) continue;
     const name = st.made.entry?.name ?? st.made.drawn ?? st.made.app?.name ?? st.made.song?.name ?? st.made.name ?? st.details?.name;
     const kind = { draw: 'drawing', make_app: 'program', update_app: 'program', record_song: 'song', make_clothes: 'clothes' }[st.action] ?? 'thing';
-    const hit = name ? setView(state, name, says, Date.now(), kind) : null;
+    if (!name) continue;
+    { const it = findMade(state, name, kind)?.item; if (it && !text(it.why, 200) && !['update_app', 'change_thing', 'extend_thing'].includes(st.action)) it.why = text(st.details?.why, 200) || text(answer.thought, 200) || text(st.thought, 200); } // no thing without its reason
+    const asked = text(st.details?.what, 220);
+    const about = text(st.details?.about, 220) || (asked.length >= 8 && asked.toLowerCase() !== String(name).toLowerCase() ? asked : '');
+    if (about && !['update_app', 'change_thing', 'extend_thing', 'update_site'].includes(st.action)) {
+      if (setAbout(state, name, about, kind)) console.log(`   📝 what it is: ${about}`);
+      else { const pr = (state.prints ?? []).findLast?.((x) => x.name === name && !x.about); if (pr && st.as === 'print_thing') pr.about = about; }
+      if (st.action === 'make_site' && state.site && !state.site.about) state.site.about = about;
+    }
+    const says = text(st.details?.thinks, 300);
+    const hit = says ? setView(state, name, says, Date.now(), kind) : null;
     if (hit) console.log(`   💬 what he thinks of it: ${says}`);
   }
+  keepInAlbum(state); // (his album keeps it too, for when the drawing is no longer one of his newest)
   { // next time he looks at what he made now (his newest drawing, program or thing)
     const made = [...steps].reverse().find((st) => st.made && !st.made.failed && ['draw', 'make_app', 'update_app', 'decorate', 'change_thing', 'extend_thing'].includes(st.action));
     if (made) {
