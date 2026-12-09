@@ -1,8 +1,8 @@
 {
   "mood": "grumpy",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.4,
+  "loneliness": 0.42,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12676,49 +12676,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-09T21:29:27.184Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3631,
-      "output": 167,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I am full of energy and want to step outside to look at the cold night sky.",
-    "inner": "I am full of energy and want to step outside to look at the cold night sky.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "my field",
-          "what": "Look at the stars in the clear cold sky.",
-          "name": "Look at the stars in the clear cold sky."
-        },
-        "detail": "my field",
-        "thought": "I want to go out to my field to look at the night sky.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-09T21:37:31.310Z",
+    "via": "outside",
+    "thought": "I am at my field: I walk around my field and pick a spot to build on.",
     "action": "go_out",
     "details": {
-      "place": "my field",
-      "what": "Look at the stars in the clear cold sky.",
-      "name": "Look at the stars in the clear cold sky."
+      "place": "field"
     },
-    "detail": "my field",
-    "enjoyment": 6,
+    "detail": "I am at my field: I walk around my field and pick a spot to build on.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "field",
+      "phase": "there",
+      "back": "2026-12-09T21:56:27.184Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13186,21 +13159,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-09T21:29:27.196Z",
-  "fullness": 5.46,
+  "fullness": 5.36,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 3.76,
-  "joy": 4.62,
-  "calm": 6.2,
+  "wonder": 3.61,
+  "joy": 4.73,
+  "calm": 5.94,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-09T21:29:25.713Z",
+  "feelAt": "2026-12-09T21:37:31.299Z",
   "lastAte": "2026-12-09T19:03:05.343Z",
   "studio": {
     "songs": [
@@ -14327,12 +14300,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 5.68,
-    "curiosity": 4.06,
+    "creativity": 5.76,
+    "curiosity": 4.13,
     "boredom": 0,
-    "loneliness": 0.4,
+    "loneliness": 0.42,
     "tidiness": 1,
-    "at": "2026-12-09T21:29:25.713Z",
+    "at": "2026-12-09T21:37:31.299Z",
     "coziness": 4.7
   },
   "recent": {
@@ -28814,16 +28787,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-08T17:44:24.223Z",
-      "joy": 4.5,
-      "calm": 6.6,
-      "wonder": 5,
-      "energy": 9.5,
-      "mood": "focused",
-      "did": "go_out",
-      "feel": 5.4
-    },
-    {
       "at": "2026-12-08T17:52:29.191Z",
       "joy": 4.6,
       "calm": 6.3,
@@ -30295,6 +30258,17 @@
       "mood": "grumpy",
       "did": "go_out",
       "feel": 4.9
+    },
+    {
+      "at": "2026-12-09T21:37:31.310Z",
+      "joy": 4.7,
+      "calm": 5.9,
+      "wonder": 3.6,
+      "energy": 10,
+      "mood": "grumpy",
+      "out": true,
+      "place": "field",
+      "feel": 4.7
     }
   ],
   "opinions": [
