@@ -81,7 +81,7 @@ ok('what he does on four days in a week is a hobby of his, without anyone decidi
   assert.ok(byName('search_web').score(s, now) > byName('search_web').score(fresh(), now));
   s.log.push({ at: new Date(now - H).toISOString(), action: 'search_web', query: 'Altair star' });
   assert.deepEqual(wondering(s, now), ['Kite'], 'what he looked up is done');
-  assert.equal(byName('search_web').line(fresh(), now), 'look something up online: {query}');
+  assert.equal(byName('search_web').line(fresh(), now), 'look something up online and say why I want to know: {query, why}');
   // a message he read and did not answer: writing to Bas stays on his list for a day and a half
   const quiet = fresh({ plan: { unread: 0 }, body: { creativity: 5, curiosity: 5, boredom: 4, loneliness: 2, tidiness: 5 } });
   assert.equal(Boolean(byName('tell').when(quiet, now)), false, 'nothing to answer, not lonely: no reason to write');
