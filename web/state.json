@@ -1,6 +1,6 @@
 {
-  "mood": "grumpy",
-  "energy": 10,
+  "mood": "sleepy",
+  "energy": 9.4,
   "boredom": 0,
   "loneliness": 0.46,
   "interests": [
@@ -10,12 +10,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-08T21:55:13.953Z",
-      "action": "go_out",
-      "detail": "the planetarium",
-      "enjoyment": 4
-    },
     {
       "at": "2026-12-08T22:03:18.750Z",
       "action": "rest",
@@ -308,6 +302,12 @@
       "action": "go_out",
       "detail": "my field",
       "enjoyment": 6
+    },
+    {
+      "at": "2026-12-09T22:01:44.829Z",
+      "action": "rest",
+      "detail": "sleeping through the night",
+      "enjoyment": 8
     }
   ],
   "notes": [
@@ -343,7 +343,7 @@
     "Searched the web for \"Painting outdoors\" and read \"What’s the Ideal Temperature for Painting Indoors and Outdoors? – Randall's\" (randalls.ca): Temperature plays a major role in how paint dries, adheres, and performs over time. Whether you’re painting your living room or giving your home’s exterior a fresh look, knowing the right temperature range can make the difference between a smooth, lasting finish and one that peels or cracks prematurely.\nHere’s everything homeowners should know about ideal painting temperatures and how to work around seasonal challenges.\nPaint cures through evaporation and chemical reactions. …"
   ],
   "requests": [],
-  "story": "Pip spent the afternoon wandering along damp paths outdoors. He found a strange gray pebble in a ditch and shoved it in his pocket. Later he watched dusk gather through the autumn window. He searched the web for odd names of moss and wrote them down. In the workshop he poked at an old wooden gear until it turned without catching. Late at night he wrote three blunt lines in his diary. He crawled into his blanket in the corner and shut his eyes.",
+  "story": "Pip spent the afternoon walking outside until his boots got muddy. He found a flat gray stone in the ditch and slipped it into his pocket. At dusk he stood by the autumn window and watched the crows. Later he cooked a pot of stew and ate it straight from the pan. In the workshop he oiled an old wooden gear until it stopped squeaking. He sat in the quiet for an hour doing nothing on purpose. Late at night he scribbled two rough lines in his diary. Then he curled up under his blanket in the corner.",
   "wants": [],
   "questions": [],
   "fulfilled": [],
@@ -722,17 +722,6 @@
       "uses": 15
     },
     {
-      "id": "mmwlue8rq60",
-      "at": "2026-11-18T08:11:27.589Z",
-      "text": "Bas gave me the clay I asked for. Now I can shape the base for my desk lamp.",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 5.866,
-      "lastUsed": "2026-11-25T20:56:41.049Z",
-      "tier": "long",
-      "uses": 1
-    },
-    {
       "id": "mmwmdmguf60",
       "at": "2026-11-18T17:09:44.006Z",
       "text": "I should work on step 2 of my clay bird project next.",
@@ -742,16 +731,6 @@
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 10
-    },
-    {
-      "id": "mmwmivs8360",
-      "at": "2026-11-18T19:36:56.738Z",
-      "text": "I finished my project \"Sculpt a tiny clay bird\" and I am proud of it: I finished the steps and it is a lovely little first attempt.",
-      "importance": 8,
-      "kind": "memory",
-      "weight": 5.928,
-      "lastUsed": "2026-11-22T17:51:23.807Z",
-      "tier": "long"
     },
     {
       "id": "mmwosa99e60",
@@ -1077,16 +1056,6 @@
       "uses": 2
     },
     {
-      "id": "mmxf8falh60",
-      "at": "2026-12-08T21:49:30.340Z",
-      "text": "Looking up distant stars helps when plants take their time.",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 5.814,
-      "lastUsed": "2026-12-08T21:49:30.340Z",
-      "tier": "long"
-    },
-    {
       "id": "mmxf8x1st60",
       "at": "2026-12-08T22:03:18.746Z",
       "text": "I am home again from the planetarium. I was on my way to the planetarium, but it was bedtime, so I turned around.",
@@ -1096,16 +1065,6 @@
       "lastUsed": "2026-12-09T08:05:44.845Z",
       "tier": "long",
       "uses": 1
-    },
-    {
-      "id": "mmxfzol5760",
-      "at": "2026-12-09T10:32:33.547Z",
-      "text": "Complementary colours make each other pop, even if everyone already knows it.",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 5.473,
-      "lastUsed": "2026-12-09T10:32:33.547Z",
-      "tier": "short"
     },
     {
       "id": "mmxg2hg6r60",
@@ -1125,8 +1084,9 @@
       "kind": "memory",
       "weight": 6.031,
       "lastUsed": "2026-12-09T18:45:54.205Z",
-      "tier": "short",
-      "uses": 1
+      "tier": "long",
+      "uses": 1,
+      "keptAt": "2026-12-09T22:02:05.858Z"
     },
     {
       "id": "mmxg5rmnp60",
@@ -1156,7 +1116,8 @@
       "kind": "memory",
       "weight": 7.479,
       "lastUsed": "2026-12-09T14:19:20.792Z",
-      "tier": "short"
+      "tier": "long",
+      "keptAt": "2026-12-09T22:02:05.858Z"
     },
     {
       "id": "mmxg7vf7860",
@@ -1337,11 +1298,22 @@
       "weight": 5.993,
       "lastUsed": "2026-12-09T21:29:27.193Z",
       "tier": "short"
+    },
+    {
+      "id": "mmxgoavzw60",
+      "at": "2026-12-09T22:01:44.825Z",
+      "text": "I am home again from my field. I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 10 by 5 steps and stood in the middle of it: something big could stand right he",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 6,
+      "lastUsed": "2026-12-09T22:01:44.825Z",
+      "tier": "long",
+      "keptAt": "2026-12-09T22:02:05.858Z"
     }
   ],
   "reflections": [],
   "lastReflectAt": null,
-  "storyAt": "2026-12-08T22:04:51.952Z",
+  "storyAt": "2026-12-09T22:02:05.858Z",
   "thoughts": [
     {
       "at": "2026-12-09T11:42:44.790Z",
@@ -2352,6 +2324,30 @@
       "what": "walk around my field and pick a spot to build on",
       "back": "2026-12-09T21:56:27.184Z",
       "failed": null
+    },
+    {
+      "at": "2026-12-09T22:01:44.825Z",
+      "action": "came_home",
+      "place": "field",
+      "placeName": "my field",
+      "thought": "",
+      "did": "I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 10 by 5 steps and stood in the middle of it: something big could stand right here.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "book": null,
+      "piece": null,
+      "errand": null,
+      "cut": null,
+      "card": {
+        "place": "field",
+        "at": "2026-12-09T22:01:44.825Z",
+        "weather": {
+          "kind": "clear",
+          "temp": -4.6
+        },
+        "found": []
+      }
     }
   ],
   "decor": [
@@ -11949,10 +11945,6 @@
   "favorites": [],
   "dreams": [
     {
-      "at": "2026-11-29T22:03:04.455Z",
-      "text": "He dreams of a wooden clockwork beetle that scuttles upside down across the ceiling. Every time it turns a corner, it drops a tiny brass cog onto his nose."
-    },
-    {
       "at": "2026-11-30T22:04:59.741Z",
       "text": "He wants to build a giant wooden clockwork machine that ticks so loud it shakes the dust off the rafters."
     },
@@ -11987,6 +11979,10 @@
     {
       "at": "2026-12-08T22:04:51.952Z",
       "text": "He dreams of an enormous gear made of river mud that keeps spinning without making any sound at all."
+    },
+    {
+      "at": "2026-12-09T22:02:05.858Z",
+      "text": "A giant iron gear rolls silently across the damp grass, carving a deep ditch as it goes. Pip runs after it downhill just to see where it will crash."
     }
   ],
   "rituals": [],
@@ -12676,22 +12672,15 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-09T21:53:39.639Z",
-    "via": "outside",
-    "thought": "I am walking home from my field.",
-    "action": "go_out",
-    "details": {
-      "place": "field"
-    },
-    "detail": "I am walking home from my field.",
-    "enjoyment": 7,
+    "at": "2026-12-09T22:01:44.829Z",
+    "thought": "It is late. Good night...",
+    "action": "rest",
+    "details": {},
+    "detail": "sleeping through the night",
+    "enjoyment": 8,
     "new_idea": null,
     "found": null,
-    "away": {
-      "place": "field",
-      "phase": "back",
-      "back": "2026-12-09T21:56:27.184Z"
-    }
+    "sleeping": true
   },
   "furniture": {
     "plant": {
@@ -12802,7 +12791,7 @@
     "calls": {
       "gemini-3.5-flash-lite": 40,
       "gemini-3.1-flash-lite": 3,
-      "gemini-3.8-flash": 1
+      "gemini-3.8-flash": 2
     },
     "out": {},
     "history": [
@@ -13165,9 +13154,9 @@
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 3.39,
-  "joy": 4.87,
-  "calm": 5.57,
+  "wonder": 3.99,
+  "joy": 5.47,
+  "calm": 6.17,
   "emo": {
     "irritated": 0,
     "sad": 0,
@@ -15115,7 +15104,49 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmxfzol5760",
+      "at": "2026-12-09T10:32:33.547Z",
+      "text": "Complementary colours make each other pop, even if everyone already knows it.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.473,
+      "lastUsed": "2026-12-09T10:32:33.547Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmxf8falh60",
+      "at": "2026-12-08T21:49:30.340Z",
+      "text": "Looking up distant stars helps when plants take their time.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.814,
+      "lastUsed": "2026-12-08T21:49:30.340Z",
+      "tier": "long"
+    },
+    {
+      "id": "mmwlue8rq60",
+      "at": "2026-11-18T08:11:27.589Z",
+      "text": "Bas gave me the clay I asked for. Now I can shape the base for my desk lamp.",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 5.866,
+      "lastUsed": "2026-11-25T20:56:41.049Z",
+      "tier": "long",
+      "uses": 1
+    },
+    {
+      "id": "mmwmivs8360",
+      "at": "2026-11-18T19:36:56.738Z",
+      "text": "I finished my project \"Sculpt a tiny clay bird\" and I am proud of it: I finished the steps and it is a lovely little first attempt.",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 5.928,
+      "lastUsed": "2026-11-22T17:51:23.807Z",
+      "tier": "long"
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -15649,6 +15680,26 @@
       ],
       "mood": "focused",
       "unfinished": []
+    },
+    {
+      "day": "2026-12-09",
+      "lifted": [
+        "go_out",
+        "do",
+        "cook"
+      ],
+      "lowered": [],
+      "most": [
+        "quiet",
+        "go_out",
+        "do"
+      ],
+      "kinds": [
+        "quiet",
+        "outside"
+      ],
+      "mood": "focused",
+      "unfinished": []
     }
   ],
   "soulLines": [
@@ -15656,7 +15707,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "most:do",
       "addedAt": "2026-11-20T22:00:07.967Z",
-      "lastSeen": "2026-12-08T22:04:51.950Z"
+      "lastSeen": "2026-12-09T22:02:05.856Z"
     },
     {
       "text": "He makes things with his own hands and feels better when he changes them.",
@@ -15686,7 +15737,7 @@
       "text": "He learns best by simply doing and getting his hands dirty.",
       "key": "lifted:do",
       "addedAt": "2026-11-26T22:05:32.954Z",
-      "lastSeen": "2026-12-08T22:04:51.950Z"
+      "lastSeen": "2026-12-09T22:02:05.856Z"
     },
     {
       "text": "He makes things with his own hands because sitting still bores him to death.",
@@ -24821,7 +24872,9 @@
   "street": {
     "day": "2026-11-23",
     "queue": [],
-    "happened": [],
+    "happened": [
+      "I am home again from my field. I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 10 by 5 steps and stood in the middle of it: something big could stand right here."
+    ],
     "people": {
       "Lina": {
         "warmth": 3,
@@ -25282,18 +25335,9 @@
     "known": {
       "library": "2026-11-23T11:35:53.209Z"
     },
-    "count": 186
+    "count": 187
   },
-  "where": {
-    "id": "otpsrp3",
-    "place": "field",
-    "thing": "plan",
-    "words": "walk around my field and pick a spot to build on",
-    "leftAt": "2026-12-09T21:29:27.184Z",
-    "arriveAt": "2026-12-09T21:34:27.184Z",
-    "leaveAt": "2026-12-09T21:51:27.184Z",
-    "homeAt": "2026-12-09T21:56:27.184Z"
-  },
+  "where": null,
   "finds": [
     {
       "name": "a blue marble someone lost",
@@ -25339,24 +25383,6 @@
     }
   ],
   "outings": [
-    {
-      "id": "otpof0g",
-      "place": "planetarium",
-      "thing": "watch",
-      "leftAt": "2026-12-07T13:05:04.481Z",
-      "homeAt": "2026-12-07T14:09:35.782Z",
-      "weather": {
-        "kind": "snow",
-        "temp": -1.6
-      },
-      "did": "I sat by my star machine in the dark. Arcturus, halfway up in the west. The brass ring went round without a sound. I stayed until I stopped thinking.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "read": null,
-      "saw": "the real stars on my dome",
-      "cut": null
-    },
     {
       "id": "otpoj84",
       "place": "planetarium",
@@ -25887,6 +25913,24 @@
       "gift": null,
       "read": null,
       "saw": "the ducks on the pond",
+      "cut": null
+    },
+    {
+      "id": "otpsrp3",
+      "place": "field",
+      "thing": "plan",
+      "leftAt": "2026-12-09T21:29:27.184Z",
+      "homeAt": "2026-12-09T22:01:44.825Z",
+      "weather": {
+        "kind": "clear",
+        "temp": -4.6
+      },
+      "did": "I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 10 by 5 steps and stood in the middle of it: something big could stand right here.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "read": null,
+      "saw": "my field with what I built on it",
       "cut": null
     }
   ],
@@ -27282,6 +27326,27 @@
       "text": "Bas told me I can build anywhere in my world now, not only on my plot: in the street,…",
       "fadedAt": "2026-12-08T22:04:51.952Z",
       "touches": 0
+    },
+    {
+      "id": "mmxf8falh60",
+      "at": "2026-12-08T21:49:30.340Z",
+      "text": "Looking up distant stars helps when plants take their time.",
+      "fadedAt": "2026-12-09T22:02:05.858Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwlue8rq60",
+      "at": "2026-11-18T08:11:27.589Z",
+      "text": "Bas gave me the clay I asked for.",
+      "fadedAt": "2026-12-09T22:02:05.858Z",
+      "touches": 0
+    },
+    {
+      "id": "mmwmivs8360",
+      "at": "2026-11-18T19:36:56.738Z",
+      "text": "I finished my project \"Sculpt a tiny clay bird\" and I am proud of it: I finished the…",
+      "fadedAt": "2026-12-09T22:02:05.858Z",
+      "touches": 0
     }
   ],
   "drops": [
@@ -28105,8 +28170,8 @@
     {
       "action": "do",
       "lifts": true,
-      "days": 18,
-      "of": 22,
+      "days": 19,
+      "of": 23,
       "text": "Small things around the house settles me"
     },
     {
@@ -28119,9 +28184,9 @@
     {
       "action": "go_out",
       "lifts": true,
-      "days": 11,
-      "of": 11,
-      "text": "Going outside settles me"
+      "days": 12,
+      "of": 12,
+      "text": "Going outside wakes me up"
     },
     {
       "action": "draw",
@@ -28160,16 +28225,16 @@
     }
   ],
   "nightly": {
-    "at": "2026-12-08T22:03:18.750Z",
+    "at": "2026-12-09T22:01:44.829Z",
     "kept": [
-      "I am home again from the planetarium. I was on my way to the planetarium, but it was bedtime, so I turned around.",
-      "Quiet moments and making things with my own hands settle my mind.",
-      "Looking up distant stars helps when plants take their time."
+      "Bas gave my search more reach: it finds pages on the whole web now, not only the encyclopedia.",
+      "Quiet moments by the window settle the mind after a busy day.",
+      "I am home again from my field. I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 10 by 5 steps and stood in the middle of it: something big could stand right he"
     ],
     "faded": [
-      "My project \"Craft a small desk lamp\" is finished: all my steps are done and I made it 2 times. It works. I have enough lamps now, so I can start something new.",
-      "I made what Lina wished for (night sky game): Lina is so happy, and gave me 5 coins. I have 9 coins now.",
-      "Bas told me I can build anywhere in my world now, not only on my plot: in the street, in the park, by the pond, wherever I know the way. I pick the place myself in \"where\", like \"outside by the pond\" or \"outside in the s"
+      "Looking up distant stars helps when plants take their time.",
+      "Bas gave me the clay I asked for. Now I can shape the base for my desk lamp.",
+      "I finished my project \"Sculpt a tiny clay bird\" and I am proud of it: I finished the steps and it is a lovely little first attempt."
     ]
   },
   "bought": [
@@ -28218,66 +28283,6 @@
     }
   ],
   "moments": [
-    {
-      "at": "2026-12-09T16:06:35.934Z",
-      "kind": "beat",
-      "icon": "🚶",
-      "text": "Walks back home"
-    },
-    {
-      "at": "2026-12-09T16:07:41.108Z",
-      "kind": "beat",
-      "icon": "🚶",
-      "text": "Walks to the internet café"
-    },
-    {
-      "at": "2026-12-09T16:08:57.748Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Types: “Painting outdoors”"
-    },
-    {
-      "at": "2026-12-09T16:10:38.338Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“Let's see what painting outdoors is all about.”"
-    },
-    {
-      "at": "2026-12-09T16:12:02.163Z",
-      "kind": "beat",
-      "icon": "⏳",
-      "text": "Reads what he found"
-    },
-    {
-      "at": "2026-12-09T16:13:30.305Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His breath makes a small cloud"
-    },
-    {
-      "at": "2026-12-09T16:15:06.578Z",
-      "kind": "beat",
-      "icon": "🚶",
-      "text": "Walks back home"
-    },
-    {
-      "at": "2026-12-09T16:16:10.230Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Uses “workshop bench”"
-    },
-    {
-      "at": "2026-12-09T16:18:22.434Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“I want to use my workshop bench to work on the whistle.”"
-    },
-    {
-      "at": "2026-12-09T16:21:39.641Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A draught moves the corner of a drawing on the wall"
-    },
     {
       "at": "2026-12-09T16:25:46.337Z",
       "kind": "beat",
@@ -28783,20 +28788,78 @@
       "icon": "👀",
       "text": "His own footsteps sound loud out here",
       "far": true
+    },
+    {
+      "at": "2026-12-09T22:01:44.829Z",
+      "kind": "beat",
+      "icon": "🌙",
+      "text": "Turns off the light"
+    },
+    {
+      "at": "2026-12-09T22:05:44.829Z",
+      "kind": "beat",
+      "icon": "💤",
+      "text": "Falls asleep",
+      "far": true
+    },
+    {
+      "at": "2026-12-09T23:05:36.788Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Turns over",
+      "far": true
+    },
+    {
+      "at": "2026-12-09T23:58:28.129Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "The house ticks as it cools",
+      "far": true
+    },
+    {
+      "at": "2026-12-10T01:12:46.936Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Pulls the blanket over one ear",
+      "far": true
+    },
+    {
+      "at": "2026-12-10T02:21:48.604Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Breathes slowly",
+      "far": true
+    },
+    {
+      "at": "2026-12-10T03:34:34.211Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Mumbles a word nobody knows",
+      "far": true
+    },
+    {
+      "at": "2026-12-10T04:58:36.574Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "One foot sticks out of the bed",
+      "far": true
+    },
+    {
+      "at": "2026-12-10T05:44:46.187Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Sleeps on",
+      "far": true
+    },
+    {
+      "at": "2026-12-10T06:48:28.400Z",
+      "kind": "notice",
+      "icon": "💤",
+      "text": "Dreams something, and frowns at it",
+      "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-08T18:08:39.167Z",
-      "joy": 4.8,
-      "calm": 5.8,
-      "wonder": 4,
-      "energy": 10,
-      "mood": "focused",
-      "out": true,
-      "place": "planetarium",
-      "feel": 4.9
-    },
     {
       "at": "2026-12-08T18:16:44.464Z",
       "joy": 4.9,
@@ -30269,6 +30332,16 @@
       "out": true,
       "place": "field",
       "feel": 4.6
+    },
+    {
+      "at": "2026-12-09T22:01:44.829Z",
+      "joy": 5.5,
+      "calm": 6.2,
+      "wonder": 4,
+      "energy": 9.4,
+      "mood": "sleepy",
+      "asleep": true,
+      "feel": 5.2
     }
   ],
   "opinions": [
