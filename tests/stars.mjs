@@ -115,4 +115,55 @@ console.log('stars: ok');
   assert.match(go('fit a gear')[1], /all the gears it can hold/);
 }
 ok('the planetarium: a walk-in building, a way round the pond, and three things to do under the real sky');
+// ---- the wanderers: the Moon and the planets, worked out from their orbits, checked against things that really happened
+{
+  const { wanderers, wanderersNow, moonWords, WANDERERS, LOOKS } = await import('../web/stars.js');
+  const at = (iso) => Object.fromEntries(wanderers(new Date(iso)).map((w) => [w.name, w]));
+  const R = Math.PI / 180;
+  const sep = (a, b) => Math.acos(Math.max(-1, Math.min(1, Math.sin(a.dec * R) * Math.sin(b.dec * R) + Math.cos(a.dec * R) * Math.cos(b.dec * R) * Math.cos((a.ra - b.ra) * 15 * R)))) / R;
+  const near = (x, want, by, what) => assert.ok(Math.abs(x - want) <= by, `${what}: ${x.toFixed(4)}, should be ${want} (within ${by})`);
+  { const w = at('1990-04-19T00:00:00Z'); // the worked example of the method itself
+    near(w.Sun.ra * 15, 26.658, 0.01, 'Sun RA'); near(w.Sun.dec, 11.0084, 0.01, 'Sun Dec'); near(w.Moon.ra * 15, 309.5011, 0.02, 'Moon RA'); near(w.Moon.dec, -19.1032, 0.02, 'Moon Dec'); }
+  near(sep(at('2020-12-21T18:20:00Z').Jupiter, at('2020-12-21T18:20:00Z').Saturn), 0.1, 0.05, 'Jupiter and Saturn on 21 December 2020: a tenth of a degree apart');
+  near(sep(at('2004-06-08T08:20:00Z').Venus, at('2004-06-08T08:20:00Z').Sun), 0.17, 0.05, 'Venus crossing the Sun in 2004');
+  near(sep(at('2012-06-06T01:30:00Z').Venus, at('2012-06-06T01:30:00Z').Sun), 0.15, 0.05, 'Venus crossing the Sun in 2012');
+  near(sep(at('2016-05-09T14:57:00Z').Mercury, at('2016-05-09T14:57:00Z').Sun), 0.09, 0.05, 'Mercury crossing the Sun in 2016');
+  assert.ok(sep(at('2017-08-21T18:26:00Z').Moon, at('2017-08-21T18:26:00Z').Sun) < 0.5 && at('2017-08-21T18:26:00Z').Moon.lit < 0.001, 'the solar eclipse of 21 August 2017: the Moon in front of the Sun');
+  assert.ok(at('2000-01-21T04:44:00Z').Moon.fromSun > 179.4 && at('2000-01-21T04:44:00Z').Moon.lit > 0.999, 'the lunar eclipse of 21 January 2000: the Moon right across from the Sun');
+  near(at('2003-08-27T10:00:00Z').Mars.far, 0.3727, 0.001, 'Mars in August 2003: nearer than it had been in sixty thousand years');
+  assert.ok(at('2026-12-16T12:00:00Z').Moon.growing && !at('2026-12-30T12:00:00Z').Moon.growing, 'growing before full, shrinking after');
+  assert.match(moonWords(at('2026-12-24T01:28:00Z').Moon), /full moon/);
+  assert.match(moonWords(at('2026-12-09T00:52:00Z').Moon), /new moon/);
+  for (let i = 0; i < 400; i++) { const w = at(new Date(Date.parse('2026-01-01T00:00:00Z') + i * 37 * 3_600_000).toISOString()); assert.ok(w.Mercury.fromSun < 29 && w.Venus.fromSun < 48, 'Mercury and Venus never stray far from the Sun'); for (const n of WANDERERS) assert.ok(Math.abs(w[n].dec) < 30 && w[n].ra >= 0 && w[n].ra < 24 && LOOKS[n], n); }
+  const here = wanderersNow(new Date('2026-12-20T20:00:00Z'));
+  assert.ok(here.find((w) => w.name === 'Moon').alt > 50 && here.find((w) => w.name === 'Saturn').alt > 25 && here.find((w) => w.name === 'Sun').alt < -30, 'a December evening: the Moon high, Saturn up, the Sun far down');
+  ok('the Moon and the planets: where they are is worked out from their orbits, and it matches eclipses, transits and a great conjunction');
+}
+
+// ---- the twelfth gear: his star machine carries the Moon and the planets, and he can find and watch them
+{
+  process.env.PIP_AWAKE = '1';
+  const { startOuting, outingTick } = await import('../world.js');
+  const s = { energy: 8, fullness: 8, joy: 5, calm: 5, wonder: 5, boredom: 5, loneliness: 5, body: { creativity: 6, curiosity: 5 }, weather: { kind: 'clear', temp: 8 }, tools: [], pantry: [], decor: [], log: [], outings: [], visitors: [], curious: { sparks: [], interests: [] }, planetarium: { since: '2026-12-03T10:00:00Z', gears: 9, met: ['Vega'], visits: 5 } };
+  let now = Date.parse('2026-12-17T19:00:00Z');
+  const go = (what) => { const r = startOuting(s, { place: 'planetarium', what }, now); assert.ok(!r.failed, r.failed); now = Date.parse(s.where.homeAt) + 60_000; outingTick(s, now); const o = s.outings.at(-1); now += 26 * 3_600_000; return o; };
+  const before = [1, 2, 3, 4, 5].map(() => go('sit under the dome and watch').did).join(' ') + go('find a star that is new to me').did;
+  assert.ok(!/Moon was on my dome|Jupiter|Saturn|Mars|Venus|Mercury|wanderers/.test(before), `not before the machine is full: ${before}`);
+  assert.match(go('fit a gear').did, /2 to go\. With all twelve it can carry the Moon and the planets too/);
+  assert.match(go('fit a gear').did, /1 to go/);
+  const last = go('fit a gear');
+  assert.match(last.did, /twelfth gear.*carries the Moon and the five planets now.*wanderers/);
+  assert.ok(s.planetarium.gears === 12 && s.planetarium.fullAt && /Moon and the planets on my dome/.test(last.saw) && s.curious.sparks.some((x) => x.topic === 'Classical planet'));
+  assert.match(go('fit a gear').did, /oiled the 12 gears/);
+  assert.equal(s.planetarium.gears, 12);
+  const finds = Array.from({ length: 12 }, () => go('find a star that is new to me').did);
+  assert.ok(finds.some((d) => /^Not a star this time: (the Moon|Saturn|Jupiter|Mars|Venus|Mercury)/.test(d)), finds.join(' | '));
+  assert.ok(s.planetarium.met.some((n) => ['Moon', 'Saturn', 'Jupiter', 'Mars', 'Venus', 'Mercury'].includes(n)) && new Set(s.planetarium.met).size === s.planetarium.met.length, 'each one is met once');
+  const watched = Array.from({ length: 90 }, () => go('sit under the dome and watch').did);
+  assert.ok(watched.some((d) => /The Moon was on my dome: (a|an) /.test(d)) && watched.some((d) => /\b(Saturn|Jupiter|Mars|Venus|Mercury)\b/.test(d)), `the Moon and a planet turn up in what he tells: ${watched.filter((d) => /Moon|Saturn|Jupiter|Mars|Venus/.test(d)).length}`);
+  assert.ok(watched.filter((d) => /\b(Moon|Saturn|Jupiter|Mars|Venus|Mercury)\b/.test(d)).length < 60, 'and the stars are still most of it');
+  assert.ok(watched.every((d) => d.length < 700 && !/undefined|NaN|null/.test(d)));
+  delete process.env.PIP_AWAKE;
+  ok('with all twelve gears his star machine carries the Moon and the planets: he is told before, sees it happen, finds them and watches them');
+}
 console.log('planetarium: ok');

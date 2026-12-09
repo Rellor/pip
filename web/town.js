@@ -11,7 +11,7 @@
 // Pip goes out, he is seen here. It follows the real hour, season and weather. No model, no server.
 import { hourNL, shopOpen } from './street.js';
 import { seasonInfo } from './season.js';
-import { skyNow, onDome, LINES as STAR_LINES } from './stars.js';
+import { skyNow, onDome, LINES as STAR_LINES, wanderersNow, LOOKS } from './stars.js';
 import { makeGrain } from './grain.js';
 import { makeFacades } from './facade.js';
 
@@ -411,7 +411,7 @@ export function buildTown(THREE) {
   field.receiveShadow = true;
   things.push({ kind: 'place', key: 'plot', object: field });
   // ---- the planetarium: a round wall with a door, a dome, and inside the real stars of this moment
-  const dome = { stars: null, lines: null, labels: [], gears: [], gearHolder: null, ring: null, rings: [], at: 0, n: -1 };
+  const dome = { stars: null, lines: null, labels: [], gears: [], gearHolder: null, ring: null, rings: [], at: 0, n: -1, full: false, roam: new Map(), arms: [], lit: -1 };
   {
     const P = PLANETARIUM;
     const g = new THREE.Group();
@@ -459,6 +459,19 @@ export function buildTown(THREE) {
     for (const [r, tilt] of [[0.8, Math.PI / 2], [0.74, 0], [0.68, 1.1]]) { const ring = add(new THREE.TorusGeometry(r, 0.025, 8, 48), brass, [0, 0, 0], axis); ring.rotation.set(tilt, tilt ? 0 : 0.4, 0); dome.rings.push(ring); }
     add(new THREE.SphereGeometry(0.12, 14, 10), new THREE.MeshBasicMaterial({ color: 0xfff1b8, fog: false }), [0, 0, 0], axis); // a small lamp in the middle
     dome.axis = axis;
+    // six thin arms with a small ball each, for the Moon and the planets: they show (and go round) once his machine has all its gears
+    ['Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'].forEach((name, i) => {
+      const arm = new THREE.Group();
+      const r = 0.34 + i * 0.1;
+      const rod = add(new THREE.CylinderGeometry(0.012, 0.012, r, 6), brass, [r / 2, 0, 0], arm); rod.rotation.z = Math.PI / 2;
+      add(new THREE.SphereGeometry(name === 'Jupiter' ? 0.075 : name === 'Moon' || name === 'Saturn' ? 0.06 : 0.045, 12, 10), new THREE.MeshBasicMaterial({ color: LOOKS[name][1], fog: false }), [r, 0, 0], arm);
+      if (name === 'Saturn') { const ring = add(new THREE.TorusGeometry(0.095, 0.01, 6, 24), brass, [r, 0, 0], arm); ring.rotation.x = Math.PI / 2.4; }
+      arm.position.y = -0.55 + i * 0.2;
+      arm.visible = false;
+      arm.userData.speed = [1.9, 1.5, 1.1, 0.8, 0.45, 0.3][i];
+      axis.add(arm);
+      dome.arms.push(arm);
+    });
     dome.gearHolder = new THREE.Group();
     dome.gearHolder.position.y = 0.92;
     g.add(dome.gearHolder);
@@ -490,6 +503,41 @@ export function buildTown(THREE) {
       l.sprite.visible = true;
     }
     dome.ring.rotation.z = -(now / 86_164_000) * Math.PI * 2; // once round in a star day
+    // the Moon and the planets: only once his star machine has all its gears (it carries them; stars.js works out where they are)
+    for (const w of dome.roam.values()) w.dot.visible = w.name.visible = false;
+    for (const arm of dome.arms) arm.visible = dome.full;
+    if (!dome.full) return;
+    for (const w of wanderersNow(new Date(now))) {
+      if (w.name === 'Sun' || w.alt < 1) continue;
+      let r = dome.roam.get(w.name);
+      if (!r) { r = { dot: roamDot(w.name), name: dome.label(w.name === 'Moon' ? 'the Moon' : w.name, 40, LOOKS[w.name][1]) }; dome.sky.add(r.dot, r.name); dome.roam.set(w.name, r); }
+      if (w.name === 'Moon' && Math.abs(w.lit - dome.lit) > 0.01) { dome.lit = w.lit; paintMoon(r.dot, w.lit, w.growing); }
+      const p = onDome(w, R - 0.05), q = onDome({ alt: Math.max(2, w.alt - (w.name === 'Moon' ? 6 : 4)), az: w.az }, R - 0.25);
+      r.dot.position.set(p[0], p[1], p[2]);
+      r.name.position.set(q[0], q[1], q[2]);
+      r.dot.visible = r.name.visible = true;
+    }
+  }
+  // A planet on the dome: a round dot with a soft glow in its own colour. The Moon: a disc with its lit part.
+  function roamDot(name) {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, fog: false }));
+    sp.material.map.colorSpace = THREE.SRGBColorSpace;
+    const size = name === 'Moon' ? 1.15 : name === 'Venus' || name === 'Jupiter' ? 0.62 : name === 'Mercury' ? 0.36 : 0.48;
+    sp.scale.set(size, size, 1);
+    if (name !== 'Moon') { const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, LOOKS[name][1]); g.addColorStop(0.28, LOOKS[name][1]); g.addColorStop(0.34, `${LOOKS[name][1]}66`); g.addColorStop(1, `${LOOKS[name][1]}00`); x.fillStyle = g; x.fillRect(0, 0, 128, 128); sp.material.map.needsUpdate = true; }
+    return sp;
+  }
+  function paintMoon(sp, lit, growing) {
+    const c = sp.material.map.image, x = c.getContext('2d'), R0 = 46;
+    x.clearRect(0, 0, 128, 128);
+    x.fillStyle = '#23263a'; x.beginPath(); x.arc(64, 64, R0, 0, Math.PI * 2); x.fill(); // the dark part: just visible
+    x.save(); x.beginPath(); x.arc(64, 64, R0, 0, Math.PI * 2); x.clip();
+    x.fillStyle = LOOKS.Moon[1];
+    const side = growing ? 1 : -1, k = Math.abs(1 - 2 * lit) * R0; // the edge of the light is half an ellipse
+    x.beginPath(); x.arc(64, 64, R0, -Math.PI / 2, Math.PI / 2, side < 0); x.ellipse(64, 64, k, R0, 0, Math.PI / 2, -Math.PI / 2, lit > 0.5 ? side < 0 : side > 0); x.fill(); // (seen from the north: a growing moon is lit on the right)
+    x.restore();
+    sp.material.map.needsUpdate = true;
   }
   // His gears on the star machine: as many as he has fitted (the game keeps the number).
   function setGears(count) {
@@ -733,6 +781,7 @@ export function buildTown(THREE) {
   function animate(t) {
     if (Date.now() - dome.at > 20_000) setStars();
     for (const gear of dome.gears) gear.rotation.y = t * gear.userData.spin; // his gears turn
+    if (dome.full) for (const arm of dome.arms) arm.rotation.y = t * arm.userData.speed * 0.25; // and, on a full machine, the arms of the Moon and the planets go round
     dome.rings.forEach((ring, i) => { ring.rotation.y = t * (0.08 + i * 0.05); });
     stoneGlow.emissiveIntensity = 0.45 + Math.sin(t * 0.9) * 0.2; // the stone breathes
     lyingThings.children.forEach((m, i) => { m.position.y = m.userData.bob + Math.sin(t * 2 + i) * 0.06; }); // what lies waiting for him bobs a little
@@ -817,6 +866,7 @@ export function buildTown(THREE) {
   function update(s, now = Date.now(), hour = undefined) {
     state.weather = s?.weather ?? null;
     setGears(s?.planetarium?.gears ?? 2);
+    { const full = (s?.planetarium?.gears ?? 2) >= 12; if (full !== dome.full) { dome.full = full; setStars(); } } // with all twelve gears the machine carries the Moon and the planets
     const shaped = reshape(s?.land);
     layDown(s, now);
     cafeScreen(s);

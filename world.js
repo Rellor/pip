@@ -6,7 +6,7 @@
 // every step wandered into closed shops and walked in circles. Travel Frog and Finch showed how nice it is when a
 // creature goes off by itself and comes back with something.)
 import { PLACES, placeOf, findPlace, isGone, hoursOf, openNow, isFrozen, isWet, isStorm, FINDS } from './web/world.js';
-import { brightUp, skyNow, starWords, compass, heightWord } from './web/stars.js';
+import { brightUp, skyNow, starWords, compass, heightWord, wanderersNow, moonWords, LOOKS } from './web/stars.js';
 import { dreamStep } from './dream.js';
 export const MAX_GEARS = 12; // how many gears his star machine holds
 import { hourNL, moonPhase, moonWord } from './web/street.js';
@@ -261,6 +261,8 @@ export function finishOuting(s, now = Date.now()) {
     const bright = brightUp(new Date(now), 8);
     const sun = seasonInfo(new Date(now)), hr = hourNL(now);
     const dayOut = hr > sun.sunrise && hr < sun.sunset;
+    const roamers = wanderersNow(new Date(now)).filter((x) => x.name !== 'Sun'); // the Moon and the planets, where they stand now
+    const full = (P.gears ?? 2) >= MAX_GEARS; // his machine carries them only with all its gears
     if (w.thing === 'gear') {
       if (P.gearAt && new Date(P.gearAt).toDateString() === new Date(now).toDateString()) { o.did = 'I already fitted a gear to my star machine today. One a day: a machine built in a hurry runs in a hurry. I oiled the others and listened to them.'; up(s, 'calm', 0.5); }
       else if ((P.gears ?? 2) >= MAX_GEARS) { o.did = `I oiled the ${MAX_GEARS} gears of my star machine, one by one. It has all the gears it can hold. It runs.`; up(s, 'joy', 0.6); }
@@ -268,11 +270,29 @@ export function finishOuting(s, now = Date.now()) {
         P.gears = (P.gears ?? 2) + 1;
         P.gearAt = new Date(now).toISOString();
         o.did = [`I fitted gear number ${P.gears} to my star machine. It took three tries to make the teeth meet. Now it turns with the others.`, `I cut a new gear for my star machine and set it in: number ${P.gears}. It ticks a little out of step. I like that it does.`, `Gear number ${P.gears} is in my star machine. I turned the ring by hand and every gear went along.`, `Gear number ${P.gears} went into my star machine today. It is smaller than the last one and turns faster. The machine sounds busier now.`, `I filed the teeth of gear number ${P.gears} until they stopped catching, and fitted it to my star machine. ${MAX_GEARS - P.gears} to go, if I want it full.`, `Gear number ${P.gears}: in. I counted the teeth twice and still had one too many. My star machine runs anyway, with a small limp.`][(P.gears + Math.floor(rnd() * 2)) % 6];
-        if (s.bigDream) dreamStep(s, `I fitted gear number ${P.gears} to the star machine in the planetarium.`, now);
+        if (P.gears >= MAX_GEARS) { // the last one: now the machine can carry what does not stay put (the Moon and the planets, worked out from their orbits: web/stars.js)
+          P.fullAt = new Date(now).toISOString();
+          const upNow = roamers.filter((x) => x.alt > 4);
+          o.did = `I fitted the twelfth gear to my star machine. For a moment nothing happened. Then every gear caught, and the machine did what it could not do before: it carries the Moon and the five planets now, and they stand on my dome where they really are. ${upNow.length ? `Up at this moment: ${upNow.map((x) => (x.name === 'Moon' ? `the Moon (${moonWords(x)})` : x.name)).join(', ')}.` : 'None of them is up at this moment. They will come.'} The stars keep their places. These do not. That is why they are called wanderers.`;
+          o.full = true;
+          up(s, 'joy', 1.5); up(s, 'wonder', 1.5);
+          noteSpark(s, { topic: 'Classical planet', text: 'The Moon and the planets Mercury, Venus, Mars, Jupiter and Saturn move among the fixed stars. People called them wanderers: that is what the word planet means.', from: 'planetarium' }, now);
+        } else if (P.gears >= 8) o.did += ` ${MAX_GEARS - P.gears} to go. With all twelve it can carry the Moon and the planets too: they do not stay put like the stars, so they need every gear.`;
+        if (s.bigDream) dreamStep(s, P.gears >= MAX_GEARS ? 'I fitted the twelfth and last gear to the star machine. It carries the Moon and the planets now.' : `I fitted gear number ${P.gears} to the star machine in the planetarium.`, now);
         up(s, 'joy', 1.0);
       }
-      o.saw = 'my star machine, with one more gear';
+      o.saw = o.full ? 'the Moon and the planets on my dome, for the first time' : P.gearAt && Date.parse(P.gearAt) === now ? 'my star machine, with one more gear' : 'my star machine, ticking';
       up(s, 'wonder', 0.8); up(s, 'creativity', -1);
+    } else if (w.thing === 'find' && full && roamers.some((x) => x.alt > 6 && !(P.met ?? []).includes(x.name)) && rnd() < 0.7) {
+      const one = roamers.filter((x) => x.alt > 6 && !(P.met ?? []).includes(x.name))[0];
+      P.met = [...(P.met ?? []), one.name].slice(-90);
+      const where = `${heightWord(one.alt)} in the ${compass(one.az)}`;
+      o.did = one.name === 'Moon'
+        ? `Not a star this time: the Moon, on my own dome. ${moonWords(one).replace(/^./, (c) => c.toUpperCase())}, ${where}. I have seen it all my life and never asked where it would be tomorrow. A little further east, the machine says.`
+        : `Not a star this time: ${one.name}. It is ${LOOKS[one.name][0]}. It stood ${where} on my dome, ${Math.round(one.fromSun)} degrees from the Sun. It has no fixed place: next month my machine will put it somewhere else. That makes ${P.met.length} I know by name.`;
+      noteSpark(s, { topic: one.name === 'Moon' ? 'Moon' : `${one.name} (planet)`, text: one.name === 'Moon' ? 'The Moon goes round the Earth in about a month and shows a different part of its lit side each night.' : `${one.name} is a planet: it goes round the Sun like the Earth does, so it moves among the stars.`, from: 'planetarium' }, now);
+      o.saw = `${one.name === 'Moon' ? 'the Moon' : one.name} on my dome`;
+      up(s, 'wonder', 1.7); up(s, 'curiosity', -1.5);
     } else if (w.thing === 'find') {
       const fresh = skyNow(new Date(now)).filter((x) => x.alt > 8 && !(P.met ?? []).includes(x.name)).sort((a, b) => a.mag - b.mag)[Math.floor(rnd() * 3)] ?? null;
       if (fresh) { P.met = [...(P.met ?? []), fresh.name].slice(-90); o.did = pick(rnd, [`I looked for a star I did not know yet and found ${starWords(fresh)}. It belongs to ${fresh.group}. That makes ${P.met.length} I know by name.`, `A new one for me today: ${fresh.name}. It stood ${heightWord(fresh.alt)} in the ${compass(fresh.az)}, in ${fresh.group}. I said its name three times so it stays. ${P.met.length} now.`, `I followed the letters on the wall to the ${compass(fresh.az)} and there was a star I had no name for. The dome says ${fresh.name}, of ${fresh.group}. Number ${P.met.length} on my list.`, `${fresh.name}. I did not know it this morning. It is part of ${fresh.group} and it was ${heightWord(fresh.alt)} in the ${compass(fresh.az)} when I found it. That is ${P.met.length} I can greet by name.`]); noteSpark(s, { topic: `the star ${fresh.name}`, text: `${fresh.name} is a bright star in ${fresh.group}. I found it on the dome of the planetarium.`, from: 'planetarium' }, now); }
@@ -302,6 +322,18 @@ export function finishOuting(s, now = Date.now()) {
         knows >= 2 && a && `I went round the dome and said the names I know out loud: ${(P.met ?? []).slice(-3).join(', ')}. ${knows} so far. The rest I greeted without names${(P.met ?? []).includes(a.name) ? '' : `, ${a.name} too`}.`,
         P.visits > 6 && `I have been under this dome ${P.visits} times now. It still shows me something I had not seen: ${b ? `today it was how ${b.name} sits ${heightWord(b.alt)} in the ${compass(b.az)}` : 'today it was how dark the dark is between the stars'}.`,
         a && `Under the dome I tried to see the sky turn by not blinking. I blinked. ${a.name} had not moved, as far as I could tell, and yet nothing was where it was when I came in.`,
+        ...(full ? (() => { // with all twelve gears: the Moon and the planets are on the dome too
+          const moon = roamers.find((x) => x.name === 'Moon' && x.alt > 4), planets = roamers.filter((x) => x.name !== 'Moon' && x.alt > 6);
+          const pl = planets[Math.floor(rnd() * planets.length)] ?? null;
+          const seen = (x) => !dayOut && !wetOut && !snow && x.fromSun > 15; // could he see it in the real sky too
+          const pair = planets.flatMap((x, i) => planets.slice(i + 1).map((y) => [x, y, Math.hypot((x.az - y.az) * Math.cos((x.alt * Math.PI) / 180), x.alt - y.alt)])).sort((x, y) => x[2] - y[2])[0];
+          return [
+            moon && `The Moon was on my dome: ${moonWords(moon)}, ${heightWord(moon.alt)} in the ${compass(moon.az)}. My machine puts it there, gear by gear. ${seen(moon) && moon.lit > 0.05 ? 'I went out to check. It was there, and it was the same shape.' : dayOut ? 'Outside it was day. The dome does not mind.' : 'Outside I could not see it. In here I could.'}`,
+            pl && `${pl.name} stood ${heightWord(pl.alt)} in the ${compass(pl.az)} on my dome: ${LOOKS[pl.name][0]}. ${seen(pl) ? 'I went out and found it in the real sky too. It does not twinkle like the stars around it.' : 'It moves among the stars, too slowly to see in one sitting. I am going to keep an eye on it.'}`,
+            pair && pair[2] < 15 && `${pair[0].name} and ${pair[1].name} stand close together on my dome right now, about ${Math.max(1, Math.round(pair[2]))} degrees apart. They are nowhere near each other, really. It only looks that way from here.`,
+            !moon && !planets.length && `None of the wanderers was up when I came. The Moon and all five planets were under the floor, on the other side of the world. I watched the stars and let the machine tick.`,
+            pl && a && `I sat between ${a.name} and ${pl.name}. One has stood there for longer than there have been people. The other one was somewhere else last month. I like the second kind a little more today.`,
+          ]; })() : []),
       ].filter(Boolean);
       const said = P.said ?? [];
       const fresh = pool.map((text, k) => ({ text, k: text.slice(0, 28) })).filter((x) => !said.includes(x.k));

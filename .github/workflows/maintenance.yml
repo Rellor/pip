@@ -37,12 +37,13 @@ jobs:
           GEMINI_LITE: ${{ vars.GEMINI_LITE }}
           PIP_REPLY_KEY: ${{ secrets.PIP_REPLY_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
         run: |
           case "${{ inputs.task }}" in
             quota) node scripts/check-quota.mjs ;;
             tidy) node pip.js tidy ;;
             tidy-apply) node pip.js tidy apply ;;
-            secrets) for n in GEMINI_API_KEY PIP_REPLY_KEY NTFY_TOPIC; do if [ -n "${!n}" ]; then echo "$n: set"; else echo "$n: missing"; fi; done ;;
+            secrets) for n in GEMINI_API_KEY PIP_REPLY_KEY NTFY_TOPIC; do if [ -n "${!n}" ]; then echo "$n: set"; else echo "$n: missing"; fi; done; if [ -n "$TAVILY_API_KEY" ]; then echo "TAVILY_API_KEY: set (he searches the whole web)"; else echo "TAVILY_API_KEY: not set (optional: he searches Wikipedia)"; fi ;;
             test-push) curl -sf -H "Title: Pip check-up: test" -H "Tags: white_check_mark,from-web" -d "This is a test. Warnings about Pip will arrive here." "https://ntfy.sh/${NTFY_TOPIC}-checkup" > /dev/null && echo "sent" ;;
             *) echo "unknown task"; exit 1 ;;
           esac

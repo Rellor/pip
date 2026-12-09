@@ -125,6 +125,45 @@ export function freshLines(s, offered = [], now = Date.now()) {
   return out;
 }
 
+// ---- Once a week: what he has never done, or hardly ever. In a week of his log he had not sewn anything, taken
+// nothing apart, not read the notice board and played his own games once: not because he chose not to, but because
+// those moves were never among the fourteen on his list. So once a week up to three of them are put on his list for two
+// wake-ups (moves.js), with one line that says so. He may still leave them: it is a look, not a task.
+export const UNTRIED_EVERY_DAYS = 7;
+export const UNTRIED_SHOWS = 2; // wake-ups it is in front of him
+const UNTRIED_MAX_EVER = 2; // "hardly ever": this many times at most, ever
+export const UNTRIED_WORDS = {
+  take_apart: 'take one of my things apart to see how I made it', make_clothes: 'sew something to wear', wear: 'put on something from my wardrobe', play_game: 'play a game I made myself',
+  play: 'go out with one of my playthings', make_plaything: 'make something to play with outside', check_board: 'read the notice board on the square', read_shelf: 'read what visitors left for me on the library shelf',
+  ask_visitors: 'ask the people who visit my page a question', record_song: 'record a song', play_piano: 'play some music', paint_wall: 'paint one of my drawings on a wall in the village',
+  print_thing: 'print something at the print workshop', shape_land: 'make a hill or dig a hole in my land', build_outside: 'build something big outside', plant: 'plant something', cook: 'cook a dish',
+  make_app: 'write a small program', make_site: 'start a website of my own', update_site: 'work on my website', code_weather: 'write the weather of my world myself', take_photo: 'take a photo',
+  place_picture: 'hang a picture', start_hobby: 'start a hobby of my own idea', browse: 'wander the internet with no plan', write_diary: 'write in my diary', show_in_museum: 'put one of my things in my museum',
+  extend_thing: 'add something to a thing I made', change_thing: 'change a thing I made', draw: 'draw something', decorate: 'build a thing for my room', read_book: 'read about something', work_on_project: 'work on a project of mine',
+};
+const timesWord = (n) => (n === 0 ? 'never' : n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`);
+// The moves of this week's look, while it is in front of him ([] otherwise). `possible`: the names of every move he could do right now.
+export function untriedNow(s, possible = [], now = Date.now()) {
+  const u = s.untried;
+  if (u && now - Date.parse(u.at) < UNTRIED_EVERY_DAYS * 86_400_000 && now >= Date.parse(u.at)) return (u.shown ?? 0) < UNTRIED_SHOWS ? (u.moves ?? []).filter((m) => possible.includes(m)) : [];
+  if (s.last?.sleeping || (s.energy ?? 10) <= 2) return []; // (not as the first thing on a tired morning: it waits for the next wake-up)
+  const before = u?.moves ?? [];
+  const open = possible.filter((m) => UNTRIED_WORDS[m] && (s.ever?.[m] ?? 0) <= UNTRIED_MAX_EVER);
+  const rnd = (m) => { let h = 2166136261; for (const c of `${m}${Math.floor(now / 86_400_000)}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 2 ** 32; };
+  const moves = open.sort((a, b) => before.includes(a) - before.includes(b) || (s.ever?.[a] ?? 0) - (s.ever?.[b] ?? 0) || rnd(a) - rnd(b)).slice(0, 3); // not last week's again, the never-done first
+  s.untried = { at: new Date(now).toISOString(), moves, shown: 0 };
+  return moves;
+}
+// The line for his prompt (and it counts as shown).
+export function untriedLines(s, offered = [], now = Date.now()) {
+  const u = s.untried;
+  if (!u || now - Date.parse(u.at) >= UNTRIED_EVERY_DAYS * 86_400_000 || (u.shown ?? 0) >= UNTRIED_SHOWS) return [];
+  const moves = (u.moves ?? []).filter((m) => offered.includes(m));
+  if (!moves.length) return [];
+  u.shown = (u.shown ?? 0) + 1;
+  return [`Once a week I look at what I can do and never do. This week: ${moves.map((m) => `${UNTRIED_WORDS[m]} (${m}: ${timesWord(s.ever?.[m] ?? 0)} so far)`).join('; ')}. They are on my list now. I do not have to. I only want to know they are there.`];
+}
+
 // ---- Light: he notices when the places he uses are dark (evening, a grey day), and that a lamp of his own would help.
 // Plain code from the light model (real time, weather, windows, his lamps). Dim is cozy; only really dark places count.
 import { lightAt, placeFor, isLamp, levelWord } from './web/lighting.js';

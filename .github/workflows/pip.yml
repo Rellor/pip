@@ -44,6 +44,7 @@ jobs:
           GEMINI_BIG: ${{ vars.GEMINI_BIG }}
           GEMINI_LITE: ${{ vars.GEMINI_LITE }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}  # optional: with it he searches the whole web, without it Wikipedia (websearch.js)
           PIP_REPLY_KEY: ${{ secrets.PIP_REPLY_KEY }}  # opens and seals the private chat (seal.js)
           PIP_SITE_URL: ${{ vars.PIP_SITE_URL }}
         run: node loop.js

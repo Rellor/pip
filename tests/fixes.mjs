@@ -72,6 +72,36 @@ const now = Date.parse('2026-12-08T11:00:00Z');
   assert.equal(none.projects.length, 0, 'a Pip who never made it does not get it');
 }
 
+// ---- once a week: what he can do and never does is put on his list, for two wake-ups
+{
+  const { untriedNow, untriedLines, UNTRIED_WORDS, UNTRIED_SHOWS, UNTRIED_EVERY_DAYS } = await import('../growth.js');
+  const { availableMoves } = await import('../moves.js');
+  const live = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
+  Object.assign(live, { where: null, energy: 8, fullness: 8, untried: undefined, last: { ...(live.last ?? {}), sleeping: false } });
+  const t0 = Date.parse('2026-12-09T10:00:00Z'), DAY = 86_400_000;
+  const names = (at) => availableMoves(live, { now: at, random: () => 0.5 }).map((m) => m.name);
+  const first = names(t0);
+  const picked = live.untried.moves;
+  assert.ok(picked.length >= 1 && picked.length <= 3 && picked.every((m) => UNTRIED_WORDS[m] && (live.ever?.[m] ?? 0) <= 2 && first.includes(m)), `${picked} in ${first}`);
+  assert.ok(first.length <= 14 && ['do', 'go_out', 'quiet'].every((m) => first.includes(m)), 'his list is no longer for it, and the free moves stay');
+  const line = untriedLines(live, first, t0)[0];
+  assert.match(line, /^Once a week I look at what I can do and never do\. This week: /);
+  assert.ok(picked.every((m) => line.includes(`(${m}: `)) && /I do not have to/.test(line) && line.length < 600, line);
+  assert.equal(untriedLines(live, names(t0 + 600_000), t0 + 600_000).length, 1);
+  assert.equal(live.untried.shown, UNTRIED_SHOWS);
+  assert.deepEqual(untriedLines(live, names(t0 + 1_200_000), t0 + 1_200_000), [], 'after two wake-ups it is out of his way');
+  assert.deepEqual(untriedNow(live, first, t0 + 3 * DAY), [], 'and nothing for the rest of the week');
+  const next = names(t0 + (UNTRIED_EVERY_DAYS + 1) * DAY);
+  assert.ok(live.untried.shown === 0 && live.untried.moves.length && !live.untried.moves.some((m) => picked.includes(m) && Object.keys(UNTRIED_WORDS).filter((k) => next.includes(k) && (live.ever?.[k] ?? 0) <= 2).length > 3), `a week later: other ones (${live.untried.moves})`);
+  const did = { ...live, untried: undefined, ever: Object.fromEntries(Object.keys(UNTRIED_WORDS).map((k) => [k, 9])) };
+  availableMoves(did, { now: t0, random: () => 0.5 });
+  assert.deepEqual([did.untried.moves, untriedLines(did, first, t0)], [[], []], 'a Pip who has tried everything is told nothing');
+  const tired = { ...live, untried: undefined, last: { sleeping: true } };
+  assert.deepEqual(untriedNow(tired, first, t0), [], 'not as the first thing when he wakes up');
+  assert.equal(tired.untried, undefined);
+  ok('once a week he is shown up to three things he never or hardly ever did, and they are on his list for two wake-ups');
+}
+
 // ---- a real run: he cooks soup with an empty pantry, and a project he just finished is not the one that falls off his list
 {
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');

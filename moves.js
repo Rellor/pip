@@ -14,7 +14,7 @@ import { allMisplaced } from './placement.js';
 import { notHungry as notHungryReason } from './feelings.js';
 import { plantState, WATER_AGAIN_H, SLOTS_PER_GREENHOUSE, isGreenhouse } from './web/gardening.js';
 import { kindOf } from './body.js';
-import { noveltyBoost, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
+import { noveltyBoost, untriedNow, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
 import { restingMove, tiredOf } from './loops.js';
 import { canBrowse, interests, HOBBY_AT } from './curiosity.js';
 import { canAskVisitors, unreadShelf, pieceWords } from './guests.js';
@@ -206,7 +206,7 @@ export const MOVES = [
   { name: 'dream_step', line: (s) => `do one small thing for my big dream ("${bigDream(s)?.text.slice(0, 60)}") and say what: {what}`, when: (s) => Boolean(bigDream(s)) && !isToday((bigDream(s).steps ?? []).at(-1)?.at, Date.now()), score: () => 1.3 },
   { name: 'end_dream', line: (s) => `my big dream ("${bigDream(s)?.text.slice(0, 60)}") is over: I reached it, or I let it go. I say which and why: {how: "reached" or "let go", why}`, when: (s, n) => Boolean(bigDream(s)) && n - Date.parse(bigDream(s).since) > 2 * 86_400_000, score: () => 0.15 },
   // He may take apart, throw away or destroy what he made (views.js). It is really gone; a record stays on his Made tab.
-  { name: 'take_apart', line: (s) => `take one of my own things apart for good, because it is not right, or I am done with it, or it makes me laugh to (${names(takeable(s).slice(-5).map((d) => d.name.slice(0, 28)), 5)}). I say why: {name, why}`, when: (s) => takeable(s).length > 0, score: (s) => 0.2 + (roomIsFull(s.decor) ? 0.3 : 0) + ((s.emo?.irritated ?? 0) >= 3.5 ? 0.5 : 0) },
+  { name: 'take_apart', line: (s) => `take one of my own things apart for good: it is not right, I am done with it, or it makes me laugh to (${names(takeable(s).slice(-4).map((d) => d.name.slice(0, 24)), 4)}). I say why: {name, why}`, when: (s) => takeable(s).length > 0, score: (s) => 0.2 + (roomIsFull(s.decor) ? 0.3 : 0) + ((s.emo?.irritated ?? 0) >= 3.5 ? 0.5 : 0) },
   // Quiet time: doing nothing much, on purpose. It is a real part of his day, not a filler.
   { name: 'quiet', line: () => 'have a quiet moment and do nothing much: sit by the window, lie on the floor and look at the ceiling, listen to the house. I say where and what I notice: {where, what}', when: () => true, score: (s) => 0.9 + ((s.calm ?? 5) < 4.5 ? 0.8 : 0) + ((s.energy ?? 5) < 5 ? 0.6 : 0) + ((s.recent?.moves ?? []).slice(-4).every((m) => m.kind !== 'quiet') ? 0.5 : -0.4) },
   // Things to do that leave nothing behind (play.js): he builds anything he can use outside and says how it is used,
@@ -270,7 +270,7 @@ export function availableMoves(s, { now = Date.now(), random = Math.random } = {
   }
   scored.sort((a, b) => b.score - a.score);
   const pick = scored.slice(0, MAX_MOVES);
-  const MUST = ['do', 'tell', 'want', 'go_out', 'quiet', ...(s.fullness <= 4 ? ['eat'] : [])]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry
+  const MUST = ['do', 'tell', 'want', 'go_out', 'quiet', ...(s.fullness <= 4 ? ['eat'] : []), ...untriedNow(s, scored.map((x) => x.m.name), now)]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry
   for (const must of MUST) {
     const hit = scored.find((x) => x.m.name === must);
     if (!hit || pick.includes(hit)) continue;

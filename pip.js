@@ -40,8 +40,9 @@ import { planLand, landLine } from './land.js';
 import { sketchPrompt, sketchSchema, fakeSketch, dryRun, budgetNote, keepWithin } from './sketch.js';
 import { postDrop, sweepDrops, dropLines, fetchJob, learnFrom, takeDeed, findDeed } from './strangers.js';
 import { placeOf } from './web/world.js';
-import { bestHits, searchTerms } from './research.js';
-import { noteLesson, noteWorked, lessonsFor, lessonLines, saveRecipe, markProud, recipesFor, freshLines, darkLines, storageLines, placeLines, roomLines, noteResearch, notesFor, habitCap, habitLines } from './growth.js';
+import { bestHits, searchPlan, thinHits, NO_USE } from './research.js';
+import { webKey, webLeft, countWeb, webSearch } from './websearch.js';
+import { noteLesson, noteWorked, lessonsFor, lessonLines, saveRecipe, markProud, recipesFor, freshLines, untriedLines, darkLines, storageLines, placeLines, roomLines, noteResearch, notesFor, habitCap, habitLines } from './growth.js';
 import { warn } from './warn.js';
 import { ensureSkills, practise, skillOf, level, skillLine, maxParts, maxBars } from './skills.js';
 import { ensureIntentions, markIntentions, letGoGoals } from './intent.js';
@@ -656,7 +657,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...owedLines(s), ...againLines(s), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...owedLines(s), ...againLines(s), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -924,17 +925,18 @@ async function readArticle(title) {
   if (!page || !page.extract) return null;
   return { title: page.title, url: pageUrl(page.title), text: clip(page.extract, 2400) };
 }
-// Two searches, one list: for the main word alone ("shelf") and for the thing as he described it ("wooden corner
-// shelf"). The whole question ("how to build a small wooden corner shelf") finds pages that only share a word with it.
+// A few searches, one list (research.js says which and why): the thing as he described it, its main word, what stands
+// before the main word. Each hit remembers which search it came from and how high Wikipedia put it.
 async function searchHits(query) {
-  const { core, head } = searchTerms(query);
-  const asks = [...new Set([head, core, String(query ?? '').trim()].filter((q) => q && q.length >= 2))].slice(0, 3);
   const seen = new Set();
   const all = [];
-  for (const q of asks) {
-    try { for (const h of (await wikiGet(`action=query&list=search&srlimit=6&srsearch=${encodeURIComponent(q)}`)).query?.search ?? []) if (!seen.has(h.title)) { seen.add(h.title); all.push(h); } } catch (e) { if (!all.length && q === asks.at(-1)) throw e; }
+  let failed = null;
+  for (const { q, from, last } of searchPlan(query)) {
+    if (last && !thinHits(query, all)) continue;
+    try { for (const [rank, h] of ((await wikiGet(`action=query&list=search&srlimit=${from === 'core' ? 8 : 6}&srprop=snippet%7Credirecttitle&srsearch=${encodeURIComponent(q)}`)).query?.search ?? []).entries()) if (!seen.has(h.title)) { seen.add(h.title); all.push({ ...h, from, rank }); } } catch (e) { failed = e; if (from === 'core') break; } // without the main search the rest would only mislead
   }
-  return bestHits(query, all);
+  if (failed && !all.length) throw failed;
+  return thinHits(query, all, NO_USE) ? [] : bestHits(query, all); // nothing that is really about it: nothing, not a wrong page
 }
 async function lookUp(query) {
   const hits = await searchHits(query); // the thing he means first, not just Wikipedia's first for the whole sentence
@@ -943,6 +945,21 @@ async function lookUp(query) {
     results: hits.slice(0, 3).map((h) => ({ title: h.title, snippet: clip(plain(h.snippet), 160), url: pageUrl(h.title) })),
     opened: await readArticle(hits[0].title),
   };
+}
+// search_web: the whole web when there is a key for it and searches left this day and month (websearch.js), else
+// Wikipedia. A web search that fails or finds nothing to read also ends on Wikipedia, so he never comes back empty for that.
+// (In a test, PIP_FAKE, the real service is never called: PIP_FAKE_WEB names a file with the answer it would give.)
+async function searchFor(s, query, now = Date.now()) {
+  const canned = process.env.PIP_FAKE_WEB;
+  const key = process.env.PIP_FAKE ? (canned ? 'test' : '') : webKey();
+  if (key && webLeft(s, now) > 0) {
+    countWeb(s, now);
+    try {
+      const w = await webSearch(query, { key, ...(canned ? { fetchFn: async () => ({ ok: true, json: async () => JSON.parse(await readFile(canned, 'utf8')) }) } : {}) });
+      if (w?.opened) return { ...w, web: true };
+    } catch (e) { console.error('⚠️  web search:', e.message, '(Wikipedia instead)'); }
+  }
+  return lookUp(query);
 }
 async function readAbout(topic) {
   const hit = (await searchHits(topic))[0];
@@ -2362,9 +2379,9 @@ async function wakeUp() {
           continue;
         }
         lookups++;
-        st.search = await lookUp(q);
+        st.search = await searchFor(state, q);
         const o = st.search?.opened;
-        state.notes.push(o ? `Searched "${q}" and read about ${o.title}: ${clip(o.text, 500)}` : `Searched "${q}" but found nothing.`);
+        state.notes.push(o ? (st.search.web ? `Searched the web for "${q}" and read "${o.title}" (${o.site}): ${clip(o.text, 500)}` : `Searched "${q}" and read about ${o.title}: ${clip(o.text, 500)}`) : `Searched "${q}" but found no page that is really about it. Other words may work: the thing itself, in one or two words.`);
       }
       if (st.action === 'browse') { // he browses: the game opens something, and it leaves a spark (curiosity.js)
         lookups++;
@@ -2407,7 +2424,7 @@ async function wakeUp() {
     if (st.dupSearch) entry.dup = true;
     if (st.sameTune) entry.sameTune = st.sameTune;
     if (st.action === 'browse') Object.assign(entry, { topic: st.browsed?.via ?? null, opened: st.browsed?.title ? { title: st.browsed.title, url: st.browsed.url, text: st.browsed.text } : null, failed: st.made?.failed ?? null });
-    if (st.action === 'search_web') Object.assign(entry, { query: text(d.query, 160), results: st.search?.results ?? [], opened: page(st.search?.opened) });
+    if (st.action === 'search_web') Object.assign(entry, { query: text(d.query, 160), results: st.search?.results ?? [], opened: page(st.search?.opened), ...(st.search?.web ? { web: true } : {}) });
     if (st.action === 'read_book') Object.assign(entry, { topic: text(d.topic, 160), opened: page(st.read) });
     if (['search_web', 'read_book'].includes(st.action) && entry.opened) noteResearch(state, { query: entry.query ?? entry.topic, page: entry.opened, at: entry.at, project: st.details?.project ?? st.forStep?.project }); // his notebook
     if (st.action === 'play_piano') Object.assign(entry, { notes: text(d.notes, 200), style: text(d.style, 80), instrument: [...TIMBRES, 'voice'].includes(String(d.instrument ?? '').toLowerCase()) ? String(d.instrument).toLowerCase() : undefined });
