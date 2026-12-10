@@ -11104,3 +11104,9 @@ My room feels too full, so I want to go outside to the library to clear my head.
 - go_out (the library): Go to the library to get out of this full room.
 - mood: restless
 
+## 10/12/2026, 11:10:49
+I want to start a project about building clocks since it is pulling at me, and then go out for a walk to clear my head.
+> I want to start a project about building clocks since it is pulling at me, and then go out for a walk to clear my head.
+- do (plan my new project: Build a mechanical clock from scratch): Start a project to learn building clocks properly.
+- mood: restless
+
