@@ -1,8 +1,8 @@
 {
   "mood": "focused",
-  "energy": 8.7,
+  "energy": 9.67,
   "boredom": 0,
-  "loneliness": 0.45,
+  "loneliness": 0.47,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12996,49 +12996,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-10T19:57:17.090Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3898,
-      "output": 157,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I finished my goals and my room feels full, so I will take a quiet walk outside to clear my head.",
-    "inner": "I finished my goals and my room feels full, so I will take a quiet walk outside to clear my head.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "my doorstep",
-          "what": "sit and watch the square",
-          "name": "sit and watch the square"
-        },
-        "detail": "my doorstep",
-        "thought": "Go to the doorstep for some quiet time.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-10T20:05:22.135Z",
+    "via": "outside",
+    "thought": "I am at my doorstep: I sit and watch the square.",
     "action": "go_out",
     "details": {
-      "place": "my doorstep",
-      "what": "sit and watch the square",
-      "name": "sit and watch the square"
+      "place": "doorstep"
     },
-    "detail": "my doorstep",
-    "enjoyment": 6,
+    "detail": "I am at my doorstep: I sit and watch the square.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "doorstep",
+      "phase": "there",
+      "back": "2026-12-10T20:23:17.090Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13512,21 +13485,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-10T19:57:17.099Z",
-  "fullness": 3.85,
+  "fullness": 3.75,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.01,
-  "joy": 4.88,
-  "calm": 5.75,
+  "wonder": 3.81,
+  "joy": 4.92,
+  "calm": 5.59,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-10T19:57:15.539Z",
+  "feelAt": "2026-12-10T20:05:22.124Z",
   "lastAte": "2026-12-10T17:01:48.485Z",
   "studio": {
     "songs": [
@@ -14653,12 +14626,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.77,
-    "curiosity": 3.32,
+    "creativity": 0.85,
+    "curiosity": 3.39,
     "boredom": 0,
-    "loneliness": 0.45,
+    "loneliness": 0.47,
     "tidiness": 0.4,
-    "at": "2026-12-10T19:57:15.539Z",
+    "at": "2026-12-10T20:05:22.124Z",
     "coziness": 4.4
   },
   "recent": {
@@ -29175,16 +29148,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-09T15:33:04.040Z",
-      "joy": 4.6,
-      "calm": 5.9,
-      "wonder": 5.6,
-      "energy": 8.5,
-      "mood": "grumpy",
-      "did": "fetch_note",
-      "feel": 5.4
-    },
-    {
       "at": "2026-12-09T15:41:09.418Z",
       "joy": 4.8,
       "calm": 5.7,
@@ -30646,6 +30609,17 @@
       "mood": "focused",
       "did": "go_out",
       "feel": 4.9
+    },
+    {
+      "at": "2026-12-10T20:05:22.135Z",
+      "joy": 4.9,
+      "calm": 5.6,
+      "wonder": 3.8,
+      "energy": 9.7,
+      "mood": "focused",
+      "out": true,
+      "place": "doorstep",
+      "feel": 4.8
     }
   ],
   "opinions": [
