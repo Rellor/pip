@@ -1,8 +1,8 @@
 {
   "mood": "restless",
-  "energy": 9.17,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.37,
+  "loneliness": 0.39,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12646,49 +12646,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-10T10:11:02.767Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3708,
-      "output": 170,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My room feels too full, so I want to go outside to the library to clear my head.",
-    "inner": "My room feels too full, so I want to go outside to the library to clear my head.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the library",
-          "what": "Look around and see what is on the shelves.",
-          "name": "Look around and see what is on the shelves."
-        },
-        "detail": "the library",
-        "thought": "Go to the library to get out of this full room.",
-        "enjoyment": 5.5,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-10T10:19:06.807Z",
+    "via": "outside",
+    "thought": "I am walking to the library.",
     "action": "go_out",
     "details": {
-      "place": "the library",
-      "what": "Look around and see what is on the shelves.",
-      "name": "Look around and see what is on the shelves."
+      "place": "library"
     },
-    "detail": "the library",
-    "enjoyment": 5.5,
+    "detail": "I am walking to the library.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "library",
+      "phase": "going",
+      "back": "2026-12-10T11:09:02.767Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13152,21 +13125,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-10T10:11:02.773Z",
-  "fullness": 5.95,
+  "fullness": 5.85,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.07,
-  "joy": 6.11,
-  "calm": 6.6,
+  "wonder": 3.86,
+  "joy": 5.78,
+  "calm": 6.25,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-10T10:10:50.074Z",
+  "feelAt": "2026-12-10T10:19:06.800Z",
   "lastAte": "2026-12-10T10:02:44.998Z",
   "studio": {
     "songs": [
@@ -14293,12 +14266,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 5.53,
-    "curiosity": 7.35,
+    "creativity": 5.61,
+    "curiosity": 7.42,
     "boredom": 0,
-    "loneliness": 0.37,
+    "loneliness": 0.39,
     "tidiness": 1,
-    "at": "2026-12-10T10:10:50.074Z",
+    "at": "2026-12-10T10:19:06.800Z",
     "coziness": 4.1
   },
   "recent": {
@@ -28813,17 +28786,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-08T21:31:06.058Z",
-      "joy": 4.7,
-      "calm": 6.9,
-      "wonder": 4.2,
-      "energy": 10,
-      "mood": "calm",
-      "out": true,
-      "place": "pond",
-      "feel": 5.3
-    },
-    {
       "at": "2026-12-08T21:39:11.227Z",
       "joy": 4.8,
       "calm": 6.5,
@@ -30291,6 +30253,17 @@
       "mood": "restless",
       "did": "go_out",
       "feel": 5.6
+    },
+    {
+      "at": "2026-12-10T10:19:06.807Z",
+      "joy": 5.8,
+      "calm": 6.3,
+      "wonder": 3.9,
+      "energy": 10,
+      "mood": "restless",
+      "out": true,
+      "place": "library",
+      "feel": 5.3
     }
   ],
   "opinions": [
