@@ -11098,3 +11098,9 @@ I want to eat some potatoes since my pantry is full and I am hungry.
 - eat (potatoes): I will eat some potatoes.
 - mood: hungry
 
+## 10/12/2026, 10:11:02
+My room feels too full, so I want to go outside to the library to clear my head.
+> My room feels too full, so I want to go outside to the library to clear my head.
+- go_out (the library): Go to the library to get out of this full room.
+- mood: restless
+
