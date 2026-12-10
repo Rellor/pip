@@ -1,8 +1,8 @@
 {
   "mood": "restless",
-  "energy": 9.1,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0,
+  "loneliness": 0.02,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12650,49 +12650,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-10T07:40:01.927Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3718,
-      "output": 187,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "I want to get some fresh air by the pond and check out the fisherman who caught nothing.",
-    "inner": "I want to get some fresh air by the pond and check out the fisherman who caught nothing.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the pond",
-          "what": "watch the man with the fishing rod",
-          "name": "watch the man with the fishing rod"
-        },
-        "detail": "the pond",
-        "thought": "Go out to the pond to watch the fisherman.",
-        "enjoyment": 5.5,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-10T07:48:06.110Z",
+    "via": "outside",
+    "thought": "I am at the pond in the park: I watch the ducks.",
     "action": "go_out",
     "details": {
-      "place": "the pond",
-      "what": "watch the man with the fishing rod",
-      "name": "watch the man with the fishing rod"
+      "place": "pond"
     },
-    "detail": "the pond",
-    "enjoyment": 5.5,
+    "detail": "I am at the pond in the park: I watch the ducks.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "there",
+      "back": "2026-12-10T08:32:01.927Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13160,21 +13133,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-10T07:40:01.932Z",
-  "fullness": 2.69,
+  "fullness": 2.59,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.31,
-  "joy": 5.2,
-  "calm": 6.68,
+  "wonder": 4.05,
+  "joy": 5.14,
+  "calm": 6.31,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.28
+    "excited": 0.17
   },
-  "feelAt": "2026-12-10T07:40:00.481Z",
+  "feelAt": "2026-12-10T07:48:06.103Z",
   "lastAte": "2026-12-09T19:03:05.343Z",
   "studio": {
     "songs": [
@@ -14301,12 +14274,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 8.04,
-    "curiosity": 6.05,
+    "creativity": 8.12,
+    "curiosity": 6.12,
     "boredom": 0,
-    "loneliness": 0,
+    "loneliness": 0.02,
     "tidiness": 1,
-    "at": "2026-12-10T07:40:00.481Z",
+    "at": "2026-12-10T07:48:06.103Z",
     "coziness": 4.1
   },
   "recent": {
@@ -28798,16 +28771,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-08T18:57:32.499Z",
-      "joy": 4.6,
-      "calm": 6.9,
-      "wonder": 5,
-      "energy": 9.5,
-      "mood": "focused",
-      "did": "go_out",
-      "feel": 5.5
-    },
-    {
       "at": "2026-12-08T19:05:37.487Z",
       "joy": 4.7,
       "calm": 6.5,
@@ -30277,6 +30240,17 @@
       "mood": "restless",
       "did": "go_out",
       "feel": 5.4
+    },
+    {
+      "at": "2026-12-10T07:48:06.110Z",
+      "joy": 5.1,
+      "calm": 6.3,
+      "wonder": 4.1,
+      "energy": 10,
+      "mood": "restless",
+      "out": true,
+      "place": "pond",
+      "feel": 5.2
     }
   ],
   "opinions": [
