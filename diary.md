@@ -11630,3 +11630,9 @@ The coot was the only good thing about the pond today.
 - draw (coot_on_foot): The coot was the only good thing about the pond today.
 - mood: Hungry
 
+## 11/12/2026, 18:09:10
+I look at the coot on foot drawing and it's a bit clumsy, but it works. Now I want to move my miniature moog filter box so it is out of the way.
+> I look at the coot on foot drawing and it's a bit clumsy, but it works. Now I want to move my miniature moog filter box so it is out of the way.
+- move_thing (miniature_moog_filter_box): Move the moog filter box next to the wall.
+- mood: hungry
+
