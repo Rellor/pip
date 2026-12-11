@@ -28,7 +28,7 @@ import { letterDue, weekDigest, letterPrompt, letterSchema, fakeLetter, sendLett
 import { noteLines, noteAnswer, keepWishes, wishLines } from './neighbours.js';
 import { buy, CATALOGUE } from './shop.js';
 import { storyTick } from './story.js';
-import { browse, noteSpark, feel, noteOpinion, viewSchema, viewPrompt, fakeView, toView, keepView, unsaidReads, unsaidLine, keepUnsaid, otherLines, otherGoalLine, practiseInterest, fade as fadeInterests, curiosityLines, startHobby, practiseHobby, dropUntriedHobbies, letGoStale, hobbyLines } from './curiosity.js';
+import { browse, noteSpark, feel, noteOpinion, viewSchema, viewPrompt, fakeView, toView, keepView, unsaidReads, unsaidLine, keepUnsaid, otherLines, otherGoalLine, plainTopic, practiseInterest, fade as fadeInterests, curiosityLines, startHobby, practiseHobby, dropUntriedHobbies, letGoStale, hobbyLines } from './curiosity.js';
 import { applyLight } from './web/lights.js';
 import { designate, spotNote, forHint, fitFact, floorSpot } from './placement.js';
 import { goOn } from './world.js';
@@ -763,12 +763,14 @@ async function morningGoals(s, soul, system) {
 }
 
 // For the drawing maker: what he drew a lot lately (not again), and things from his day he could draw instead.
-function drawnNote(s) {
+function drawnNote(s, st = null) {
+  const project = st?.details?.project ?? st?.forStep?.project;
+  if (project) return `THIS IS A STEP OF MY PROJECT "${clip(project, 80)}". I draw what the step says, and nothing else: no other subject from my day.`; // ("draw night sky big" came out as a Moog synthesizer, twice: he had drawn the sky a lot, and was told to draw something else)
   const often = drawnOften(s.art ?? []);
   const day = (s.log ?? []).filter((e) => Date.now() - Date.parse(e.at) < 36 * 3_600_000 && !e.failed);
   const ideas = [...new Set([
     ...(s.outings ?? []).filter((o) => o.saw && Date.now() - Date.parse(o.homeAt) < 36 * 3_600_000).slice(-2).map((o) => o.saw), // what he saw outside comes first: he looked at it to draw it
-    ...(s.curious?.sparks ?? []).slice(-3).map((x) => x.topic),
+    ...(s.curious?.sparks ?? []).slice(-3).map((x) => plainTopic(x.topic)).filter((x) => x.split(' ').length <= 5), // (the thing, not the title of a web page)
     ...day.filter((e) => ['decorate', 'cook', 'harvest', 'plant'].includes(e.action)).map((e) => e.name ?? e.dish ?? e.plant ?? e.seed).filter(Boolean).slice(-3),
     ...(s.visitors ?? []).filter((v) => v.stranger && v.topic).slice(-2).map((v) => v.topic), // what a traveller told him about
   ].filter(Boolean))].slice(0, 6);
@@ -845,7 +847,7 @@ async function makeIt(s, soul, system, st) {
     const lessons = lessonsFor(s, st.action);
     const recipes = current ? [] : recipesFor(s, st.action, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`);
     const notes = notesFor(s, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.why ?? ''} ${st.details?.change ?? ''}`, st.details?.project);
-    const mctx = { site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned)].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
+    const mctx = { site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned)].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s, st)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
     const mprompt = makerPrompt(mctx);
     if (process.env.PIP_DUMP) await appendFile(`${process.env.PIP_DUMP}.maker`, `\n\n=================== ${st.action}\n${mprompt}`);
     const think = ['make_app', 'update_app', 'make_site', 'update_site'].includes(st.action) ? { think: 'high' } : {}; // code needs the most thought
@@ -854,7 +856,7 @@ async function makeIt(s, soul, system, st) {
     // The game checks it (verify.js): measured facts, and one retry with them. The better try is kept.
     const limits = { parts: maxParts(lvl), bars: maxBars(lvl) };
     const check = async (m) => {
-      const facts = await checkMade(st.action, m.details, { art: s.art, maxParts: maxParts(lvl), current: appNow ? build : null, test: process.env.PIP_NO_PHOTO ? null : testHtml }).catch(() => []);
+      const facts = await checkMade(st.action, m.details, { project: st.details?.project ?? st.forStep?.project ?? null, art: s.art, maxParts: maxParts(lvl), current: appNow ? build : null, test: process.env.PIP_NO_PHOTO ? null : testHtml }).catch(() => []);
       const tight = st.action === 'decorate' && !facts.some((f) => /could not be read/.test(f)) ? fitFact(s, { ...m.details, parts: cleanParts(m.details?.parts) }) : null; // measured against where it will go
       return tight ? [...facts, tight] : facts;
     };

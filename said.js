@@ -37,6 +37,24 @@ const SAID_READING = /^(?:i\s+)?(?:(?:will|want to|now)\s+)*read(?:ing)?\s+(?:a\
 const CHANGING = /^(?:i\s+)?(?:(?:will|want to|now)\s+)*(?:add|give|chang(?:e|ing)|fix(?:ing)?|improv(?:e|ing)|repair(?:ing)?|rework(?:ing)?|rebuild(?:ing)?|adjust(?:ing)?|tun(?:e|ing)|paint(?:ing)?|polish(?:ing)?|sand(?:ing)?|oil(?:ing)?)\b/i;
 const bareName = (n) => String(n ?? '').toLowerCase().replace(/_/g, ' ').replace(/\bv\d+\b/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const names = (text, list) => list.map((x) => ({ x, n: bareName(x.name ?? x.title) })).filter(({ n }) => n.length >= 4 && bareName(text).includes(n)).sort((a, b) => b.n.length - a.n.length)[0]?.x ?? null;
+// ...or by two words of its name: "the mechanical room model" is his night_sky_mechanical_room (only when one thing fits best).
+const PLAIN_NAME = new Set(['small', 'tiny', 'little', 'wooden', 'with', 'from', 'model', 'thing', 'made', 'first', 'part']);
+function nearName(text, list) {
+  const have = new Set(bareName(text).split(' '));
+  const hits = list.map((x) => ({ x, n: [...new Set(bareName(x.name ?? x.title).split(' '))].filter((w) => w.length >= 4 && !PLAIN_NAME.has(w) && have.has(w)).length })).filter((h) => h.n >= 2).sort((a, b) => b.n - a.n);
+  return hits.length && (hits.length === 1 || hits[0].n > hits[1].n) ? hits[0].x : null;
+}
+// Moving a thing of his: "move the fruit bowl to the workshop bench". Returns { name, on } / { name, next_to }, or null.
+const MOVING = /^(?:i\s+)?(?:(?:will|want to|now)\s+)*(?:mov(?:e|ing)|put(?:ting)?|carry(?:ing)?|shift(?:ing)?|plac(?:e|ing)|hang(?:ing)?)\s+(.+?)\s+(next to|beside|onto|on|to|by|under)\s+(?:(?:the|my)\s+)?(.{3,60}?)(?:\s+(?:to|so|because|and)\b.*)?[.!]*$/i;
+export function saidMove(s, what) {
+  const m = MOVING.exec(String(what ?? '').trim());
+  if (!m) return null;
+  const mine = (s.decor ?? []).filter((d) => !d.gift);
+  const from = m[1].replace(/\s+from\s+.*$/i, '');
+  const thing = names(from, mine) ?? nearName(from, mine);
+  if (!thing) return null;
+  return /next to|beside|by/i.test(m[2]) ? { name: thing.name, next_to: m[3].trim() } : { name: thing.name, on: m[3].trim() };
+}
 export function saidChange(s, what) {
   const t = String(what ?? '').trim();
   if (!CHANGING.test(t)) return null;
@@ -44,7 +62,8 @@ export function saidChange(s, what) {
   if (app) return { move: 'update_app', name: app.name, change: t };
   const near = /\b(game|program|app|simulation|simulator)\b/i.test(t) ? (s.apps ?? []).filter((a) => bareName(a.name).split(' ').some((w) => w.length >= 5 && bareName(t).split(' ').includes(w))) : []; // "my clock simulation": the one program with that word in its name
   if (near.length === 1) return { move: 'update_app', name: near[0].name, change: t };
-  const thing = names(t, (s.decor ?? []).filter((d) => !d.image && !d.gift));
+  const mine = (s.decor ?? []).filter((d) => !d.image && !d.gift);
+  const thing = names(t, mine) ?? nearName(t, mine);
   return thing ? { move: 'change_thing', name: thing.name, change: t } : null;
 }
 // Looking something up: "search the web for how a clock escapement works", "look up Robert Moog".
@@ -54,6 +73,8 @@ const tidy = (t) => String(t ?? '').trim().replace(/[.!]+$/, '');
 export function saidReal(s, what) {
   const change = saidChange(s, what);
   if (change) return { move: change.move, details: { name: change.name, change: change.change } };
+  const moved = saidMove(s, what);
+  if (moved) return { move: 'move_thing', details: moved };
   const made = saidMaking(what);
   if (made) return { move: made.move, details: { what: made.what } };
   const read = SAID_READING.exec(String(what ?? '').trim());

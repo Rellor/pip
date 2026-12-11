@@ -49,7 +49,7 @@ export function drawnOften(art = []) {
   return Object.entries(count).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([word, n]) => ({ word, n }));
 }
 
-export function checkDrawing(details, { art = [] } = {}) {
+export function checkDrawing(details, { art = [], project = null } = {}) { // project: a step of his own project is drawn as the step says, also when he drew that a lot lately
   const facts = [];
   const clean = cleanSvg(details?.svg);
   if (!clean) return ['the drawing could not be read: it must be one <svg viewBox="0 0 400 300"> with only plain shapes (rect, circle, ellipse, line, polyline, polygon, path, text), under 12000 characters'];
@@ -73,7 +73,7 @@ export function checkDrawing(details, { art = [] } = {}) {
   const often = drawnOften(art);
   const mine = new Set(subjectWords(`${details?.name ?? ''} ${details?.what ?? ''}`));
   const again = often.filter((o) => mine.has(o.word));
-  if (again.length) facts.push(`I have drawn "${again[0].word}" ${again[0].n} times lately. This time I draw a different thing from my day`);
+  if (again.length && !project) facts.push(`I have drawn "${again[0].word}" ${again[0].n} times lately. This time I draw a different thing from my day`);
   return facts;
 }
 
