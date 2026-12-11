@@ -2,12 +2,12 @@
   "mood": "calm",
   "energy": 10,
   "boredom": 0,
-  "loneliness": 1.01,
+  "loneliness": 1.03,
   "interests": [
     "autumn dusk colors",
     "Night sky",
     "quiet music",
-    "Moog synthesizer — Grokipedia"
+    "Moog synthesizer"
   ],
   "ideas": [],
   "activities": [
@@ -1312,16 +1312,6 @@
       "tier": "short"
     },
     {
-      "id": "mmxiroirw60",
-      "at": "2026-12-11T09:11:53.070Z",
-      "text": "Adjust the gear alignment for the northern constellation ring.",
-      "importance": 4,
-      "kind": "memory",
-      "weight": 3.977,
-      "lastUsed": "2026-12-11T09:11:53.070Z",
-      "tier": "short"
-    },
-    {
       "id": "mmxisfzmy60",
       "at": "2026-12-11T09:33:14.636Z",
       "text": "say hello to my plants through the glass",
@@ -1339,6 +1329,16 @@
       "kind": "memory",
       "weight": 5.993,
       "lastUsed": "2026-12-11T09:41:22.138Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmxiu6hfp60",
+      "at": "2026-12-11T10:21:49.379Z",
+      "text": "I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument \"flute\"), or put it in ",
+      "importance": 8,
+      "kind": "memory",
+      "weight": 8,
+      "lastUsed": "2026-12-11T10:21:49.379Z",
       "tier": "short"
     }
   ],
@@ -1852,7 +1852,11 @@
       "item": "flute",
       "why": "I want to try playing it since someone brought it and it is not in my room yet.",
       "since": "2026-12-10T21:19:45.862Z",
-      "status": "open"
+      "status": "done",
+      "doneAt": "2026-12-11T10:21:49.375Z",
+      "given": [
+        "a flute"
+      ]
     },
     {
       "id": "mx294q9z0",
@@ -13053,7 +13057,7 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-11T10:13:44.038Z",
+    "at": "2026-12-11T10:21:49.600Z",
     "via": "outside",
     "thought": "I am at the library: I read about something I wonder about.",
     "action": "go_out",
@@ -13172,7 +13176,9 @@
     "2026-12-03 a planetarium",
     "2026-12-08 the whistle is a finished project",
     "2026-12-09 every drawing in his album keeps its reason",
-    "2026-12-09 a word from Bas: my search reaches the whole web"
+    "2026-12-09 a word from Bas: my search reaches the whole web",
+    "2026-12-11 the flute is already mine",
+    "2026-12-11 interests with plain names"
   ],
   "quota": {
     "day": "2026-12-11",
@@ -13534,21 +13540,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-11T09:41:22.140Z",
-  "fullness": 5.48,
+  "fullness": 5.38,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 3.15,
-  "joy": 4.92,
-  "calm": 5.46,
+  "wonder": 3.12,
+  "joy": 4.94,
+  "calm": 5.36,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-11T10:13:44.029Z",
+  "feelAt": "2026-12-11T10:21:49.591Z",
   "lastAte": "2026-12-11T08:13:47.310Z",
   "studio": {
     "songs": [
@@ -14751,12 +14757,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.49,
-    "curiosity": 4.48,
+    "creativity": 0.57,
+    "curiosity": 4.55,
     "boredom": 0,
-    "loneliness": 1.01,
+    "loneliness": 1.03,
     "tidiness": 0.4,
-    "at": "2026-12-11T10:13:44.029Z",
+    "at": "2026-12-11T10:21:49.591Z",
     "coziness": 3.8
   },
   "recent": {
@@ -15546,7 +15552,18 @@
       "count": 1
     }
   ],
-  "forgotten": [],
+  "forgotten": [
+    {
+      "id": "mmxiroirw60",
+      "at": "2026-12-11T09:11:53.070Z",
+      "text": "Adjust the gear alignment for the northern constellation ring.",
+      "importance": 4,
+      "kind": "memory",
+      "weight": 3.977,
+      "lastUsed": "2026-12-11T09:11:53.070Z",
+      "tier": "short"
+    }
+  ],
   "days": [
     {
       "day": "2026-11-15",
@@ -24897,7 +24914,7 @@
     "interests": [
       {
         "topic": "building clocks",
-        "score": 10.7,
+        "score": 10.9,
         "since": "2026-11-27T11:57:29.690Z",
         "own": true,
         "why": "i want to see if tiny gears can drive me crazy",
@@ -24923,13 +24940,13 @@
         "practisedAt": "2026-12-10T21:24:55.953Z"
       },
       {
-        "topic": "Moog synthesizer — Grokipedia",
+        "topic": "Moog synthesizer",
         "score": 4.4,
         "since": "2026-12-09T15:55:26.937Z",
         "last": "2026-12-10T07:07:46.214Z"
       },
       {
-        "topic": "Mechanical Clock | Hackaday.io",
+        "topic": "Mechanical Clock",
         "score": 1.2,
         "since": "2026-12-10T12:44:46.569Z",
         "last": "2026-12-10T12:44:35.186Z"
@@ -24939,18 +24956,6 @@
         "score": 1.1,
         "since": "2026-12-08T12:50:02.112Z",
         "last": "2026-12-08T13:24:33.048Z"
-      },
-      {
-        "topic": "What’s the Ideal Temperature for Painting Indoors and…",
-        "score": 0.9,
-        "since": "2026-12-09T16:07:40.763Z",
-        "last": "2026-12-10T07:07:46.198Z"
-      },
-      {
-        "topic": "How to Build a Clock | DoItYourself.com",
-        "score": 0.4,
-        "since": "2026-12-09T14:29:53.704Z",
-        "last": "2026-12-09T14:29:53.704Z"
       },
       {
         "topic": "Move",
@@ -29063,17 +29068,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-09T21:05:08.065Z",
-      "joy": 4.8,
-      "calm": 5.4,
-      "wonder": 3.3,
-      "energy": 10,
-      "mood": "grumpy",
-      "out": true,
-      "place": "pond",
-      "feel": 4.5
-    },
-    {
       "at": "2026-12-09T21:13:14.170Z",
       "joy": 4.9,
       "calm": 5.3,
@@ -30524,6 +30518,17 @@
       "joy": 4.9,
       "calm": 5.5,
       "wonder": 3.2,
+      "energy": 10,
+      "mood": "calm",
+      "out": true,
+      "place": "library",
+      "feel": 4.5
+    },
+    {
+      "at": "2026-12-11T10:21:49.600Z",
+      "joy": 4.9,
+      "calm": 5.4,
+      "wonder": 3.1,
       "energy": 10,
       "mood": "calm",
       "out": true,
