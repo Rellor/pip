@@ -11452,3 +11452,9 @@ I finished my goals for today and want to read up on Robert Moog at the library.
 - do (say hello to my plants through the glass): Hello, little plants.
 - mood: calm
 
+## 11/12/2026, 10:48:24
+I want to go to the library to read about Robert Moog's filter circuits because I am into synthesizers and want to learn how they work.
+> I want to go to the library to read about Robert Moog's filter circuits because I am into synthesizers and want to learn how they work.
+- go_out (the library): Go to the library.
+- mood: curious
+
