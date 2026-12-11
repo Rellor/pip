@@ -11505,3 +11505,9 @@ I finished my project step and want to take a walk outside to the pond to clear 
 - go_out (the pond): Go outside to the pond
 - mood: curious
 
+## 11/12/2026, 13:46:14
+My mint is fully grown and I want to harvest it before I do anything else.
+> My mint is fully grown and I want to harvest it before I do anything else.
+- harvest (mint): Harvest the ripe mint.
+- mood: curious
+
