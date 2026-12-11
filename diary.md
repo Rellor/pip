@@ -11636,3 +11636,9 @@ I look at the coot on foot drawing and it's a bit clumsy, but it works. Now I wa
 - move_thing (miniature_moog_filter_box): Move the moog filter box next to the wall.
 - mood: hungry
 
+## 11/12/2026, 18:17:23
+I have been inside enough and want to head out to the library to read about Robert Moog's filter circuits.
+> I have been inside enough and want to head out to the library to read about Robert Moog's filter circuits.
+- go_out (the library): Go to the library
+- mood: curious
+
