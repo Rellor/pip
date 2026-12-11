@@ -635,6 +635,17 @@ export const CHANGES = [
     },
   },
   {
+    id: '2026-12-11 the flute is already mine',
+    run(s, at) { // Bas: "give Pip what he asked for". He asked for a flute; he has had one since 26 November, but nothing on his list said so
+      s.tools ??= [];
+      const given = giveForAsk(s, 'flute');
+      const asks = (s.asks ?? []).filter((x) => x.status === 'open' && /flute/i.test(x.item ?? ''));
+      for (const ask of asks) Object.assign(ask, { status: 'done', doneAt: at, given: ['a flute'] });
+      if (!asks.length && !given.length) return null;
+      return given.length ? 'Bas gave me the flute I asked for. It is with my things, so I can play it right away (play_piano with instrument "flute"), or put it in a song I record.' : 'I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument "flute"), or put it in a song I record. From now on I can see what I carry with me.';
+    },
+  },
+  {
     id: '2026-12-11 interests with plain names',
     run(s) { // a page he read was noted as an interest under the title of the page: "Moog synthesizer — Grokipedia", "Mechanical Clock | Hackaday.io"
       const out = cleanInterests(s);

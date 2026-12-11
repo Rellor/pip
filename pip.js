@@ -49,6 +49,7 @@ import { ensureIntentions, markIntentions, letGoGoals } from './intent.js';
 import { ensureBody, tickBody, noteMove, noteMood, heardFrom, bodyText, dayOf, kindOf } from './body.js';
 import { noteLift, feelSum, feelParts, feelDiff, daySummary, patterns, sleepPrompt, sleepSchema, applySleep, saveSoul, fakeSleep, beliefs, beliefLines } from './night.js';
 import { availableMoves, instruments, workable, byName } from './moves.js';
+import { alreadyMine } from './tools.js';
 import { saidReal, saidToday, noteSaid, alikeWords, toSaidKind, saidKindPrompt, saidKindSchema, kindToReal, SAID_AGAIN, tellsResult } from './said.js';
 import { brainPrompt, brainSchema, toAnswer, fakeReply, cookDetails } from './brain.js';
 import { ensurePlan, wakeReasons, decided, nextQueued, fallbackSteps } from './autopilot.js';
@@ -677,6 +678,8 @@ function paceLines(s, now = Date.now()) {
   return [p.out ? `I have designed all I can for today: making new things, drawings, programs and songs comes back tomorrow around ${at}. ${NO_DESIGN}` : `I have designed a lot already. My head for making new things, drawings, programs and songs is fresh again around ${at}. ${NO_DESIGN}`];
 }
 // For his prompt: his room has plenty of things (a nudge). When it is full, what he makes goes to his museum (museumLines).
+// What he carries with him: it does not stand in his room, so nothing else tells him he has it.
+const carryLines = (s) => { const mine = [...new Set((s.tools ?? []).map((x) => x.name))]; const play = instruments(s).filter((i) => !['voice', 'piano'].includes(i)); return mine.length ? [`With my things (I carry them, they do not stand in my room): ${mine.join(', ')}.${play.length ? ` I can play my ${play.join(' and my ')} any time (play_piano, or in a song I record).` : ''}`] : []; };
 const stuffLines = (s) => (roomHasPlenty(s.decor) && !roomIsFull(s.decor) ? [`My room has ${roomThings(s.decor).length} things, most of them small. One more small thing adds little. The next thing I make can be a big one: something that takes days, something out in my world that is bigger than a house, a song, a game, or a thing I can really use.`] : []); // (this line used to tell him there is more to a day than making: he stopped making)
 // For his prompt: the kinds of things he has enough of (decor.js), so he does not plan one more.
 const enoughLines = (s) => { const full = fullKinds(s.decor); return full.length ? [`I have enough of these in my room, so I make no more of them: ${full.map(({ kind, n }) => `${n} ${kindsWord(kind)}`).join(', ')}. I change one (change_thing), put one in my chest, or make something else.`] : []; };
@@ -713,7 +716,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...otherLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...carryLines(s), ...otherLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -1340,6 +1343,13 @@ function applyInnerLife(s, r, detail, replying = false) {
       ensurePlan(s);
       s.plan.lastFail = { at, why: `want: "${c.item.slice(0, 50)}" is not on my wants list, because I gave no real reason. A want needs a why: one honest sentence` };
       console.log(`   ✋ not on his wants list (no reason): ${c.item}`);
+      continue;
+    }
+    const mine = alreadyMine(s, c.item); // he asked for a flute he had had for two weeks: nothing on his list said so
+    if (mine) {
+      ensurePlan(s);
+      s.plan.lastFail = { at, why: `want: I already have ${mine.a}. It is with my things, not standing in my room. ${mine.how}` };
+      console.log(`   ✋ not on his wants list (he has it already): ${c.item}`);
       continue;
     }
     const open = s.asks.filter((a) => a.status === 'open');
