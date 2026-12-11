@@ -191,3 +191,44 @@ const live = () => JSON.parse(fs.readFileSync(new URL('../web/state.json', impor
   }
 }
 console.log('fixall: ok');
+// ---- what he asked for: a flute he already had. He is told so, the ask is closed, and he can see what he carries
+{
+  const { alreadyMine } = await import('../tools.js');
+  const s = { tools: [{ name: 'flute', kind: 'flute' }, { name: 'wool', kind: 'wool' }, { name: 'toolbox', kind: 'toolbox' }] };
+  assert.deepEqual(alreadyMine(s, 'flute'), { a: 'a flute', how: 'I play it with play_piano (instrument "flute"), or in a song I record.' });
+  assert.equal(alreadyMine(s, 'a silver flute to play').a, 'a flute');
+  assert.equal(alreadyMine(s, 'wool').a, 'wool');
+  for (const t of ['more wool', 'another flute', 'a violin', 'a bigger toolbox', '']) assert.equal(alreadyMine(s, t), null, t);
+  assert.ok(CHANGES.some((c) => c.id === '2026-12-11 the flute is already mine'));
+  const L = { changes: CHANGES.map((c) => c.id).filter((id) => id !== '2026-12-11 the flute is already mine'), tools: [{ name: 'flute', kind: 'flute' }], asks: [{ item: 'flute', why: 'x', status: 'open' }, { item: 'a kite', why: 'y', status: 'open' }] };
+  const notes = applyChanges(L);
+  assert.deepEqual(L.asks.map((a) => a.status), ['done', 'open']);
+  assert.ok(/I have had one since November/.test(notes[0]) && L.tools.length === 1);
+  assert.deepEqual(applyChanges(L), [], 'once');
+  // in the game: his list says what he carries, and wanting the flute again is answered right away
+  const os = await import('node:os'); const path = await import('node:path'); const { execFileSync } = await import('node:child_process');
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pip-flute-'));
+  fs.cpSync(root, work, { recursive: true, filter: (p) => !p.includes(`${path.sep}.git`) && !p.includes('node_modules') && !p.includes(`${path.sep}web${path.sep}archive`) && !p.includes(`${path.sep}web${path.sep}photos`) });
+  fs.mkdirSync(path.join(work, 'web/archive'), { recursive: true });
+  const file = path.join(work, 'web/state.json');
+  const st = JSON.parse(fs.readFileSync(file, 'utf8'));
+  Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), done: {} } });
+  st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
+  if (st.plan) st.plan.queue = [];
+  if (!(st.tools ?? []).some((x) => x.kind === 'flute')) (st.tools ??= []).push({ id: 'tf', name: 'flute', kind: 'flute', source: 'given', at: '2026-11-26T16:32:29.464Z' });
+  st.asks = [...(st.asks ?? []).filter((a) => !/flute/i.test(a.item)), { id: 'af', item: 'flute', why: 'I want to try playing it.', since: '2026-12-10T21:19:45.862Z', status: 'open' }];
+  st.changes = (st.changes ?? []).filter((c) => c !== '2026-12-11 the flute is already mine');
+  fs.writeFileSync(file, JSON.stringify(st));
+  const dump = path.join(work, 'prompt.txt');
+  const out = execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', PIP_NO_OUT: '1', PIP_FAKE_MOVE: 'want', PIP_FAKE_WHAT: 'flute', PIP_FAKE_WHY: 'I want to try playing it in the evening.', PIP_DUMP: dump }, timeout: 120_000 });
+  const s2 = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.ok(!s2.asks.some((a) => /flute/i.test(a.item) && a.status === 'open'), 'no open ask for a flute');
+  assert.ok(s2.memories.some((m) => /I have had one since November/.test(m.text)), 'he remembers how it went');
+  const prompt = fs.readFileSync(dump, 'utf8');
+  assert.ok(/With my things \(I carry them, they do not stand in my room\): .*flute/.test(prompt) && /I can play my .*flute.* any time/.test(prompt), 'his list says what he carries');
+  if (out.includes('not on his wants list')) assert.ok(/already have a flute/.test(s2.plan?.lastFail?.why ?? ''), JSON.stringify(s2.plan?.lastFail));
+  console.log(out.includes('he has it already') ? '   (wanting the flute again: told he has it)' : `   (fake want step: ${(s2.log.at(-1)?.action)} ${JSON.stringify(s2.log.at(-1)?.item ?? '')})`);
+  fs.rmSync(work, { recursive: true, force: true });
+}
+console.log('fixall: flute ok');

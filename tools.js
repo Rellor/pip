@@ -1,3 +1,4 @@
+import { HELD } from './instruments.js';
 // Tools: to do some things Pip needs the right tool, like a person needs pencils to draw.
 // A tool is any thing he names: pencils, a hammer, a telescope. He can make it himself (decorate with "tool": "its name"),
 // ask for it, or be given it. It must be in his inventory to be used. A step can say what it needs ("needs": "a ladder").
@@ -114,4 +115,15 @@ export function toolFor(d) {
   if (toolKind(name) === kind || name.includes(kind) || kind.includes(name)) return kind;
   const have = new Set(words(name));
   return words(`${kind} ${clip(d.tool, 40)}`).some((w) => have.has(w)) ? kind : null;
+}
+
+// He wants something he already has ("flute", when a flute has been with his things for weeks): { a, how }, or null.
+// More of a material ("more wool", "another ball of wire") is a real want.
+export function alreadyMine(s, item) {
+  const t = String(item ?? '').toLowerCase();
+  if (!t || /\b(more|extra|another|new|second|bigger|better|other|spare)\b/.test(t)) return null;
+  const have = (s.tools ?? []).find((x) => new RegExp(`\\b${String(x.name).toLowerCase().replace(/[^a-z0-9 ]/g, '')}\\b`).test(t));
+  if (!have) return null;
+  const plays = Object.keys(HELD).includes(String(have.kind).toLowerCase());
+  return { a: `${/^[aeiou]/.test(have.name) ? 'an' : 'a'} ${have.name}`.replace(/^an? (wool|wire|wood|clay|drawing supplies)$/, '$1'), how: plays ? `I play it with play_piano (instrument "${have.kind}"), or in a song I record.` : 'I can use it right away.' };
 }
