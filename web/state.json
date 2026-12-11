@@ -1,8 +1,8 @@
 {
   "mood": "calm",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.07,
+  "loneliness": 0.09,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -13405,49 +13405,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-11T19:50:49.320Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 2
-    },
-    "tokens": {
-      "calls": 2,
-      "input": 7360,
-      "output": 4104,
-      "models": {
-        "gemini-3.5-flash-lite": 2
-      }
-    },
-    "intervalMin": 12,
-    "thought": "I finished my goals for today and want to check out the library to read about Robert Moog's filter circuits.",
-    "inner": "I finished my goals for today and want to check out the library to read about Robert Moog's filter circuits.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "library",
-          "what": "Read about Robert Moog and his filter circuits",
-          "name": "Read about Robert Moog and his filter circuits"
-        },
-        "detail": "the library",
-        "thought": "Go to the library to read about Robert Moog",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-11T19:58:53.456Z",
+    "via": "outside",
+    "thought": "I am walking to the library.",
     "action": "go_out",
     "details": {
-      "place": "library",
-      "what": "Read about Robert Moog and his filter circuits",
-      "name": "Read about Robert Moog and his filter circuits"
+      "place": "library"
     },
-    "detail": "the library",
-    "enjoyment": 6,
+    "detail": "I am walking to the library.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "library",
+      "phase": "going",
+      "back": "2026-12-11T20:43:49.320Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13921,21 +13894,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-11T19:50:49.329Z",
-  "fullness": 3.7,
+  "fullness": 3.6,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.12,
-  "joy": 4.38,
-  "calm": 6.71,
+  "wonder": 4.7,
+  "joy": 4.57,
+  "calm": 6.33,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-11T19:50:39.024Z",
+  "feelAt": "2026-12-11T19:58:53.437Z",
   "lastAte": "2026-12-11T17:44:37.987Z",
   "studio": {
     "songs": [
@@ -15438,12 +15411,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.29,
-    "curiosity": 1.07,
+    "creativity": 0.37,
+    "curiosity": 1.14,
     "boredom": 0,
-    "loneliness": 0.07,
+    "loneliness": 0.09,
     "tidiness": 0.4,
-    "at": "2026-12-11T19:50:39.024Z",
+    "at": "2026-12-11T19:58:53.437Z",
     "coziness": 4.4
   },
   "recent": {
@@ -29597,16 +29570,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-10T15:53:31.202Z",
-      "joy": 4.7,
-      "calm": 6.3,
-      "wonder": 5.6,
-      "energy": 10,
-      "mood": "focused",
-      "did": "quiet",
-      "feel": 5.5
-    },
-    {
       "at": "2026-12-10T16:01:50.718Z",
       "joy": 4.3,
       "calm": 6.8,
@@ -31058,6 +31021,17 @@
       "mood": "calm",
       "did": "go_out",
       "feel": 5.4
+    },
+    {
+      "at": "2026-12-11T19:58:53.456Z",
+      "joy": 4.6,
+      "calm": 6.3,
+      "wonder": 4.7,
+      "energy": 10,
+      "mood": "calm",
+      "out": true,
+      "place": "library",
+      "feel": 5.2
     }
   ],
   "opinions": [
