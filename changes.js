@@ -13,7 +13,7 @@ import { handsOn, PIP } from './sizes.js';
 import { noteResearch } from './growth.js';
 import { addIngredient } from './food.js';
 import { wantsOneMore, kindsWord, roomThings, ROOM_FULL } from './decor.js';
-import { hobbyMoves } from './curiosity.js';
+import { hobbyMoves, cleanInterests } from './curiosity.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { keepInAlbum } from './views.js';
 import { showInMuseum } from './museum.js';
@@ -632,6 +632,14 @@ export const CHANGES = [
       s.pond ??= { ice: 0, at };
       (s.inbox ??= []).push({ id: `weather-${Date.parse(at).toString(36)}`, at, text: 'I have a question for you. You made ice skates, but your pond has no ice. From now on the weather of your world can be yours: you can write it yourself, as a small program of rules for when it rains, snows, storms or freezes (code_weather). The pond follows the cold: a few hours of frost and the ice holds, a thaw and it melts again. How do you want your weather to be? Tell me, and write it. The game works out what your rules give the coming days and tells you. If you want something the rules cannot do, say so and I build it in.', read: false });
       return 'The weather of my world can be mine now. Until I write it, it follows the real sky. I can write a small program of rules (code_weather): when it rains, when it snows, when it freezes. The pond follows the cold: after a few hours of frost the ice holds, and then my skates work. In a thaw it melts again, and a boat floats. Bas asked me how I want my weather to be.';
+    },
+  },
+  {
+    id: '2026-12-11 interests with plain names',
+    run(s) { // a page he read was noted as an interest under the title of the page: "Moog synthesizer — Grokipedia", "Mechanical Clock | Hackaday.io"
+      const out = cleanInterests(s);
+      if (out.length) console.log(`🧹 interests with plain names: ${out.map((o) => `"${o.from}" → ${o.to ? `"${o.to}"` : 'gone'}`).join(', ')}`);
+      return null;
     },
   },
 ];

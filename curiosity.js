@@ -30,13 +30,51 @@ export function ensureCurious(s) {
 }
 
 // Something he came across. from: browse, search, read, news, street (the storyteller), outing, traveller (a note someone left).
-export function noteSpark(s, { topic, text = '', url = '', from = 'browse', via = null }, now = Date.now()) {
+export function noteSpark(s, { topic, text = '', url = '', from = 'browse', via = null, asked = '' }, now = Date.now()) {
   const c = ensureCurious(s);
   if (!topic || isHeavy(`${topic} ${text}`)) return null;
   const spark = { topic: clip(topic, 80), text: clip(text, 400), url, from, via, at: new Date(now).toISOString(), shown: 0 };
   c.sparks = [...c.sparks.filter((x) => !same(x.topic, topic)), spark].slice(-MAX_SPARKS);
-  if (from === 'search' || from === 'read') feel(s, topic, 1, now); // he chose to look it up himself: that already says something
+  if (from === 'search' || from === 'read') { // he chose to look it up himself: that already says something
+    const mine = aboutInterest(s, `${asked} ${topic}`); // ...about a thing he is already into: that grows, not a new one named after the page
+    const plain = mine?.topic ?? [plainTopic(topic), plainTopic(asked)].find((x) => x && x.split(' ').length <= 5);
+    if (plain) feel(s, plain, 1, now); // (a page title as long as a sentence is not a topic: nothing is noted)
+  }
   return spark;
+}
+// A page title is not a topic. "Moog synthesizer — Grokipedia" is the Moog synthesizer, "Mechanical Clock | Hackaday.io"
+// is a mechanical clock: the name of the site goes, and so does "How to" in front.
+export function plainTopic(t) {
+  let x = String(t ?? '').replace(/…$/, '').trim();
+  for (let i = 0; i < 2; i++) x = x.replace(/^(.{3,}?)\s+(?:[|—–·]|-(?=\s))\s*(?:\S+\s*){1,4}$/u, '$1').trim();
+  x = x.replace(/^(?:how\s+(?:to|do\s+(?:i|you)|does|can\s+i)|what(?:\s+is|\s+are|['’]s)|why\s+(?:is|are|do|does)|a\s+guide\s+to|guide\s+to|introduction\s+to)\s+(?:(?:a|an|the)\s+(?=\S+\s+\S))?/i, '').replace(/[?.!:]+$/, '').trim();
+  return x === String(t ?? '').trim() ? x : x ? x[0].toUpperCase() + x.slice(1) : '';
+}
+// One time: the interests he already has get their plain names. One that is really another interest of his ("How to
+// Build a Clock" next to "building clocks") goes into that one, and a title as long as a sentence that never became a
+// real interest goes. Returns [{ from, to }] (to: null when it went).
+export function cleanInterests(s) {
+  const c = ensureCurious(s);
+  const out = [];
+  const keep = [];
+  for (const it of [...c.interests].sort((a, b) => b.score - a.score)) {
+    const plain = it.own ? it.topic : plainTopic(it.topic);
+    const into = plain === it.topic ? null : keep.find((k) => same(k.topic, plain)) ?? aboutInterest({ curious: { interests: keep } }, plain);
+    if (into) { into.score = Math.min(12, Math.round((into.score + it.score / 2) * 10) / 10); out.push({ from: it.topic, to: into.topic }); continue; }
+    if (!plain || (plain.split(' ').length > 5 && it.score < INTEREST_AT)) { out.push({ from: it.topic, to: null }); continue; }
+    if (plain !== it.topic) { out.push({ from: it.topic, to: plain }); it.topic = clip(plain, 60); }
+    keep.push(it);
+  }
+  c.interests = keep;
+  if (Array.isArray(s.interests)) s.interests = [...new Set(s.interests.map((x) => out.find((o) => o.from === x)?.to ?? (out.some((o) => o.from === x) ? null : plainTopic(x) || x)).filter(Boolean))];
+  return out;
+}
+// The interest of his these words are about: every word of its name is in them ("How to Build a Clock" is about
+// "building clocks"). Null when there is none.
+const stem = (w) => w.slice(0, 5);
+export function aboutInterest(s, words) {
+  const have = new Set(key(words).split(' ').filter((w) => w.length >= 3).map(stem));
+  return (s.curious?.interests ?? []).filter((i) => i.score >= 1).find((i) => { const w = key(i.topic).split(' ').filter((x) => x.length >= 3).map(stem); return w.length > 0 && w.length <= 3 && w.every((x) => have.has(x)); }) ?? null;
 }
 
 // His own opinion about something he read or came across: it is kept with what he read (the page shows it there, and on
@@ -111,6 +149,7 @@ export function keepUnsaid(s, asked, views, now = Date.now()) {
 export function feel(s, topic, how, now = Date.now()) {
   const c = ensureCurious(s);
   const add = typeof how === 'number' ? how : LOVE[String(how ?? '').toLowerCase()] ?? 0;
+  if (!c.interests.some((i) => i.topic === topic)) topic = plainTopic(topic); // (never the name of a website with it)
   if (!topic || !add) return null;
   let it = c.interests.find((i) => same(i.topic, topic));
   if (!it) { it = { topic: clip(topic, 60), score: 0, since: new Date(now).toISOString() }; c.interests.push(it); }
@@ -345,4 +384,63 @@ export function hobbyLines(s, offered = [], now = Date.now()) {
     const onePiece = (h.moves ?? []).includes('extend_thing') ? ' For this hobby I like to keep working on one piece (I add to it, I make it better) or build big outside, more than a new small thing every time.' : '';
     return `${n >= HOBBY_REAL_AFTER ? `My hobby: ${h.topic} (I did it on ${n} different days)` : `My own idea: I want to try ${h.topic} as a hobby${h.why ? ` (${h.why})` : ''}. ${n ? `I did it on ${n} day${n === 1 ? '' : 's'} so far (a hobby is something I come back to on other days)` : `I have not tried it yet${days ? `, and it has been ${days} day${days === 1 ? '' : 's'}` : ''}`}`}.${ways.length ? ` A way to do it now: ${ways.join(', ')}.` : ' I can find out how it is done first (search_web).'}${onePiece}`;
   });
+}
+
+// ---- Something else for once. His hobbies are his own and they stay. But when nearly everything he makes, reads and
+// starts is about them (clocks and the night sky, for weeks), he notices it himself, and what he came across that is
+// about neither is put in front of him. He still decides: it is a look, not a task.
+export const OTHER_LAST = 8; // the last things he made or started (what he looks up is already mixed)
+export const OTHER_SHARE = 0.6; // ...this much of them about his hobbies
+export const OTHER_A_DAY = 3; // times a day it is said
+const NEAR = { sky: ['star', 'moon', 'plane', 'const', 'comet'], clock: ['gear', 'pendu', 'escap', 'ticki', 'cogwh'], music: ['song', 'tune', 'melod', 'flute'], plant: ['garde', 'seed', 'leaf', 'basil'] }; // (stems of words that belong to a topic)
+const PLAIN_WORDS = new Set(['build', 'makin', 'make', 'littl', 'tiny', 'small', 'quiet', 'the', 'and', 'for', 'old', 'new', 'own', 'how']);
+// His hobbies with the word stems that tell a thing is about them: [{ topic, stems }].
+export function hobbyStems(s) {
+  return interests(s).filter((i) => i.score >= HOBBY_AT).slice(0, 3).map((i) => {
+    const own = key(i.topic).split(' ').filter((w) => w.length >= 3).map(stem).filter((w) => !PLAIN_WORDS.has(w));
+    return { topic: i.topic, stems: [...new Set([...own, ...own.flatMap((w) => NEAR[w] ?? [])])] };
+  }).filter((h) => h.stems.length);
+}
+const aboutHobby = (hobbies, words) => { const have = key(String(words).replace(/_/g, ' ')).split(' ').map(stem); return hobbies.some((h) => h.stems.some((x) => have.includes(x))); };
+// What he was busy with lately, newest last: [{ at, what }] (things made, songs, programs, drawings, projects begun).
+export function busyWith(s, now = Date.now(), days = 14) {
+  const rows = [];
+  const add = (at, what) => { const t = Date.parse(at ?? ''); if (Number.isFinite(t) && now - t < days * 86_400_000 && t <= now && String(what ?? '').trim()) rows.push({ at: t, what: String(what) }); };
+  for (const d of s.decor ?? []) if (!d.gift && !d.given && !d.image) add(d.createdAt, `${d.name} ${d.about ?? ''}`);
+  for (const a of s.apps ?? []) add(a.createdAt, `${a.title ?? ''} ${a.name}`);
+  for (const g of s.studio?.songs ?? []) add(g.createdAt, g.name);
+  for (const g of s.gallery ?? []) add(g.at, g.name);
+  for (const p of s.projects ?? []) add(p.since, p.title);
+  return rows.sort((a, b) => a.at - b.at);
+}
+// { n, of, topics } when most of it was about his hobbies, else null.
+export function mostlyHobbies(s, now = Date.now()) {
+  const hobbies = hobbyStems(s);
+  const last = busyWith(s, now).slice(-OTHER_LAST);
+  if (!hobbies.length || last.length < 6) return null;
+  const n = last.filter((x) => aboutHobby(hobbies, x.what)).length;
+  return n >= Math.ceil(last.length * OTHER_SHARE) ? { n, of: last.length, topics: hobbies.map((h) => h.topic) } : null;
+}
+// What he came across in the last days that has nothing to do with his hobbies (newest first).
+export function otherTopics(s, now = Date.now(), n = 3) {
+  const hobbies = hobbyStems(s);
+  return [...(s.curious?.sparks ?? [])].reverse()
+    .filter((x) => !['search', 'read'].includes(x.from) && now - Date.parse(x.at) < 10 * 86_400_000 && !aboutHobby(hobbies, `${x.topic} ${x.text}`) && plainTopic(x.topic).split(' ').length <= 4)
+    .map((x) => plainTopic(x.topic)).filter((t, i, all) => all.indexOf(t) === i).slice(0, n);
+}
+const orList = (list) => (list.length > 1 ? `${list.slice(0, -1).join(', ')} or ${list[list.length - 1]}` : list[0] ?? '');
+const lowFirst = (t) => { const x = /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; return /^(?:night sky|sky|moon|sea|weather|pond)$/.test(x) ? `the ${x}` : x; };
+export function otherLines(s, now = Date.now()) {
+  const m = mostlyHobbies(s, now);
+  if (!m || !s.today || (s.today.other ?? 0) >= OTHER_A_DAY) return [];
+  s.today.other = (s.today.other ?? 0) + 1;
+  const seen = otherTopics(s, now);
+  return [`I notice it myself: ${m.n} of the last ${m.of} things I made or started were about ${orList(m.topics.map(lowFirst))}. They are mine and they stay. But I do not want to be only that. ${seen.length ? `Things I came across that are about neither: ${seen.join(', ')}. ` : ''}The next thing I make, draw or look up is about something else${seen.length ? ': one of these, or something nobody expects of me' : ': something nobody expects of me'}.`];
+}
+// The same, for the morning when he sets his goals ('' when there is nothing to say).
+export function otherGoalLine(s, now = Date.now()) {
+  const m = mostlyHobbies(s, now);
+  if (!m) return '';
+  const seen = otherTopics(s, now);
+  return `Lately most of what I made or started was about ${orList(m.topics.map(lowFirst))}. One of my goals today has nothing to do with ${m.topics.length > 1 ? 'those' : 'that'}${seen.length ? ` (I came across: ${seen.join(', ')})` : ''}.`;
 }
