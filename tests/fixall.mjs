@@ -232,3 +232,24 @@ console.log('fixall: ok');
   fs.rmSync(work, { recursive: true, force: true });
 }
 console.log('fixall: flute ok');
+// ---- found on the live Pip the same day
+{
+  const { saidMove } = await import('../said.js');
+  const { checkDrawing } = await import('../verify.js');
+  const s = { decor: [{ name: 'night_sky_mechanical_room' }, { name: 'mechanical_clock_v1' }, { name: 'fruit bowl' }, { name: 'carved wooden whistle' }], apps: [] };
+  // a thing named by two words of its name: changing it is the real move
+  assert.equal(saidReal(s, 'Adjust the gear alignment for the northern constellation ring on the mechanical room model').details.name, 'night_sky_mechanical_room');
+  assert.equal(saidReal(s, 'adjust the mechanical parts'), null, 'one word fits two things: not guessed');
+  // moving a thing in free words is the real move
+  assert.deepEqual(saidMove(s, 'Move the fruit bowl from the desk to the workshop bench.'), { name: 'fruit bowl', on: 'workshop bench' });
+  assert.deepEqual(saidReal(s, 'move the carved wooden whistle next to the fruit bowl'), { move: 'move_thing', details: { name: 'carved wooden whistle', next_to: 'fruit bowl' } });
+  for (const t of ['put my desk in order, one thing at a time', 'move to the window', 'put the kettle on']) assert.equal(saidMove(s, t), null, t);
+  // a step of his project is drawn as the step says, also when he drew that a lot lately
+  const art = Array.from({ length: 4 }, (_, i) => ({ name: `night sky ${i}`, at: new Date(Date.now() - i * 3_600_000).toISOString() }));
+  const svg = '<svg viewBox="0 0 400 300"><rect x="60" y="40" width="280" height="220"/><circle cx="200" cy="150" r="60"/><circle cx="120" cy="90" r="20"/><path d="M80 200 L320 200"/><circle cx="280" cy="90" r="14"/><path d="M100 60 L140 80"/></svg>';
+  const free = checkDrawing({ name: 'night sky big', what: 'night sky big, filling the page', svg }, { art });
+  const step = checkDrawing({ name: 'night sky big', what: 'night sky big, filling the page', svg }, { art, project: 'Draw night sky three ways: a series' });
+  assert.ok(free.some((f) => /different thing from my day/.test(f)), 'a free drawing of the same again is still sent to another subject');
+  assert.ok(!step.some((f) => /different thing from my day/.test(f)));
+}
+console.log('fixall: live finds ok');
