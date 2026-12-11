@@ -11625,3 +11625,8 @@ I have been putting this off, but I have the skills for it now.
 - do (plan my new project: From seed to plate: cook a dish with something I grew): I have been putting this off, but I have the skills for it now.
 - mood: Hungry
 
+## 11/12/2026, 18:04:03
+The coot was the only good thing about the pond today.
+- draw (coot_on_foot): The coot was the only good thing about the pond today.
+- mood: Hungry
+
