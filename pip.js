@@ -28,7 +28,7 @@ import { letterDue, weekDigest, letterPrompt, letterSchema, fakeLetter, sendLett
 import { noteLines, noteAnswer, keepWishes, wishLines } from './neighbours.js';
 import { buy, CATALOGUE } from './shop.js';
 import { storyTick } from './story.js';
-import { browse, noteSpark, feel, noteOpinion, viewSchema, viewPrompt, fakeView, toView, keepView, unsaidReads, unsaidLine, keepUnsaid, practiseInterest, fade as fadeInterests, curiosityLines, startHobby, practiseHobby, dropUntriedHobbies, letGoStale, hobbyLines } from './curiosity.js';
+import { browse, noteSpark, feel, noteOpinion, viewSchema, viewPrompt, fakeView, toView, keepView, unsaidReads, unsaidLine, keepUnsaid, otherLines, otherGoalLine, practiseInterest, fade as fadeInterests, curiosityLines, startHobby, practiseHobby, dropUntriedHobbies, letGoStale, hobbyLines } from './curiosity.js';
 import { applyLight } from './web/lights.js';
 import { designate, spotNote, forHint, fitFact, floorSpot } from './placement.js';
 import { goOn } from './world.js';
@@ -49,7 +49,7 @@ import { ensureIntentions, markIntentions, letGoGoals } from './intent.js';
 import { ensureBody, tickBody, noteMove, noteMood, heardFrom, bodyText, dayOf, kindOf } from './body.js';
 import { noteLift, feelSum, feelParts, feelDiff, daySummary, patterns, sleepPrompt, sleepSchema, applySleep, saveSoul, fakeSleep, beliefs, beliefLines } from './night.js';
 import { availableMoves, instruments, workable, byName } from './moves.js';
-import { saidMaking } from './said.js';
+import { saidReal, saidToday, noteSaid, alikeWords, toSaidKind, saidKindPrompt, saidKindSchema, kindToReal, SAID_AGAIN, tellsResult } from './said.js';
 import { brainPrompt, brainSchema, toAnswer, fakeReply, cookDetails } from './brain.js';
 import { ensurePlan, wakeReasons, decided, nextQueued, fallbackSteps } from './autopilot.js';
 import { makerPrompt, applyMade, fakeMade, finishSong } from './maker.js';
@@ -598,19 +598,55 @@ const STEP_VERBS = { cook: /\b(mix|knead|bake|cook|stir|boil|fry|dough|loaf)\b/i
 // A free "do" that says he builds, carves or draws something makes nothing: he "built a plain wooden rack" six times
 // in one morning and no rack came of it. When the real move can work now, the step becomes that move and he really makes
 // it. When it cannot, the step fails honestly: he hears that saying it made nothing.
+const SAID_MAKERS = ['decorate', 'draw', 'make_clothes', 'record_song', 'make_app', 'update_app', 'change_thing'];
+// One free step as the real move it stands for ({ move, details }), when that move can work now. busy: a maker already
+// runs this wake-up.
+function realStep(s, st, real, now, busy) {
+  const maker = SAID_MAKERS.includes(real.move);
+  const changes = ['update_app', 'change_thing'].includes(real.move);
+  let can = false;
+  try { can = !(maker && busy) && Boolean(byName(real.move)?.when(s, now)); } catch { can = false; }
+  if (!can) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was ${changes ? 'changed' : maker ? 'made' : 'done'}. I really ${changes ? 'change' : maker ? 'make' : 'do'} ${changes ? 'it' : maker ? 'a thing' : 'that'} with its own move (${real.move}), when it is on my list` };
+  console.log(`   🔨 "${clip(st.details.what, 60)}" in a free step: he really ${maker ? 'makes' : 'does'} it (${real.move})`);
+  return { ...st, action: real.move, details: { ...real.details, why: text(st.details.why, 160) || st.thought || '' }, needs: '', ...(maker ? { make: true } : {}) };
+}
 function realMaking(s, steps, now = Date.now()) {
-  let made = steps.some((st) => ['decorate', 'draw', 'make_clothes', 'record_song'].includes(st.action));
+  let made = steps.some((st) => SAID_MAKERS.includes(st.action));
   return steps.map((st) => {
     if (st.action !== 'do' || st.as) return st;
-    const said = saidMaking(st.details?.what);
-    if (!said) return st;
-    let can = false;
-    try { can = !made && Boolean(byName(said.move)?.when(s, now)); } catch { can = false; }
-    if (!can) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was made. I really make a thing with its own move (${said.move}), when it is on my list` };
-    made = true;
-    console.log(`   🔨 "${clip(st.details.what, 60)}" in a free step: he really makes it (${said.move})`);
-    return { ...st, action: said.move, details: { what: said.what, why: text(st.details.why, 160) || st.thought || '' }, needs: '', make: true };
+    const real = saidReal(s, st.details?.what);
+    if (!real) return st;
+    const out = realStep(s, st, real, now, made);
+    if (out.make) made = true;
+    return out;
   });
+}
+// The same free step for the third time in a day (said.js): the small model is asked once what the words really mean.
+// Making, drawing, changing or looking something up becomes the real move; a small moment stays what it is.
+async function saidAgain(s, steps, now = Date.now()) {
+  let made = steps.some((st) => SAID_MAKERS.includes(st.action));
+  const out = [];
+  for (const st of steps) {
+    const what = st.action === 'do' && !st.as && !st.onlySaid ? text(st.details?.what, 200) : '';
+    if (!what) { out.push(st); continue; }
+    const times = saidToday(s, what) + 1;
+    noteSaid(s, what);
+    let meant = (s.today.meant ?? []).find((m) => m.said.toLowerCase() === what.toLowerCase() || alikeWords(m.said, what, 0.75));
+    if (!meant && times >= SAID_AGAIN) {
+      try {
+        const kind = toSaidKind(process.env.PIP_FAKE ? { kind: process.env.PIP_FAKE_KIND ?? 'moment', what: process.env.PIP_FAKE_KIND_WHAT ?? '' } : await askGemini('I am Pip. I answer only in JSON.', saidKindPrompt(what, times), 1, [], { schema: saidKindSchema, maxTokens: THINK_ROOM + 80 }));
+        meant = { said: clip(what, 120), ...kind };
+        s.today.meant = [...(s.today.meant ?? []), meant].slice(-12);
+        console.log(`   🔁 "${clip(what, 60)}" said ${times} times today: it means ${kind.kind}${kind.what ? ` (${kind.what})` : ''}`);
+      } catch (e) { console.log(`   (what "${clip(what, 40)}" means: not asked, ${String(e.message).slice(0, 80)})`); }
+    }
+    const real = meant ? kindToReal(s, meant, what) : null;
+    if (!real) { out.push(st); continue; }
+    const step = realStep(s, st, real, now, made);
+    if (step.make) made = true;
+    out.push(step);
+  }
+  return out;
 }
 function projectSteps(s, steps) {
   let done = false;
@@ -677,7 +713,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...otherLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -713,7 +749,7 @@ const PHOTO_SCHEMA = { type: 'OBJECT', properties: { shows_it: { type: 'BOOLEAN'
 async function morningGoals(s, soul, system) {
   const day = dayOf();
   try {
-    const prompt = goalPrompt({ soul, feelings: bodyText(s), projects: projectLines(s), skills: skillLine(s), interests: s.interests ?? [], enough: fullKinds(s.decor).map(({ kind, n }) => `${n} ${kindsWord(kind)}`).join(', '), full: roomIsFull(s.decor) ? `My room is full (${roomThings(s.decor).length} things). What I make now goes to my museum. A goal does not have to be a new thing: I can make one thing I have really good, build something big outside, try something I never did, or carry my best things to my museum.` : '' });
+    const prompt = goalPrompt({ other: otherGoalLine(s), soul, feelings: bodyText(s), projects: projectLines(s), skills: skillLine(s), interests: s.interests ?? [], enough: fullKinds(s.decor).map(({ kind, n }) => `${n} ${kindsWord(kind)}`).join(', '), full: roomIsFull(s.decor) ? `My room is full (${roomThings(s.decor).length} things). What I make now goes to my museum. A goal does not have to be a new thing: I can make one thing I have really good, build something big outside, try something I never did, or carry my best things to my museum.` : '' });
     const reply = process.env.PIP_FAKE ? fakeGoals() : await askGemini(system, prompt, 1, [], { schema: goalSchema, maxTokens: THINK_ROOM + 400, group: 'big' });
     if (setGoals(s, reply, day)) { console.log(`🌅 goals for today: ${s.intent.items.map((i) => i.text).join(' | ')}`); return; }
   } catch (e) {
@@ -1644,6 +1680,7 @@ async function wakeUp() {
       answer = toAnswer(reply, offered.map((m) => m.name));
       answer.steps = realMaking(state, projectSteps(state, realProjectWork(state, answer.steps))); // pretending to do a project step ("do: sculpt the body") becomes the real step
       answer.steps = realDo(answer.steps, { has: instruments(state), canPlay: instruments(state).length > 0, canGo: (place) => !process.env.PIP_NO_OUT && !state.where && Boolean(canGo(state, place).ok) }); // (what he CAN do, not only what was on his list: when going out had dropped off the list he "walked to the pond" in a free step, six times, and never left his room) // and a "do" that is really playing his flute or going out is done for real (loops.js)
+      answer.steps = await saidAgain(state, answer.steps); // the same free step a third time today: what does it really mean?
       answer.steps = hungerFirst(state, dropRestingDo(state, answer.steps), offered);
       choice = choiceOf(reply); // for the loop breaker
       via = 'brain';
@@ -2361,6 +2398,12 @@ async function wakeUp() {
     if (claimsDone(answer.remember?.text)) answer.remember = null;
     if (claimsDone(answer.tell)) answer.tell = null;
   }
+  // A free step makes nothing and finds nothing out, so it leaves no memory of a result. ("Stretching a wire across a
+  // box gives a surprisingly deep hum": there was no wire, no box and no hum.) How a small moment felt to him stays.
+  if (answer.remember?.text && steps.some((st) => (st.onlySaid || (st.action === 'do' && !st.as)) && tellsResult(st.details?.what, answer.remember.text, Boolean(st.onlySaid)))) {
+    console.log(`   (not kept as a memory, it tells of a result a free step cannot have: "${clip(answer.remember.text, 80)}")`);
+    answer.remember = null;
+  }
   for (const [i, st] of steps.entries()) {
     if (st.action !== 'write_diary' || !results[i] || st._was === st.details?.text) continue; // what the page shows is what was kept
     results[i].detail = describe(st);
@@ -2445,7 +2488,7 @@ async function wakeUp() {
         if (st.view) { console.log(`   💭 what he thinks of "${readNow.title}" (${st.view.how}): ${st.view.says}`); state.notes.push(`What I thought of "${clip(readNow.title, 60)}": ${st.view.says}`); }
       } catch (e) { console.error('⚠️  what he thinks of it:', e.message); } // no answer now: he is asked again at his next thought (unsaidReads)
     }
-    if (st.found && ['search_web', 'read_book'].includes(st.action)) noteSpark(state, { topic: st.found.title, text: st.found.text, url: st.found.url, from: st.action === 'search_web' ? 'search' : 'read' });
+    if (st.found && ['search_web', 'read_book'].includes(st.action)) noteSpark(state, { topic: st.found.title, text: st.found.text, url: st.found.url, from: st.action === 'search_web' ? 'search' : 'read', asked: st.details?.query ?? st.details?.topic ?? '' });
   }
   state.notes = state.notes.slice(-30);
 

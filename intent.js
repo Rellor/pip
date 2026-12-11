@@ -1,16 +1,28 @@
 // His own plan for each day: three or four small things he wants to do today, picked from what is true in his life (his project, a thing to learn,
 // something to look after, music, an old thing to go back to, a place to explore). The game ticks them off when a step really did one.
 // It is a plan he can ignore, never an order. Ticking one off gives a small lift, a few times a day at most, so it cannot be farmed.
+import { saidMaking } from './said.js';
 const MAKE = ['decorate', 'extend_thing', 'change_thing', 'draw', 'make_app', 'update_app', 'make_clothes', 'make_move', 'blueprint'];
 const MAKE_NEW = ['decorate', 'draw', 'make_app', 'make_clothes', 'make_move', 'blueprint', 'record_song', 'build_outside', 'print_thing', 'make_plaything', 'paint_wall'];
 const NEW_THING = /^\s*(?:(?:build|carve|sculpt|craft|draw|paint|sew|knit|compose|record|print)\b|(?:make|write)\s+(?:a|an|one|some|something)\b)/i; // a goal that names a new thing to make
+const namesNew = (text) => NEW_THING.test(text ?? '') || Boolean(saidMaking(text)); // ("saw some scrap pine and hammer together a tray" names a new thing as well)
+const OUT_NEEDS = [
+  [/\bpaint\w*\b.*\bwall\b|\bwall\b.*\bpaint\w*\b|\bmural\b/i, ['paint_wall']],
+  [/\b(?:dig|heap|pile up|shape|raise)\b.*\b(?:hill|hole|mound|pit|land|ground|earth)\b/i, ['shape_land']],
+  [/\bprint(?:ing)?\b/i, ['print_thing']],
+  [/\b(?:build|put up|raise)\b/i, ['build_outside', 'make_plaything', 'print_thing']],
+];
 const MATCH = {
-  make: (e, s, i) => (i.big ? (s.projects ?? []).some((p) => Date.parse(p.since ?? 0) >= Date.parse(`${s.intent.day}T00:00:00Z`)) : NEW_THING.test(i.text ?? '') ? MAKE_NEW.includes(e.action) || MAKE_NEW.includes(e.as) : MAKE.includes(e.action)), // ("build a rack" was ticked off when he moved another thing to the bench)
+  make: (e, s, i) => (i.big ? (s.projects ?? []).some((p) => Date.parse(p.since ?? 0) >= Date.parse(`${s.intent.day}T00:00:00Z`)) : namesNew(i.text) ? MAKE_NEW.includes(e.action) || MAKE_NEW.includes(e.as) : MAKE.includes(e.action)), // ("build a rack" was ticked off when he moved another thing to the bench)
   learn: (e) => ['search_web', 'read_book'].includes(e.action),
   tend: (e) => ['water', 'plant', 'harvest', 'cook'].includes(e.action),
-  music: (e) => ['play_piano', 'record_song', 'compose'].includes(e.action),
+  music: (e, s, i) => ['play_piano', 'record_song', 'compose'].includes(e.action) || (saidMaking(i?.text)?.move === 'decorate' && (MAKE_NEW.includes(e.action) || MAKE_NEW.includes(e.as))), // (a goal to build something that sounds, "stretch a wire across a box": the thing really made counts too)
   revisit: (e) => ['use', 'add_use', 'change_thing', 'place_picture', 'take_out', 'move_thing', 'extend_thing'].includes(e.action),
-  outside: (e) => (e.action === 'go_out' && !['fetch_note', 'check_board'].includes(e.as) && e.place !== 'shop') || ['paint_wall', 'shape_land', 'print_thing'].includes(e.as), // really out: not a quick errand
+  outside: (e, s, i) => { // really out: not a quick errand. A goal that names what he does out there needs that very thing ("paint a wall" was ticked off by a walk)
+    const must = /\bor\b/i.test(i?.text ?? '') ? null : OUT_NEEDS.find(([re]) => re.test(i?.text ?? ''))?.[1]; // (a goal that leaves the choice open, "a walk, a painting on a wall, or a hill", is done by any of them)
+    if (must) return must.includes(e.as);
+    return (e.action === 'go_out' && !['fetch_note', 'check_board'].includes(e.as) && e.place !== 'shop') || ['paint_wall', 'shape_land', 'print_thing', 'build_outside'].includes(e.as);
+  },
   explore: (e) => (e.action === 'walk_to' && /hall|door|window/i.test(String(e.object ?? ''))) || e.action === 'take_photo' || e.action === 'check_light',
 };
 const dayOf = (now) => new Date(now).toISOString().slice(0, 10);
