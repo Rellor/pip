@@ -11447,3 +11447,8 @@ I finished my goals for today and want to read up on Robert Moog at the library.
 - go_out (the library): Go to the library to read about filter circuits.
 - mood: calm
 
+## 11/12/2026, 10:39:32
+
+- do (say hello to my plants through the glass): Hello, little plants.
+- mood: calm
+
