@@ -169,6 +169,7 @@ export function untriedLines(s, offered = [], now = Date.now()) {
 // does not have to. State: s.nudge = { move, line, left } (set by a one-time change, changes.js).
 export const nudgeNow = (s) => (s.nudge?.move && (s.nudge.left ?? 0) > 0 ? [s.nudge.move] : []);
 export function nudgeLines(s, offered = []) {
+  if (!s.nudge && s.nudgeNext) { s.nudge = s.nudgeNext; delete s.nudgeNext; } // one word at a time: the next one waited for its turn
   const n = s.nudge;
   if (!n) return [];
   if ((n.left ?? 0) <= 0) { delete s.nudge; return []; }

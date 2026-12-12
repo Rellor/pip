@@ -290,6 +290,15 @@ console.log('fixall: live finds ok');
   const N = { changes: CHANGES.map((c) => c.id).filter((id) => !/code can be anything/.test(id)) };
   applyChanges(N);
   assert.ok(N.nudge?.move === 'make_app' && N.nudge.left === 2 && /prank call centre/.test(N.nudge.line));
+  { // one word at a time: a word that is still waiting is not pushed aside
+    const { nudgeLines } = await import('../growth.js');
+    const W = { changes: CHANGES.map((c) => c.id).filter((id) => !/code can be anything/.test(id)), nudge: { move: 'search_web', left: 1, line: 'first word' } };
+    applyChanges(W);
+    assert.ok(W.nudge.line === 'first word' && W.nudgeNext?.move === 'make_app');
+    assert.deepEqual(nudgeLines(W, ['search_web', 'make_app']), ['first word']);
+    nudgeLines(W, ['search_web', 'make_app']); // the first is used up and goes
+    assert.ok(/You are good at code/.test(nudgeLines(W, ['make_app'])[0] ?? ''), 'then the next one has its turn');
+  }
   // in the game: "code a small program" in a free step really writes the program
   const os = await import('node:os'); const path = await import('node:path'); const { execFileSync } = await import('node:child_process');
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
