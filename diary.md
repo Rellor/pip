@@ -11922,3 +11922,9 @@ Go to the doorstep.
 - go_out (my doorstep): Go to the doorstep.
 - mood: focused
 
+## 12/12/2026, 20:48:40
+I have been inside enough and want to check out the planetarium for my star machine.
+> I have been inside enough and want to check out the planetarium for my star machine.
+- go_out (the planetarium): Go to the planetarium to check on the star machine.
+- mood: focused
+
