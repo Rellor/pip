@@ -47,8 +47,8 @@ export function judgeProject(s, title, { proud, why }, at = new Date().toISOStri
     return { done: false, project: p.title, note };
   }
   if (proud && p.versions.length) {
-    Object.assign(p, { status: 'done', proud: true, proudOf: clip(why, 200), doneAt: at, updatedAt: at });
-    return { done: true, project: p.title };
+    Object.assign(p, { status: 'done', proud: true, proudOf: clip(why, 200), doneAt: at, updatedAt: at, ...(open ? { stoppedAt: { done: steps.length - open, of: steps.length } } : {}) });
+    return { done: true, project: p.title, open, of: steps.length }; // (open steps: he stopped at good enough, and that is what is remembered)
   }
   const note = clip(why, 200) || 'it is not good enough yet';
   p.notes = [...p.notes, { at, text: note }].slice(-6);
@@ -103,13 +103,14 @@ const ROUTES = [
   ['record_song', /\b(record|compose)\b|\b(write|make)\b.*\b(song|melody|tune)\b/i],
   ['play_piano', /\b(hum|sing|play|practi[cs]e|try out)\b/i],
   ['take_photo', /\b(photo|photograph|picture of)\b/i],
-  ['make_app', /\b(program|app|code|game|sim|simulator|puzzle|website|web page)\b/i],
+  ['make_app', /\b(program|app|code|game|sim|simulator|simulation|puzzle|website|web page)\b/i],
   ['make_clothes', /\b(sew|stitch|knit|wear)\b/i],
   ['change_thing', /\b(fix|improve|smooth|polish|adjust|repaint|change|sand)\b/i],
   ['extend_thing', /\b(add|attach|extend|put .* on top)\b/i],
 ];
 export const MAKER_ROUTES = ['decorate', 'draw', 'record_song', 'make_app', 'make_clothes', 'change_thing', 'extend_thing'];
 // The program or game a project is about (its last version that was a program), or null.
+export const CODE_PROJECT = /\b(simulation|simulator|program|game|app|website|web page|code|coding|script|call cent(?:re|er)|bot)\b/i; // a project that is a program
 export const lastApp = (p) => [...(p.versions ?? [])].reverse().find((v) => ['make_app', 'update_app'].includes(v.kind))?.name ?? null;
 // The thing a project made that still stands in his room, or null: every next build step adds to it.
 export const projectThing = (s, p) => { const name = lastMade(p); return name && (s.decor ?? []).some((d) => d.name === name) ? name : null; };
@@ -130,6 +131,7 @@ export function workStep(s, title, ctx = {}) {
   if (['change_thing', 'extend_thing'].includes(route) && !lastMade(p)) route = 'decorate'; // nothing made yet to change
   if (route === 'decorate' && projectThing(s, p)) route = 'extend_thing'; // one project, one thing: every next build step adds to the thing it already made
   const app = lastApp(p);
+  if (!app && CODE_PROJECT.test(p.title) && ['decorate', 'extend_thing', 'change_thing'].includes(route)) route = 'make_app'; // a project about a program is written as a program ("a little simulation of a synthesizer" became a wooden box)
   if (app && route !== 'search_web' && route !== 'wait' && !/\b(record|draw|paint|cook|plant)\b/i.test(t)) route = 'update_app'; // a project about a program or game: every next step grows that same program
   const base = { thought: `I work on my project "${p.title}": ${t}`, enjoyment: 7, needs: '', forStep: { project: p.title, text: t } };
   const project = p.title;
@@ -157,12 +159,17 @@ export function workStep(s, title, ctx = {}) {
 // A free "do" that is really the next step of one of his projects ("Sculpt the body and wings") is done for real: the
 // game does the step the right way (work_on_project). Pretending makes nothing, and he would try again and again.
 const wordsOf = (t) => String(t ?? '').toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 4);
+const TITLE_PLAIN = new Set(['build', 'make', 'draw', 'little', 'small', 'tiny', 'something', 'that', 'with', 'from', 'moves', 'itself', 'first', 'three', 'ways', 'series', 'project']);
 export function realProjectWork(s, steps) {
   return steps.map((st) => {
     if (st.action !== 'do' || st.as) return st;
     const what = wordsOf(st.details?.what);
     const p = (s.projects ?? []).find((x) => x.status === 'working' && (() => { const next = wordsOf((x.steps ?? []).find((y) => !y.done)?.text); return next.length && next.filter((w) => what.includes(w)).length >= Math.min(2, next.length); })());
-    return p ? { ...st, action: 'work_on_project', details: { title: p.title } } : st;
+    if (p) return { ...st, action: 'work_on_project', details: { title: p.title } };
+    // ...or he names the project itself and says he works on it ("start the first step of my moog synthesizer simulation: coding the basic rule")
+    const works = /\b(step|project|work(?:ing)?\s+on|continue|go\s+on\s+with|start|begin|cod(?:e|ing)|program(?:ming)?|build(?:ing)?|writ(?:e|ing))\b/i.test(String(st.details?.what ?? ''));
+    const q = works ? (s.projects ?? []).filter((x) => x.status === 'working' && (x.steps ?? []).some((y) => !y.done)).find((x) => [...new Set(wordsOf(x.title))].filter((w) => !TITLE_PLAIN.has(w) && what.includes(w)).length >= 2) : null;
+    return q ? { ...st, action: 'work_on_project', details: { title: q.title } } : st;
   });
 }
 

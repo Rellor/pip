@@ -635,6 +635,13 @@ export const CHANGES = [
     },
   },
   {
+    id: '2026-12-12 a word from Bas: code can be anything',
+    run(s) { // Bas: "They are really good in coding so he can make anything he wants." He had written no program for two weeks: it was hardly ever on his list
+      s[s.nudge && (s.nudge.left ?? 0) > 0 ? 'nudgeNext' : 'nudge'] = { move: 'make_app', left: 2, line: 'A word from Bas: "You are good at code, better than you think. With code you can make anything you can think of, not only small things for your room: a machine that talks, a game that grows every day, a prank call centre if that is your kind of fun. If you want something to exist, you can write it." It is on my list (make_app). I do not have to.' };
+      return null;
+    },
+  },
+  {
     id: '2026-12-11 the flute is already mine',
     run(s, at) { // Bas: "give Pip what he asked for". He asked for a flute; he has had one since 26 November, but nothing on his list said so
       s.tools ??= [];
