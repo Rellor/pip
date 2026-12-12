@@ -11833,3 +11833,9 @@ Go out to the pond to see if the ice is good.
 - go_out (the pond): Go out to the pond to see if the ice is good.
 - mood: curious
 
+## 12/12/2026, 16:19:00
+I want to answer Ravi about wombats and then stay quiet since my hands are tired.
+> I want to answer Ravi about wombats and then stay quiet since my hands are tired.
+- walk_to (computer): Answer the traveller about wombat droppings.
+- mood: calm
+
