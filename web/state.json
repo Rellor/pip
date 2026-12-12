@@ -1,8 +1,8 @@
 {
   "mood": "focused",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.13,
+  "loneliness": 0.15,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -14374,45 +14374,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-12T20:16:18.668Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "Go to the doorstep.",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "my doorstep",
-          "what": "Look at the night sky.",
-          "name": "Look at the night sky."
-        },
-        "detail": "my doorstep",
-        "thought": "Go to the doorstep.",
-        "enjoyment": 5.5,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-12T20:24:23.610Z",
+    "via": "outside",
+    "thought": "I am at my doorstep: I sit and watch the square.",
     "action": "go_out",
     "details": {
-      "place": "my doorstep",
-      "what": "Look at the night sky.",
-      "name": "Look at the night sky."
+      "place": "doorstep"
     },
-    "detail": "my doorstep",
-    "enjoyment": 5.5,
+    "detail": "I am at my doorstep: I sit and watch the square.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "doorstep",
+      "phase": "there",
+      "back": "2026-12-12T20:42:18.668Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -14883,21 +14860,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-12T20:16:18.676Z",
-  "fullness": 4.39,
+  "fullness": 4.29,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 6.07,
-  "joy": 4.37,
-  "calm": 6.28,
+  "wonder": 5.46,
+  "joy": 4.56,
+  "calm": 6,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.49
+    "excited": 0.29
   },
-  "feelAt": "2026-12-12T20:16:18.602Z",
+  "feelAt": "2026-12-12T20:24:23.590Z",
   "lastAte": "2026-12-12T19:37:21.130Z",
   "studio": {
     "songs": [
@@ -16557,12 +16534,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.19,
-    "curiosity": 1.43,
+    "creativity": 0.27,
+    "curiosity": 1.5,
     "boredom": 0,
-    "loneliness": 0.13,
+    "loneliness": 0.15,
     "tidiness": 0,
-    "at": "2026-12-12T20:16:18.602Z",
+    "at": "2026-12-12T20:24:23.590Z",
     "coziness": 3.8
   },
   "recent": {
@@ -30505,16 +30482,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-11T16:39:25.470Z",
-      "joy": 5.5,
-      "calm": 5.4,
-      "wonder": 7.4,
-      "energy": 9.5,
-      "mood": "Calm",
-      "did": "water",
-      "feel": 6.1
-    },
-    {
       "at": "2026-12-11T16:47:29.216Z",
       "joy": 5.1,
       "calm": 5.6,
@@ -31987,6 +31954,17 @@
       "mood": "focused",
       "did": "go_out",
       "feel": 5.6
+    },
+    {
+      "at": "2026-12-12T20:24:23.610Z",
+      "joy": 4.6,
+      "calm": 6,
+      "wonder": 5.5,
+      "energy": 10,
+      "mood": "focused",
+      "out": true,
+      "place": "doorstep",
+      "feel": 5.4
     }
   ],
   "opinions": [
