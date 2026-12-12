@@ -1,8 +1,8 @@
 {
   "mood": "content",
-  "energy": 9.23,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.33,
+  "loneliness": 0.35,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -13723,49 +13723,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-12T18:40:32.109Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 4860,
-      "output": 196,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 8,
-    "thought": "My paper kite turned out simple and neat, and I want to try flying it on the field.",
-    "inner": "My paper kite turned out simple and neat, and I want to try flying it on the field.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "my field",
-          "what": "flying my new paper kite",
-          "name": "flying my new paper kite"
-        },
-        "detail": "my field",
-        "thought": "Go to the field to test the kite.",
-        "enjoyment": 4,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-12T18:48:37.215Z",
+    "via": "outside",
+    "thought": "I am at my field: I lie in the grass and watch the clouds.",
     "action": "go_out",
     "details": {
-      "place": "my field",
-      "what": "flying my new paper kite",
-      "name": "flying my new paper kite"
+      "place": "field"
     },
-    "detail": "my field",
-    "enjoyment": 4,
+    "detail": "I am at my field: I lie in the grass and watch the clouds.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "field",
+      "phase": "there",
+      "back": "2026-12-12T19:14:32.109Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -14235,21 +14208,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-12T18:40:32.121Z",
-  "fullness": 3.04,
+  "fullness": 2.94,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.69,
-  "joy": 4.75,
-  "calm": 6.02,
+  "wonder": 5.15,
+  "joy": 4.83,
+  "calm": 5.8,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 1.23
+    "excited": 0.74
   },
-  "feelAt": "2026-12-12T18:40:02.045Z",
+  "feelAt": "2026-12-12T18:48:37.196Z",
   "lastAte": "2026-12-12T13:28:32.053Z",
   "studio": {
     "songs": [
@@ -15909,12 +15882,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.09,
-    "curiosity": 3.62,
+    "creativity": 0.18,
+    "curiosity": 3.69,
     "boredom": 0,
-    "loneliness": 0.33,
+    "loneliness": 0.35,
     "tidiness": 0,
-    "at": "2026-12-12T18:40:02.045Z",
+    "at": "2026-12-12T18:48:37.196Z",
     "coziness": 4.1
   },
   "recent": {
@@ -29836,16 +29809,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-11T15:14:40.257Z",
-      "joy": 6.1,
-      "calm": 6.1,
-      "wonder": 4.8,
-      "energy": 8.3,
-      "mood": "focused",
-      "did": "eat",
-      "feel": 5.7
-    },
-    {
       "at": "2026-12-11T15:22:44.269Z",
       "joy": 5.3,
       "calm": 5.9,
@@ -31314,6 +31277,17 @@
       "mood": "content",
       "did": "go_out",
       "feel": 5.5
+    },
+    {
+      "at": "2026-12-12T18:48:37.215Z",
+      "joy": 4.8,
+      "calm": 5.8,
+      "wonder": 5.2,
+      "energy": 10,
+      "mood": "content",
+      "out": true,
+      "place": "field",
+      "feel": 5.3
     }
   ],
   "opinions": [
