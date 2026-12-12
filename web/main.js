@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { awakeMinutes } from './sleep.js';
+import { bridgeScript, remember, sayable, ringing, SAY_QUEUE } from './appbridge.js';
 import { createOutside } from './outside.js';
 import { applyLook } from './look.js';
 import { makeProps } from './props.js';
@@ -1813,14 +1814,32 @@ function appLook(a) {
   let h = 0; for (const c of raw) h = (h * 31 + c.charCodeAt(0)) % 360;
   return { title, icon, bg: `linear-gradient(145deg, hsl(${h} 70% 78%), hsl(${(h + 40) % 360} 65% 62%))` };
 }
-async function openApp(app) {
+// ---- what a program may do outside its box (appbridge.js): remember small things on this device, and talk out loud
+const appMemory = (id) => { try { const m = JSON.parse(localStorage.getItem(`pip.app.${id}`) ?? '{}'); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; } catch { return {}; } };
+const appDoc = (app, html, extra = '', picked = false) => `<!doctype html><meta http-equiv="Content-Security-Policy" content="${APP_CSP}">${extra}${bridgeScript(app.id, appMemory(app.id), picked)}${html}`;
+function appSays(e) {
+  const d = e.data;
+  if (!d || typeof d !== 'object' || typeof d.pipApp !== 'string') return;
+  const frame = [$('appframe'), document.querySelector('.ph-appframe')].find((f) => f && f.contentWindow === e.source); // only a program that is open
+  const id = frame?.dataset.app;
+  if (!id || d.pipApp !== id) return;
+  if (typeof d.save === 'string') { const next = remember(appMemory(id), d.save, d.value); if (next) { try { localStorage.setItem(`pip.app.${id}`, JSON.stringify(next)); } catch {} } }
+  if (d.hush) { appSaid = 0; try { speechSynthesis.cancel(); } catch {} }
+  const say = sayable(d);
+  if (say) { try { if (appSaid >= SAY_QUEUE) return; const u = new SpeechSynthesisUtterance(say.text); u.pitch = say.pitch; u.rate = say.rate; u.lang = 'en'; appSaid++; u.onend = u.onerror = () => { appSaid = Math.max(0, appSaid - 1); }; speechSynthesis.speak(u); } catch {} }
+}
+let appSaid = 0;
+window.addEventListener('message', appSays);
+async function openApp(app, { picked = false } = {}) {
   try {
     const res = await fetch(`${app.file}?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error('missing');
     const html = await res.text();
     $('appframe').setAttribute('sandbox', 'allow-scripts');
+    $('appframe').setAttribute('allow', 'autoplay');
     $('appnote').textContent = APP_NOTE;
-    $('appframe').srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${APP_CSP}">${html}`;
+    $('appframe').dataset.app = app.id;
+    $('appframe').srcdoc = appDoc(app, html, '', picked);
     $('apptitle').textContent = appLook(app).title;
     $('appview').hidden = false;
   } catch {
@@ -1832,9 +1851,35 @@ function closeApp() {
   $('appframe').srcdoc = '';
   $('appframe').setAttribute('sandbox', 'allow-scripts');
   $('appnote').textContent = APP_NOTE;
+  delete $('appframe').dataset.app; appSaid = 0;
+  try { speechSynthesis.cancel(); } catch {}
+}
+// ---- a program that calls people (app.calls): it rings once a day on the page, and the visitor chooses. Nothing
+// sounds and nothing opens before they pick up.
+const RING_AFTER_MS = 25_000;
+let rang = false;
+let ringPlanned = false;
+function ringVisitor(s) {
+  const app = ringing(s?.apps ?? []);
+  const day = new Date().toISOString().slice(0, 10);
+  let seen = null; try { seen = localStorage.getItem('pip.ring'); } catch {}
+  if (!app || rang || seen === `${day}:${app.id}` || !$('appview').hidden || $('ringer')) return;
+  rang = true;
+  const l = appLook(app);
+  const box = el('div', '', 'ringer'); box.id = 'ringer'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', `${l.title} is calling`);
+  const done = () => { try { localStorage.setItem('pip.ring', `${day}:${app.id}`); } catch {} box.remove(); };
+  const yes = el('button', 'Pick up', 'ring-yes'); yes.type = 'button';
+  const no = el('button', 'Not now', 'ring-no'); no.type = 'button';
+  yes.addEventListener('click', () => { done(); openApp(app, { picked: true }); });
+  no.addEventListener('click', done);
+  const txt = el('div', '', 'ring-text');
+  txt.append(el('strong', `${l.title} is calling`), el('span', String(app.calls).slice(0, 90)), el('small', 'A program Pip wrote. It talks out loud if you pick up.'));
+  const btns = el('div', '', 'ring-btns'); btns.append(yes, no);
+  box.append(el('div', '☎', 'ring-icon'), txt, btns);
+  document.body.append(box);
 }
 // Pip's own website (site.js). It is shown in a box that runs no scripts at all and loads nothing but his own pictures.
-const APP_NOTE = 'Made by Pip. It runs in a locked box: no internet, nothing is saved.';
+const APP_NOTE = 'Made by Pip. It runs in a locked box with no internet. It can remember small things on this device, and talk out loud.';
 const SITE_ORIGIN = 'https://raw.githubusercontent.com';
 const SITE_CSP = `default-src 'none'; style-src 'unsafe-inline'; img-src 'self' ${SITE_ORIGIN} data:; form-action 'none'; base-uri 'none'; frame-src 'none'`;
 async function openSite() {
@@ -5586,6 +5631,7 @@ function syncWeather(s) {
   else if (land.state.own) { land.state.own = false; land.loadWeather?.(); }
 }
 function render(s) {
+  if (!rang && !ringPlanned && ringing(s.apps ?? [])) { ringPlanned = true; setTimeout(() => ringVisitor(lastState ?? s), RING_AFTER_MS); } // a program of his that calls people rings once, a little after you arrive
   syncWeather(s);
   renderSince(s);
   renderPhone(s);
@@ -6640,9 +6686,9 @@ function renderPhone(s) {
     big.addEventListener('click', () => { $('phone').hidden = true; openApp(a); });
     hd.append(big);
     const fr = document.createElement('iframe');
-    fr.className = 'ph-appframe'; fr.setAttribute('sandbox', 'allow-scripts'); fr.setAttribute('referrerpolicy', 'no-referrer'); fr.title = l.title;
+    fr.className = 'ph-appframe'; fr.setAttribute('sandbox', 'allow-scripts'); fr.setAttribute('allow', 'autoplay'); fr.setAttribute('referrerpolicy', 'no-referrer'); fr.title = l.title; fr.dataset.app = a.id;
     v.append(hd, fr);
-    fetch(`${a.file}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text()).then((html) => { const z = Math.min(1, Math.max(0.45, (fr.clientWidth || 300) / 480)); fr.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${APP_CSP}"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html{zoom:${z.toFixed(2)}}</style>${html}`; /* made for a big screen: shrunk to fit the phone */ }).catch(() => v.append(el('p', 'I could not open that app.', 'ph-note')));
+    fetch(`${a.file}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text()).then((html) => { const z = Math.min(1, Math.max(0.45, (fr.clientWidth || 300) / 480)); fr.srcdoc = appDoc(a, html, `<meta name="viewport" content="width=device-width, initial-scale=1"><style>html{zoom:${z.toFixed(2)}}</style>`); /* made for a big screen: shrunk to fit the phone */ }).catch(() => v.append(el('p', 'I could not open that app.', 'ph-note')));
     return;
   }
   screen.classList.remove('appmode');

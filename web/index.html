@@ -475,7 +475,18 @@
   #appview[hidden] { display:none; }
   .appbar { display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
   .appbar .muted { font-size:13px; flex:1; }
+  @media (max-width:600px) { .appbar strong { flex:1; } .appbar .muted { order:3; flex:1 0 100%; } } /* on a phone: the name and Close on one line, the note under it */
   #appframe { flex:1; width:100%; border:0; background:#fff; }
+  .ringer { position:fixed; right:16px; bottom:16px; z-index:60; display:flex; align-items:center; gap:12px; max-width:min(420px, calc(100vw - 32px)); padding:14px 16px; background:var(--panel); color:var(--ink, inherit); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 28px #0005; }
+  .ring-icon { font-size:30px; line-height:1; animation:ringwiggle 1s ease-in-out infinite; transform-origin:50% 60%; }
+  .ring-text { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; font-size:15px; }
+  .ring-text small { font-size:12.5px; opacity:.75; }
+  .ring-btns { display:flex; flex-direction:column; gap:6px; }
+  .ring-btns button { min-height:40px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); font-size:14px; cursor:pointer; background:transparent; color:inherit; }
+  .ring-btns .ring-yes { background:#2f8f5b; border-color:#2f8f5b; color:#fff; font-weight:600; }
+  @keyframes ringwiggle { 0%,100% { transform:rotate(0); } 15% { transform:rotate(-16deg); } 30% { transform:rotate(14deg); } 45% { transform:rotate(-10deg); } 60% { transform:rotate(8deg); } 75% { transform:rotate(0); } }
+  @media (prefers-reduced-motion: reduce) { .ring-icon { animation:none; } }
+  @media (max-width:520px) { .ringer { left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); } }
   .reflect { border-left:3px solid var(--accent); padding-left:12px; }
   .ask { border-left:3px solid var(--accent); padding-left:10px; }
   .mine { border-left:3px solid var(--line); padding-left:10px; }
@@ -975,8 +986,8 @@
 </div>
 
 <div id="appview" hidden>
-  <div class="appbar"><strong id="apptitle"></strong><span class="muted" id="appnote">Made by Pip. It runs in a locked box: no internet, nothing is saved.</span><button id="appclose" class="small" type="button">Close</button></div>
-  <iframe id="appframe" sandbox="allow-scripts" referrerpolicy="no-referrer" title="An app made by Pip"></iframe>
+  <div class="appbar"><strong id="apptitle"></strong><span class="muted" id="appnote">Made by Pip. It runs in a locked box with no internet. It can remember small things on this device, and talk out loud.</span><button id="appclose" class="small" type="button">Close</button></div>
+  <iframe id="appframe" sandbox="allow-scripts" allow="autoplay" referrerpolicy="no-referrer" title="An app made by Pip"></iframe>
 </div>
 
 <script type="importmap">
