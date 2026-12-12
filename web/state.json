@@ -1,8 +1,8 @@
 {
   "mood": "curious",
-  "energy": 9.17,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.45,
+  "loneliness": 0.47,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -13385,45 +13385,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-12T13:36:36.663Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "Go to the planetarium to check on the stars",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the planetarium",
-          "what": "look at the gear setup",
-          "name": "look at the gear setup"
-        },
-        "detail": "the planetarium",
-        "thought": "Go to the planetarium to check on the stars",
-        "enjoyment": 4,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-12T13:44:41.127Z",
+    "via": "outside",
+    "thought": "I am walking to the planetarium.",
     "action": "go_out",
     "details": {
-      "place": "the planetarium",
-      "what": "look at the gear setup",
-      "name": "look at the gear setup"
+      "place": "planetarium"
     },
-    "detail": "the planetarium",
-    "enjoyment": 4,
+    "detail": "I am walking to the planetarium.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "planetarium",
+      "phase": "going",
+      "back": "2026-12-12T14:41:36.663Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -13891,21 +13868,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-12T13:36:36.669Z",
-  "fullness": 6.61,
+  "fullness": 6.51,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.04,
-  "joy": 5.9,
-  "calm": 6.75,
+  "wonder": 3.83,
+  "joy": 5.63,
+  "calm": 6.37,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-12T13:36:36.613Z",
+  "feelAt": "2026-12-12T13:44:41.114Z",
   "lastAte": "2026-12-12T13:28:32.053Z",
   "studio": {
     "songs": [
@@ -15456,12 +15433,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 2.58,
-    "curiosity": 4,
+    "creativity": 2.66,
+    "curiosity": 4.07,
     "boredom": 0,
-    "loneliness": 0.45,
+    "loneliness": 0.47,
     "tidiness": 0.4,
-    "at": "2026-12-12T13:36:36.613Z",
+    "at": "2026-12-12T13:44:41.114Z",
     "coziness": 3.8
   },
   "recent": {
@@ -29664,17 +29641,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-11T10:05:38.499Z",
-      "joy": 4.9,
-      "calm": 5.6,
-      "wonder": 3.2,
-      "energy": 10,
-      "mood": "calm",
-      "out": true,
-      "place": "library",
-      "feel": 4.6
-    },
-    {
       "at": "2026-12-11T10:13:44.038Z",
       "joy": 4.9,
       "calm": 5.5,
@@ -31139,6 +31105,17 @@
       "mood": "curious",
       "did": "go_out",
       "feel": 5.6
+    },
+    {
+      "at": "2026-12-12T13:44:41.127Z",
+      "joy": 5.6,
+      "calm": 6.4,
+      "wonder": 3.8,
+      "energy": 10,
+      "mood": "curious",
+      "out": true,
+      "place": "planetarium",
+      "feel": 5.3
     }
   ],
   "opinions": [
