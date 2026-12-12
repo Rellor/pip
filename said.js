@@ -3,6 +3,8 @@
 const SAID = '(?:i\\s+)?(?:(?:will|want to|start(?:\\s+to)?|begin(?:\\s+to)?|finally|now)\\s+){0,3}';
 const THING = '((?:a|an|my own|my|the|another|one|some|two|three)\\s+.{3,})';
 const SAID_MAKING = [
+  [new RegExp(`^${SAID}(?:cod(?:e|ing)|program(?:ming)?|script(?:ing)?)\\s+((?:a|an|my own|my|the|some)\\s+.{3,})`, 'i'), 'make_app'],
+  [new RegExp(`^${SAID}(?:writ(?:e|ing)|mak(?:e|ing)|build(?:ing)?)\\s+(?!.*\\b(?:song|tune|melody|drawing|picture|poem|story)\\b)((?:a|an|my own|my|the)\\s+(?:\\w+\\s+){0,4}(?:program|game|simulation|simulator|app|script|website|web page|bot)\\b.*)`, 'i'), 'make_app'],
   [new RegExp(`^${SAID}(?:build(?:ing)?|carv(?:e|ing)|sculpt(?:ing)?|craft(?:ing)?|construct(?:ing)?|assembl(?:e|ing)|whittl(?:e|ing)|weld(?:ing)?|forg(?:e|ing))\\s+${THING}`, 'i'), 'decorate'],
   [new RegExp(`^${SAID}(?:draw(?:ing)?|sketch(?:ing)?|paint(?:ing)?)\\s+(?!.{0,12}\\b(?:curtains?|blinds?|bath|breath|wall|line|attention|water)\\b)${THING}`, 'i'), 'draw'],
   [new RegExp(`^${SAID}(?:sew(?:ing)?|knit(?:ting)?|stitch(?:ing)?)\\s+${THING}`, 'i'), 'make_clothes'],
@@ -17,7 +19,7 @@ const STUFF = /\b(wood(?:en)?|pine|oak|plank|board|timber|scrap|wire|string|rope
 const NOT_HANDS = /^(?:i\s+)?(?:cut|pick|tie|fold|wind)\s+(?:the|my|some)\s+(?:basil|mint|herbs?|plants?|grass|weeds|hair|scarf|shoes?|laces|blanket|clothes|clock)\b/i;
 export function saidMaking(what) {
   const t = String(what ?? '').trim();
-  for (const [re, move] of SAID_MAKING) { const m = re.exec(t); if (m && !NOT_A_THING.test(m[1])) return { move, what: m[1].replace(/[.!]+$/, '') }; }
+  for (const [re, move] of SAID_MAKING) { const m = re.exec(t); if (m && (move === 'make_app' || !NOT_A_THING.test(m[1]))) return { move, what: m[1].replace(/[.!]+$/, '') }; }
   if (HANDS.test(t) && STUFF.test(t) && !NOT_HANDS.test(t) && !/^(?:i\s+)?(?:clear|clean|tidy|move|carry|put away|throw|sweep|look|sit|walk|go)\b/i.test(t)) return { move: 'decorate', what: t.replace(/[.!]+$/, '') }; // (he says how he makes it: the whole sentence tells the maker what it is)
   return null;
 }

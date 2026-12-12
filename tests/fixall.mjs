@@ -144,7 +144,7 @@ const live = () => JSON.parse(fs.readFileSync(new URL('../web/state.json', impor
     fs.mkdirSync(path.join(work, 'web/archive'), { recursive: true });
     const file = path.join(work, 'web/state.json');
     const st = JSON.parse(fs.readFileSync(file, 'utf8'));
-    Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), done: {} } });
+    Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
     st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
     if (st.plan) st.plan.queue = [];
     change(st);
@@ -213,7 +213,7 @@ console.log('fixall: ok');
   fs.mkdirSync(path.join(work, 'web/archive'), { recursive: true });
   const file = path.join(work, 'web/state.json');
   const st = JSON.parse(fs.readFileSync(file, 'utf8'));
-  Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), done: {} } });
+  Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
   st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
   if (st.plan) st.plan.queue = [];
   if (!(st.tools ?? []).some((x) => x.kind === 'flute')) (st.tools ??= []).push({ id: 'tf', name: 'flute', kind: 'flute', source: 'given', at: '2026-11-26T16:32:29.464Z' });
@@ -253,3 +253,61 @@ console.log('fixall: flute ok');
   assert.ok(!step.some((f) => /different thing from my day/.test(f)));
 }
 console.log('fixall: live finds ok');
+// ---- 12 Dec: he codes. Coding in free words is the real move, a project about a program is written as a program,
+// "good enough" is not "finished", and writing code is always on his list
+{
+  const { realProjectWork, workStep, judgeProject, CODE_PROJECT } = await import('../projects.js');
+  const { availableMoves } = await import('../moves.js');
+  const s0 = { apps: [], decor: [], intent: { items: [] } };
+  for (const t of ['code a small program that rings like a phone', 'write a little game about a frog', 'make a prank call centre program', 'build a small night sky simulation']) assert.equal(saidReal(s0, t)?.move, 'make_app', t);
+  assert.equal(saidReal(s0, 'write a quiet song for my game').move, 'record_song');
+  assert.equal(saidReal(s0, 'build a plain wooden rack').move, 'decorate');
+  for (const t of ['write a note to myself', 'make a little mess']) assert.equal(saidReal(s0, t), null, t);
+  const proj = () => ({ title: 'Build a little simulation of moog synthesizer: something that moves by itself', status: 'working', why: 'x', steps: [{ text: 'a tiny version: one thing that moves by itself by a rule', done: false }, { text: 'add a slider or button that changes the rule', done: false }, { text: 'add a second kind of thing', done: false }, { text: 'make it pretty', done: false }], versions: [], notes: [] });
+  const s = { projects: [proj()], apps: [], decor: [] };
+  assert.deepEqual(realProjectWork(s, [{ action: 'do', details: { what: 'start the first step of my moog synthesizer simulation: coding the basic oscillation rule' } }, { action: 'do', details: { what: 'hum like a moog synthesizer for a while' } }]).map((x) => x.action), ['work_on_project', 'do']);
+  assert.ok(CODE_PROJECT.test(s.projects[0].title) && !CODE_PROJECT.test('Carve a wooden whistle'));
+  assert.equal(workStep(s, s.projects[0].title, {}).action, 'make_app', 'a simulation is written as a program, not built as a wooden box');
+  assert.equal(workStep({ projects: [{ ...proj(), title: 'Carve a wooden whistle', steps: [{ text: 'carve the body', done: false }] }], apps: [], decor: [] }, 'Carve a wooden whistle', {}).action, 'decorate');
+  // good enough: allowed when most is done, and remembered as what it was
+  const p = s.projects[0];
+  p.versions = [{ v: 1, kind: 'make_app', name: 'moog box' }];
+  p.steps[0].done = true;
+  assert.equal(judgeProject(s, p.title, { proud: true, why: 'it works' }).done, false, 'one of four steps: not yet');
+  p.steps[1].done = true;
+  const j = judgeProject(s, p.title, { proud: true, why: 'it works well enough' });
+  assert.deepEqual([j.done, j.open, j.of], [true, 2, 4]);
+  assert.deepEqual(p.stoppedAt, { done: 2, of: 4 });
+  // writing code is on his list nearly always, and the line says what code can be
+  const L = live();
+  Object.assign(L, { where: null, outings: [], energy: 8, fullness: 9, today: { ...(L.today ?? {}), done: {} } });
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  let n = 0; let line = '';
+  for (let i = 0; i < 100; i++) { const mv = availableMoves(L, { now: Date.parse('2026-12-12T12:00:00Z'), random: rnd }); const c = mv.find((x) => ['make_app', 'update_app'].includes(x.name)); if (c) n++; const a = mv.find((x) => x.name === 'make_app'); if (a) line = typeof a.line === 'function' ? a.line(L) : String(a.text ?? a.line ?? ''); for (const x of mv) { const l = typeof x.line === 'function' ? x.line(L, Date.parse('2026-12-12T12:00:00Z')) : ''; assert.ok(l.length < 240, `${x.name}: ${l.length}`); } }
+  assert.ok(n >= 90, `code on his list in ${n} of 100 thoughts`);
+  assert.ok(/Code can be almost anything/.test(line), line);
+  assert.ok(CHANGES.some((c) => c.id === '2026-12-12 a word from Bas: code can be anything'));
+  const N = { changes: CHANGES.map((c) => c.id).filter((id) => !/code can be anything/.test(id)) };
+  applyChanges(N);
+  assert.ok(N.nudge?.move === 'make_app' && N.nudge.left === 2 && /prank call centre/.test(N.nudge.line));
+  // in the game: "code a small program" in a free step really writes the program
+  const os = await import('node:os'); const path = await import('node:path'); const { execFileSync } = await import('node:child_process');
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pip-code-'));
+  fs.cpSync(root, work, { recursive: true, filter: (q) => !q.includes(`${path.sep}.git`) && !q.includes('node_modules') && !q.includes(`${path.sep}web${path.sep}archive`) && !q.includes(`${path.sep}web${path.sep}photos`) });
+  fs.mkdirSync(path.join(work, 'web/archive'), { recursive: true });
+  const file = path.join(work, 'web/state.json');
+  const st = JSON.parse(fs.readFileSync(file, 'utf8'));
+  Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
+  st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
+  if (st.plan) st.plan.queue = [];
+  const before = (st.apps ?? []).length;
+  fs.writeFileSync(file, JSON.stringify(st));
+  const out = execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', PIP_NO_OUT: '1', PIP_FAKE_MOVE: 'do', PIP_FAKE_WHAT: 'code a small zq program that rings like a phone' }, timeout: 120_000 });
+  assert.ok(out.includes('he really makes it (make_app)'), out.slice(0, 900));
+  const s2 = JSON.parse(fs.readFileSync(file, 'utf8'));
+  assert.ok(s2.log.some((e) => e.action === 'make_app'), 'a make_app step in his day');
+  console.log(`   (programs: ${before} -> ${(s2.apps ?? []).length}${s2.log.find((e) => e.action === 'make_app')?.failed ? `, failed: ${String(s2.log.find((e) => e.action === 'make_app').failed).slice(0, 100)}` : ''})`);
+  fs.rmSync(work, { recursive: true, force: true });
+}
+console.log('fixall: code ok');
