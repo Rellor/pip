@@ -1,8 +1,8 @@
 {
-  "mood": "content",
-  "energy": 10,
+  "mood": "curious",
+  "energy": 8.9,
   "boredom": 0,
-  "loneliness": 0.41,
+  "loneliness": 0.43,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -11,12 +11,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-11T16:39:25.461Z",
-      "action": "water",
-      "detail": "basil",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-11T16:47:29.197Z",
       "action": "go_out",
@@ -309,11 +303,15 @@
       "action": "go_out",
       "detail": "my field",
       "enjoyment": 4
+    },
+    {
+      "at": "2026-12-12T19:21:05.546Z",
+      "action": "search_web",
+      "detail": "flying kites",
+      "enjoyment": 6
     }
   ],
   "notes": [
-    "My basil is drooping: it has been dry for a long time. Water brings it back.",
-    "My mint is drooping: it has been dry for a long time. Water brings it back.",
     "I watered basil. The soil stays damp for about 10 hours.",
     "Searched the web for \"how to build a mechanical clock from scratch\" and read \"Mechanical Clock | Hackaday.io\" (hackaday.io): This project is a fully functional mechanical clock driven by a single electric motor. The goal was to recreate a classic gear-based timekeeping mechanism, where the motor turns the seconds gear once per minute, and this movement is transmitted through a chain of wooden gears to control the minute and hour hands.\nAll gears were custom-designed in Fusion 360, respecting a strict constraint: no gear could have more than 60 teeth. …",
     "What I thought of \"Mechanical Clock | Hackaday.io\": Wooden gears and a stepper motor on Hackaday. It actually works, which is neat, but using an Arduino for a clock feels a bit like cheating.",
@@ -341,7 +339,9 @@
     "Read about Sound: Sound is a phenomenon in which pressure disturbances propagate through an elastic material medium. In the context of physics, it is characterised as a mechanical wave of pressure or related quantities (e.g. displacement), whereas in physiological-psychological contexts it implies a hearing process. Though sensitivity to sound varies among all organisms, the human ear is sensitive to audio frequencies ranging from 20 Hz to 20 kHz. …",
     "What I thought of \"Sound\": It talks all about pressure waves and standards when I just wanted to know how to wire up a weird filter.",
     "Searched the web for \"sailing toy boats\" and read \"The T12 Cruiser: Handcrafted 12-Inch Wooden Toy Sailboat – Tippecanoe Boats\" (sailingisme.com): 9 Paintable Toy Boat Kit - Handcrafted wooden sailboat for kids.\nA small white sailboat with white sails floating on calm green water, with trees and shoreline visible in the background.\n9 Paintable Toy Boat Kit - Handcrafted wooden sailboat for kids.\nA small white sailboat with white sails floating on calm green water, with trees and shoreline visible in the background.\nWooden Toy Sailboat: T12 Cruiser with orange and yellow sails\nWooden Toy Sailboat: T12 Cruiser with orange and yellow sails\n …",
-    "What I thought of \"The T12 Cruiser: Handcrafted 12-Inch Wooden Toy Sailboat – T …\": It is a block of wood with a stick and some cloth. I can carve one myself that floats better."
+    "What I thought of \"The T12 Cruiser: Handcrafted 12-Inch Wooden Toy Sailboat – T …\": It is a block of wood with a stick and some cloth. I can carve one myself that floats better.",
+    "Searched the web for \"flying kites\" and read \"Kites\" (grc.nasa.gov): An excellent way for students to gain a feel for aerodynamic forces is to fly a kite.\nKites have been around for thousands of years and they are a part of many different cultures around the world. There is a lot of information available on the web concerning the history of kites, so we will not duplicate that information here. We suggest that you use your favorite search engine to find this information. (Search on the phrase \"History of Kites\"). …",
+    "What I thought of \"Kites\": It talks about history instead of how the string actually pulls the frame. I will just build one and throw it."
   ],
   "requests": [],
   "story": "Pip spent most of his days roaming the village paths and poking at things outside. He dragged dried branches back to the workshop and hung a bent kettle by the stove. He sat at the bench drawing strange shapes on scrap paper until his fingers went stiff. At dusk he watched the cold wind rattle the glass at the autumn window. He kept an eye on the patch of soil where his dinner was supposed to grow. Later he sat in the corner doing absolutely nothing on purpose. He wrote three plain lines in his diary before capping the ink. He pulled his wool coat up over his ears and lay down on the floor.",
@@ -706,7 +706,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.266,
+      "weight": 9.258,
       "lastUsed": "2026-12-11T18:17:14.524Z",
       "tier": "long",
       "uses": 16
@@ -717,7 +717,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.684,
+      "weight": 9.676,
       "lastUsed": "2026-12-11T18:09:07.912Z",
       "tier": "long",
       "uses": 19
@@ -728,7 +728,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.339,
+      "weight": 9.331,
       "lastUsed": "2026-12-11T15:27:47.453Z",
       "tier": "long",
       "uses": 13
@@ -739,7 +739,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 8.08,
+      "weight": 8.073,
       "lastUsed": "2026-12-10T11:10:35.104Z",
       "tier": "long",
       "uses": 12
@@ -750,7 +750,7 @@
       "text": "My project \"Build a tiny wooden shelf for my bird\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.333,
+      "weight": 7.327,
       "lastUsed": "2026-12-08T10:19:49.528Z",
       "tier": "long",
       "uses": 11
@@ -761,7 +761,7 @@
       "text": "Night sky has become something I love. I could make it a hobby.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.574,
+      "weight": 6.568,
       "lastUsed": "2026-11-29T07:04:27.320Z",
       "tier": "long",
       "uses": 13
@@ -772,7 +772,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.559,
+      "weight": 9.551,
       "lastUsed": "2026-12-11T08:26:35.061Z",
       "tier": "long",
       "uses": 30
@@ -783,7 +783,7 @@
       "text": "Across the street from my door there is a field that is mine: my plot. What is too big or too many for my room can stand there, where everyone in the street sees it. I make something for it with decorate and where: \"outs",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.098,
+      "weight": 7.092,
       "lastUsed": "2026-12-06T12:08:12.102Z",
       "tier": "long",
       "uses": 11
@@ -794,7 +794,7 @@
       "text": "I finished my project \"Learn about the night sky and constellations\" and I am proud of it: It works well as a first version.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.656,
+      "weight": 6.65,
       "lastUsed": "2026-11-29T08:13:24.270Z",
       "tier": "long",
       "uses": 16
@@ -805,7 +805,7 @@
       "text": "Bas changed my world again. The houses of the neighbours are gone: there is a lot of open space now. I can fill it myself (decorate with where: \"outside ...\", as big as I like), or I can ask Bas for a new building or pla",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.76,
+      "weight": 6.754,
       "lastUsed": "2026-11-29T20:24:49.423Z",
       "tier": "long",
       "uses": 11
@@ -816,7 +816,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.859,
+      "weight": 8.851,
       "lastUsed": "2026-12-09T08:43:14.461Z",
       "tier": "long",
       "uses": 24
@@ -827,7 +827,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.719,
+      "weight": 9.711,
       "lastUsed": "2026-12-11T20:49:45.639Z",
       "tier": "long",
       "uses": 22
@@ -838,7 +838,7 @@
       "text": "Bas gave me the flute I asked for: a thin silver flute to blow across. It is in my inventory, so I can play it right away (play_piano with instrument \"flute\").",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.146,
+      "weight": 7.14,
       "lastUsed": "2026-12-10T21:11:30.462Z",
       "tier": "long",
       "uses": 6
@@ -849,7 +849,7 @@
       "text": "I have done building clocks so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.396,
+      "weight": 7.39,
       "lastUsed": "2026-12-02T18:03:06.348Z",
       "tier": "long",
       "uses": 10
@@ -860,7 +860,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.923,
+      "weight": 8.915,
       "lastUsed": "2026-12-10T07:40:00.515Z",
       "tier": "long",
       "uses": 15
@@ -871,7 +871,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.817,
+      "weight": 7.81,
       "lastUsed": "2026-12-07T07:04:05.865Z",
       "tier": "long",
       "uses": 8
@@ -882,7 +882,7 @@
       "text": "(private)",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.292,
+      "weight": 6.287,
       "lastUsed": "2026-12-06T19:06:22.352Z",
       "private": true,
       "enc": "v1.bSWp0_KcGiOqLUDU.6FiZflYkFtaXHEfLz4VXoQ.Rxn2Zp0JpAqawsB00f16Pt7XvgJuaDg_GJmxTzllzO5WMPgUgVih4aiCRhX1ZRsWk851__e1KvqSy-S24VKsu4tEF59vuDDcP2TXRV5TMZVDkzb8JPn2rkQrjDxGz30SuzvWwYaoRqneIM8-udSSHo_iE2c-6DnhHei4TjePYoFkH1DzVN-MD3lywQC-r5AACCHugyiCtpiVuqe8i1HkPWTAab-U3s9ZOGdbO4Tz2PPfHHap7OvnkP1As2DsqzEowq1ooPpdpPPTVb45yW_d79cns4GI3A6daKZPJg3U",
@@ -895,7 +895,7 @@
       "text": "My project \"Build a little ticking clock\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.1,
+      "weight": 6.095,
       "lastUsed": "2026-12-01T19:08:10.659Z",
       "tier": "long",
       "uses": 5
@@ -906,7 +906,7 @@
       "text": "What I said about build a mechanical room that mirrors the real night sky was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.555,
+      "weight": 9.547,
       "lastUsed": "2026-12-11T08:13:45.602Z",
       "tier": "long",
       "uses": 18
@@ -917,7 +917,7 @@
       "text": "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.651,
+      "weight": 9.643,
       "lastUsed": "2026-12-11T15:36:14.800Z",
       "tier": "long",
       "uses": 21
@@ -928,7 +928,7 @@
       "text": "Quiet moments and stars help settle the mind.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.068,
+      "weight": 9.06,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 20
@@ -939,7 +939,7 @@
       "text": "Quiet moments in the library help focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.068,
+      "weight": 9.06,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 19
@@ -950,7 +950,7 @@
       "text": "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.861,
+      "weight": 8.853,
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 12
@@ -961,7 +961,7 @@
       "text": "Quiet time settles me better than rushing into another project.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.92,
+      "weight": 9.911,
       "lastUsed": "2026-12-12T13:28:30.398Z",
       "tier": "long",
       "uses": 23
@@ -972,7 +972,7 @@
       "text": "It is market day on the square. I put my week's work on a little table by the notice board. 9 people stopped to look, and one of them looked for a very long time. Nothing is sold here: nothing costs anything. They just l",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.822,
+      "weight": 6.816,
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 4
@@ -983,7 +983,7 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.536,
+      "weight": 6.53,
       "lastUsed": "2026-12-07T16:48:12.904Z",
       "private": true,
       "enc": "v1.Er1oOEY4oTQe_f4K.NB9bBnBrAfOQ1x4F5scZJQ.T3XUHRATUkxFEPeue8nMbAjgi3HDKbyM6CWkrWvjDqQ",
@@ -996,7 +996,7 @@
       "text": "Bas gave my search more reach: it finds pages on the whole web now, not only the encyclopedia.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.92,
+      "weight": 9.911,
       "lastUsed": "2026-12-12T13:28:30.398Z",
       "tier": "long",
       "uses": 8
@@ -1007,7 +1007,7 @@
       "text": "I am getting into Moog synthesizer — Grokipedia. I want to know more about it.",
       "importance": 7,
       "kind": "memory",
-      "weight": 5.849,
+      "weight": 5.844,
       "lastUsed": "2026-12-10T07:07:46.214Z",
       "tier": "long"
     },
@@ -1017,7 +1017,7 @@
       "text": "I did everything I wanted to do today. It feels good to follow my own plans.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.097,
+      "weight": 6.092,
       "lastUsed": "2026-12-11T08:05:39.638Z",
       "tier": "long",
       "uses": 1
@@ -1028,7 +1028,7 @@
       "text": "I recorded a song: night flute loop (flute)",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.596,
+      "weight": 6.59,
       "lastUsed": "2026-12-11T13:45:58.981Z",
       "tier": "long",
       "uses": 2
@@ -1039,7 +1039,7 @@
       "text": "I am home again from the pond in the park. I skated long slow rounds on the pond with my pair of ice skates, hands on my back. The blades write on the ice and I can read it afterwards. I am good at it now. I can tell. Th",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.122,
+      "weight": 6.117,
       "lastUsed": "2026-12-11T07:01:01.330Z",
       "tier": "long",
       "uses": 1
@@ -1050,7 +1050,7 @@
       "text": "I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument \"flute\"), or put it in ",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.493,
+      "weight": 8.486,
       "lastUsed": "2026-12-12T13:28:30.398Z",
       "tier": "long",
       "uses": 3
@@ -1061,7 +1061,7 @@
       "text": "My mint is fully grown and ready to harvest.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.391,
+      "weight": 6.386,
       "lastUsed": "2026-12-12T07:15:19.670Z",
       "tier": "long",
       "uses": 2
@@ -1072,7 +1072,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: I finished all three drawings and they look complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.753,
+      "weight": 8.745,
       "lastUsed": "2026-12-12T13:28:30.398Z",
       "tier": "long",
       "uses": 3
@@ -1083,20 +1083,10 @@
       "text": "I finished my project \"Build a little simulation of moog synthesizer: something that moves by itself\" and I am proud of it: It works well enough as a first step and the filter sounds decent.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.917,
+      "weight": 7.91,
       "lastUsed": "2026-12-12T09:21:43.286Z",
       "tier": "long",
       "uses": 1
-    },
-    {
-      "id": "mmxj9z0lf60",
-      "at": "2026-12-11T17:43:54.815Z",
-      "text": "I am home again from the pond in the park. I sat by the water and looked for a long time at the bench by the pond with a coot walking past, to draw it when I am home. That was my fourth time at the pond today. It gives m",
-      "importance": 6,
-      "kind": "memory",
-      "weight": 4.841,
-      "lastUsed": "2026-12-11T17:43:54.815Z",
-      "tier": "short"
     },
     {
       "id": "mmxj9zxwl60",
@@ -1104,7 +1094,7 @@
       "text": "The coot at the pond was the only thing that felt new today.",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.841,
+      "weight": 4.814,
       "lastUsed": "2026-12-11T17:44:37.988Z",
       "tier": "short"
     },
@@ -1114,7 +1104,7 @@
       "text": "I drew coot_on_foot",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.887,
+      "weight": 4.86,
       "lastUsed": "2026-12-11T18:04:04.176Z",
       "tier": "short"
     },
@@ -1124,7 +1114,7 @@
       "text": "I am home again from the library. At the library I found a book about bird migration and read it at the big table by the window. It was so quiet I could hear the pages. What I made of it: Flying all the way to the other ",
       "importance": 6,
       "kind": "memory",
-      "weight": 4.901,
+      "weight": 4.874,
       "lastUsed": "2026-12-11T19:21:52.809Z",
       "tier": "short"
     },
@@ -1134,7 +1124,7 @@
       "text": "I am home again from the library. At the library I found a book about mechanical clock and read it at the big table by the window. It was so quiet I could hear the pages. Fourth time today. I know every corner of it by n",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.437,
+      "weight": 5.407,
       "lastUsed": "2026-12-12T10:52:00.567Z",
       "tier": "short",
       "uses": 1
@@ -1145,7 +1135,7 @@
       "text": "I need to cook something from what I grew.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.917,
+      "weight": 5.884,
       "lastUsed": "2026-12-12T13:28:30.398Z",
       "tier": "short",
       "uses": 2
@@ -1156,7 +1146,7 @@
       "text": "I am home again from my doorstep. I sat on my doorstep and watched the square. A sparrow took a bath in a puddle, very seriously.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.813,
+      "weight": 5.808,
       "lastUsed": "2026-12-11T21:38:52.706Z",
       "tier": "long"
     },
@@ -1166,7 +1156,7 @@
       "text": "I am home again from the green stone. I walked all the way out to the green stone and sat down. It is a long walk for a stone. I would do it again.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.459,
+      "weight": 5.429,
       "lastUsed": "2026-12-12T08:11:51.664Z",
       "tier": "short"
     },
@@ -1176,7 +1166,7 @@
       "text": "My mechanical_clock_v1 is finished. It took me 3 days.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.543,
+      "weight": 5.512,
       "lastUsed": "2026-12-12T09:16:39.561Z",
       "tier": "short"
     },
@@ -1186,7 +1176,7 @@
       "text": "I need to read about synthesizers in the library.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.604,
+      "weight": 5.573,
       "lastUsed": "2026-12-12T10:35:36.851Z",
       "tier": "short"
     },
@@ -1196,7 +1186,7 @@
       "text": "The ice on the pond holds.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.617,
+      "weight": 5.586,
       "lastUsed": "2026-12-12T10:52:02.395Z",
       "tier": "short"
     },
@@ -1206,7 +1196,7 @@
       "text": "I worked on the gear ratios for the northern constellation ring.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.624,
+      "weight": 5.593,
       "lastUsed": "2026-12-12T12:03:39.715Z",
       "tier": "short"
     },
@@ -1216,7 +1206,7 @@
       "text": "I stayed inside because it is freezing out there.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.687,
+      "weight": 5.655,
       "lastUsed": "2026-12-12T12:19:51.785Z",
       "tier": "short"
     },
@@ -1226,7 +1216,7 @@
       "text": "I am home again from the planetarium. Gear number 9 went into my star machine today. It is smaller than the last one and turns faster. The machine sounds busier now. 3 to go. With all twelve it can carry the Moon and the",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.753,
+      "weight": 5.721,
       "lastUsed": "2026-12-12T14:49:16.716Z",
       "tier": "short"
     },
@@ -1236,7 +1226,7 @@
       "text": "I am home again from the notice board. I read the notice board. \"Boat race on the pond on Sunday. Anything that floats may start.\" And: \"Kite day on the field this week. Bring one, or make one. Wind is promised.\" And: \"S",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.817,
+      "weight": 5.785,
       "lastUsed": "2026-12-12T15:05:50.986Z",
       "tier": "short"
     },
@@ -1246,7 +1236,7 @@
       "text": "I recorded a song: Flute Before Dark (flute, guitar, drums)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.817,
+      "weight": 5.785,
       "lastUsed": "2026-12-12T15:06:17.832Z",
       "tier": "short"
     },
@@ -1256,7 +1246,7 @@
       "text": "I need to check out the boat race on the pond.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.883,
+      "weight": 5.85,
       "lastUsed": "2026-12-12T16:27:06.135Z",
       "tier": "short"
     },
@@ -1266,7 +1256,7 @@
       "text": "The ice on the pond is thawing and a boat race is coming on Sunday.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.89,
+      "weight": 5.857,
       "lastUsed": "2026-12-12T16:35:14.190Z",
       "tier": "short"
     },
@@ -1276,7 +1266,7 @@
       "text": "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground. Nothing new today. That was my fourth time at the pond today. It gives me less each time.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.897,
+      "weight": 5.864,
       "lastUsed": "2026-12-12T17:31:45.133Z",
       "tier": "short"
     },
@@ -1286,7 +1276,7 @@
       "text": "Tonight the Geminids fall, slow bright shooting stars.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.897,
+      "weight": 5.864,
       "lastUsed": "2026-12-12T17:32:00.840Z",
       "tier": "short"
     },
@@ -1296,7 +1286,7 @@
       "text": "I am home again from my field. I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 5 by 9 steps and stood in the middle of it: something big could stand right her",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.943,
+      "weight": 5.91,
       "lastUsed": "2026-12-12T18:15:10.295Z",
       "tier": "short"
     },
@@ -1306,7 +1296,7 @@
       "text": "I should check my mint plants tomorrow morning.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.979,
+      "weight": 5.946,
       "lastUsed": "2026-12-12T18:23:19.663Z",
       "tier": "short"
     },
@@ -1316,7 +1306,7 @@
       "text": "I started building my a simple paper kite with a tail outside, in the south field. It is big: it will take me about 1.7 hours of work before it stands.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.986,
+      "weight": 5.953,
       "lastUsed": "2026-12-12T18:31:56.692Z",
       "tier": "short"
     },
@@ -1326,7 +1316,7 @@
       "text": "I made a simple paper kite with a tail (to see if the wind actually holds up)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.986,
+      "weight": 5.953,
       "lastUsed": "2026-12-12T18:31:57.692Z",
       "tier": "short"
     },
@@ -1336,8 +1326,18 @@
       "text": "My paper kite flies well enough, but a longer tail would steady it.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.993,
+      "weight": 5.96,
       "lastUsed": "2026-12-12T18:40:32.117Z",
+      "tier": "short"
+    },
+    {
+      "id": "mmxksvnmi60",
+      "at": "2026-12-12T19:20:56.918Z",
+      "text": "I am home again from my field. I lay in my field and looked up. The sky was very big and did not care. That was restful.",
+      "importance": 6,
+      "kind": "memory",
+      "weight": 5.967,
+      "lastUsed": "2026-12-12T19:20:56.918Z",
       "tier": "short"
     }
   ],
@@ -1345,14 +1345,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-12-11T22:01:29.499Z",
   "thoughts": [
-    {
-      "at": "2026-12-11T21:47:11.521Z",
-      "text": "I will play a tune on my flute.",
-      "short": "I will play a tune on my flute.",
-      "mood": "calm",
-      "action": "play_piano",
-      "detail": "A4 C5 E5:2 C5:4"
-    },
     {
       "at": "2026-12-11T21:52:16.803Z",
       "text": "I want to harvest a ripe vegetable from my garden for my cooking project.",
@@ -1583,6 +1575,14 @@
       "mood": "content",
       "action": "go_out",
       "detail": "my field"
+    },
+    {
+      "at": "2026-12-12T19:21:05.549Z",
+      "text": "I want to look up kites online since I read about them on the notice board and feel curious.",
+      "short": "I want to look up kites online since I read about them on the notice board and feel curious.",
+      "mood": "curious",
+      "action": "search_web",
+      "detail": "flying kites"
     }
   ],
   "outbox": [
@@ -2003,40 +2003,6 @@
   ],
   "log": [
     {
-      "at": "2026-12-12T10:52:03.390Z",
-      "action": "go_out",
-      "thought": "I will go out to the pond.",
-      "place": "pond",
-      "placeName": "the pond in the park",
-      "what": "slide on the ice",
-      "back": "2026-12-12T11:57:02.390Z",
-      "failed": null
-    },
-    {
-      "at": "2026-12-12T12:03:37.934Z",
-      "action": "came_home",
-      "place": "pond",
-      "placeName": "the pond in the park",
-      "thought": "",
-      "did": "The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "book": null,
-      "piece": null,
-      "errand": null,
-      "cut": null,
-      "card": {
-        "place": "pond",
-        "at": "2026-12-12T12:03:37.934Z",
-        "weather": {
-          "kind": "cloudy",
-          "temp": 3.8
-        },
-        "found": []
-      }
-    },
-    {
       "at": "2026-12-12T12:03:35.978Z",
       "action": "happened",
       "what": "A small model plane goes round and round over the big field, buzzing like a slow fat bee.",
@@ -2430,6 +2396,64 @@
       "what": "lie in the grass and watch the clouds",
       "back": "2026-12-12T19:14:32.109Z",
       "failed": null
+    },
+    {
+      "at": "2026-12-12T19:20:56.918Z",
+      "action": "came_home",
+      "place": "field",
+      "placeName": "my field",
+      "thought": "",
+      "did": "I lay in my field and looked up. The sky was very big and did not care. That was restful.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "book": null,
+      "piece": null,
+      "errand": null,
+      "cut": null,
+      "card": {
+        "place": "field",
+        "at": "2026-12-12T19:20:56.918Z",
+        "weather": {
+          "kind": "cloudy",
+          "temp": 1.3
+        },
+        "found": []
+      }
+    },
+    {
+      "at": "2026-12-12T19:21:06.545Z",
+      "action": "search_web",
+      "thought": "look up kites",
+      "query": "flying kites",
+      "results": [
+        {
+          "title": "Kites",
+          "snippet": "Flying While the forces on all kites are the same, each kite flies a little differently. Some kites are highly maneuverable and some kites are very stable. …",
+          "url": "https://www.grc.nasa.gov/WWW/K-12/VirtualAero/BottleRocket/airplane/kite1.html"
+        },
+        {
+          "title": "How to Fly a Kite: The Art and Science of Kite Flying - Rhythms of Play",
+          "snippet": "Several different types of kites are known for being easy to fly, especially for beginners. Here are a few popular choices: 2. Delta Kites: Delta kites have a …",
+          "url": "https://rhythmsofplay.com/kite-flying-with-kids"
+        },
+        {
+          "title": "The Art of Making and Flying Kites | PDF",
+          "snippet": "My first kite was simple but it flew really well. Making kites is not too hard. You need some materials like paper, sticks, string, and glue. When I make a …",
+          "url": "https://www.scribd.com/document/849096207/The-Art-of-Making-and-Flying-Kites"
+        }
+      ],
+      "opened": {
+        "title": "Kites",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/VirtualAero/BottleRocket/airplane/kite1.html",
+        "text": "An excellent way for students to gain a feel for aerodynamic forces is to fly a kite.\nKites have been around for thousands of years and they are a part of many different cultures around the world. There is a lot of information available on the web concerning the history of kites, so we will not duplicate that information here. We suggest that you use your favorite search engine to find this information. (Search on the phrase \"History of Kites\"). From an aerodynamics point of view, two of the most important users of kites were the Wright brothers. In 1899, as they were developing their theories for the control of an aircraft by using wing warping, they built a small maneuverable kite to verify their ideas. Between 1900 and 1903 they would often fly their gliders as unmanned kites at Kitty Hawk, North Carolina. These experiments led directly to their successful 1903 aircraft.\nA wide variety of kite kits and kite accessories are available at department, hobby, and toy stores. You can even design and build your own kites. This slide shows some of the more popular types of kites. (The names for the various kites are not standardized - what I call a diamond kite may be called a two-stick kite at another site, and my \"Delta\" kite may be called a \"bat\" somewhere else.) Once again, there is a lot of information available on the web concerning kite design and purchase. (Search on the phrase \"Kite Design\" with your search engine).\n …"
+      },
+      "web": true,
+      "opinion": {
+        "how": "meh",
+        "says": "It talks about history instead of how the string actually pulls the frame. I will just build one and throw it."
+      },
+      "why": "I want to see how people make them fly so well."
     }
   ],
   "decor": [
@@ -13023,10 +13047,6 @@
       "createdAt": "2026-11-21T18:50:50.126Z",
       "views": [
         {
-          "at": "2026-12-12T16:35:14.182Z",
-          "text": "The colors are clumsy, yet it looks just like the cold grey glass at dusk."
-        },
-        {
           "at": "2026-12-12T18:15:12.901Z",
           "text": "The colors are a bit muddy, yet it feels honest."
         },
@@ -13037,10 +13057,14 @@
         {
           "at": "2026-12-12T18:31:26.616Z",
           "text": "Dark and muddy, exactly how I like it."
+        },
+        {
+          "at": "2026-12-12T19:21:05.543Z",
+          "text": "The colors are too dark, but it feels like the real evening."
         }
       ],
-      "thinks": "Dark and muddy, exactly how I like it.",
-      "thinksAt": "2026-12-12T18:31:26.616Z"
+      "thinks": "The colors are too dark, but it feels like the real evening.",
+      "thinksAt": "2026-12-12T19:21:05.543Z"
     },
     {
       "id": "artmwrmueze25",
@@ -13723,21 +13747,52 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-12T19:12:52.069Z",
-    "via": "outside",
-    "thought": "I am walking home from my field.",
-    "action": "go_out",
-    "details": {
-      "place": "field"
+    "at": "2026-12-12T19:21:05.545Z",
+    "via": "brain",
+    "model": "gemini-3.5-flash-lite",
+    "models": {
+      "gemini-3.5-flash-lite": 2
     },
-    "detail": "I am walking home from my field.",
-    "enjoyment": 7,
+    "tokens": {
+      "calls": 2,
+      "input": 4946,
+      "output": 1875,
+      "models": {
+        "gemini-3.5-flash-lite": 2
+      }
+    },
+    "intervalMin": 8,
+    "thought": "I want to look up kites online since I read about them on the notice board and feel curious.",
+    "inner": "I want to look up kites online since I read about them on the notice board and feel curious.",
+    "sent": false,
+    "steps": [
+      {
+        "action": "search_web",
+        "details": {
+          "query": "flying kites",
+          "why": "I want to see how people make them fly so well."
+        },
+        "detail": "flying kites",
+        "thought": "look up kites",
+        "enjoyment": 6,
+        "found": {
+          "title": "Kites",
+          "text": "An excellent way for students to gain a feel for aerodynamic forces is to fly a kite.\nKites have been around for thousands of years and they are a part of many different cultures around the world. There is a lot of information available on the web concerning the history of kites, so we will not duplicate that information here. We suggest that you use your favorite search engine to find this information. (Search on the phrase \"History of Kites\"). From an aerodynamics point of view, two of the most important users of kites were the Wright brothers. In 1899, as they were developing their theories for the control of an aircraft by using wing warping, they built a small maneuverable kite to verify their ideas. Between 1900 and 1903 they would often fly their gliders as unmanned kites at Kitty Hawk, North Carolina. These experiments led directly to their successful 1903 aircraft.\nA wide variety of kite kits and kite accessories are available at department, hobby, and toy stores. You can even design and build your own kites. This slide shows some of the more popular types of kites. (The names for the various kites are not standardized - what I call a diamond kite may be called a two-stick kite at another site, and my \"Delta\" kite may be called a \"bat\" somewhere else.) Once again, there is a lot of information available on the web concerning kite design and purchase. (Search on the phrase \"Kite Design\" with your search engine).\nEach of the kites on this slide looks different than another kite, but the forces acting on all the kites is exactly the same. In fact, with the exception of thrust, the forces acting on a kite are also the same forces which act on an airliner or a fighter plane. Like an aircraft, kites are heavier than air and rely on aerodynamic forces to fly. Gas balloons and bubbles, on the other hand, are lighter than air and rely on buoyancy forces to fly. Like an aircraft, kites have a solid frame normally made of wood or plastic, and this frame is covered by a paper, plastic, or cloth \"skin\" to generate the lift necessary to overcome the kite's weight. A kite must be made as light as possible for good performance, yet be strong enough to withstand high winds. Determining the forces on a kite can be difficult, so we have prepared a kite simulator to let you study these forces. You can use KiteModeler to design your own kites. You can then build a kite "
+        },
+        "made": null
+      }
+    ],
+    "action": "search_web",
+    "details": {
+      "query": "flying kites",
+      "why": "I want to see how people make them fly so well."
+    },
+    "detail": "flying kites",
+    "enjoyment": 6,
     "new_idea": null,
-    "found": null,
-    "away": {
-      "place": "field",
-      "phase": "back",
-      "back": "2026-12-12T19:14:32.109Z"
+    "found": {
+      "title": "Kites",
+      "text": "An excellent way for students to gain a feel for aerodynamic forces is to fly a kite.\nKites have been around for thousands of years and they are a part of many different cultures around the world. There is a lot of information available on the web concerning the history of kites, so we will not duplicate that information here. We suggest that you use your favorite search engine to find this information. (Search on the phrase \"History of Kites\"). From an aerodynamics point of view, two of the most important users of kites were the Wright brothers. In 1899, as they were developing their theories for the control of an aircraft by using wing warping, they built a small maneuverable kite to verify their ideas. Between 1900 and 1903 they would often fly their gliders as unmanned kites at Kitty Hawk, North Carolina. These experiments led directly to their successful 1903 aircraft.\nA wide variety of kite kits and kite accessories are available at department, hobby, and toy stores. You can even design and build your own kites. This slide shows some of the more popular types of kites. (The names for the various kites are not standardized - what I call a diamond kite may be called a two-stick kite at another site, and my \"Delta\" kite may be called a \"bat\" somewhere else.) Once again, there is a lot of information available on the web concerning kite design and purchase. (Search on the phrase \"Kite Design\" with your search engine).\nEach of the kites on this slide looks different than another kite, but the forces acting on all the kites is exactly the same. In fact, with the exception of thrust, the forces acting on a kite are also the same forces which act on an airliner or a fighter plane. Like an aircraft, kites are heavier than air and rely on aerodynamic forces to fly. Gas balloons and bubbles, on the other hand, are lighter than air and rely on buoyancy forces to fly. Like an aircraft, kites have a solid frame normally made of wood or plastic, and this frame is covered by a paper, plastic, or cloth \"skin\" to generate the lift necessary to overcome the kite's weight. A kite must be made as light as possible for good performance, yet be strong enough to withstand high winds. Determining the forces on a kite can be difficult, so we have prepared a kite simulator to let you study these forces. You can use KiteModeler to design your own kites. You can then build a kite "
     }
   },
   "furniture": {
@@ -13849,7 +13904,7 @@
   "quota": {
     "day": "2026-12-12",
     "calls": {
-      "gemini-3.5-flash-lite": 31,
+      "gemini-3.5-flash-lite": 33,
       "gemini-3.6-flash": 2
     },
     "out": {},
@@ -13979,7 +14034,7 @@
     }
   },
   "weather": {
-    "at": "2026-12-12T18:40:28.922Z",
+    "at": "2026-12-12T19:20:56.923Z",
     "kind": "cloudy",
     "temp": 1.3,
     "cloud": 0.8,
@@ -13987,7 +14042,7 @@
     "own": true,
     "rule": 6,
     "name": "Hard frost and boat days",
-    "ice": 0.55
+    "ice": 0.53
   },
   "news": {
     "date": "2026-12-12",
@@ -14207,22 +14262,22 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-12-12T18:40:32.121Z",
-  "fullness": 2.64,
+  "memoryFadeAt": "2026-12-12T19:21:07.682Z",
+  "fullness": 2.54,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.1,
-  "joy": 4.94,
-  "calm": 5.37,
+  "wonder": 5.08,
+  "joy": 5.06,
+  "calm": 7.19,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.16
+    "excited": 0.1
   },
-  "feelAt": "2026-12-12T19:12:52.051Z",
+  "feelAt": "2026-12-12T19:20:56.900Z",
   "lastAte": "2026-12-12T13:28:32.053Z",
   "studio": {
     "songs": [
@@ -15750,10 +15805,6 @@
         "changed": null,
         "views": [
           {
-            "at": "2026-12-12T16:35:14.181Z",
-            "text": "It sounds a bit thin, but it fills the quiet room nicely enough."
-          },
-          {
             "at": "2026-12-12T18:15:12.901Z",
             "text": "It sounds small and slightly clumsy, but it fits the fading light just right."
           },
@@ -15764,10 +15815,14 @@
           {
             "at": "2026-12-12T18:31:26.616Z",
             "text": "It sounds a bit thin, but it gets the job done."
+          },
+          {
+            "at": "2026-12-12T19:21:05.543Z",
+            "text": "It is a bit clumsy at the start, but the middle part sounds alright."
           }
         ],
-        "thinks": "It sounds a bit thin, but it gets the job done.",
-        "thinksAt": "2026-12-12T18:31:26.616Z"
+        "thinks": "It is a bit clumsy at the start, but the middle part sounds alright.",
+        "thinksAt": "2026-12-12T19:21:05.543Z"
       },
       {
         "id": "songmxkjs5fo19",
@@ -15882,21 +15937,16 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.42,
-    "curiosity": 3.9,
+    "creativity": 0.5,
+    "curiosity": 0.97,
     "boredom": 0,
-    "loneliness": 0.41,
+    "loneliness": 0,
     "tidiness": 0,
-    "at": "2026-12-12T19:12:52.051Z",
+    "at": "2026-12-12T19:20:56.900Z",
     "coziness": 4.1
   },
   "recent": {
     "moves": [
-      {
-        "move": "go_out",
-        "kind": "outside",
-        "at": "2026-12-12T12:31:59.374Z"
-      },
       {
         "move": "eat",
         "kind": "food",
@@ -15966,22 +16016,21 @@
         "move": "go_out",
         "kind": "outside",
         "at": "2026-12-12T18:40:32.139Z"
+      },
+      {
+        "move": "search_web",
+        "kind": "learn",
+        "at": "2026-12-12T19:21:06.545Z"
       }
     ],
     "moods": [
-      "curious",
       "quiet",
       "quiet",
       "grumpy",
-      "content"
+      "content",
+      "curious"
     ],
     "choices": [
-      {
-        "key": "check_board:",
-        "move": "check_board",
-        "ok": true,
-        "at": "2026-12-12T14:57:46.622Z"
-      },
       {
         "key": "record_song:flute",
         "move": "record_song",
@@ -16035,6 +16084,12 @@
         "move": "go_out",
         "ok": true,
         "at": "2026-12-12T18:40:32.142Z"
+      },
+      {
+        "key": "search_web:flying kites",
+        "move": "search_web",
+        "ok": true,
+        "at": "2026-12-12T19:21:07.700Z"
       }
     ],
     "failDay": "2026-12-12",
@@ -16056,7 +16111,7 @@
       "check_board": 1,
       "record_song": 1,
       "walk_to": 1,
-      "search_web": 1,
+      "search_web": 2,
       "play_piano": 2,
       "build_outside": 1
     },
@@ -16073,7 +16128,7 @@
       "check_board": 1,
       "record_song": 1,
       "walk_to": 1,
-      "search_web": 1,
+      "search_web": 2,
       "play_piano": 2,
       "build_outside": 1
     },
@@ -16083,7 +16138,7 @@
       "food": 2,
       "make": 2,
       "think": 1,
-      "learn": 2,
+      "learn": 3,
       "quiet": 4,
       "play": 2,
       "music": 3,
@@ -16092,7 +16147,7 @@
     "moods": {
       "focused": 7,
       "restless": 1,
-      "curious": 10,
+      "curious": 11,
       "calm": 6,
       "quiet": 2,
       "grumpy": 1,
@@ -16100,14 +16155,14 @@
     },
     "lift": {
       "harvest": 0,
-      "go_out": 23.4,
+      "go_out": 25.9,
       "cook": 2.3,
       "do": 7.38,
       "read_book": 3.3,
       "use": 1.7,
       "eat": 0.47,
       "record_song": 2.2,
-      "search_web": 1.7,
+      "search_web": 2.4,
       "play_piano": 1.6,
       "decorate": 2.07
     }
@@ -16146,7 +16201,7 @@
   },
   "plan": {
     "queue": [],
-    "decidedAt": "2026-12-12T18:40:32.108Z",
+    "decidedAt": "2026-12-12T19:21:05.544Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -17357,7 +17412,7 @@
     "eat": 140,
     "water": 62,
     "do": 565,
-    "search_web": 78,
+    "search_web": 79,
     "read_book": 42,
     "record_song": 17,
     "change_thing": 26,
@@ -17408,7 +17463,7 @@
     "paint_wall": 1
   },
   "checkup": {
-    "at": "2026-12-12T18:40:32.146Z",
+    "at": "2026-12-12T19:21:07.703Z",
     "items": [
       {
         "id": "circling",
@@ -22787,12 +22842,6 @@
   ],
   "notebook": [
     {
-      "at": "2026-12-05T10:14:50.628Z",
-      "query": "star colors and why some look blue",
-      "title": "Blue",
-      "text": "Blue is one of the three primary colours in the RGB (additive) colour model, as well as in the RYB colour model (traditional colour theory). It lies between violet and cyan on the spectrum of visible light. The term blue generally describes colours perceived by humans observing light with a dominant wavelength between approximately 450 and 495 nanometres. The clear daytime sky and the deep sea appear blue because of an optical effect known as Rayleigh scattering. An optical effect called the Tyn"
-    },
-    {
       "at": "2026-12-05T14:47:41.840Z",
       "query": "why do some stars look blue",
       "title": "Blue giant",
@@ -22906,6 +22955,12 @@
       "query": "sailing toy boats",
       "title": "The T12 Cruiser: Handcrafted 12-Inch Wooden Toy Sailboat – Tippecanoe Boats",
       "text": "9 Paintable Toy Boat Kit - Handcrafted wooden sailboat for kids. A small white sailboat with white sails floating on calm green water, with trees and shoreline visible in the background. 9 Paintable Toy Boat Kit - Handcrafted wooden sailboat for kids. A small white sailboat with white sails floating on calm green water, with trees and shoreline visible in the background. Wooden Toy Sailboat: T12 Cruiser with orange and yellow sails Wooden Toy Sailboat: T12 Cruiser with orange and yellow sails Wo"
+    },
+    {
+      "at": "2026-12-12T19:21:06.545Z",
+      "query": "flying kites",
+      "title": "Kites",
+      "text": "An excellent way for students to gain a feel for aerodynamic forces is to fly a kite. Kites have been around for thousands of years and they are a part of many different cultures around the world. There is a lot of information available on the web concerning the history of kites, so we will not duplicate that information here. We suggest that you use your favorite search engine to find this information. (Search on the phrase \"History of Kites\"). From an aerodynamics point of view, two of the mos"
     }
   ],
   "phone": {
@@ -25485,15 +25540,6 @@
         "shown": 2
       },
       {
-        "topic": "flying kites",
-        "text": "Kite day on the field this week. Bring one, or make one. Wind is promised.",
-        "url": "",
-        "from": "board",
-        "via": null,
-        "at": "2026-12-12T15:05:50.986Z",
-        "shown": 2
-      },
-      {
         "topic": "hopscotch",
         "text": "Somebody chalked a hopscotch on the square, with eleven squares instead of ten. Nobody knows the rules for eleven.",
         "url": "",
@@ -25510,6 +25556,15 @@
         "via": null,
         "at": "2026-12-12T16:27:08.023Z",
         "shown": 2
+      },
+      {
+        "topic": "Kites",
+        "text": "An excellent way for students to gain a feel for aerodynamic forces is to fly a kite. Kites have been around for thousands of years and they are a part of many different cultures around the world. There is a lot of information available on the web concerning the history of kites, so we will not duplicate that information here. We suggest that you use your favorite search engine to find this…",
+        "url": "https://www.grc.nasa.gov/WWW/K-12/VirtualAero/BottleRocket/airplane/kite1.html",
+        "from": "search",
+        "via": null,
+        "at": "2026-12-12T19:21:07.678Z",
+        "shown": 0
       }
     ],
     "interests": [
@@ -25565,6 +25620,12 @@
         "score": 0.7,
         "since": "2026-12-11T11:50:28.898Z",
         "last": "2026-12-11T19:21:52.809Z"
+      },
+      {
+        "topic": "Kites",
+        "score": 0.5,
+        "since": "2026-12-12T19:21:07.678Z",
+        "last": "2026-12-12T19:21:06.545Z"
       },
       {
         "topic": "Mechanical Clock",
@@ -26077,7 +26138,7 @@
     "known": {
       "library": "2026-11-23T11:35:53.209Z"
     },
-    "count": 216,
+    "count": 217,
     "read": [
       "Bird Migration",
       "Mechanical Clock",
@@ -26085,16 +26146,7 @@
       "Night sky"
     ]
   },
-  "where": {
-    "id": "otpy3vk",
-    "place": "field",
-    "thing": "clouds",
-    "words": "lie in the grass and watch the clouds",
-    "leftAt": "2026-12-12T18:40:32.109Z",
-    "arriveAt": "2026-12-12T18:45:32.109Z",
-    "leaveAt": "2026-12-12T19:09:32.109Z",
-    "homeAt": "2026-12-12T19:14:32.109Z"
-  },
+  "where": null,
   "finds": [
     {
       "name": "a blue marble someone lost",
@@ -26140,24 +26192,6 @@
     }
   ],
   "outings": [
-    {
-      "id": "otpsrp3",
-      "place": "field",
-      "thing": "plan",
-      "leftAt": "2026-12-09T21:29:27.184Z",
-      "homeAt": "2026-12-09T22:01:44.825Z",
-      "weather": {
-        "kind": "clear",
-        "temp": -4.6
-      },
-      "did": "I walked all the way around my field. 5 things of mine and 1 hill or hole on it so far. I paced out a spot of 10 by 5 steps and stood in the middle of it: something big could stand right here.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "read": null,
-      "saw": "my field with what I built on it",
-      "cut": null
-    },
     {
       "id": "otptiud",
       "place": "square",
@@ -26748,6 +26782,24 @@
       "read": null,
       "saw": "my field with what I built on it",
       "cut": null
+    },
+    {
+      "id": "otpy3vk",
+      "place": "field",
+      "thing": "clouds",
+      "leftAt": "2026-12-12T18:40:32.109Z",
+      "homeAt": "2026-12-12T19:20:56.918Z",
+      "weather": {
+        "kind": "cloudy",
+        "temp": 1.3
+      },
+      "did": "I lay in my field and looked up. The sky was very big and did not care. That was restful.",
+      "found": [],
+      "met": null,
+      "gift": null,
+      "read": null,
+      "saw": "the sky over my field",
+      "cut": null
     }
   ],
   "letterWeek": "2026-11-30",
@@ -26977,8 +27029,8 @@
       "aspect": 1.33,
       "at": "2026-11-21T18:50:50.126Z",
       "why": "to catch the fading light before it gets completely dark",
-      "thinks": "Dark and muddy, exactly how I like it.",
-      "thinksAt": "2026-12-12T18:31:26.616Z"
+      "thinks": "The colors are too dark, but it feels like the real evening.",
+      "thinksAt": "2026-12-12T19:21:05.543Z"
     },
     {
       "id": "artmwrmueze25",
@@ -29237,52 +29289,6 @@
   ],
   "moments": [
     {
-      "at": "2026-12-12T12:35:59.366Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A cloud the shape of nothing in particular"
-    },
-    {
-      "at": "2026-12-12T12:39:59.366Z",
-      "kind": "beat",
-      "icon": "🦆",
-      "text": "Arrives at the pond in the park, to slide on the ice"
-    },
-    {
-      "at": "2026-12-12T12:43:02.946Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Frost on the edges of everything"
-    },
-    {
-      "at": "2026-12-12T12:48:33.560Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Rings on the water from something he did not see",
-      "far": true
-    },
-    {
-      "at": "2026-12-12T12:54:59.321Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Thin ice on every puddle",
-      "far": true
-    },
-    {
-      "at": "2026-12-12T13:00:03.243Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A duck lands with far too much noise",
-      "far": true
-    },
-    {
-      "at": "2026-12-12T13:19:59.366Z",
-      "kind": "beat",
-      "icon": "🚶",
-      "text": "Starts walking home",
-      "far": true
-    },
-    {
       "at": "2026-12-12T13:23:59.366Z",
       "kind": "notice",
       "icon": "👀",
@@ -29805,19 +29811,51 @@
       "icon": "👀",
       "text": "A cloud the shape of nothing in particular",
       "far": true
+    },
+    {
+      "at": "2026-12-12T19:20:56.918Z",
+      "kind": "beat",
+      "icon": "🏠",
+      "text": "Comes home from his field"
+    },
+    {
+      "at": "2026-12-12T19:21:06.545Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks to the internet café"
+    },
+    {
+      "at": "2026-12-12T19:22:23.185Z",
+      "kind": "beat",
+      "icon": "▶️",
+      "text": "Types: “flying kites”"
+    },
+    {
+      "at": "2026-12-12T19:24:03.775Z",
+      "kind": "think",
+      "icon": "💭",
+      "text": "“look up kites”"
+    },
+    {
+      "at": "2026-12-12T19:25:27.600Z",
+      "kind": "beat",
+      "icon": "⏳",
+      "text": "Reads what he found"
+    },
+    {
+      "at": "2026-12-12T19:26:55.652Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "The café smells of dust and warm plastic"
+    },
+    {
+      "at": "2026-12-12T19:28:32.015Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks back home"
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-11T15:44:57.873Z",
-      "joy": 4.7,
-      "calm": 5.4,
-      "wonder": 6,
-      "energy": 9.5,
-      "mood": "focused",
-      "did": "do",
-      "feel": 5.4
-    },
     {
       "at": "2026-12-11T15:50:01.110Z",
       "joy": 4.6,
@@ -31291,6 +31329,16 @@
       "out": true,
       "place": "field",
       "feel": 4.8
+    },
+    {
+      "at": "2026-12-12T19:21:07.702Z",
+      "joy": 5.1,
+      "calm": 7.2,
+      "wonder": 5.1,
+      "energy": 8.9,
+      "mood": "curious",
+      "did": "search_web",
+      "feel": 5.8
     }
   ],
   "opinions": [
@@ -31353,6 +31401,12 @@
       "how": "dislike",
       "says": "It is a block of wood with a stick and some cloth. I can carve one myself that floats better.",
       "at": "2026-12-12T16:27:07.132Z"
+    },
+    {
+      "topic": "Kites",
+      "how": "meh",
+      "says": "It talks about history instead of how the string actually pulls the frame. I will just build one and throw it.",
+      "at": "2026-12-12T19:21:06.545Z"
     }
   ],
   "board": [
@@ -36497,7 +36551,10 @@
       ]
     }
   ],
-  "pace": null,
+  "pace": {
+    "min": 8,
+    "nextAt": "2026-12-12T19:29:05.545Z"
+  },
   "boardSeen": [
     "skates",
     "cards",
@@ -36547,9 +36604,9 @@
       "calm": 0.14
     },
     "go_out": {
-      "joy": 0.58,
-      "wonder": 5.62,
-      "calm": 5.96
+      "joy": 1.13,
+      "wonder": 5.17,
+      "calm": 7.38
     },
     "harvest": {
       "joy": -3.42,
@@ -36582,8 +36639,8 @@
       "calm": 0
     },
     "search_web": {
-      "joy": -3.18,
-      "wonder": 16.54,
+      "joy": -3.43,
+      "wonder": 16.42,
       "calm": 0
     },
     "rest": {
@@ -36986,8 +37043,8 @@
     }
   },
   "pond": {
-    "ice": 0.55,
-    "at": "2026-12-12T18:40:28.923Z"
+    "ice": 0.53,
+    "at": "2026-12-12T19:20:56.924Z"
   },
   "myWeather": {
     "name": "Hard frost and boat days",
@@ -37194,9 +37251,9 @@
   },
   "webSearch": {
     "day": "2026-12-12",
-    "today": 1,
+    "today": 2,
     "month": "2026-12",
-    "thisMonth": 8
+    "thisMonth": 9
   },
   "owed": null
 }
