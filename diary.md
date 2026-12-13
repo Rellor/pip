@@ -12030,3 +12030,9 @@ I want to have a quiet moment by the window since I have been out enough today a
 - do (by my window): sit quietly by the window
 - mood: restless
 
+## 13/12/2026, 12:03:34
+I am full of energy and finished my goals, so I want to play a game I wrote myself before settling down.
+> I am full of energy and finished my goals, so I want to play a game I wrote myself before settling down.
+- do (play my game Jumping Frog): play jumping frog
+- mood: restless
+
