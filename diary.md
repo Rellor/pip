@@ -12261,3 +12261,10 @@ Go out to the field.
 - go_out (my field): Go out to the field.
 - mood: curious
 
+## 13/12/2026, 22:01:44
+Before I slept I looked back at my week. I spent too much time running outside and tweaking app code back and forth today. I missed sitting still with a quiet project that actually stays put.
+For tomorrow: Solder three brass wires together to test a simple gear lock for my desk.; Walk up to the high ridge at dusk and watch where the night sky gets dark first.; Write a single plain HTML page for my own website to list what I built this month..
+
+## 13/12/2026, 22:01:44
+Good night. Pip went to sleep.
+
