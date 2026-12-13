@@ -259,7 +259,7 @@ console.log('fixall: live finds ok');
   const { realProjectWork, workStep, judgeProject, CODE_PROJECT } = await import('../projects.js');
   const { availableMoves } = await import('../moves.js');
   const s0 = { apps: [], decor: [], intent: { items: [] } };
-  for (const t of ['code a small program that rings like a phone', 'write a little game about a frog', 'make a prank call centre program', 'build a small night sky simulation']) assert.equal(saidReal(s0, t)?.move, 'make_app', t);
+  for (const t of ['code a small program that rings like a phone', 'write a little game about a frog', 'make a talking clock program', 'build a small night sky simulation']) assert.equal(saidReal(s0, t)?.move, 'make_app', t);
   assert.equal(saidReal(s0, 'write a quiet song for my game').move, 'record_song');
   assert.equal(saidReal(s0, 'build a plain wooden rack').move, 'decorate');
   for (const t of ['write a note to myself', 'make a little mess']) assert.equal(saidReal(s0, t), null, t);
@@ -289,7 +289,7 @@ console.log('fixall: live finds ok');
   assert.ok(CHANGES.some((c) => c.id === '2026-12-12 a word from Bas: code can be anything'));
   const N = { changes: CHANGES.map((c) => c.id).filter((id) => !/code can be anything/.test(id)) };
   applyChanges(N);
-  assert.ok(N.nudge?.move === 'make_app' && N.nudge.left === 2 && /prank call centre/.test(N.nudge.line));
+  assert.ok(N.nudge?.move === 'make_app' && N.nudge.left === 2 && /a game that grows every day/.test(N.nudge.line));
   { // one word at a time: a word that is still waiting is not pushed aside
     const { nudgeLines } = await import('../growth.js');
     const W = { changes: CHANGES.map((c) => c.id).filter((id) => !/code can be anything/.test(id)), nudge: { move: 'search_web', left: 1, line: 'first word' } };
