@@ -12159,3 +12159,9 @@ The mechanical planetarium simulation turned out neat and simple, but it needs a
 - update_app (tiny mechanical planetarium simulation): add a pulsing glow
 - mood: focused
 
+## 13/12/2026, 17:36:46
+The Walnut Orrery simulation feels a bit empty without a background; I want to add a faint starfield so it looks like it's floating in space rather than in a void.
+> The Walnut Orrery simulation feels a bit empty without a background; I want to add a faint starfield so it looks like it's floating in space rather than in a void.
+- make_app (walnut-orrery): I will add a layer of static noise to simulate stars.
+- mood: focused
+
