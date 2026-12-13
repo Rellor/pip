@@ -74,9 +74,26 @@ const s = {
   assert.ok(/While you were away/.test(main) && /Show more/.test(main) && /awayDays\(last\)/.test(main));
   for (const k of ['building', 'outside', 'thing', 'drawing', 'program', 'song', 'photo']) assert.ok(new RegExp(`${k}: '`).test(main.slice(main.indexOf('const BADGE'), main.indexOf('const BADGE') + 400)), `a badge for ${k}`);
   assert.ok(/\.mcell\.k-building \{ grid-column:span 2; \}/.test(html) && /\.mtile\.prog/.test(html) && /\.mtile\.song/.test(html));
+  // the Made tab (Bas: "it's a lot to see now", then "add the 9 and 4 together"): a calendar and one thing per line,
+  // one menu for the kind; a song shows what it is played on with its notes, a program only its icon
+  assert.ok(/function madeCalendar\(list\)/.test(main) && /function madeRow\(x\)/.test(main) && /madepick/.test(main) && /All days/.test(main));
+  assert.ok(!/chip\('all', 'Everything'/.test(main), 'the twelve buttons are one menu now');
+  for (const c of ['.mcalday', '.mrow', '.madepick select', '.mtile.song .inst', '.mtile.song .notes']) assert.ok(html.includes(c), c);
+  const art = main.slice(main.indexOf('const INSTRUMENT_ART'), main.indexOf('const INSTRUMENT_KIND'));
+  const kinds = /const INSTRUMENT_KIND = (\{.*\});/.exec(main)[1];
+  for (const i of ['flute', 'guitar', 'piano', 'drums', 'violin', 'choir', 'bells', 'harp', 'note']) assert.ok(new RegExp(`\\n  ${i}: '<`).test(art), `a picture of the ${i}`);
+  for (const i of ['flute', 'guitar', 'drums', 'choir', 'piano', 'violin', 'cello', 'harp', 'kalimba']) assert.ok(new RegExp(`\\b${i}: '`).test(kinds), `${i} has a picture`);
+  for (const k of [...kinds.matchAll(/: '(\w+)'/g)].map((m) => m[1])) assert.ok(art.includes(`\n  ${k}: '<`), `${k} is drawn`);
+  assert.ok(!/mtile prog'\);\n  const bar/.test(main) && /d\.style\.background = look\.bg/.test(main), 'a program is only its icon');
   const words = /const BUILDING_WORDS = (\/.*\/i);/.exec(main)[1];
   const re = new RegExp(words.slice(1, -2), 'i');
   for (const n of ['night sky mechanical room', 'small wooden observatory', 'a garden shed']) assert.ok(re.test(n), n);
   for (const n of ['a simple paper kite with a tail', 'pair of ice skates', 'tiny clockwork rule box', 'mushroom lamp']) assert.ok(!re.test(n), n);
+  // His texts: on the Made tab as a small page with the real first lines, the whole text on the card and in the day.
+  assert.ok(/\['writing', '✍️', 'Texts'\]/.test(main) && /writing: 'Text'/.test(main), 'texts are a kind of their own on the Made tab');
+  assert.ok(/function writingTile\(w\)/.test(main) && /tile: \(\) => writingTile\(w\)/.test(main), 'a text shows as its own small page');
+  assert.ok(/sec\.text/.test(main) && /el\('div', e\.text, 'itext'\)/.test(main), 'the whole text can be read, on the card and in the day');
+  assert.ok(/e\.as === 'write' && e\.name \? \['Wrote'/.test(main), 'the day line says he wrote it');
+  for (const c of ['.mtile.paper', '.itext', '.k-writing']) assert.ok(html.includes(c), c);
 }
 console.log('away: ok');
