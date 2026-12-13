@@ -11949,3 +11949,9 @@ My legs want out after being inside for nine hours, and going to the green stone
 - go_out (the green stone): Walk out to the green stone
 - mood: restless
 
+## 13/12/2026, 07:50:28
+I want to read at the library about how old astronomers mapped the moon with ink.
+> I want to read at the library about how old astronomers mapped the moon with ink.
+- go_out (the library): Go to the library to read.
+- mood: curious
+
