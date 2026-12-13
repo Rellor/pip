@@ -138,6 +138,7 @@
     let flt = null;
     let gain = null;
     let active = false;
+    let rattleTimer = null;
 
     let freq = 55;
     let cutoff = 110;
@@ -154,13 +155,47 @@
       document.getElementById('pot3')
     ];
 
+    function playRattle() {
+      if (!ctx || !active) return;
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = Math.random() < 0.5 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(160 + Math.random() * 260, t);
+      g.gain.setValueAtTime(0.035, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.onended = function() {
+        osc.disconnect();
+        g.disconnect();
+      };
+      osc.start(t);
+      osc.stop(t + 0.03);
+    }
+
+    function updateRattle(shaking) {
+      if (active && shaking) {
+        if (!rattleTimer) {
+          rattleTimer = setInterval(playRattle, 95);
+        }
+      } else {
+        if (rattleTimer) {
+          clearInterval(rattleTimer);
+          rattleTimer = null;
+        }
+      }
+    }
+
     function render() {
       if (!active) {
         readout.textContent = 'drone: quiet';
         pots.forEach(function(p) { p.classList.remove('rattle'); });
+        updateRattle(false);
         return;
       }
       const shaking = (freq < 44 && cutoff > 50);
+      updateRattle(shaking);
       pots.forEach(function(p) { 
         if (shaking) {
           p.classList.add('rattle');
@@ -215,6 +250,7 @@
 
     function stop() {
       if (!gain || !ctx) return;
+      updateRattle(false);
       gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.2);
       setTimeout(function() {
