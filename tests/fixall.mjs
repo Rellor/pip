@@ -216,6 +216,7 @@ console.log('fixall: ok');
   Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
   st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
   if (st.plan) st.plan.queue = [];
+  delete st.told; // (what stays the same is said once in a few hours: this test wants to see the line now)
   if (!(st.tools ?? []).some((x) => x.kind === 'flute')) (st.tools ??= []).push({ id: 'tf', name: 'flute', kind: 'flute', source: 'given', at: '2026-11-26T16:32:29.464Z' });
   st.asks = [...(st.asks ?? []).filter((a) => !/flute/i.test(a.item)), { id: 'af', item: 'flute', why: 'I want to try playing it.', since: '2026-12-10T21:19:45.862Z', status: 'open' }];
   st.changes = (st.changes ?? []).filter((c) => c !== '2026-12-11 the flute is already mine');
