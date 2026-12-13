@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>walnut-orrery v2</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 12px;
+    background: #140e0b;
+    color: #d8be97;
+    font-family: monospace, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  h1 {
+    font-size: 1.1rem;
+    margin: 4px 0 6px 0;
+    letter-spacing: 1px;
+    color: #ebd1aa;
+  }
+  #box {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: #c4a77d;
+  }
+  canvas {
+    background: #1a120c;
+    border: 3px solid #573b1f;
+    border-radius: 190px 190px 150px 150px;
+    box-shadow: inset 0 0 40px #060403, 0 8px 24px rgba(0,0,0,0.85);
+    cursor: pointer;
+    touch-action: none;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
+  }
+  .controls {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+  }
+  button {
+    flex: 1;
+    background: #382415;
+    color: #edd5b2;
+    border: 1px solid #7c542b;
+    border-radius: 4px;
+    padding: 8px 6px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  button:active {
+    background: #5a3c22;
+  }
+  .hint {
+    font-size: 0.75rem;
+    color: #8c6e4e;
+    margin-top: 8px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="box">
+  <h1>walnut-orrery v2</h1>
+  <div class="hud">
+    <span id="spring-stat">Spring: 100%</span>
+    <span id="align-stat">Alignments: 0</span>
+  </div>
+  <canvas id="c" width="400" height="400"></canvas>
+  <div class="controls">
+    <button id="btn-wind">Wind [Space]</button>
+    <button id="btn-spd">Speed: 1x</button>
+    <button id="btn-dir">Reverse</button>
+  </div>
+  <div class="hint">Tap shell to wind • Align three planets in line</div>
+</div>
+<script>
+(function() {
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  var springStat = document.getElementById('spring-stat');
+  var alignStat = document.getElementById('align-stat');
+  var btnWind = document.getElementById('btn-wind');
+  var btnSpd = document.getElementById('btn-spd');
+  var btnDir = document.getElementById('btn-dir');
+
+  var spring = 100;
+  var alignments = 0;
+  if (typeof pip !== 'undefined' && pip.load) {
+    alignments = pip.load('walnut_orrery_aligns', 0);
+  }
+  alignStat.textContent = 'Alignments: ' + alignments;
+
+  var speeds = [0.5, 1, 2, 4];
+  var speedIdx = 1;
+  var direction = 1;
+
+  var p1 = 0.4;
+  var p2 = 2.1;
+  var p3 = 4.2;
+  var sunAngle = 0;
+  var lastTickP1 = 0;
+  var alignedPrev = false;
+  var alignFlash = 0;
+
+  var actx = null;
+  function initAudio() {
+    if (!actx && (window.AudioContext || window.webkitAudioContext)) {
+      var AudioC = window.AudioContext || window.webkitAudioContext;
+      actx = new AudioC();
+    }
+    if (actx && actx.state === 'suspended') {
+      actx.resume();
+    }
+  }
+
+  function playRatchet() {
+    if (!actx) return;
+    try {
+      var osc = actx.createOscillator();
+      var g = actx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(320 + Math.random() * 60, actx.currentTime);
+      g.gain.setValueAtTime(0.08, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.035);
+      osc.connect(g);
+      g.connect(actx.destination);
+      osc.start();
+      osc.stop(actx.currentTime + 0.04);
+    } catch (e) {}
+  }
+
+  function playTick() {
+    if (!actx) return;
+    try {
+      var osc = actx.createOscillator();
+      var g = actx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(140 + Math.random() * 40, actx.currentTime);
+      g.gain.setValueAtTime(0.04, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.03);
+      osc.connect(g);
+      g.connect(actx.destination);
+      osc.start();
+      osc.stop(actx.currentTime + 0.035);
+    } catch (e) {}
+  }
+
+  function playChime() {
+    if (!actx) return;
+    try {
+      var notes = [440, 554.37, 659.25];
+      notes.forEach(function(freq, i) {
+        var osc = actx.createOscillator();
+        var g = actx.createGain();
+        var t = actx.currentTime + i * 0.07;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.1, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+        osc.connect(g);
+        g.connect(actx.destination);
+        osc.start(t);
+        osc.stop(t + 0.75);
+      });
+    } catch (e) {}
+  }
+
+  function windSpring(amount) {
+    initAudio();
+    spring = Math.min(100, spring + (amount || 25));
+    playRatchet();
+    springStat.textContent = 'Spring: ' + Math.round(spring) + '%';
+  }
+
+  btnWind.addEventListener('click', function() { windSpring(25); });
+  canvas.addEventListener('pointerdown', function() { windSpring(15); });
+
+  btnSpd.addEventListener('click', function() {
+    initAudio();
+    speedIdx = (speedIdx + 1) % speeds.length;
+    btnSpd.textContent = 'Speed: ' + speeds[speedIdx] + 'x';
+  });
+
+  btnDir.addEventListener('click', function() {
+    initAudio();
+    direction = -direction;
+  });
+
+  window.addEventListener('keydown', function(e) {
+    if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+    }
+    initAudio();
+    if (e.code === 'Space' || e.key === ' ') {
+      windSpring(25);
+    } else if (e.key === 'ArrowUp') {
+      speedIdx = Math.min(speeds.length - 1, speedIdx + 1);
+      btnSpd.textContent = 'Speed: ' + speeds[speedIdx] + 'x';
+    } else if (e.key === 'ArrowDown') {
+      speedIdx = Math.max(0, speedIdx - 1);
+      btnSpd.textContent = 'Speed: ' + speeds[speedIdx] + 'x';
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      direction = -direction;
+    }
+  });
+
+  var lastTime = performance.now();
+
+  function frame(now) {
+    var dt = (now - lastTime) / 1000;
+    if (dt > 0.1) dt = 0.1;
+    lastTime = now;
+
+    if (spring > 0) {
+      spring = Math.max(0, spring - dt * 2.2 * speeds[speedIdx]);
+      springStat.textContent = 'Spring: ' + Math.round(spring) + '%';
+      var rate = direction * speeds[speedIdx] * dt * 0.9;
+      p1 += rate * 1.6;
+      p2 += rate * 0.7;
+      p3 += rate * 0.3;
+      sunAngle += rate * 0.5;
+
+      if (Math.abs(p1 - lastTickP1) >= 0.45) {
+        playTick();
+        lastTickP1 = p1;
+      }
+    }
+
+    var d1 = Math.atan2(Math.sin(p1 - p2), Math.cos(p1 - p2));
+    var d2 = Math.atan2(Math.sin(p2 - p3), Math.cos(p2 - p3));
+    var aligned = Math.abs(d1) < 0.11 && Math.abs(d2) < 0.11;
+
+    if (aligned && !alignedPrev) {
+      alignments++;
+      alignFlash = 1;
+      playChime();
+      if (typeof pip !== 'undefined' && pip.save) {
+        pip.save('walnut_orrery_aligns', alignments);
+      }
+      alignStat.textContent = 'Alignments: ' + alignments;
+    }
+    alignedPrev = aligned;
+
+    if (alignFlash > 0) {
+      alignFlash = Math.max(0, alignFlash - dt * 1.5);
+    }
+
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+
+  function draw(time) {
+    ctx.clearRect(0, 0, 400, 400);
+    var cx = 200, cy = 200;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 185, 185, 0, 0, Math.PI * 2);
+    ctx.clip();
+
+    for (var g = 0; g < 5; g++) {
+      ctx.strokeStyle = 'rgba(75, 45, 20, 0.18)';
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 30 + g * 35, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    [60, 105, 155].forEach(function(r) {
+      ctx.strokeStyle = 'rgba(120, 85, 45, 0.4)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    var breath = (Math.sin(time * 0.0028) + 1) * 0.5;
+    var glowR = 40 + breath * 16;
+
+    var rad = ctx.createRadialGradient(cx, cy, 4, cx, cy, glowR);
+    rad.addColorStop(0, 'rgba(255, 215, 115, ' + (0.5 + breath * 0.3) + ')');
+    rad.addColorStop(0.5, 'rgba(200, 130, 40, ' + (0.2 + breath * 0.15) + ')');
+    rad.addColorStop(1, 'rgba(26, 18, 12, 0)');
+    ctx.fillStyle = rad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, glowR, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(240, 185, 80, ' + (0.16 + breath * 0.22) + ')';
+    ctx.lineWidth = 12 + breath * 5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 27, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#f4c76c';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 27, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(sunAngle);
+    ctx.fillStyle = '#b78035';
+    for (var i = 0; i < 12; i++) {
+      ctx.rotate((Math.PI * 2) / 12);
+      ctx.fillRect(-3, -29, 6, 6);
+    }
+    var sunGrad = ctx.createRadialGradient(-3, -3, 2, 0, 0, 22);
+    sunGrad.addColorStop(0, '#fff6ce');
+    sunGrad.addColorStop(0.4, '#e4aa43');
+    sunGrad.addColorStop(1, '#824b17');
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, 23, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#1a110a';
+    for (var s = 0; s < 3; s++) {
+      ctx.rotate((Math.PI * 2) / 3);
+      ctx.beginPath();
+      ctx.arc(0, 12, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#ffeaaf';
+    ctx.beginPath();
+    ctx.arc(0, 0, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    var r1 = 60, r2 = 105, r3 = 155;
+    var x1 = cx + Math.cos(p1) * r1, y1 = cy + Math.sin(p1) * r1;
+    var x2 = cx + Math.cos(p2) * r2, y2 = cy + Math.sin(p2) * r2;
+    var x3 = cx + Math.cos(p3) * r3, y3 = cy + Math.sin(p3) * r3;
+
+    function drawArm(px, py, ang) {
+      ctx.strokeStyle = '#7c582f';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - Math.cos(ang) * 16, cy - Math.sin(ang) * 16);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      ctx.fillStyle = '#5a3d1c';
+      ctx.beginPath();
+      ctx.arc(cx - Math.cos(ang) * 16, cy - Math.sin(ang) * 16, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    drawArm(x3, y3, p3);
+    drawArm(x2, y2, p2);
+    drawArm(x1, y1, p1);
+
+    if (alignFlash > 0) {
+      ctx.strokeStyle = 'rgba(255, 230, 140, ' + alignFlash + ')';
+      ctx.lineWidth = 3 + alignFlash * 4;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(x3, y3);
+      ctx.stroke();
+    }
+
+    ctx.fillStyle = '#e8ba5a';
+    ctx.beginPath();
+    ctx.arc(x1, y1, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff4ce';
+    ctx.beginPath();
+    ctx.arc(x1 - 2, y1 - 2, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#b7643b';
+    ctx.beginPath();
+    ctx.arc(x2, y2, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#d9976f';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(x2, y2, 13, 4, 0.4, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#9cb1ba';
+    ctx.beginPath();
+    ctx.arc(x3, y3, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(x3 - 3, y3 - 3, 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    var mx = x3 + Math.cos(time * 0.005) * 16;
+    var my = y3 + Math.sin(time * 0.005) * 16;
+    ctx.fillStyle = '#cfdbe0';
+    ctx.beginPath();
+    ctx.arc(mx, my, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
