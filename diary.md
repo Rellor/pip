@@ -12232,3 +12232,9 @@ I want to read the stargazing guide to figure out my new hobby since I have been
 - water: My plants look dry.
 - mood: curious
 
+## 13/12/2026, 21:05:29
+I want to search for one of the stargazing guides I found, to actually start reading it instead of just collecting pages.
+> I want to search for one of the stargazing guides I found, to actually start reading it instead of just collecting pages.
+- search_web (Stargazing for beginners 12 top tips | Sky at Night Magazine): Let's read the beginner stargazing guide.
+- mood: curious
+
