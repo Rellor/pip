@@ -282,6 +282,7 @@ console.log('fixall: live finds ok');
   // writing code is on his list nearly always, and the line says what code can be
   const L = live();
   Object.assign(L, { where: null, outings: [], energy: 8, fullness: 9, today: { ...(L.today ?? {}), done: {} } });
+  delete L.tired; if (L.recent) L.recent.moves = []; // (not on a day when he has made so much that making rests for an hour, loops.js)
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   let n = 0; let line = '';
   for (let i = 0; i < 100; i++) { const mv = availableMoves(L, { now: Date.parse('2026-12-12T12:00:00Z'), random: rnd }); const c = mv.find((x) => ['make_app', 'update_app'].includes(x.name)); if (c) n++; const a = mv.find((x) => x.name === 'make_app'); if (a) line = typeof a.line === 'function' ? a.line(L) : String(a.text ?? a.line ?? ''); for (const x of mv) { const l = typeof x.line === 'function' ? x.line(L, Date.parse('2026-12-12T12:00:00Z')) : ''; assert.ok(l.length < 240, `${x.name}: ${l.length}`); } }

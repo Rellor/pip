@@ -46,6 +46,7 @@ export function daySummary(s) {
     kinds: top(t.kinds, 2),
     mood: moods[0] ?? null,
     unfinished: (s.projects ?? []).filter((p) => p.status === 'working').map((p) => p.title).slice(0, 4),
+    done: Object.fromEntries(Object.entries(t.done ?? {}).filter(([k, v]) => v > 0 && !NOT_MUCH.includes(k) && k !== 'do')), // every move of the day, counted (week.js: what he has not touched for a week)
   };
 }
 export const signsOf = (d) => [...d.lifted.map((x) => `lifted:${x}`), ...d.lowered.map((x) => `lowered:${x}`), ...d.most.map((x) => `most:${x}`), ...d.kinds.map((x) => `kind:${x}`), ...(d.mood ? [`mood:${d.mood}`] : []), ...d.unfinished.map((x) => `unfinished:${x}`)];

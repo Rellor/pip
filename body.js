@@ -9,6 +9,7 @@
 //   coziness    how much his room feels like his home (0 to 10), from what is in it (coziness() below). Never a must:
 //               a bare room gives a small push to make things for it, a cozy one a little calm.
 // It also remembers his last 15 moves and last 5 moods, and counts what he did today.
+import { turn } from './wording.js';
 import { passTime } from './feelings.js';
 import { isLamp } from './web/lighting.js';
 import { allMisplaced } from './placement.js';
@@ -26,7 +27,7 @@ export const KIND = {
   plant: 'garden', water: 'garden', harvest: 'garden',
   eat: 'food', cook: 'food', buy: 'shop', happened: 'world', go_out: 'outside', came_home: 'outside',
   rest: 'rest',
-  write_diary: 'write', tell: 'people', ask_for: 'people', want: 'people', drop_want: 'people', wish_world: 'people', start_hobby: 'learn', ask_visitors: 'people', show_in_museum: 'room', make_plaything: 'make', code_weather: 'make', play: 'play', play_game: 'play', build_on: 'make', take_apart: 'room', quiet: 'quiet', dream: 'think', dream_step: 'think', end_dream: 'think', read_shelf: 'outside', build_outside: 'make', make_site: 'make', update_site: 'make', plan_project: 'make', judge_project: 'make', start_project: 'make', work_on_project: 'make', phone: 'room',
+  write: 'make', write_diary: 'write', tell: 'people', ask_for: 'people', want: 'people', drop_want: 'people', wish_world: 'people', start_hobby: 'learn', ask_visitors: 'people', show_in_museum: 'room', make_plaything: 'make', code_weather: 'make', play: 'play', play_game: 'play', build_on: 'make', take_apart: 'room', quiet: 'quiet', dream: 'think', dream_step: 'think', end_dream: 'think', read_shelf: 'outside', build_outside: 'make', make_site: 'make', update_site: 'make', plan_project: 'make', judge_project: 'make', start_project: 'make', work_on_project: 'make', phone: 'room',
   take_photo: 'look', print_photo: 'look', place_picture: 'room', take_down_picture: 'room', take_down_print: 'room',
   move_thing: 'room', remove_decoration: 'room', take_out: 'room', place_tool: 'room', take_tool: 'room', lamp_auto: 'room',
   use: 'play', do: 'play', wear: 'clothes', take_off: 'clothes', walk_to: 'walk',
@@ -121,6 +122,7 @@ export function noteMove(s, move, { failed = false, mood = null, now = Date.now(
     s.ever ??= {}; // every move he ever did (for the pull towards new things)
     s.ever[move] = (s.ever[move] ?? 0) + 1;
     s.today.done[move] = (s.today.done[move] ?? 0) + 1;
+    (s.did ??= {})[move] = new Date(now).toISOString(); // when he last did each move (week.js: what he has not touched for a week)
     s.today.kinds[kind] = (s.today.kinds[kind] ?? 0) + 1;
   }
   s.recent.moves = [...s.recent.moves, { move, kind, at: new Date(now).toISOString(), ...(failed ? { failed: true } : {}) }].slice(-RECENT_MOVES);
@@ -161,12 +163,12 @@ export const MUSIC_COST = 1;
 export const MADE_PLENTY = 2; // at or under this he is told his hands can rest
 const level = (v, low, high) => (v >= 7 ? high : v <= 3 ? low : null);
 // Short lines for the brain: only what stands out, plus what he keeps repeating.
-export function bodyText(s) {
+export function bodyText(s, now = Date.now()) {
   const b = s.body;
   const lines = [
     level(s.energy, 'I am tired', 'I am full of energy'),
     s.fullness <= 2 ? 'I am very hungry: I eat something now (there is always food)' : level(s.fullness, 'I am hungry', null),
-    b.creativity <= MADE_PLENTY ? 'I made a lot just now: my hands can rest, unless an idea pulls at me' : b.creativity >= 7 ? 'my hands itch to make something' : null,
+    b.creativity <= MADE_PLENTY ? turn('hands', ['I made a lot just now: my hands can rest, unless an idea pulls at me', 'I have made plenty for the moment: no need for more, unless something really asks to be made', 'the urge to make is quiet, after all I made'], now) : b.creativity >= 7 ? 'my hands itch to make something' : null,
     level(b.curiosity, null, 'I want to find something out'),
     level(b.boredom, null, 'I am bored of doing the same things'),
     level(b.loneliness, null, 'I feel a bit lonely'),

@@ -27,7 +27,7 @@ const list = (items, none = 'nothing') => (items.length ? items.map((x) => `- ${
 const S = { type: 'STRING' };
 const SA = { type: 'ARRAY', items: S };
 // One flat set of detail fields for all moves; each move uses the ones its line names.
-const DETAILS = { type: 'OBJECT', properties: Object.fromEntries(['what', 'why', 'name', 'label', 'query', 'topic', 'text', 'notes', 'instrument', 'food', 'dish', 'plant', 'seed', 'target', 'caption', 'id', 'wall', 'next_to', 'item', 'title', 'change', 'add', 'project', 'proud', 'section', 'camera', 'id', 'lamp', 'switch', 'level', 'mode', 'color', 'app', 'on', 'where', 'x', 'z', 'along', 'height', 'side', 'turn', 'place'].map((k) => [k, S]) /* where things go: without these he could not say "on the shelf" or "ceiling" */.concat([['ingredients', SA], ['steps', SA], ['needs', SA], ['timer', { type: 'OBJECT', properties: { at: S, do: S, color: S, level: S } }]])) };
+const DETAILS = { type: 'OBJECT', properties: Object.fromEntries(['what', 'why', 'name', 'label', 'query', 'topic', 'text', 'notes', 'instrument', 'food', 'dish', 'plant', 'seed', 'target', 'caption', 'id', 'wall', 'next_to', 'item', 'title', 'change', 'add', 'project', 'proud', 'section', 'camera', 'id', 'lamp', 'switch', 'level', 'mode', 'color', 'app', 'on', 'where', 'x', 'z', 'along', 'height', 'side', 'turn', 'place', 'form'].map((k) => [k, S]) /* where things go: without these he could not say "on the shelf" or "ceiling" */.concat([['ingredients', SA], ['steps', SA], ['needs', SA], ['timer', { type: 'OBJECT', properties: { at: S, do: S, color: S, level: S } }]])) };
 export const brainSchema = (names = MOVE_NAMES) => ({
   type: 'OBJECT',
   properties: {
@@ -79,7 +79,7 @@ export function brainPrompt(ctx) {
   if (ctx.skills) parts.push(`MY SKILLS (they grow when I practise)\n${ctx.skills}`);
   if (ctx.voice?.length) parts.push(`HOW I SOUND WHEN I SAY IT WELL (lines I said before. I do not say them again: what I write now is new, and as plain and as much my own)\n${ctx.voice.map((v) => `- "${v}"`).join('\n')}`);
   parts.push(`MOVES I CAN MAKE NOW\n${ctx.moves.map((m) => `- ${m.name}: ${m.line}`).join('\n')}`);
-  parts.push(`I choose 1 to ${MAX_PICK} moves to do next, in order, from this list only. I do the first one now; the others wait in my queue and happen one after the other, so I can plan a whole trip: several things outside in a row (from one place I go straight on to the next, I do not have to come home in between). For moves where I make something, I only say what and why; I design it when I get to it.
+  parts.push(`I choose 1 to ${MAX_PICK} moves to do next, in order, from this list only. (The list is different every time: what I do not see on it now comes back soon.) I do the first one now; the others wait in my queue and happen one after the other, so I can plan a whole trip: several things outside in a row (from one place I go straight on to the next, I do not have to come home in between). For moves where I make something, I only say what and why; I design it when I get to it.
 If I want something that is not in this list (a new thing to do, a thing my world does not have): I first try to make it myself with the moves I have. Code is the widest of them: nearly anything I can think of, I can write as a program (make_app). What really cannot be done here I put on my wants list (want), in plain words, so Bas can build it into my world. I do not do something else instead just to be busy: quiet time is fine.
 If I finished a step of a project, I say which in step_done (project title and step number).
 I write plain and short, in my own words.
@@ -155,7 +155,13 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
     }
     if (name === 'build_outside') { // a thing made out in his world: the same making as decorate, at a place outside
       const where = clip(d.where ?? d.place ?? '', 60).replace(/^\s*outside\s*/i, '') || 'on my field';
-      steps.push({ action: 'decorate', as: 'build_outside', details: { what: clip(d.what ?? d.name, 140), why: clip(d.why, 200), ...(d.project ? { project: d.project } : {}), where: `outside ${where}`, ...(Number(d.metres) > 0 ? { metres: Number(d.metres) } : { metres: 4 }) }, thought, enjoyment: 7, needs: '', make: true });
+      steps.push({ action: 'decorate', as: 'build_outside', details: { what: clip(d.what ?? d.name, 140), why: clip(d.why, 200), ...(clip(d.form, 60) ? { form: clip(d.form, 60) } : {}), ...(d.project ? { project: d.project } : {}), where: `outside ${where}`, ...(Number(d.metres) > 0 ? { metres: Number(d.metres) } : { metres: 4 }) }, thought, enjoyment: 7, needs: '', make: true });
+      continue;
+    }
+    if (name === 'write') { // a text of his own, in one of many forms (forms.js): the smart model writes it, like a design
+      const topic = clip(d.what ?? d.topic ?? d.title ?? d.name ?? d.text, 160);
+      const form = clip(d.form, 60);
+      steps.push({ action: 'do', as: 'write', details: { what: `write ${form ? (/^(a|an|the|my|one|two|three|ten)\b/i.test(form) ? form : `a ${form}`) : 'something of my own'}${topic ? ` about ${topic.replace(/^about\s+/i, '')}` : ''}`.slice(0, 200), topic, form, why: clip(d.why, 200) }, thought, enjoyment: 7, needs: '', make: true });
       continue;
     }
     if (name === 'wish_world') { // (it was called "dream" too, like his one big dream: so the dream he named was filed as a wish, and never became his dream)
@@ -248,7 +254,7 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
 export function fakeReply(moves, random = Math.random) {
   const pool = moves.filter((m) => m.name !== 'tell');
   const forced = process.env.PIP_FAKE_MOVE && moves.find((m) => m.name === process.env.PIP_FAKE_MOVE); // tests: always this move when it is offered
-  if (forced) return { ...(process.env.PIP_FAKE_IDEA ? { idea: process.env.PIP_FAKE_IDEA } : {}), moves: [{ move: forced.name, details: { title: process.env.PIP_FAKE_TITLE ?? '', ...(process.env.PIP_FAKE_WHAT ? { what: process.env.PIP_FAKE_WHAT } : {}), ...(process.env.PIP_FAKE_TEXT ? { text: process.env.PIP_FAKE_TEXT } : {}), ...(process.env.PIP_FAKE_WHY ? { why: process.env.PIP_FAKE_WHY } : {}), name: /"([^"]+)"/.exec(forced.line ?? '')?.[1]?.replace(/ v\d+$/, '') }, thought: '(fake) I want to.' }], reason: process.env.PIP_FAKE_REASON ?? '(fake) test', mood: 'calm', remember: null };
+  if (forced) return { ...(process.env.PIP_FAKE_IDEA ? { idea: process.env.PIP_FAKE_IDEA } : {}), moves: [{ move: forced.name, details: { title: process.env.PIP_FAKE_TITLE ?? '', ...(process.env.PIP_FAKE_WHAT ? { what: process.env.PIP_FAKE_WHAT } : {}), ...(process.env.PIP_FAKE_TEXT ? { text: process.env.PIP_FAKE_TEXT } : {}), ...(process.env.PIP_FAKE_WHY ? { why: process.env.PIP_FAKE_WHY } : {}), ...(process.env.PIP_FAKE_FORM ? { form: process.env.PIP_FAKE_FORM } : {}), name: /"([^"]+)"/.exec(forced.line ?? '')?.[1]?.replace(/ v\d+$/, '') }, thought: '(fake) I want to.' }], reason: process.env.PIP_FAKE_REASON ?? '(fake) test', mood: 'calm', remember: null };
   if (process.env.PIP_FAKE_STYLE === 'greedy') pool.splice(0, pool.length, ...pool.filter((m) => m.name !== 'ask_for' && m.name !== 'want').slice(0, random() < 0.75 ? 1 : 2).slice(-1)); // like the real model: (almost) always the top move
   const n = 1 + Math.floor(random() * MAX_PICK);
   const picked = [];

@@ -1,5 +1,6 @@
 // Phase 4: body, moves, brain and autopilot, without a model.
 // Run: node tests/brain.mjs
+process.env.PIP_ONE_WORDING = '1'; // (the game's fixed lines take turns in wording, wording.js: here always the first)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { tickBody, noteMove, noteMood, bodyText, ensureBody } from '../body.js';

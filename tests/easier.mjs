@@ -1,5 +1,6 @@
 // Making what he finds interesting, made easier (13 Dec): an ideas notebook, a softer "my hands can rest", a day that
 // does not end when his goals are done, skill cards for coding, his own tricks, and one program per name.
+process.env.PIP_ONE_WORDING = '1'; // (the game's fixed lines take turns in wording, wording.js: here always the first)
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -148,7 +149,7 @@ const now = Date.parse('2026-12-13T12:00:00Z');
     let s = read(file);
     assert.equal(s.apps.length, new Set((s0.apps ?? []).map((a) => a.name.toLowerCase())).size + 1); // (two with one name in the live state become one first)
     const name = s.apps.at(-1).name;
-    s.plan.queue = []; s.pace = null; fs.writeFileSync(file, JSON.stringify(s));
+    s.plan.queue = []; s.pace = null; delete s.tired; s.recent.moves = []; fs.writeFileSync(file, JSON.stringify(s)); // (and he is not tired of making: on a day he made a lot, making rests for an hour, loops.js)
     const out = run(dir, { ...env, PIP_CLOCK_SHIFT_MIN: '20' });
     s = read(file);
     assert.equal(s.apps.filter((a) => a.name === name).length, 1, out.slice(-1500));

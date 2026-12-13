@@ -1,6 +1,7 @@
 // Not a room full of small things. The game steers (this file); when his room is full, what he makes goes to his museum (tests/full.mjs). His urge to
 // make (body.js: it grows by the hour and drops when he has made something) decides how inviting making is, a room with
 // plenty of things pulls a little less, and using or improving what he has, his hobby and going out pull more.
+process.env.PIP_ONE_WORDING = '1'; // (the game's fixed lines take turns in wording, wording.js: here always the first)
 import assert from 'node:assert/strict';
 import { MAX_PER_DAY, MAX_OUTSIDE, ROOM_PLENTY, roomThings, roomHasPlenty } from '../decor.js';
 import { preflight, dayLimits } from '../limits.js';
