@@ -12001,3 +12001,8 @@ I finished my goals for today, so I want to play a slow drone on the synth and t
 - record_song (Slow Drone Test): Patch the synth to see how low it goes.
 - mood: focused
 
+## 13/12/2026, 09:54:37
+Sit and listen to the house for a bit.
+- do (by the window): Sit and listen to the house for a bit.
+- mood: focused
+
