@@ -60,14 +60,17 @@ export const cardText = (cards) => cards.map((c) => `${c.title}\n${c.lines.map((
 // ---- His own cards: one trick he wrote down after a program that worked.
 export const LEARNED_KEEP = 8;
 const words = (t) => new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 3));
-export function noteLearned(s, text, { name = '', now = Date.now() } = {}) {
+// kind: 'program' (the default), 'drawing', 'thing' or 'song': each kind of making has its own short list.
+const listOf = (s, kind) => (kind === 'program' ? (s.codeTricks ??= []) : ((s.tricks ??= {})[kind] ??= []));
+export function noteLearned(s, text, { name = '', now = Date.now(), kind = 'program' } = {}) {
   const t = String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
   if (t.length < 12 || /^(null|none|nothing|n\/?a)\.?$/i.test(t)) return null;
-  s.codeTricks ??= [];
+  const have = listOf(s, kind);
   const w = words(t);
-  if (s.codeTricks.some((x) => { const o = words(x.text); const both = [...w].filter((k) => o.has(k)).length; return both >= Math.min(w.size, o.size) * 0.6; })) return null; // he knows that one
-  const trick = { text: t, from: String(name).slice(0, 60), at: new Date(now).toISOString() };
-  s.codeTricks = [...s.codeTricks, trick].slice(-LEARNED_KEEP);
+  if (have.some((x) => { const o = words(x.text); const both = [...w].filter((k) => o.has(k)).length; return both >= Math.min(w.size, o.size) * 0.6; })) return null; // he knows that one
+  const trick = { text: t, from: String(name ?? '').slice(0, 60), at: new Date(now).toISOString() };
+  have.push(trick);
+  have.splice(0, Math.max(0, have.length - LEARNED_KEEP));
   return trick;
 }
-export const learnedLines = (s, n = 5) => (s.codeTricks ?? []).slice(-n).map((x) => `${x.text}${x.from ? ` (from "${x.from}")` : ''}`);
+export const learnedLines = (s, n = 5, kind = 'program') => (kind === 'program' ? s.codeTricks ?? [] : s.tricks?.[kind] ?? []).slice(-n).map((x) => `${x.text}${x.from ? ` (from "${x.from}")` : ''}`);

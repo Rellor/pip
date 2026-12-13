@@ -17,7 +17,12 @@ import { kindOf } from './body.js';
 import { noveltyBoost, untriedNow, nudgeNow, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
 import { restingMove, tiredOf } from './loops.js';
 import { canBrowse, interests, HOBBY_AT } from './curiosity.js';
-import { leadText } from './leads.js';
+// The small free step ("do") was his way out: 7 to 22 times a day, more than any real move ("a quiet moment by the
+// window"). It makes nothing and changes nothing. Three of his last six moves were that: it is off his list until he has
+// done other things. (Taken away, not forbidden in words: a small model follows its list better than a rule.)
+export const DO_LOOK = 6;
+export const DO_MAX = 3;
+export const doRests = (s) => (s.recent?.moves ?? []).slice(-DO_LOOK).filter((m) => m.move === 'do').length >= DO_MAX;
 import { canAskVisitors, unreadShelf, pieceWords } from './guests.js';
 import { showable, carriedToday } from './museum.js';
 import { canBuildOn } from './sittings.js';
@@ -161,7 +166,7 @@ export const MOVES = [
   { name: 'revise_song', maker: true, line: (s) => `rewrite one section of a song I made (${names((s.studio?.songs ?? []).filter((x) => x.pattern).slice(-3).map((x) => x.name))}): {name, section, why}`, when: (s, n) => (s.studio?.songs ?? []).some((x) => x.pattern) && can(s, 'record_song', n) && instruments(s).length > 0, score: (s) => 0.5 + s.body.creativity / 6 },
   { name: 'play_piano', line: (s) => `${instruments(s).length === 1 ? 'hum or sing a tune' : 'make music'}: {notes like "C4 E4 G4:2 E4:4", instrument: ${instruments(s).join(' or ')}}`, when: (s) => instruments(s).length > 0, score: (s) => 0.8 + s.calm / 10 },
   // --- learning ---
-  { name: 'search_web', line: (s, n) => `look something up online and say why I want to know (my why is searched with it: a real question finds a better page)${wondering(s, n).length ? ` (I came across these and know little about them: ${wondering(s, n).map((t) => (t.length > 44 ? `${t.slice(0, 42)}…` : t)).join(', ')})` : ''}: {query, why}${leadText(s) ? `.${leadText(s)}` : ''}`, when: () => true, score: (s, n) => 0.8 + s.body.curiosity / 3 + (wondering(s, n).length ? 1.0 : 0) + (s.leads?.length ? 0.4 : 0) },
+  { name: 'search_web', line: (s, n) => `look something up online and say why I want to know (my why is searched with it)${wondering(s, n).length ? ` (I came across these and know little about them: ${wondering(s, n).map((t) => (t.length > 44 ? `${t.slice(0, 42)}…` : t)).join(', ')})` : ''}: {query, why}`, when: () => true, score: (s, n) => 0.8 + s.body.curiosity / 3 + (wondering(s, n).length ? 1.0 : 0) + (s.leads?.length ? 0.4 : 0) },
   { name: 'browse', line: (s) => `browse the web for a while: the game opens something for me (a fresh page about something I like, something a person wrote on their own site, today's news, or something new): {}`, when: (s, n) => canBrowse(s, n), score: (s) => 0.7 + s.body.curiosity / 3 + s.body.boredom / 6 + (interests(s).length ? 0 : 1) },
   { name: 'read_book', line: () => 'read about something and say why I want to: {topic, why}', when: () => true, score: (s) => 0.8 + s.body.curiosity / 4 },
   { name: 'find_picture', line: () => 'find a picture of something online: {query}', when: (s, n) => left(s, 'find_picture', n) > 0, score: (s) => 0.3 + s.body.curiosity / 6 },
@@ -175,7 +180,7 @@ export const MOVES = [
   // --- body ---
   { name: 'rest', line: () => 'rest for a while: {}', when: () => true, score: (s) => 0.2 + (10 - s.energy) / 2 },
   // A free move in his own words. It leaves nothing behind, so it is offered, but less than the moves that really make or grow something.
-  { name: 'do', line: () => 'do something small in my own words, only when no other move fits; not for planning, judging, cooking or anything that has its own move above (it does not make anything): {what}', when: () => true, score: () => 0.4 },
+  { name: 'do', line: () => 'do something small in my own words, only when no other move fits; not for planning, judging, cooking or anything that has its own move above (it does not make anything): {what}', when: (s) => !doRests(s), score: () => 0.4 },
   // --- my things ---
   { name: 'phone', line: (s) => `use my phone: Lights (${lampsOf(s).slice(0, 3).map((e) => `"${lampName(e)}" ${lampNow(e).on ? `on ${lampNow(e).level}%` : 'off'}`).join(', ')}) or an app: {lamp, switch, level 25/50/75/100, color, name, timer: {at, do}} or {app}`, when: (s) => Boolean(s.phone) && (lampsOf(s).length > 0 || (s.apps ?? []).length > 0), score: (s, n) => 0.5 + (darkLampOff(s, n) ? 2.5 : 0) },
   { name: 'use', line: (s) => `use one of my things (${usable(s).slice(0, 3).map((d) => `"${d.name}": ${(d.uses ?? []).map((u) => u.label).slice(0, 2).join(' / ')}`).join('; ')}): {name, label}`, when: (s) => usable(s).length > 0, score: (s) => 1.1 + (roomHasPlenty(s.decor) ? 0.4 : 0) }, // using what he has, more so when he has a lot

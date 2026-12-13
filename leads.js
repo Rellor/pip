@@ -1,7 +1,7 @@
 // Pages he found and has not read. A search finds more than the one page he opens, and until now the others were
 // thrown away: he read one page and that was the end of it. Now they wait for him a few days as leads, with a title
-// or two from the day's shelf that is near what he likes (feeds.js). They stand on his list with search_web: he gives
-// the title as his query and reads that page. One thing leads to another, and it is his choice which.
+// or two from the day's shelf that is near what he likes (feeds.js). He sees them when he thinks: he gives
+// the title as his search and reads that page. One thing leads to another, and it is his choice which.
 export const LEADS_KEEP = 6;
 export const LEADS_SHOWN = 3;
 export const LEAD_DAYS = 3;
@@ -35,11 +35,11 @@ export function shownLeads(s, { count = false } = {}) {
   return pick;
 }
 const shortTitle = (t) => (t.length > 60 ? `${t.slice(0, 58).replace(/\s+\S*$/, '')}…` : t);
-// For his list of moves, with search_web.
+// For his prompt: what he could read on.
 export function leadText(s) {
   const pick = shownLeads(s);
   if (!pick.length) return '';
-  return ` Pages I found and have not read (to read one I give its title as my query): ${pick.map((l) => `"${shortTitle(l.title)}"${l.site ? ` (${l.site})` : ''}`).join('; ')}.`;
+  return `Pages I found and have not read: ${pick.map((l) => `"${shortTitle(l.title)}"${l.site ? ` (${l.site})` : ''}`).join('; ')}. To read one I look it up (search_web) with its title as my query.`;
 }
 // Is his query one of his leads? The title as he was shown it, or nearly all of its words.
 export function findLead(s, query) {

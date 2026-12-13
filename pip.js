@@ -15,6 +15,8 @@ import { seal, unseal, sealSecret, sealState, unsealState, sealFields, PRIVATE }
 import { applyChanges } from './changes.js';
 import { noteIdea, ideaLines, ideaMade, fadeIdeas, sameIdea } from './ideas.js';
 import { cardsFor, cardText, noteLearned, learnedLines } from './howto.js';
+import { wantsTakes, pastWork, takesPrompt, takesSchema, pickTake, fakeTakes, laterLook } from './takes.js';
+import { leansOn, guardNote, guardLeft, noteGuard, noteLine, shownBest } from './voice.js';
 import { giveForAsk } from './gifts.js';
 import { needsFresh, freshStart } from './fresh.js';
 import { ensureQuota, candidates, count, markOut, read429, MAX_RETRY_WAIT_MS, countBusy, bigPace, headRests, retryBusy, groups } from './models.js';
@@ -84,7 +86,7 @@ const MAX_APP_UPDATES_PER_DAY = 4;
 import { pictureType, pictureSize, ntfyPoll, isFromBas, ntfyText, downloadAttachment } from './inbox.js';
 import { refreshNews } from './news.js';
 import { refreshShelf, shelfItems, offShelf, readPage } from './feeds.js';
-import { addLeads, fadeLeads, shownLeads, findLead, dropLead, shelfLeads } from './leads.js';
+import { addLeads, fadeLeads, shownLeads, findLead, dropLead, shelfLeads, leadText } from './leads.js';
 import { tooSimilar } from './repeat.js';
 import { ensureFeelings, stepFeelings, felt, nudge, eatNow, emotionWord, failStep, notHungry } from './feelings.js';
 import { cleanUses, findUse, addUse, stepsProblem } from './uses.js';
@@ -697,6 +699,19 @@ function owedLines(s, now = Date.now()) {
   const said = (s.inbox ?? []).filter((m) => m.readAt === o.at).map((m) => `"${String(m.text ?? '').slice(0, 260)}"`).join(' and '); // (read from his inbox each time: nothing of a private message is kept anywhere else)
   return [`Bas wrote to me ${h === 1 ? 'an hour' : `${h} hours`} ago${said ? `: ${said}` : ''}. I have not answered him. He cannot see what I think unless I tell him. If I have anything to say about it (a thank you, a no, what I did with it), I say it now with tell, in my own words.`];
 }
+// What stays the same is not said at every thought. "With my things: watering can, trowel ..." and five lines like
+// it stood in every prompt, word for word: a third of what he notices, and a long prompt makes a small model copy more.
+// A line like that is said when it changes, and otherwise once in a few hours.
+const SELDOM_HOURS = 6;
+function seldom(s, key, lines, now = Date.now()) {
+  if (!lines.length) return lines;
+  s.told ??= {};
+  const said = lines.join('\n');
+  const t = s.told[key];
+  if (t && t.said === said && now - t.at < SELDOM_HOURS * 3_600_000) return [];
+  s.told[key] = { said, at: now };
+  return lines;
+}
 function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWork = null }) {
   const when = new Date().toLocaleString('en-GB', { timeZone: TZ, weekday: 'long', hour: '2-digit', minute: '2-digit' });
   const sky = [isNight() ? 'night' : null, weatherText(s.weather)].filter(Boolean).join(', ');
@@ -716,13 +731,14 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     messages: unread.map((m) => `(${ago(m.at)}) "${text(m.text, 400)}"`),
     memories: [...markUsed(recall(s, focus, 5)).map((m) => m.text), ...touch(s, focus)], // (and now and then a faded one that something touched)
     projects: [...projectLines(s), ...s.projects.filter((p) => p.status === 'done').slice(-2).map((p) => `"${p.title}" (done${p.proud ? ', proud of it' : ''})`)],
+    voice: shownBest(s).map((b) => b.text),
     goals: (s.intent?.items ?? []).map((i) => `[${i.done ? 'x' : ' '}] ${i.text}`),
     goalsDone: (s.intent?.items ?? []).length && s.intent.items.every((i) => i.done) ? `All done. That was my plan for today, not my whole day: what comes now is up to me.${ideaLines(s).length ? ' One of my ideas below can be next.' : ''}` : '',
     ideas: ideaLines(s), // his own ideas he has not made yet (ideas.js)
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...stuffLines(s), ...carryLines(s), ...otherLines(s), ...sittingLines(s), ...museumLines(s), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...boardLines(s), ...dropLines(s), ...beliefLines(s), ...[landLine(s)].filter(Boolean), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...darkLines(s), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...seldom(s, 'stuff', stuffLines(s)), ...seldom(s, 'carry', carryLines(s)), ...otherLines(s), ...sittingLines(s), ...seldom(s, 'museum', museumLines(s)), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...seldom(s, 'board', boardLines(s)), ...dropLines(s), ...seldom(s, 'belief', beliefLines(s)), ...seldom(s, 'land', [landLine(s)].filter(Boolean)), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...[leadText(s)].filter(Boolean), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...seldom(s, 'dark', darkLines(s)), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -850,15 +866,27 @@ async function makeIt(s, soul, system, st) {
       } catch (e) { console.error('⚠️  plan first:', e.message); planned = null; }
       if (planned && !planned.ok) return { ...st, make: false, planFail: planned.why, planned: { ok: false } };
     }
+    // Five ways first (takes.js): one smart call, and the game takes his first way that is not like what he made before.
+    if (wantsTakes(st) && (!process.env.PIP_FAKE || process.env.PIP_FAKE_TAKES)) {
+      try {
+        const past = pastWork(s, st.action);
+        const got = process.env.PIP_FAKE ? fakeTakes() : await askGemini(system, takesPrompt({ soul, action: st.action, what: text(st.details.what, 200), why: text(st.details.why, 200), past }), 1, [], { schema: takesSchema, maxTokens: THINK_ROOM + 500, group: 'big' });
+        const pick = pickTake(got?.takes, past);
+        if (pick) {
+          st = { ...st, details: { ...st.details, take: pick.take } };
+          console.log(`   🖐️ ${pick.of} ways to do it. He takes ${pick.i === 0 ? 'the one that pulls at him most' : `his number ${pick.i + 1} (the ones before it were too much like what he made already)`}: ${pick.take.slice(0, 160)}`);
+        }
+      } catch (e) { console.error('⚠️  five ways:', e.message); }
+    }
     const lessons = lessonsFor(s, st.action);
     const recipes = current ? [] : recipesFor(s, st.action, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`);
     const notes = notesFor(s, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.why ?? ''} ${st.details?.change ?? ''}`, st.details?.project);
-    const mctx = { site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned)].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s, st)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', howto: ['make_app', 'update_app'].includes(st.action) ? cardText(cardsFor(`${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`)) : '', tricks: ['make_app', 'update_app'].includes(st.action) ? learnedLines(s) : [], soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
+    const mctx = { site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned)].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s, st)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', howto: ['make_app', 'update_app'].includes(st.action) ? cardText(cardsFor(`${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`)) : '', tricks: ['make_app', 'update_app'].includes(st.action) ? learnedLines(s) : TRICK_KIND[st.action] && !st.details?.print ? learnedLines(s, 4, TRICK_KIND[st.action]) : [], tricksOf: { drawing: 'DRAWINGS', thing: 'THINGS', song: 'SONGS' }[TRICK_KIND[st.action]] ?? 'PROGRAMS', soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
     const mprompt = makerPrompt(mctx);
     if (process.env.PIP_DUMP) await appendFile(`${process.env.PIP_DUMP}.maker`, `\n\n=================== ${st.action}\n${mprompt}`);
     const think = ['make_app', 'update_app', 'make_site', 'update_site'].includes(st.action) ? { think: 'high' } : {}; // code needs the most thought
     const reply = process.env.PIP_FAKE ? fakeMade(st) : await askGemini(system, mprompt, 1, [], { group: 'big', ...think });
-    if (st.action === 'record_song') return finishSong(st, reply, { songs: s.studio.songs, maxBars: maxBars(lvl), allowed: [...instruments(s), 'drums'] });
+    if (st.action === 'record_song') { const song = finishSong(st, reply, { songs: s.studio.songs, maxBars: maxBars(lvl), allowed: [...instruments(s), 'drums'] }); return reply?.learned && song && typeof song === 'object' ? { ...song, learned: reply.learned } : song; }
     // The game checks it (verify.js): measured facts, and one retry with them. The better try is kept.
     const limits = { parts: maxParts(lvl), bars: maxBars(lvl) };
     const check = async (m) => {
@@ -886,6 +914,7 @@ async function makeIt(s, soul, system, st) {
   }
 }
 
+const TRICK_KIND = { draw: 'drawing', decorate: 'thing', record_song: 'song' }; // what he learns from making one is kept for the next (howto.js)
 // Pip does not read anyone's name: whoever wrote to him is "someone".
 const noName = (t) => String(t).replace(/\bBas(?='s)\b/g, 'someone').replace(/\bBas\b/g, 'someone');
 const SLOW_REST_MIN = 20; // a model that did not answer in time is tried last for this long
@@ -1252,6 +1281,7 @@ function applyInnerLife(s, r, detail, replying = false) {
   const at = new Date().toISOString();
   const inner = text(r.inner, 600) || text(r.thought, 300);
   if (inner) {
+    { const best = noteLine(s, text(r.thought, 200) || inner); if (best) console.log(`   ✒️ one of his better lines (kept): ${best.text.slice(0, 110)}`); } // (voice.js)
     s.thoughts.push({ at, text: inner, short: text(r.thought, 200), mood: s.mood, action: r.action, detail }); // the oldest go to the archive at the end of the wake-up
   }
   for (const t of strings(r.wants_done)) {
@@ -1650,6 +1680,11 @@ async function wakeUp() {
   const looking = state.pictures.filter((p) => !p.seen).slice(0, 3);
   const images = [];
   // He sees his own work (like Pino hearing his music back): what he made last time, shown first (photo.js).
+  // A second look, the day after (takes.js): once a day, at home and awake, one thing he made a day or so ago.
+  if (!state.lookBack && !state.where && !state.last?.sleeping && !process.env.PIP_NO_PHOTO) {
+    const l = laterLook(state);
+    if (l) { state.lookBack = { ...l, at: new Date().toISOString(), later: true }; state.laterDay = new Date().toISOString().slice(0, 10); }
+  }
   const lb = state.lookBack;
   state.lookBack = null;
   let ownWork = null;
@@ -1659,7 +1694,7 @@ async function wakeUp() {
   } else if (lb && Date.now() - Date.parse(lb.at) < 3 * 3_600_000 && !process.env.PIP_NO_PHOTO && !state.last?.sleeping) {
     try {
       const shot = lb.file ? await renderFile(lb.file, 'web', lb.kind === 'app' ? { width: 900, height: 640, wait: 1500 } : {}) : await takePhoto(lb.name, new Date().toISOString(), state, 'web', [], 'close');
-      if (shot.bytes) { images.push({ mime: 'image/jpeg', data: Buffer.from(shot.bytes).toString('base64') }); ownWork = { name: lb.name, why: findMade(state, lb.name, { drawing: 'drawing', app: 'program', thing: 'thing' }[lb.kind] ?? null)?.item.why ?? '', what: { drawing: 'drawing', app: 'program', thing: 'thing' }[lb.kind] ?? 'work', how: { drawing: 'draw a new version', app: 'update_app: one new thing or a fix', thing: 'change_thing' }[lb.kind] ?? 'change it' }; console.log(`👀 Pip looks at his ${ownWork.what}: ${lb.name}`); }
+      if (shot.bytes) { images.push({ mime: 'image/jpeg', data: Buffer.from(shot.bytes).toString('base64') }); ownWork = { name: lb.name, why: findMade(state, lb.name, { drawing: 'drawing', app: 'program', thing: 'thing' }[lb.kind] ?? null)?.item.why ?? '', what: { drawing: 'drawing', app: 'program', thing: 'thing' }[lb.kind] ?? 'work', how: { drawing: 'draw a new version', app: 'update_app: one new thing or a fix', thing: 'change_thing' }[lb.kind] ?? 'change it' }; if (lb.later) { const hit = findMade(state, lb.name, ownWork.what === 'work' ? null : ownWork.what); Object.assign(ownWork, { later: true, thought: hit?.item.thinks ?? '' }); if (hit) hit.item.second = { at: new Date().toISOString() }; } console.log(`👀 Pip looks at his ${ownWork.what}: ${lb.name}`); }
     } catch (e) { console.error('⚠️  look back:', e.message); }
   }
   for (const p of looking) {
@@ -1703,7 +1738,7 @@ async function wakeUp() {
     addMemory(state, ev.text, ev.big ? 7 : 4, 'memory', new Date().toISOString());
   }
   const retry = startRetry(state); // the early second try after something did not work (retry.js)
-  const reasons = [...(ownWork ? [`I want to look at the ${ownWork.what} I just made`] : []), ...(retry ? ['I am up again to try another way'] : []), ...wakeReasons(state, { unread: unread.length, woke: wokeNow }).filter((r) => !(retry && /^something did not work/.test(r)))]; // on a second try the failure is told once, with what to do instead (retryLines): repeating a failed action in the prompt makes a small model repeat it
+  const reasons = [...(ownWork ? [ownWork.later ? `I want to look again at the ${ownWork.what} I made a day ago` : `I want to look at the ${ownWork.what} I just made`] : []), ...(retry ? ['I am up again to try another way'] : []), ...wakeReasons(state, { unread: unread.length, woke: wokeNow }).filter((r) => !(retry && /^something did not work/.test(r)))]; // on a second try the failure is told once, with what to do instead (retryLines): repeating a failed action in the prompt makes a small model repeat it
   let answer = null;
   let choice = null;
   let via = 'autopilot';
@@ -1723,7 +1758,19 @@ async function wakeUp() {
       const prompt = brainPrompt(ctx);
       if (state.street) state.street.happened = []; // told once
       if (process.env.PIP_DUMP) await writeFile(process.env.PIP_DUMP, prompt);
-      const reply = process.env.PIP_FAKE ? fakeReply(offered) : await askGemini(system, prompt, 2, images, { schema: brainSchema(offered.map((m) => m.name)), maxTokens: THINK_ROOM + 800, think: 'low', ...(unread.length ? { group: 'big', reply: true } : {}) }); // answering Bas: the big model
+      let reply = process.env.PIP_FAKE ? fakeReply(offered) : await askGemini(system, prompt, 2, images, { schema: brainSchema(offered.map((m) => m.name)), maxTokens: THINK_ROOM + 800, think: 'low', ...(unread.length ? { group: 'big', reply: true } : ownWork?.later && !headRests(state.quota) ? { group: 'big' } : {}) }); // answering Bas: the big model (and the second look at his own work: that is worth a smart call)
+      { // the word guard (voice.js): a thought that leans on one of his stock phrases is asked once more, in other words
+        const best = shownBest(state);
+        const lean = leansOn(reply?.reason, state.thoughts, best);
+        if (lean && guardLeft(state) > 0 && !unread.length && (!process.env.PIP_FAKE || process.env.PIP_FAKE_REASON2)) {
+          let second = null;
+          try { second = process.env.PIP_FAKE ? { ...reply, reason: process.env.PIP_FAKE_REASON2 } : await askGemini(system, prompt + guardNote(lean), 1, images, { schema: brainSchema(offered.map((m) => m.name)), maxTokens: THINK_ROOM + 800, think: 'low' }); } catch (e) { console.error('⚠️  word guard:', e.message); }
+          const better = Boolean(second?.reason && Array.isArray(second.moves) && second.moves.length && !leansOn(second.reason, state.thoughts, best));
+          noteGuard(state, lean, { better });
+          console.log(`   🗣️ "${lean.phrase}" again (${lean.kind === 'line' ? 'a line he said before' : `in ${lean.n} of his last thoughts`}): asked once more in other words${better ? ` → "${String(second.reason).slice(0, 110)}"` : ' (no better answer came: the first one stays)'}`);
+          if (better) reply = second;
+        }
+      }
       answer = toAnswer(reply, offered.map((m) => m.name));
       answer.steps = realMaking(state, projectSteps(state, realProjectWork(state, answer.steps))); // pretending to do a project step ("do: sculpt the body") becomes the real step
       answer.steps = realDo(answer.steps, { has: instruments(state), canPlay: instruments(state).length > 0, canGo: (place) => !process.env.PIP_NO_OUT && !state.where && Boolean(canGo(state, place).ok) }); // (what he CAN do, not only what was on his list: when going out had dropped off the list he "walked to the pond" in a free step, six times, and never left his room) // and a "do" that is really playing his flute or going out is done for real (loops.js)
@@ -2592,7 +2639,7 @@ async function wakeUp() {
   state.emotion = emotionWord(state);
   steps.forEach((st, i) => {
     const d = st.details;
-    const entry = { at: new Date(startedAt + offsets[i] + 1000).toISOString(), action: st.action, thought: st.thought, ...(st.as ? { as: st.as } : {}) }; // "as": a real move (plan, judge...) carried out as a "do"
+    const entry = { at: new Date(startedAt + offsets[i] + 1000).toISOString(), action: st.action, thought: st.thought, ...(st.as ? { as: st.as } : {}), ...(st.details?.take ? { take: text(st.details.take, 300) } : {}) }; // "as": a real move (plan, judge...) carried out as a "do"
     if (st.fallback) entry.fallback = true;
     const page = (p) => (p ? { title: p.title, url: p.url, text: clip(p.text, 1500), ...(p.site ? { site: p.site } : {}) } : null);
     if (st.dupSearch) entry.dup = true;
@@ -2747,6 +2794,7 @@ async function wakeUp() {
   }
   for (const st of steps) {
     if (!st.made || st.made.failed) continue;
+    { const kind = TRICK_KIND[st.action]; const trick = kind && !st.details?.print ? noteLearned(state, st.details?.learned ?? st.learned, { name: st.made?.name ?? st.made?.entry?.name ?? st.made?.recording?.name ?? st.details?.name, kind }) : null; if (trick) console.log(`   🧩 a trick he wrote down (${kind}): ${trick.text}`); } // (howto.js)
     if (['decorate', 'change_thing', 'extend_thing', 'make_clothes'].includes(st.action)) {
       const id = st.made?.entry?.id ?? st.made?.id;
       const name = st.made?.name ?? st.made?.entry?.name ?? st.details?.name;
@@ -2864,6 +2912,7 @@ async function wakeUp() {
     if (idea) { addMemory(state, `I had an idea of my own, "${idea.what}", and I made it.`, 6, 'memory', new Date().toISOString()); console.log(`   💡 his own idea, made: ${idea.what}`); }
   }
   shownLeads(state, { count: true }); // (he saw them on his list this time: they take turns)
+  if (via === 'brain') shownBest(state, { count: true }); // (and two of his best lines)
   for (const gone of fadeIdeas(state)) console.log(`   💡 an old idea let go: ${gone.what}`);
   if (answer.idea && !steps.some((st) => isMade(st) && sameIdea(answer.idea, madeText(st)))) { // (not when he is making it right now)
     const idea = noteIdea(state, answer.idea);

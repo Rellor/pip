@@ -179,7 +179,9 @@ export function weatherLines(s, now = Date.now()) {
   const want = skates.length && ice < ICE_HOLDS ? ` My ${skates[0]} need${/s$/.test(skates[0]) ? '' : 's'} ice that holds: that takes a few hours of frost (below zero).` : '';
   if (s.myWeather) {
     const days = forecast(s.myWeather, now, 3, ice);
-    return [`The weather of my world is my own program "${s.myWeather.name}" (version ${s.myWeather.version}): ${s.myWeather.rules.slice(0, 6).map(ruleText).join('; ')}. The coming days: ${forecastText(days)}. ${pond}${want}${want && !days.some((d) => d.iceHolds) ? ' My program gives no such frost in the coming days: I can rewrite it (code_weather).' : ''}`];
+    // (The rules themselves are not read out at every thought: they were a fifth of what he notices, every time. He sees
+    // them when he rewrites his program, and what they give is in the coming days.)
+    return [`The weather of my world is my own program "${s.myWeather.name}" (version ${s.myWeather.version}, ${s.myWeather.rules.length} rules; I can rewrite it: code_weather). The coming days: ${forecastText(days)}. ${pond}${want}${want && !days.some((d) => d.iceHolds) ? ' My program gives no such frost in the coming days: I can rewrite it (code_weather).' : ''}`];
   }
   return [`The weather of my world follows the real sky for now. It can be mine: I can write my own weather program (code_weather), with rules for when it rains, snows or freezes. ${pond}${want}`];
 }
