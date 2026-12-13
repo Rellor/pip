@@ -3194,6 +3194,7 @@ function renderInfo(info) {
       box.append(row);
       if (sec.next) box.append(el('div', sec.next, 'inext'));
     }
+    if (sec.text) box.append(el('div', sec.text, 'itext')); // a text of his, as he wrote it: every line break kept
     if (sec.quote) { const q = el('blockquote', sec.quote, 'iquote'); if (sec.quoteNote) q.append(el('small', sec.quoteNote)); box.append(q); }
     if (sec.bars) for (const b of sec.bars) {
       const row = el('div', null, 'ibar');
@@ -4565,7 +4566,8 @@ function headlineBase(st) {
     case 'take_down_print': return ['🖨️', 'Taking a print off the wall'];
     case 'blueprint': return ['📐', `Planning ${d.name || st.name || 'something new'}`];
     case 'make_move': return ['🕺', `Designing the move “${d.name || st.name || '…'}”`];
-    case 'do': return [d.emoji || st.emoji || '✨', d.what || st.what || 'Doing something'];
+    case 'do': if ((d.as ?? st.as) === 'write') return ['✍️', `Writing ${d.name || st.name || 'a text'}`]; // a text of his own
+      return [d.emoji || st.emoji || '✨', d.what || st.what || 'Doing something'];
     case 'walk_to': return ['🚶', `Walking to the ${d.object || st.object || 'room'}`];
     case 'eat': return ['🍽️', `Eating ${d.food || st.food || 'a snack'}`];
     case 'decorate': return ['🛠️', d.play ? `Building ${d.name || st.name || 'something'} to use outside` : `Making ${d.name || st.name || 'something'} in his workshop`];
@@ -4656,7 +4658,7 @@ function dayCard(e) {
   const kind = KINDS[e.action] || 'other'; // anything without its own card still gets one, built from what the entry holds
   const [icon] = headline(e);
   const card = el('article', null, `card ${kind}`);
-  const labels = { search: 'Searched the web', read: e.action === 'browse' ? 'Browsed the web' : 'Read', piano: e.action === 'record_song' ? (e.failed ? 'Tried to record a song' : 'Recorded a song') : String(e.instrument || '').toLowerCase() === 'voice' ? 'Sang' : `Played ${playedOf(e)[1]}`, diary: 'Wrote in his diary', shop: 'Went to the grocery store', out: e.action === 'came_home' ? 'Came home' : e.failed ? 'Wanted to go out' : 'Went out', event: 'Something happened', rest: 'Rested', ask: 'Added a want', walk: 'Walked', make: 'Worked on his room', eat: 'Ate something', do: 'Did something', cook: 'Cooked', photo: 'Took a photo', find: 'Found a picture', print: 'Printed a photo' };
+  const labels = { search: 'Searched the web', read: e.action === 'browse' ? 'Browsed the web' : 'Read', piano: e.action === 'record_song' ? (e.failed ? 'Tried to record a song' : 'Recorded a song') : String(e.instrument || '').toLowerCase() === 'voice' ? 'Sang' : `Played ${playedOf(e)[1]}`, diary: 'Wrote in his diary', shop: 'Went to the grocery store', out: e.action === 'came_home' ? 'Came home' : e.failed ? 'Wanted to go out' : 'Went out', event: 'Something happened', rest: 'Rested', ask: 'Added a want', walk: 'Walked', make: 'Worked on his room', eat: 'Ate something', do: e.as === 'write' ? 'Wrote a text' : 'Did something', cook: 'Cooked', photo: 'Took a photo', find: 'Found a picture', print: 'Printed a photo' };
   const header = el('header');
   header.append(el('span', icon), el('span', labels[kind] || String(e.action || 'something').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()), 'kind'), el('time', hm(Date.parse(e.at))));
   card.append(header);
@@ -4730,6 +4732,10 @@ function dayCard(e) {
   } else if (kind === 'ask') {
     card.append(el('h3', e.item || '', 'title'));
     if (e.reason) card.append(el('p', e.reason, 'muted'));
+  } else if (kind === 'do' && e.as === 'write' && e.text) { // a text he wrote: the whole text, right here
+    card.append(el('h3', e.name || 'A text', 'title'));
+    if (e.wrote) card.append(el('p', String(e.wrote).replace(/^./, (c) => c.toUpperCase()), 'muted'));
+    card.append(el('div', e.text, 'itext'));
   } else if (kind === 'do') {
     card.append(el('h3', e.what || '', 'title'));
   } else if (kind === 'cook') {
@@ -4927,7 +4933,7 @@ function lineOf(e) {
     case 'blueprint': return ['Planned', name];
     case 'make_move': return ['Designed a move', name];
     case 'happened': return ['', e.what || 'Something happened'];
-    case 'do': return ['', cap(String(e.what || 'Did something small').replace(/_/g, ' '))];
+    case 'do': return e.as === 'write' && e.name ? ['Wrote', `${e.name}${e.form ? ` · ${String(e.form).replace(/-/g, ' ')}` : ''}`] : ['', cap(String(e.what || 'Did something small').replace(/_/g, ' '))];
     default: return ['', headlineBase(e)[1]];
   }
 }
@@ -5062,7 +5068,7 @@ function renderDay(s) {
 
 // ---- Everything Pip made, in one place: things, drawings, programs, songs, prints, clothes, photos, hills and holes,
 // moves. Each as a picture with its name, newest first. A row of buttons shows only one kind. A tap opens its card.
-const MADE_TYPES = [['website', '🌐', 'Website'], ['building', '🏠', 'Buildings'], ['outside', '🌳', 'Outside'], ['thing', '🛠️', 'Room things'], ['drawing', '🎨', 'Drawings'], ['program', '💻', 'Programs'], ['song', '🎵', 'Songs'], ['print', '🖨️', 'Prints'], ['clothes', '👕', 'Clothes'], ['photo', '📷', 'Photos'], ['land', '⛰️', 'Land'], ['move', '🕺', 'Moves']];
+const MADE_TYPES = [['website', '🌐', 'Website'], ['building', '🏠', 'Buildings'], ['outside', '🌳', 'Outside'], ['thing', '🛠️', 'Room things'], ['drawing', '🎨', 'Drawings'], ['program', '💻', 'Programs'], ['song', '🎵', 'Songs'], ['writing', '✍️', 'Texts'], ['print', '🖨️', 'Prints'], ['clothes', '👕', 'Clothes'], ['photo', '📷', 'Photos'], ['land', '⛰️', 'Land'], ['move', '🕺', 'Moves']];
 // A thing he built outside that you can call a building: by its name, or because you can go inside.
 const BUILDING_WORDS = /\b(room|house|home|observatory|tower|shed|hut|cabin|pavilion|workshop|barn|mill|windmill|bridge|gate|dome|station|tent|greenhouse|lighthouse|shop|temple|castle|stage|bandstand|shelter|studio|kiosk|library|museum|chapel|fort|treehouse|planetarium|hall|cottage|garage|stable|booth|gazebo|pergola|well|fountain)\b/i;
 const isBuilding = (d) => d.kind === 'outside' && (BUILDING_WORDS.test(String(d.name).replace(/_/g, ' ')) || (d.uses ?? []).some((u) => /\b(inside|enter|go in|walk in|sit in)\b/i.test(u.label ?? '')));
@@ -5074,7 +5080,7 @@ function realSize(d) {
   return Number.isFinite(m) ? m : 0;
 }
 const sizeWord = (m) => (m >= 1 ? `about ${Math.round(m)} m` : m > 0 ? `about ${Math.max(5, Math.round(m * 20) * 5)} cm` : '');
-const BADGE = { building: 'Building', outside: 'Outside', thing: 'Thing', drawing: 'Drawing', program: 'Program', song: 'Song', print: 'Print', clothes: 'Clothes', photo: 'Photo', land: 'Land', move: 'Move', website: 'Website' };
+const BADGE = { building: 'Building', outside: 'Outside', thing: 'Thing', drawing: 'Drawing', program: 'Program', song: 'Song', writing: 'Text', print: 'Print', clothes: 'Clothes', photo: 'Photo', land: 'Land', move: 'Move', website: 'Website' };
 const MADE_LIST = { thing: 'room', drawing: 'drawings', program: 'apps', song: 'studio', clothes: 'wardrobe', photo: 'photos', move: 'moves' }; // where the long list of each kind is (on the Pip tab)
 let madeFilter = ['all', ...MADE_TYPES.map(([k]) => k)].includes(store('pip-made')) ? store('pip-made') : 'all';
 function madeItems(s) {
@@ -5092,14 +5098,17 @@ function madeItems(s) {
   for (const d of s.museum ?? []) if (Array.isArray(d.parts) && d.parts.length) thing(d, 'in his museum');
   for (const d of s.depot ?? []) if (Array.isArray(d.parts) && d.parts.length) thing(d, 'in the depot of his museum');
   const newest = new Map((s.art ?? []).map((a) => [a.id, a])); // (what he said about a drawing is with his newest ones, and in his album)
-  for (const g of s.gallery ?? s.art ?? []) { const a = { ...g, ...(newest.get(g.id) ?? {}) }; if (a.file) add({ type: 'drawing', icon: '🎨', img: a.file, label: a.name, sub: a.wall ? 'painted on a wall' : 'a drawing', at: a.at ?? a.createdAt,
+  for (const g of s.gallery ?? s.art ?? []) { const a = { ...g, ...(newest.get(g.id) ?? {}) }; if (a.file) add({ type: 'drawing', icon: '🎨', img: a.file, label: a.name, sub: a.wall ? 'painted on a wall' : a.form ? String(a.form).replace(/-/g, ' ') : 'a drawing', at: a.at ?? a.createdAt,
     info: () => ({ title: a.name, icon: '🎨', subtitle: `${a.wall ? 'Painted on a wall' : 'Drawn'} ${when(a.at ?? a.createdAt)}`, image: a.file, sections: [...whatItIs('drawing', a), ...why(a.why), ...thinksOf(a)] }) }); }
   if (s.site?.file) add({ type: 'website', icon: '🌐', label: s.site.title, sub: `his website · version ${s.site.v}`, at: s.site.updatedAt,
     info: () => ({ title: s.site.title, icon: '🌐', subtitle: `His own website · started ${when(s.site.createdAt)} · version ${s.site.v}`, sections: [...whatItIs('site', s.site), ...why(s.site.why), { heading: 'What he changed last', lines: (s.site.changes ?? []).slice(-4).reverse().map((c) => `Version ${c.v}: ${c.change}`) }, { buttons: [{ label: '🌐 Open his website', run: () => { hideInfo(); openSite(); } }] }] }) });
   for (const a of s.apps ?? []) add({ type: 'program', icon: '💻', tile: () => programTile(a), label: appLook(a).title ?? a.name, sub: a.v > 1 ? `version ${a.v}` : 'a program', at: a.createdAt,
     info: () => ({ title: a.name, icon: '💻', subtitle: `Written ${when(a.createdAt)}${a.updatedAt && a.updatedAt !== a.createdAt ? ` · changed ${when(a.updatedAt)}` : ''}`, sections: [...whatItIs('program', a), ...why(a.why), ...thinksOf(a), { buttons: [{ label: '▶ Open the program', run: () => openApp(a) }] }] }) });
-  for (const r of s.studio?.songs ?? []) add({ type: 'song', icon: '🎵', tile: () => songTile(r), label: r.name, sub: `${(r.tracks ?? []).length || 1} part${(r.tracks ?? []).length === 1 ? '' : 's'}`, at: r.createdAt,
+  for (const r of s.studio?.songs ?? []) add({ type: 'song', icon: '🎵', tile: () => songTile(r), label: r.name, sub: listOf(playedWith(r)) || 'a song', at: r.createdAt,
     info: () => ({ title: r.name, icon: '🎵', subtitle: `Recorded ${when(r.createdAt)}`, sections: [...whatItIs('song', r), ...why(r.why), ...thinksOf(r), { buttons: [{ label: '▶ Listen', run: () => { const song = trackSong({ tempo: r.tempo, tracks: r.tracks }); if (song) playSong(song); } }] }] }) });
+  // A text of his own (a poem, a riddle, a complaint...): the page itself, small, with its real first lines.
+  for (const w of s.writings ?? []) add({ type: 'writing', icon: '✍️', tile: () => writingTile(w), label: w.title, sub: w.form ? String(w.form).replace(/-/g, ' ') : 'a text of his own', at: w.at,
+    info: () => ({ title: w.title, icon: '✍️', subtitle: `Written ${when(w.at)} · ${String(w.kind ?? 'a text').replace(/ \(.*$/, '')}`, sections: [{ text: w.text }, ...(w.about ? [{ heading: 'What it is', lines: [w.about] }] : []), ...why(w.why), ...thinksOf(w)] }) });
   for (const p of s.prints ?? []) if (Array.isArray(p.parts) && p.parts.length) { const d = { id: `print-${p.id}`, name: p.name, parts: p.parts, at: p.at }; add({ type: 'print', icon: '🖨️', img: () => decorThumb(d), label: p.name, sub: 'on the shelf of prints', at: p.at,
     info: () => ({ title: p.name, icon: '🖨️', subtitle: `Printed ${when(p.at)} · on the shelf at the print workshop`, image: decorThumb(d, 320), sections: [...whatItIs('print', p), ...why(p.why)] }) }); }
   for (const c of s.wardrobe ?? []) add({ type: 'clothes', icon: '👕', img: () => clothesThumb(c), label: c.name, sub: c.worn ? 'wearing it now' : 'in his wardrobe', at: c.madeAt || c.createdAt,
@@ -5112,23 +5121,51 @@ function madeItems(s) {
     info: () => ({ title: m.name, icon: '🕺', subtitle: `Thought up ${when(m.createdAt)}`, sections: [...whatItIs('move', m), ...why(m.why), { buttons: [{ label: '▶ Show the move', run: () => { preview = { move: m, start: performance.now(), until: performance.now() + Math.max(3000, (m.duration || 2) * 2000) }; hideInfo(); } }] }] }) });
   return out.sort((a, b) => Date.parse(b.at ?? 0) - Date.parse(a.at ?? 0));
 }
-// A program looks like a small screen with its icon on it.
-function programTile(a) {
-  const d = el('div', null, 'mtile prog');
-  const bar = el('span', null, 'bar'); bar.append(el('i'), el('i'), el('i'));
-  d.append(bar, el('span', appLook(a).icon ?? '💻', 'big'));
+// A text looks like the page it is written on: its title and its real first lines, small.
+function writingTile(w) {
+  const d = el('div', null, 'mtile paper');
+  d.append(el('b', String(w.title ?? '').slice(0, 40)));
+  for (const line of String(w.text ?? '').split('\n').filter((l) => l.trim()).slice(0, 5)) d.append(el('i', line.slice(0, 60)));
   return d;
 }
-// A song looks like its own notes: every part a colour, every note a small bar (higher notes sit higher).
+// A program looks like its icon in an app store: only the icon, on its own colour (the one it has on his phone).
+function programTile(a) {
+  const look = appLook(a);
+  const d = el('div', null, 'mtile prog');
+  d.style.background = look.bg;
+  d.append(el('span', look.icon ?? '💻', 'big'));
+  return d;
+}
+// The instruments he records with, drawn small. A song shows the one that leads, and under it its notes.
+const INSTRUMENT_ART = {
+  flute: '<g transform="rotate(-20 32 20)"><rect x="1" y="14.5" width="62" height="11" rx="5.5" fill="#d5dbe4" stroke="#6f7a8b" stroke-width="1.2"/><rect x="6" y="13" width="9" height="14" rx="2.5" fill="#aab3c1" stroke="#6f7a8b" stroke-width="1"/><g fill="#4a5361"><circle cx="24" cy="20" r="2.7"/><circle cx="32" cy="20" r="2.7"/><circle cx="40" cy="20" r="2.7"/><circle cx="48" cy="20" r="2.7"/><circle cx="56" cy="20" r="2.7"/></g></g>',
+  guitar: '<g transform="rotate(-28 32 20)"><rect x="32" y="18.2" width="24" height="3.8" fill="#6b4a33"/><rect x="55" y="16.6" width="7" height="7" rx="1.6" fill="#3f2a1c"/><ellipse cx="18" cy="20.5" rx="12" ry="10" fill="#d0914f" stroke="#8a5a2e" stroke-width="1"/><ellipse cx="30" cy="20" rx="8" ry="7" fill="#d0914f" stroke="#8a5a2e" stroke-width="1"/><ellipse cx="24" cy="20.2" rx="6" ry="8" fill="#d0914f"/><circle cx="24" cy="20.2" r="3.4" fill="#3f2a1c"/><rect x="10" y="18.6" width="3" height="3.4" fill="#3f2a1c"/><path d="M11.5 19.4H58M11.5 21H58" stroke="#f6ead8" stroke-width=".5"/></g>',
+  piano: '<rect x="6" y="6" width="52" height="28" rx="4" fill="#2a2a2e"/><rect x="9" y="13" width="46" height="18" rx="1.5" fill="#fdfdf8"/><path d="M15.6 13v18M22.1 13v18M28.7 13v18M35.3 13v18M41.9 13v18M48.4 13v18" stroke="#b9b3a8" stroke-width=".8"/><g fill="#1d1d20"><rect x="13.5" y="13" width="4.2" height="11" rx=".8"/><rect x="20" y="13" width="4.2" height="11" rx=".8"/><rect x="33.2" y="13" width="4.2" height="11" rx=".8"/><rect x="39.8" y="13" width="4.2" height="11" rx=".8"/><rect x="46.3" y="13" width="4.2" height="11" rx=".8"/></g>',
+  drums: '<path d="M9 3L27 13M55 3L37 13" stroke="#c9a070" stroke-width="2.4" stroke-linecap="round"/><path d="M17 16v15a15 5.5 0 0 0 30 0V16z" fill="#d0574a" stroke="#8f3329" stroke-width="1"/><path d="M17 21l7.5 10 7.5-10 7.5 10 7.5-10" fill="none" stroke="#f6ead8" stroke-width="1.1"/><ellipse cx="32" cy="16" rx="15" ry="5.5" fill="#f6ead8" stroke="#9a8672" stroke-width="1"/>',
+  violin: '<path d="M6 36L50 4" stroke="#6b4a33" stroke-width="1.4" stroke-linecap="round"/><g transform="rotate(-28 32 20)"><rect x="33" y="18.6" width="21" height="3" fill="#3f2a1c"/><circle cx="56" cy="20" r="3" fill="#8a4a24"/><ellipse cx="16" cy="20.5" rx="10" ry="8.5" fill="#b5622f" stroke="#7a3d1a" stroke-width="1"/><ellipse cx="29" cy="20" rx="7.5" ry="6.5" fill="#b5622f" stroke="#7a3d1a" stroke-width="1"/><rect x="18" y="15" width="9" height="10.5" fill="#b5622f"/><path d="M19 16.5q2 3.5 0 7M26 16.5q-2 3.5 0 7" fill="none" stroke="#3f2a1c" stroke-width="1"/><path d="M9 19.4H54M9 20.8H54" stroke="#f6ead8" stroke-width=".5"/></g>',
+  choir: '<g stroke="#b9772f" stroke-width="1"><circle cx="15" cy="23" r="9" fill="#f6c27a"/><circle cx="49" cy="23" r="9" fill="#f6c27a"/><circle cx="32" cy="17" r="10" fill="#f8cf8f"/></g><g fill="#3b2f2a"><ellipse cx="15" cy="26.5" rx="2.4" ry="3"/><ellipse cx="49" cy="26.5" rx="2.4" ry="3"/><ellipse cx="32" cy="21" rx="2.8" ry="3.6"/><circle cx="12" cy="20.5" r="1"/><circle cx="18" cy="20.5" r="1"/><circle cx="46" cy="20.5" r="1"/><circle cx="52" cy="20.5" r="1"/><circle cx="28.5" cy="14" r="1.1"/><circle cx="35.5" cy="14" r="1.1"/></g>',
+  bells: '<path d="M8 34L22 20M56 34L42 20" stroke="#c9a070" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="20" r="2.6" fill="#e9855b"/><circle cx="42" cy="20" r="2.6" fill="#e9855b"/><g stroke="#3b2f2a" stroke-width=".6"><rect x="9" y="5" width="7.4" height="26" rx="2" fill="#e0658c"/><rect x="18.4" y="6.5" width="7.4" height="23" rx="2" fill="#e2a03c"/><rect x="27.8" y="8" width="7.4" height="20" rx="2" fill="#e2c13c"/><rect x="37.2" y="9.5" width="7.4" height="17" rx="2" fill="#6dae6b"/><rect x="46.6" y="11" width="7.4" height="14" rx="2" fill="#5b8fd6"/></g>',
+  harp: '<path d="M16 36V8q0-4 5-4 22 2 27 16" fill="none" stroke="#b5823f" stroke-width="3.2" stroke-linecap="round"/><path d="M16 36L48 20" stroke="#b5823f" stroke-width="3.2" stroke-linecap="round"/><path d="M21 5.5V33M26 6.5V31M31 8V28.5M36 10.5V26M41 14V23.5" stroke="#8a7a66" stroke-width=".8"/>',
+  note: '<g fill="#3b2f2a"><ellipse cx="22" cy="30" rx="6.5" ry="4.8" transform="rotate(-18 22 30)"/><ellipse cx="44" cy="26" rx="6.5" ry="4.8" transform="rotate(-18 44 26)"/><path d="M26.6 30V9l22-4v21h-2.6V11.5l-16.8 3V30z"/></g>',
+};
+const INSTRUMENT_KIND = { piano: 'piano', epiano: 'piano', harpsichord: 'piano', organ: 'piano', guitar: 'guitar', violin: 'violin', cello: 'violin', strings: 'violin', flute: 'flute', clarinet: 'flute', choir: 'choir', voice: 'choir', drums: 'drums', bell: 'bells', glockenspiel: 'bells', vibraphone: 'bells', marimba: 'bells', kalimba: 'bells', musicbox: 'bells', harp: 'harp' };
+// The instrument that leads a recording: the first part that is not the drums.
+const leadOf = (r) => { const all = (r.tracks ?? []).map((t) => String(t.instrument ?? '').toLowerCase()).filter(Boolean); return all.find((i) => i !== 'drums') ?? all[0] ?? String(r.instrument ?? '').toLowerCase(); };
+const playedWith = (r) => [...new Set((r.tracks ?? []).map((t) => String(t.instrument ?? '').toLowerCase()).filter(Boolean))];
+// A song looks like what it is played on, with its own notes under it: every part a colour, every note a small bar
+// (higher notes sit higher).
 const NOTE_AT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 function songTile(r) {
   const NS = 'http://www.w3.org/2000/svg';
+  const d = el('div', null, 'mtile song');
+  const pic = el('span', null, 'inst');
+  pic.innerHTML = `<svg viewBox="0 0 64 40" aria-hidden="true">${INSTRUMENT_ART[INSTRUMENT_KIND[leadOf(r)] ?? 'note']}</svg>`;
   const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'mtile song'); svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'notes'); svg.setAttribute('aria-hidden', 'true');
   const colours = ['#e9855b', '#5b8fd6', '#6dae6b', '#b77bd1'];
-  const tracks = (r.tracks ?? []).slice(0, 4);
+  const tracks = (r.tracks ?? []).slice(0, 3);
   tracks.forEach((tr, ti) => {
-    const notes = String(tr.notes ?? '').trim().split(/\s+/).slice(0, 48).map((n) => { const [name, len] = n.split(':'); const m = /^([A-G])([#b]?)(\d)/.exec(name.split('+').pop() ?? ''); return { len: Math.max(1, Number(len) || 1), pitch: m ? NOTE_AT[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * Number(m[3]) : name === '-' ? null : -1 }; });
+    const notes = String(tr.notes ?? '').trim().split(/\s+/).slice(0, 40).map((n) => { const [name, len] = n.split(':'); const m = /^([A-G])([#b]?)(\d)/.exec(name.split('+').pop() ?? ''); return { len: Math.max(1, Number(len) || 1), pitch: m ? NOTE_AT[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * Number(m[3]) : name === '-' ? null : -1 }; });
     const total = notes.reduce((a, n) => a + n.len, 0) || 1;
     const ps = notes.map((n) => n.pitch).filter((p) => p !== null && p >= 0);
     const lo = Math.min(...ps, 999), hi = Math.max(...ps, -999);
@@ -5139,13 +5176,14 @@ function songTile(r) {
       if (n.pitch !== null) {
         const rect = document.createElementNS(NS, 'rect');
         const up = n.pitch < 0 || hi === lo ? 0.5 : (n.pitch - lo) / (hi - lo);
-        rect.setAttribute('x', (4 + x).toFixed(2)); rect.setAttribute('y', (top + (1 - up) * (h - 5)).toFixed(2)); rect.setAttribute('width', Math.max(0.8, w - 0.6).toFixed(2)); rect.setAttribute('height', '5'); rect.setAttribute('rx', '1.5'); rect.setAttribute('fill', colours[ti % colours.length]);
+        rect.setAttribute('x', (4 + x).toFixed(2)); rect.setAttribute('y', (top + (1 - up) * (h - 9)).toFixed(2)); rect.setAttribute('width', Math.max(1, w - 0.6).toFixed(2)); rect.setAttribute('height', '9'); rect.setAttribute('rx', '2'); rect.setAttribute('fill', colours[ti % colours.length]);
         svg.append(rect);
       }
       x += w;
     }
   });
-  return svg;
+  d.append(pic, svg);
+  return d;
 }
 // A grid of pictures with a name under each. Every kind looks like what it is: a building is wide and stands on grass
 // with Pip beside it, a program is a small screen, a song shows its notes. A tap opens the card of that thing.
@@ -5159,36 +5197,122 @@ function madeGrid(items) {
     try { tile = x.tile ? x.tile() : null; src = tile ? null : typeof x.img === 'function' ? x.img() : x.img; } catch {}
     if (tile) pic.append(tile);
     else if (src) { const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; pic.append(im); } else pic.append(el('span', x.icon, 'mico'));
-    pic.append(el('span', `${x.icon} ${BADGE[x.type] ?? ''}`.trim(), 'mbadge'));
-    b.append(pic, el('b', String(x.label).replace(/_/g, ' ')), el('small', x.sub));
+    const plain = ['song', 'program', 'writing'].includes(x.type); // (these pictures are filled to the edge: what it is stands under the name instead)
+    if (!plain) pic.append(el('span', `${x.icon} ${BADGE[x.type] ?? ''}`.trim(), 'mbadge'));
+    b.append(pic, el('b', String(x.label).replace(/_/g, ' ')), el('small', plain ? madeLine(x) : x.sub));
     b.addEventListener('click', () => showInfo(x.info()));
     g.append(b);
   }
   return g;
 }
+// ---- The Made tab: a calendar and a plain list (Bas chose these two of ten designs: "it's a lot to see now").
+// The calendar shows the days he made something, with how many. A tap on a day shows only that day. Under it the list:
+// one thing per line, a small picture, its name and what it is. One menu picks the kind, instead of twelve buttons.
 const MADE_PAGE = 30; // so many at first, then a button for more
 let madeShown = MADE_PAGE;
+let madeDay = null; // a day picked on the calendar ("2026-12-13"), or null: every day
+let madeMonth = null; // the month the calendar shows ("2026-12"), or null: the month of his newest thing
+const madeDayOf = (x) => dayNL(Date.parse(x.at));
+const DROP_SUB = /^(a drawing|a program|a move|a photo he took|a song)$/;
+// One line under the name: what it is, and where it is or what it is played on.
+const madeLine = (x) => [BADGE[x.type], DROP_SUB.test(x.sub ?? '') ? '' : x.sub].filter(Boolean).join(' · ');
+function madePic(x) {
+  const pic = el('span', null, 'mpic');
+  let src = null, tile = null;
+  try { tile = x.tile ? x.tile() : null; src = tile ? null : typeof x.img === 'function' ? x.img() : x.img; } catch {}
+  if (tile) pic.append(tile);
+  else if (src) { const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; pic.append(im); } else pic.append(el('span', x.icon, 'mico'));
+  return pic;
+}
+function madeRow(x) {
+  const b = el('button', null, `mrow k-${x.type}`);
+  b.type = 'button';
+  const txt = el('span', null, 'mtxt');
+  txt.append(el('b', String(x.label).replace(/_/g, ' ')), el('small', madeLine(x)));
+  b.append(madePic(x), txt, el('span', '›', 'chev'));
+  b.addEventListener('click', () => showInfo(x.info()));
+  return b;
+}
+const madeDayWord = (key, long = false) => {
+  const days = Math.round((Date.parse(`${dayNL()}T12:00:00Z`) - Date.parse(`${key}T12:00:00Z`)) / 86_400_000);
+  return days === 0 ? 'Today' : days === 1 ? 'Yesterday' : new Date(`${key}T12:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: long ? 'long' : 'short', day: 'numeric', month: long ? 'long' : 'short' });
+};
+const things = (n) => `${n} thing${n === 1 ? '' : 's'}`;
+// The month as a grid, Monday first. A day he made something on can be tapped, and shows how many.
+function madeCalendar(list) {
+  const perDay = new Map();
+  for (const x of list) perDay.set(madeDayOf(x), (perDay.get(madeDayOf(x)) ?? 0) + 1);
+  const today = dayNL();
+  const months = [...new Set([...perDay.keys()].map((d) => d.slice(0, 7)))].sort();
+  const first = months[0] ?? today.slice(0, 7), last = today.slice(0, 7);
+  if (!madeMonth || madeMonth < first || madeMonth > last) madeMonth = madeDay?.slice(0, 7) ?? months.at(-1) ?? last;
+  const [y, m] = madeMonth.split('-').map(Number);
+  const step = (by) => { const d = new Date(Date.UTC(y, m - 1 + by, 1)); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; };
+  const box = el('div', null, 'mcal');
+  const head = el('div', null, 'mcalhead');
+  const nav = (text, to, label) => { const b = el('button', text, 'small'); b.type = 'button'; b.disabled = to < first || to > last; b.setAttribute('aria-label', label); b.addEventListener('click', () => { madeMonth = to; renderMade(); }); return b; };
+  const inMonth = [...perDay.entries()].filter(([d]) => d.startsWith(madeMonth)).reduce((a, [, n]) => a + n, 0);
+  const title = el('div', null, 'mcaltitle');
+  title.append(el('b', new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' })), el('small', inMonth ? `${things(inMonth)} · tap a day` : 'nothing made'));
+  head.append(nav('‹', step(-1), 'The month before'), title, nav('›', step(1), 'The month after'));
+  const grid = el('div', null, 'mcalgrid');
+  for (const w of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) grid.append(el('span', w.slice(0, 1), 'wd'));
+  const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  let count = new Date(Date.UTC(y, m, 0)).getUTCDate(), from = 1;
+  if (madeMonth === last) count = Math.min(count, Number(today.slice(8)) + 6 - (lead + Number(today.slice(8)) - 1) % 7); // this month ends with this week: the weeks to come are not drawn
+  const born = [...perDay.keys()].sort()[0];
+  if (born && madeMonth === first && born.startsWith(madeMonth)) from = Math.max(1, Number(born.slice(8)) - (lead + Number(born.slice(8)) - 1) % 7); // and his first month begins with the week of the first thing he made
+  for (let i = 0; i < (from === 1 ? lead : 0); i++) grid.append(el('span', null, 'blank'));
+  for (let d = from; d <= count; d++) {
+    const key = `${madeMonth}-${String(d).padStart(2, '0')}`;
+    const n = perDay.get(key) ?? 0;
+    const b = el('button', null, `mcalday${n ? ' has' : ''}${key === today ? ' today' : ''}${key > today ? ' later' : ''}`);
+    b.type = 'button';
+    b.disabled = !n;
+    b.append(el('span', String(d)));
+    if (n) b.append(el('em', String(n)));
+    b.setAttribute('aria-pressed', String(madeDay === key));
+    b.setAttribute('aria-label', `${madeDayWord(key, true)}: ${n ? things(n) : 'nothing made'}`);
+    b.addEventListener('click', () => { madeDay = madeDay === key ? null : key; madeShown = MADE_PAGE; renderMade(); });
+    grid.append(b);
+  }
+  box.append(head, grid);
+  return box;
+}
 function renderMade(s = lastState) {
   if (!s || tab !== 'made') return; // (the pictures of his things are only drawn when someone looks)
   const all = madeItems(s);
   const count = (k) => all.filter((x) => x.type === k).length;
-  const chip = (key, text, n) => {
-    const b = el('button', null, 'filter');
-    b.type = 'button';
-    b.append(text, el('span', String(n), 'n'));
-    b.setAttribute('aria-pressed', String(madeFilter === key));
-    b.addEventListener('click', () => { madeFilter = key; madeShown = MADE_PAGE; store('pip-made', key); renderMade(); });
-    return b;
-  };
-  fill($('madefilters'), [chip('all', 'Everything', all.length), ...MADE_TYPES.filter(([k]) => count(k)).map(([k, icon, label]) => chip(k, `${icon} ${label}`, count(k)))]);
   if (madeFilter !== 'all' && !count(madeFilter)) madeFilter = 'all';
-  const list = all.filter((x) => madeFilter === 'all' || x.type === madeFilter);
+  // one menu for the kind
+  const pick = el('label', null, 'madepick');
+  const sel = el('select');
+  const opt = (key, text, n) => { const o = el('option', `${text} (${n})`); o.value = key; o.selected = madeFilter === key; return o; };
+  sel.append(opt('all', 'Everything', all.length), ...MADE_TYPES.filter(([k]) => count(k)).map(([k, icon, label]) => opt(k, `${icon} ${label}`, count(k))));
+  sel.addEventListener('change', () => { madeFilter = sel.value; madeShown = MADE_PAGE; store('pip-made', madeFilter); renderMade(); });
+  pick.append(el('span', 'Show'), sel);
+  fill($('madefilters'), [pick]);
+  const kind = all.filter((x) => madeFilter === 'all' || x.type === madeFilter);
+  if (madeDay && !kind.some((x) => madeDayOf(x) === madeDay)) madeDay = null;
   const out = [];
-  if (!list.length) out.push(el('p', 'Pip has not made anything yet. When he does, it shows up here.', 'muted'));
+  if (!kind.length) out.push(el('p', 'Pip has not made anything yet. When he does, it shows up here.', 'muted'));
   else {
-    const week = list.filter((x) => Date.now() - Date.parse(x.at) < 7 * 86_400_000).length;
-    out.push(el('p', `${list.length} ${madeFilter === 'all' ? 'things he made' : MADE_TYPES.find(([k]) => k === madeFilter)[2].toLowerCase()}${week ? ` · ${week} in the last 7 days` : ''}. Newest first. Tap one to read about it.`, 'muted madenote'));
-    out.push(madeGrid(list.slice(0, madeShown)));
+    out.push(madeCalendar(kind));
+    const list = madeDay ? kind.filter((x) => madeDayOf(x) === madeDay) : kind;
+    const head = el('div', null, 'mlisthead');
+    if (madeDay) {
+      head.append(el('b', madeDayWord(madeDay, true)), el('small', things(list.length)));
+      const allDays = el('button', 'All days', 'small'); allDays.type = 'button'; allDays.addEventListener('click', () => { madeDay = null; madeShown = MADE_PAGE; renderMade(); });
+      head.append(allDays);
+    } else head.append(el('b', 'Newest first'), el('small', things(list.length)));
+    out.push(head);
+    const rows = el('div', null, 'mrows');
+    let day = null;
+    for (const x of list.slice(0, madeShown)) {
+      if (!madeDay && madeDayOf(x) !== day) { day = madeDayOf(x); rows.append(el('h3', madeDayWord(day), 'mday')); }
+      rows.append(madeRow(x));
+    }
+    out.push(rows);
     if (list.length > madeShown) { const more = el('button', `Show ${Math.min(MADE_PAGE, list.length - madeShown)} more`, 'small morebtn'); more.type = 'button'; more.addEventListener('click', () => { madeShown += MADE_PAGE; renderMade(); }); out.push(more); }
     const sec = MADE_LIST[madeFilter];
     if (sec) { const full = el('button', 'Open the full list with all details ›', 'small morebtn'); full.type = 'button'; full.addEventListener('click', () => { showTab('life'); openLife(sec); }); out.push(full); }
