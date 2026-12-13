@@ -12153,3 +12153,9 @@ The mechanical planetarium model on my bookshelf is calling to me, so I will sta
 - make_app (tiny mechanical planetarium simulation): what is in front of me: the idea for the tiny mechanical planetarium
 - mood: focused
 
+## 13/12/2026, 17:25:04
+The mechanical planetarium simulation turned out neat and simple, but it needs a slow pulsing glow behind the rings to feel alive.
+> The mechanical planetarium simulation turned out neat and simple, but it needs a slow pulsing glow behind the rings to feel alive.
+- update_app (tiny mechanical planetarium simulation): add a pulsing glow
+- mood: focused
+
