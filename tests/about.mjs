@@ -64,6 +64,7 @@ const fresh = () => {
   const file = path.join(work, 'web/state.json');
   const st = JSON.parse(fs.readFileSync(file, 'utf8'));
   Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [] });
+  if (st.plan) st.plan.queue = []; // a step he had waiting must not go first
   st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
   fs.writeFileSync(file, JSON.stringify(st));
   return { work, file, run: (env) => execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', ...env }, timeout: 120_000 }), read: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
