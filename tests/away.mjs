@@ -95,5 +95,24 @@ const s = {
   assert.ok(/sec\.text/.test(main) && /el\('div', e\.text, 'itext'\)/.test(main), 'the whole text can be read, on the card and in the day');
   assert.ok(/e\.as === 'write' && e\.name \? \['Wrote'/.test(main), 'the day line says he wrote it');
   for (const c of ['.mtile.paper', '.itext', '.k-writing']) assert.ok(html.includes(c), c);
+  // His telescope: it stands at a window (never on his desk), where the floor is free; a look shows what he really saw.
+  assert.ok(/const SCOPE_WALL = \{ north: .* west: /.test(main) && !/SCOPE_WALL = [^\n]*desk/.test(main), 'the telescope stands at the north or the west window');
+  assert.ok(/function scopePlace\(w, s = lastState\)/.test(main) && /function scopeFits\(at, rects\)/.test(main), 'it stands where his own things leave the floor free');
+  assert.ok(/syncTelescope\(s\); \/\/ \(after his things are in the room/.test(main), 'its place is chosen after his things are in the room');
+  assert.ok(/last\.as === 'look_telescope' && lastState\?\.telescope/.test(main) && /y: SCOPE_STEP/.test(main), 'he climbs the stair to look');
+  assert.ok(/e\.as === 'look_telescope' \? 'learn'/.test(main), 'a look is not folded away as a small thing');
+  assert.ok(/'Looked through his telescope'/.test(main) && /kind === 'do' && e\.as === 'look_telescope'/.test(main), 'the day shows the look, with what he saw');
+  assert.ok(html.includes('.eyepiece'), '.eyepiece');
+  const src = main.slice(main.indexOf("function eyepieceSvg(view, name = '') {"), main.indexOf('function eyepiece(view, name)'));
+  const eyepieceSvg = new Function(`${src}; return eyepieceSvg;`)();
+  const views = [{ type: 'moon', lit: 0.27, growing: true }, { type: 'moon', lit: 1, growing: false }, { type: 'jupiter', moons: [{ n: 'Io', x: 5.6, h: null }, { n: 'Europa', x: -7.7, h: 'behind' }, { n: 'Callisto', x: 21, h: null }], wide: 40 },
+    { type: 'saturn', tilt: -6.1, wide: 18 }, { type: 'saturn', tilt: 27, wide: 18 }, { type: 'venus', lit: 0.14, wide: 50 }, { type: 'mercury', lit: 0.6, wide: 7 }, { type: 'mars', wide: 9 },
+    { type: 'double', colours: ['#ffcf7a', '#8fb8ff'], gap: 0.42 }, { type: 'double', colours: ['#ffffff', '#ffffff'], gap: 0.3, third: true }, { type: 'star', colour: '#ffb070' },
+    { type: 'cluster', name: 'the Pleiades' }, { type: 'nebula', name: 'the Orion Nebula' }, { type: 'galaxy', name: 'the Andromeda Galaxy' }, { type: 'globular', name: 'the Great Cluster in Hercules' }, { type: 'something new' }, {}, null];
+  for (const v of views) {
+    const svg = eyepieceSvg(v, 'x');
+    assert.ok(svg.startsWith('<svg') && svg.endsWith('</svg>') && !/NaN|undefined|Infinity/.test(svg), `eyepiece picture for ${v?.type}`);
+  }
+  assert.ok(!/<script|onload|javascript:/i.test(eyepieceSvg({ type: 'double', colours: ['"><script>x</script>', 'red'], gap: '<b>' }, '<script>')), 'a view from the state cannot put code on the page');
 }
 console.log('away: ok');

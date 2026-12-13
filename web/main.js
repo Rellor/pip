@@ -479,6 +479,7 @@ function updateDecor(s) {
     if (d.song && audio?.state === 'running' && Date.now() - Date.parse(d.at) < 8000) playSong(d.song);
   }
   if (portalOn) placeOutsideThings();
+  syncTelescope(s); // (after his things are in the room: it stands where the floor is free)
 }
 // Things Pip placed count from a moment in the near future (so they appear when he walks there). Show them exactly then, not at the next refresh.
 let dueTimer = null;
@@ -2029,6 +2030,7 @@ function planFor(last) {
     case 'ask_for': return { at: 'center', anim: 'ask' };
     case 'eat': return { at: 'center', anim: 'eat', food: String(d.food || '') };
     case 'do': {
+      if (last.as === 'look_telescope' && lastState?.telescope) { const w = last.look?.window || scopeWindow(lastState) || 'north'; return { at: 'custom', anim: 'look', spot: scopeSpot(w), scope: w }; } // up the little stair, his eye at the eyepiece
       const mv = d.move ? (lastState?.moves || []).find((m) => m.name.toLowerCase() === String(d.move).toLowerCase()) : null;
       const where = d.where ? resolveSpot(d.where) : 'center';
       return mv ? { at: where, anim: 'move', move: mv } : { at: where, anim: 'look' };
@@ -2222,6 +2224,7 @@ function startTask(last) {
   if (last.action === 'use' && last.made?.id && ['drive', 'spin'].includes(last.made.does)) setTimeout(() => runBehavior(last.made.id, last.made.does, last.made.motion), 2500); // when he has walked up to it
   if (plan.anim === 'play' || plan.anim === 'jam') prefetchInstrument(plan.instrument, (plan.palette || []).flatMap((n) => n.chord ?? [n.freq]));
   task = { ...plan, spot: plan.spot || spotOf(plan.at), last, arrived: false, detour: null, phrase: null, nextPhraseAt: 0, nextBreak: Infinity, askUntil: 0 };
+  if (plan.scope) placeScope(plan.scope); // he carried his telescope to the window he looks out of now
 }
 function startPhrase(notes, step, now) {
   task.phrase = { notes, step, t0: now, lastIdx: -1 };
@@ -2779,6 +2782,163 @@ function syncPrints(s) {
     printModels.add(g);
   });
 }
+// ---------------------------------------------------------------- his telescope (telescope.js)
+// A real one: what he sees is the real sky of that moment, and only the part of it a window shows. His desk does not
+// stand at a window, so the telescope stands at one: a brass tube on tall wooden legs, the far end up at the glass, and
+// a small wooden stair so his eye reaches the eyepiece (the window starts above his head). It stands at the north
+// window (the back wall) or the west window (the left wall): where he last carried it.
+// Where it may stand, best first: close under the window, and when something of his already stands there (his own
+// workbench, a lamp), a step back into the room, behind that thing: the tube still points up through the glass.
+const SCOPE_WALL = { north: { rot: 0, along: [0.3, 0.9, -0.3, 1.2, -0.6], back: [-4.25, -3.5, -2.8, -2.3] }, west: { rot: Math.PI / 2, along: [-0.55, 0, 0.55, -0.9, 0.9], back: [-4.25, -3.5, -2.8, -2.3] } };
+const scopeAt = (w, a, b) => (w === 'west' ? { x: b, z: a, rot: SCOPE_WALL.west.rot } : { x: a, z: b, rot: SCOPE_WALL.north.rot });
+const SCOPE_PLACE = { north: scopeAt('north', 0.3, -4.25), west: scopeAt('west', -0.55, -4.25) }; // where it stands in an empty room
+const SCOPE_STEP = 0.8; // how high the stair lifts him
+const scope = new THREE.Group();
+scope.visible = false;
+scene.add(scope);
+function rod(parent, a, b, r, color, opts) {
+  const A = new V3(...a), Bv = new V3(...b);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, A.distanceTo(Bv), 14), mat(color, opts));
+  m.position.copy(A).add(Bv).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new V3(0, 1, 0), Bv.clone().sub(A).normalize());
+  m.castShadow = true;
+  parent.add(m);
+  return m;
+}
+{
+  const WOOD = 0x8a5a34, BRASS = 0xd6a94a, brass = { metalness: 0.45, roughness: 0.36, emissive: 0x2e1f06 };
+  const apex = [0, 1.85, 0], up = 35 * Math.PI / 180, d = [0, Math.sin(up), -Math.cos(up)], n = [0, Math.cos(up), Math.sin(up)];
+  const along = (k, lift = 0) => [apex[0], apex[1] + d[1] * k + n[1] * lift, apex[2] + d[2] * k + n[2] * lift];
+  for (const a of [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6]) { rod(scope, [0, 1.8, 0], [Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5], 0.03, WOOD); box(scope, [0.09, 0.03, 0.09], 0x3a2a20, [Math.cos(a) * 0.5, 0.015, Math.sin(a) * 0.5]); }
+  rod(scope, [0, 1.76, 0], [0, 1.9, 0], 0.06, BRASS, brass); // the head the tube turns on
+  rod(scope, along(-0.45), along(0.72), 0.062, BRASS, brass); // the tube
+  rod(scope, along(0.6), along(0.74), 0.076, BRASS, brass); // the wide end, up at the glass
+  rod(scope, along(0.735), along(0.745), 0.064, 0x9fc6ea, { emissive: 0x24384c, roughness: 0.15 }); // the lens
+  for (const k of [-0.3, 0.1, 0.45]) rod(scope, along(k - 0.012), along(k + 0.012), 0.068, 0xb88a34, brass); // bands
+  rod(scope, along(-0.58), along(-0.45), 0.03, 0x2a2420); // the eyepiece, down at his eye
+  rod(scope, along(-0.1, 0.1), along(0.3, 0.1), 0.02, BRASS, brass); // the little finder on top
+  // the stair he climbs to reach the eyepiece
+  box(scope, [0.7, SCOPE_STEP, 0.5], 0xc79a62, [0, SCOPE_STEP / 2, 0.8]);
+  box(scope, [0.7, (SCOPE_STEP * 2) / 3, 0.3], 0xb98a55, [0, SCOPE_STEP / 3, 1.2]);
+  box(scope, [0.7, SCOPE_STEP / 3, 0.3], 0xc79a62, [0, SCOPE_STEP / 6, 1.5]);
+  scope.userData.info = () => telescopeInfo();
+}
+// Which window it stands at now: where his last look (that has begun) took it.
+function scopeWindow(s) {
+  const T = s?.telescope;
+  if (!T) return null;
+  const past = (T.log || []).filter((l) => Date.parse(l.at) <= Date.now());
+  return past.length ? past.at(-1).window : (T.log || []).length ? 'north' : T.at || 'north';
+}
+// Is the floor free there, for its legs and the stair? (His furniture, the things he built that stand on the floor, the walls.)
+function scopeFits(at, rects) {
+  const c = Math.cos(at.rot), sn = Math.sin(at.rot);
+  for (let lz = -0.5; lz <= 1.66; lz += 0.24) for (let lx = -0.4; lx <= 0.41; lx += 0.2) {
+    const x = at.x + lx * c + lz * sn, z = at.z - lx * sn + lz * c;
+    if (Math.abs(x) > 4.85 || Math.abs(z) > 4.85 || blockedInHouse(x, z, 0)) return false;
+    if (rects.some((r) => x > r[0] && x < r[1] && z > r[2] && z < r[3])) return false;
+  }
+  return true;
+}
+function scopePlace(w, s = lastState) {
+  const wall = SCOPE_WALL[w] ? w : 'north', W = SCOPE_WALL[wall];
+  const furn = shownFurniture(s?.furniture);
+  const rects = [...MOVABLE.filter((k) => !FURNITURE[k].flat).flatMap((k) => furnRects(furn, k)).map((r) => [r.x0, r.x1, r.z0, r.z1]), ...WALK_EXTRA];
+  for (const d of s?.decor || []) {
+    if (d.kind !== 'floor' || d.image || d.flat) continue;
+    const g = decorGroups.get(d.id);
+    if (!g) continue;
+    const b = new THREE.Box3().setFromObject(g);
+    if (Number.isFinite(b.min.x)) rects.push([b.min.x - 0.08, b.max.x + 0.08, b.min.z - 0.08, b.max.z + 0.08]);
+  }
+  for (const back of W.back) for (const a of W.along) { const at = scopeAt(wall, a, back); if (scopeFits(at, rects)) return at; }
+  return SCOPE_PLACE[wall];
+}
+let scopeNow = null; // where it stands now: { w, x, z, rot }
+function placeScope(w) {
+  const at = scopePlace(w);
+  scopeNow = { w, ...at };
+  scope.position.set(at.x, 0, at.z);
+  scope.rotation.y = at.rot;
+}
+function syncTelescope(s) {
+  const T = s?.telescope;
+  scope.visible = Boolean(T) && Date.parse(T.since) <= Date.now();
+  if (scope.visible && !(task?.scope)) placeScope(scopeWindow(s));
+}
+// Where he stands to look: on top of the stair, his face to the window.
+function scopeSpot(w) {
+  const at = scopeNow?.w === w ? scopeNow : scopePlace(w);
+  const fx = -Math.sin(at.rot), fz = -Math.cos(at.rot); // the way the tube points, on the floor
+  return { p: new V3(at.x - fx * 0.82, 0, at.z - fz * 0.82), face: Math.atan2(fx, fz), y: SCOPE_STEP };
+}
+// What he saw, drawn: a round eyepiece view, made from the numbers the game worked out (the Moon's lit part, where
+// Jupiter's moons stand, how far Saturn's rings are tipped, the colours of a double star).
+function eyepieceSvg(view, name = '') {
+  const v = view || {}, num = (x, a = 0) => (Number.isFinite(Number(x)) ? Number(x) : a), col = (c, a = '#f4f7ff') => (/^#[0-9a-f]{6}$/i.test(String(c)) ? c : a);
+  let seed = 7; for (const ch of `${v.type}${name}`) seed = (Math.imul(seed, 31) + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed + 0x6d2b79f5) >>> 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  const dot = (x, y, r, c, o = 1) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="${c}" opacity="${o.toFixed(2)}"/>`;
+  const field = (k, bright = 0.7) => Array.from({ length: k }, () => { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 94; return dot(100 + Math.cos(a) * r, 100 + Math.sin(a) * r, 0.35 + rnd() * 0.6, '#dfe8ff', 0.25 + rnd() * bright); }).join('');
+  const glow = (x, y, r, c) => `${dot(x, y, r * 3.2, c, 0.1)}${dot(x, y, r * 1.8, c, 0.22)}${dot(x, y, r, c)}`;
+  // a disc with a phase: lit (0 to 1), the lit side on the right when right is true
+  const phase = (cx, cy, R, lit, right, c, dark) => { const k = Math.max(0.02, Math.min(0.98, lit)), rx = Math.abs(1 - 2 * k) * R, s = right ? 1 : 0, bulge = k > 0.5 ? s : 1 - s; return `${dot(cx, cy, R, dark)}<path d="M ${cx} ${cy - R} A ${R} ${R} 0 0 ${s} ${cx} ${cy + R} A ${rx.toFixed(2)} ${R} 0 0 ${bulge} ${cx} ${cy - R} Z" fill="${c}"/>`; };
+  let body = '';
+  if (v.type === 'moon') {
+    const lit = num(v.lit, 0.5), right = v.growing !== false, R = 74;
+    const seas = [[-24, -30, 22, 16], [8, -34, 15, 12], [26, -16, 14, 13], [-34, 4, 20, 26], [44, -30, 8, 6], [30, 10, 10, 9]].map(([x, y, a, b]) => `<ellipse cx="${100 + x}" cy="${100 + y}" rx="${a}" ry="${b}" fill="#8f8a80" opacity="0.55"/>`).join('');
+    const craters = [[-8, 52, 5], [-20, 8, 4], [18, 40, 3], [-44, -38, 3]].map(([x, y, r]) => `${dot(100 + x, 100 + y, r, '#fbf8ee', 0.9)}${dot(100 + x, 100 + y, r * 0.55, '#b9b3a6', 0.8)}`).join('');
+    const k = Math.max(0.02, Math.min(0.98, lit)), rx = Math.abs(1 - 2 * k) * R, s = right ? 1 : 0, bulge = k > 0.5 ? s : 1 - s;
+    const shape = lit > 0.97 ? `M ${100 - R} 100 A ${R} ${R} 0 1 1 ${100 + R} 100 A ${R} ${R} 0 1 1 ${100 - R} 100 Z` : `M 100 ${100 - R} A ${R} ${R} 0 0 ${s} 100 ${100 + R} A ${rx.toFixed(2)} ${R} 0 0 ${bulge} 100 ${100 - R} Z`;
+    body = `${dot(100, 100, R, '#1b1d24')}${lit < 0.3 ? dot(100, 100, R, '#39404d', 0.55) : ''}<clipPath id="lit"><path d="${shape}"/></clipPath><g clip-path="url(#lit)">${dot(100, 100, R, '#ece8dc')}${seas}${craters}</g>`;
+  } else if (v.type === 'jupiter') {
+    const k = 92 / 27.5, R = k; // one Jupiter radius, in the view (true to scale: the moons stand as far out as they really do)
+    body = `${field(14, 0.4)}<ellipse cx="100" cy="100" rx="${(R * 1.04).toFixed(2)}" ry="${(R * 0.97).toFixed(2)}" fill="#f3e3c3"/><rect x="${(100 - R).toFixed(2)}" y="${(100 - R * 0.42).toFixed(2)}" width="${(2 * R).toFixed(2)}" height="${(R * 0.24).toFixed(2)}" fill="#b08a62" opacity="0.85"/><rect x="${(100 - R).toFixed(2)}" y="${(100 + R * 0.2).toFixed(2)}" width="${(2 * R).toFixed(2)}" height="${(R * 0.22).toFixed(2)}" fill="#b08a62" opacity="0.85"/>${(Array.isArray(v.moons) ? v.moons : []).filter((m) => !m.h).map((m) => glow(100 + num(m.x) * k, 100, 0.9, '#fff7e6')).join('')}`;
+  } else if (v.type === 'saturn') {
+    const tilt = num(v.tilt), R = 15, a = 34, b = Math.max(0.9, a * Math.abs(Math.sin((tilt * Math.PI) / 180)));
+    const ring = (half) => `<path d="M ${100 - a} 100 A ${a} ${b.toFixed(2)} 0 0 ${half} ${100 + a} 100" fill="none" stroke="#d9c58c" stroke-width="${Math.max(1.4, b * 0.34).toFixed(2)}" opacity="0.95"/>`;
+    body = `${field(16, 0.4)}<g transform="rotate(-12 100 100)">${ring(tilt >= 0 ? 1 : 0)}<ellipse cx="100" cy="100" rx="${R}" ry="${R * 0.92}" fill="#ecd9a0"/><rect x="${100 - R}" y="97" width="${2 * R}" height="2.4" fill="#c8ad6c" opacity="0.7"/>${ring(tilt >= 0 ? 0 : 1)}</g>`;
+  } else if (v.type === 'venus' || v.type === 'mercury') {
+    const R = v.type === 'venus' ? Math.max(9, Math.min(34, num(v.wide, 20) * 0.6)) : 6;
+    body = `${field(6, 0.3)}${dot(100, 100, R * 2.4, '#fffdf2', 0.08)}${phase(100, 100, R, num(v.lit, 0.5), true, v.type === 'venus' ? '#fffdf2' : '#cfc8bb', '#14161c')}`;
+  } else if (v.type === 'mars') {
+    const R = Math.max(4, Math.min(16, num(v.wide, 8) * 0.9));
+    body = `${field(14, 0.4)}${dot(100, 100, R * 2, '#ff9a5c', 0.1)}${dot(100, 100, R, '#f0854a')}${R > 9 ? `<ellipse cx="${100 - R * 0.2}" cy="${100 + R * 0.1}" rx="${R * 0.45}" ry="${R * 0.25}" fill="#a0522d" opacity="0.6"/>${dot(100, 100 - R * 0.82, R * 0.2, '#fff4ea', 0.9)}` : ''}`;
+  } else if (v.type === 'double') {
+    const c = Array.isArray(v.colours) ? v.colours : [], gap = Math.max(0.06, Math.min(0.8, num(v.gap, 0.3))) * 70;
+    body = `${field(22)}${glow(100 - gap / 2, 100, 3.6, col(c[0]))}${glow(100 + gap / 2, 100 - gap * 0.25, 2.5, col(c[1]))}${v.third ? glow(100 - 52, 100 - 40, 2.2, '#f4f7ff') : ''}`;
+  } else if (v.type === 'cluster') {
+    const two = /double/i.test(name), loose = /beehive/i.test(name), tint = /pleiades/i.test(name) ? '#cfe0ff' : '#f4f1e6';
+    const heap = (cx, cy, k, spread) => Array.from({ length: k }, (_, i) => { const a = rnd() * 6.283, r = Math.pow(rnd(), two ? 1.6 : 0.8) * spread; return i < 7 ? glow(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.5 + rnd() * 1.2, tint) : dot(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 0.5 + rnd() * 0.8, tint, 0.5 + rnd() * 0.5); }).join('');
+    body = `${field(18)}${two ? heap(68, 104, 34, 26) + heap(134, 96, 30, 24) : heap(100, 100, loose ? 46 : 58, loose ? 70 : 82)}`;
+  } else if (v.type === 'nebula') {
+    body = `${field(20)}<radialGradient id="neb"><stop offset="0" stop-color="#b9d6c6" stop-opacity="0.75"/><stop offset="0.5" stop-color="#7fa596" stop-opacity="0.3"/><stop offset="1" stop-color="#7fa596" stop-opacity="0"/></radialGradient><ellipse cx="98" cy="102" rx="62" ry="44" fill="url(#neb)" transform="rotate(-20 100 100)"/><ellipse cx="118" cy="84" rx="30" ry="20" fill="url(#neb)" opacity="0.7"/>${[[0, 0], [3.4, -1.2], [1.4, 3.2], [-2.6, 2.2]].map(([x, y]) => dot(100 + x, 100 + y, 0.95, '#ffffff')).join('')}`;
+  } else if (v.type === 'galaxy') {
+    body = `${field(24)}<radialGradient id="gal"><stop offset="0" stop-color="#f1eee4" stop-opacity="0.85"/><stop offset="0.25" stop-color="#c9c7c0" stop-opacity="0.4"/><stop offset="1" stop-color="#c9c7c0" stop-opacity="0"/></radialGradient><ellipse cx="100" cy="100" rx="78" ry="20" fill="url(#gal)" transform="rotate(-32 100 100)"/>`;
+  } else if (v.type === 'globular') {
+    body = `${field(18)}<radialGradient id="glo"><stop offset="0" stop-color="#fffbe8" stop-opacity="0.9"/><stop offset="0.45" stop-color="#e9e2c8" stop-opacity="0.32"/><stop offset="1" stop-color="#e9e2c8" stop-opacity="0"/></radialGradient>${dot(100, 100, 34, 'url(#glo)')}${Array.from({ length: 70 }, () => { const a = rnd() * 6.283, r = Math.pow(rnd(), 1.8) * 30; return dot(100 + Math.cos(a) * r, 100 + Math.sin(a) * r, 0.4 + rnd() * 0.5, '#fffbe8', 0.5 + rnd() * 0.5); }).join('')}`;
+  } else {
+    body = `${field(26)}${glow(100, 100, 4.2, col(v.colour))}`;
+  }
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="What he saw through his telescope${name ? `: ${String(name).replace(/[<>&"]/g, '')}` : ''}"><defs><clipPath id="eye"><circle cx="100" cy="100" r="96"/></clipPath><radialGradient id="edge"><stop offset="0.8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/></radialGradient></defs><circle cx="100" cy="100" r="99" fill="#3a2a14"/><circle cx="100" cy="100" r="96" fill="#05070c"/><g clip-path="url(#eye)">${body}<circle cx="100" cy="100" r="96" fill="url(#edge)"/></g></svg>`;
+}
+function eyepiece(view, name) { const d = el('div', null, 'eyepiece'); d.innerHTML = eyepieceSvg(view, name); return d; }
+const WINDOW_SAYS = { north: 'the north window (the back wall)', west: 'the west window (the left wall)' };
+function telescopeInfo() {
+  const s = lastState || {}, T = s.telescope;
+  if (!T) return null;
+  const w = scopeWindow(s) || 'north';
+  const looks = (T.log || []).filter((l) => Date.parse(l.at) <= Date.now());
+  const last = looks.at(-1);
+  const said = last ? [...(s.log || [])].reverse().find((e) => e.as === 'look_telescope' && e.target === last.name && !e.failed)?.saw : null;
+  const book = Object.entries(T.seen || {}).filter(([, x]) => Date.parse(x.first) <= Date.now()).sort((a, b) => Date.parse(a[1].first) - Date.parse(b[1].first));
+  return { title: 'His telescope', icon: '🔭', subtitle: `Stands at ${WINDOW_SAYS[w]} · he asked for it, and got it ${when(T.since)}`, sections: [
+    { heading: 'What it is', lines: ['A real telescope. What he sees through it is the real sky of that moment, worked out from the clock: nothing is made up.', 'He wanted it on his desk. But his desk does not stand at a window, and a telescope with nothing to look out of shows a wall. So it stands at a window, with a small stair, because the window starts above his head.'] },
+    { heading: 'What it can show', lines: ['Only the part of the sky a window faces. The north window keeps the stars that turn around the pole. The west window catches what is going down. The east and the south are behind a wall: for those he has to wait.', 'It needs a dark sky (the Moon and the bright planets show earlier) and a sky that is not clouded over.'] },
+    ...(last ? [{ heading: `His last look: ${last.name}`, node: () => eyepiece(last.view, last.name), ...(said ? { quote: said } : {}), quoteNote: ` ${when(last.at)}` }] : [{ heading: 'His last look', lines: ['He has not looked through it yet.'] }]),
+    ...(book.length ? [{ heading: `His sky book: ${book.length} thing${book.length === 1 ? '' : 's'} he saw himself`, chips: book.map(([n, x]) => `${n}${x.n > 1 ? ` ×${x.n}` : ''}`) }] : []),
+  ] };
+}
 // His playthings (play.js): what he built or was given to do things with outside. Each waits at the place where he
 // uses it (his bike leans against his house, his boat lies by the pond, his kite on the edge of his field). When he is
 // out with one, you see him do it: he rides round the square, his plane circles over the field, his boat crosses the pond.
@@ -3056,6 +3216,7 @@ const BAR_COLORS = [['Fullness', 'fullness', '#e0974a'], ['Energy', 'energy', '#
 // Which place he is nearest to, in words.
 const NEAR_WORDS = { piano: 'the piano', bookshelf: 'the bookshelf', computer: 'his desk', bed: 'his bed', plant: 'the plant', window: 'the window', frame: 'the picture', chest: 'his chest', center: 'the middle of the room' };
 function nearestPlace() {
+  if (task?.scope && scopeNow) return `At his telescope, at the ${scopeNow.w} window`;
   let best = null;
   for (const [k, sp] of Object.entries(SPOTS)) {
     const d = Math.hypot(sp.p.x - pip.group.position.x, sp.p.z - pip.group.position.z);
@@ -3073,7 +3234,7 @@ function pipInfo() {
   const lvl = s ? lightAt(s, pip.group.position.x, pip.group.position.z, Date.now(), { hour: forceLook.hour, weather: { kind: forceLook.weather || land.state.weather, cloud: land.state.cloud } }) : null;
   const sections = [
     { now: { icon: now[0], text: now[1], sleepy: sleeping }, next: nextStep ? `Next: ${headline(nextStep).join(' ')}` : '' },
-    { heading: 'Where', chips: [nearestPlace(), pip.group.position.y > 0.25 ? 'Up on something' : '', lvl ? `💡 Light here: ${levelWord(lvl.level)}` : ''].filter(Boolean) },
+    { heading: 'Where', chips: [nearestPlace(), pip.group.position.y > 0.25 ? (task?.scope ? 'Up on its little stair' : 'Up on something') : '', lvl ? `💡 Light here: ${levelWord(lvl.level)}` : ''].filter(Boolean) },
   ];
   if (s) sections.push({ heading: 'How he feels', bars: BAR_COLORS.map(([label, key, color]) => ({ label, value: Number.isFinite(Number(s[key])) ? Number(s[key]) : 5, color })) });
   if (s?.last?.thought) sections.push({ heading: 'Latest thought', quote: `“${s.last.thought}”`, quoteNote: `${when(s.last.at)}` });
@@ -3194,6 +3355,7 @@ function renderInfo(info) {
       box.append(row);
       if (sec.next) box.append(el('div', sec.next, 'inext'));
     }
+    if (sec.node) box.append(sec.node()); // something drawn (what he saw through his telescope)
     if (sec.text) box.append(el('div', sec.text, 'itext')); // a text of his, as he wrote it: every line break kept
     if (sec.quote) { const q = el('blockquote', sec.quote, 'iquote'); if (sec.quoteNote) q.append(el('small', sec.quoteNote)); box.append(q); }
     if (sec.bars) for (const b of sec.bars) {
@@ -4567,6 +4729,7 @@ function headlineBase(st) {
     case 'blueprint': return ['📐', `Planning ${d.name || st.name || 'something new'}`];
     case 'make_move': return ['🕺', `Designing the move “${d.name || st.name || '…'}”`];
     case 'do': if ((d.as ?? st.as) === 'write') return ['✍️', `Writing ${d.name || st.name || 'a text'}`]; // a text of his own
+      if ((d.as ?? st.as) === 'look_telescope') return ['🔭', `Looking through his telescope${st.target || st.look?.target || d.target ? ` at ${st.target || st.look?.target || d.target}` : ''}`];
       return [d.emoji || st.emoji || '✨', d.what || st.what || 'Doing something'];
     case 'walk_to': return ['🚶', `Walking to the ${d.object || st.object || 'room'}`];
     case 'eat': return ['🍽️', `Eating ${d.food || st.food || 'a snack'}`];
@@ -4658,7 +4821,7 @@ function dayCard(e) {
   const kind = KINDS[e.action] || 'other'; // anything without its own card still gets one, built from what the entry holds
   const [icon] = headline(e);
   const card = el('article', null, `card ${kind}`);
-  const labels = { search: 'Searched the web', read: e.action === 'browse' ? 'Browsed the web' : 'Read', piano: e.action === 'record_song' ? (e.failed ? 'Tried to record a song' : 'Recorded a song') : String(e.instrument || '').toLowerCase() === 'voice' ? 'Sang' : `Played ${playedOf(e)[1]}`, diary: 'Wrote in his diary', shop: 'Went to the grocery store', out: e.action === 'came_home' ? 'Came home' : e.failed ? 'Wanted to go out' : 'Went out', event: 'Something happened', rest: 'Rested', ask: 'Added a want', walk: 'Walked', make: 'Worked on his room', eat: 'Ate something', do: e.as === 'write' ? 'Wrote a text' : 'Did something', cook: 'Cooked', photo: 'Took a photo', find: 'Found a picture', print: 'Printed a photo' };
+  const labels = { search: 'Searched the web', read: e.action === 'browse' ? 'Browsed the web' : 'Read', piano: e.action === 'record_song' ? (e.failed ? 'Tried to record a song' : 'Recorded a song') : String(e.instrument || '').toLowerCase() === 'voice' ? 'Sang' : `Played ${playedOf(e)[1]}`, diary: 'Wrote in his diary', shop: 'Went to the grocery store', out: e.action === 'came_home' ? 'Came home' : e.failed ? 'Wanted to go out' : 'Went out', event: 'Something happened', rest: 'Rested', ask: 'Added a want', walk: 'Walked', make: 'Worked on his room', eat: 'Ate something', do: e.as === 'write' ? 'Wrote a text' : e.as === 'look_telescope' ? 'Looked through his telescope' : 'Did something', cook: 'Cooked', photo: 'Took a photo', find: 'Found a picture', print: 'Printed a photo' };
   const header = el('header');
   header.append(el('span', icon), el('span', labels[kind] || String(e.action || 'something').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase()), 'kind'), el('time', hm(Date.parse(e.at))));
   card.append(header);
@@ -4732,6 +4895,9 @@ function dayCard(e) {
   } else if (kind === 'ask') {
     card.append(el('h3', e.item || '', 'title'));
     if (e.reason) card.append(el('p', e.reason, 'muted'));
+  } else if (kind === 'do' && e.as === 'look_telescope') { // what he saw through his telescope, drawn from the real numbers
+    card.append(el('h3', e.target ? e.target.replace(/^./, (c) => c.toUpperCase()) : 'His telescope', 'title'));
+    if (e.view && !e.failed) { card.append(el('p', `Through ${WINDOW_SAYS[e.window] || 'the window'}${e.where ? ` · ${e.where}` : ''}${e.first ? ' · the first time he saw it' : ''}`, 'muted'), eyepiece(e.view, e.target)); if (e.saw) card.append(el('blockquote', e.saw, 'iquote')); }
   } else if (kind === 'do' && e.as === 'write' && e.text) { // a text he wrote: the whole text, right here
     card.append(el('h3', e.name || 'A text', 'title'));
     if (e.wrote) card.append(el('p', String(e.wrote).replace(/^./, (c) => c.toUpperCase()), 'muted'));
@@ -4872,7 +5038,7 @@ function dayLabel(iso) {
 // line opens for the whole story: what he thought, what he read, what went wrong.
 const DAY_GROUPS = [['made', '🛠️', 'Made'], ['out', '🚶', 'Outside'], ['learn', '📚', 'Learned'], ['music', '🎵', 'Music'], ['care', '🌱', 'Food and plants'], ['room', '🧺', 'His room'], ['write', '✍️', 'Wrote'], ['small', '✨', 'Small things']];
 const GROUP_OF = { decorate: 'made', draw: 'made', make_app: 'made', update_app: 'made', make_site: 'made', update_site: 'made', make_clothes: 'made', extend_thing: 'made', change_thing: 'made', make_move: 'made', blueprint: 'made', take_photo: 'made', go_out: 'out', came_home: 'out', buy: 'out', search_web: 'learn', read_book: 'learn', browse: 'learn', find_picture: 'learn', play_piano: 'music', record_song: 'music', compose: 'music', eat: 'care', cook: 'care', water: 'care', harvest: 'care', plant: 'care', move_thing: 'room', remove_decoration: 'room', take_out: 'room', place_picture: 'room', take_down_picture: 'room', use: 'room', add_use: 'room', wear: 'room', take_off: 'room', place_tool: 'room', take_tool: 'room', measure: 'room', check_light: 'room', lamp_auto: 'room', print_photo: 'room', take_down_print: 'room', write_diary: 'write', ask_for: 'write', request_ability: 'write' };
-const groupOf = (e) => (['start_project', 'judge_project', 'paint_wall', 'print_thing'].some((k) => e.as === k || e.action === k) ? 'made' : GROUP_OF[e.action] ?? 'small');
+const groupOf = (e) => (['start_project', 'judge_project', 'paint_wall', 'print_thing'].some((k) => e.as === k || e.action === k) ? 'made' : e.as === 'look_telescope' ? 'learn' : GROUP_OF[e.action] ?? 'small'); // (a look through his telescope is not a small thing)
 let filter = ['all', ...DAY_GROUPS.map(([k]) => k)].includes(store('pip-filter')) ? store('pip-filter') : 'all';
 const openRows = new Set(); // the lines that are open, so they stay open when the page draws his day again
 const rowKey = (e) => `${e.at}|${e.action}`;
@@ -4933,7 +5099,8 @@ function lineOf(e) {
     case 'blueprint': return ['Planned', name];
     case 'make_move': return ['Designed a move', name];
     case 'happened': return ['', e.what || 'Something happened'];
-    case 'do': return e.as === 'write' && e.name ? ['Wrote', `${e.name}${e.form ? ` · ${String(e.form).replace(/-/g, ' ')}` : ''}`] : ['', cap(String(e.what || 'Did something small').replace(/_/g, ' '))];
+    case 'do': if (e.as === 'look_telescope') return [e.failed ? 'Wanted to look through his telescope' : 'Looked through his telescope', e.target ? `at ${e.target}` : ''];
+      return e.as === 'write' && e.name ? ['Wrote', `${e.name}${e.form ? ` · ${String(e.form).replace(/-/g, ' ')}` : ''}`] : ['', cap(String(e.what || 'Did something small').replace(/_/g, ' '))];
     default: return ['', headlineBase(e)[1]];
   }
 }
@@ -5453,7 +5620,7 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs = {}, text = null) => { const n = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
 let arcKey = '';
 // What he had just done at a point on the mood chart, in a few plain words (the move he chose: arc.js keeps it as "did").
-const DID_WORDS = { walk_to: 'walking somewhere', wish_world: 'wishing for something big', code_weather: 'writing his own weather', decorate: 'making something', draw: 'drawing', record_song: 'recording a song', revise_song: 'working on a song', make_app: 'making a program', update_app: 'working on a program', make_clothes: 'sewing', change_thing: 'changing something he made', extend_thing: 'adding to something he made', play_piano: 'playing music', search_web: 'looking something up', browse: 'wandering the web', read_book: 'reading', find_picture: 'looking for a picture', water: 'watering his plants', harvest: 'harvesting', plant: 'planting', eat: 'eating', cook: 'cooking', rest: 'resting', do: 'doing something small', phone: 'on his phone', use: 'using something he made', take_photo: 'taking a photo', place_picture: 'hanging a picture', move_thing: 'moving something', remove_decoration: 'putting something away', take_out: 'taking something out', take_tool: 'picking up a tool', wear: 'getting dressed', write_diary: 'writing in his diary', tell: 'writing to Bas', answer_visitor: 'answering a visitor', buy: 'getting something at the shop', check_board: 'reading the notice board', fetch_note: 'fetching a note', shape_land: 'shaping the land', paint_wall: 'painting a wall outside', print_thing: 'printing something', go_out: 'going outside', want: 'wishing for something', drop_want: 'letting a wish go', ask_visitors: 'asking visitors a question', read_shelf: 'reading what visitors sent', build_on: 'building on a big thing', dream: 'naming his big dream', dream_step: 'a step towards his dream', end_dream: 'letting a dream go', take_apart: 'taking something apart', quiet: 'quiet time', make_plaything: 'making something to play with', play: 'playing outside', play_game: 'playing a game', show_in_museum: 'carrying something to his museum', start_hobby: 'starting a hobby', make_site: 'making his website', update_site: 'working on his website', build_outside: 'building outside', work_on_project: 'working on his project', plan_project: 'planning a project', judge_project: 'looking back at a project', start_project: 'starting a project' };
+const DID_WORDS = { walk_to: 'walking somewhere', wish_world: 'wishing for something big', code_weather: 'writing his own weather', look_telescope: 'looking through his telescope', decorate: 'making something', draw: 'drawing', record_song: 'recording a song', revise_song: 'working on a song', make_app: 'making a program', update_app: 'working on a program', make_clothes: 'sewing', change_thing: 'changing something he made', extend_thing: 'adding to something he made', play_piano: 'playing music', search_web: 'looking something up', browse: 'wandering the web', read_book: 'reading', find_picture: 'looking for a picture', water: 'watering his plants', harvest: 'harvesting', plant: 'planting', eat: 'eating', cook: 'cooking', rest: 'resting', do: 'doing something small', phone: 'on his phone', use: 'using something he made', take_photo: 'taking a photo', place_picture: 'hanging a picture', move_thing: 'moving something', remove_decoration: 'putting something away', take_out: 'taking something out', take_tool: 'picking up a tool', wear: 'getting dressed', write_diary: 'writing in his diary', tell: 'writing to Bas', answer_visitor: 'answering a visitor', buy: 'getting something at the shop', check_board: 'reading the notice board', fetch_note: 'fetching a note', shape_land: 'shaping the land', paint_wall: 'painting a wall outside', print_thing: 'printing something', go_out: 'going outside', want: 'wishing for something', drop_want: 'letting a wish go', ask_visitors: 'asking visitors a question', read_shelf: 'reading what visitors sent', build_on: 'building on a big thing', dream: 'naming his big dream', dream_step: 'a step towards his dream', end_dream: 'letting a dream go', take_apart: 'taking something apart', quiet: 'quiet time', make_plaything: 'making something to play with', play: 'playing outside', play_game: 'playing a game', show_in_museum: 'carrying something to his museum', start_hobby: 'starting a hobby', make_site: 'making his website', update_site: 'working on his website', build_outside: 'building outside', work_on_project: 'working on his project', plan_project: 'planning a project', judge_project: 'looking back at a project', start_project: 'starting a project' };
 function didWords(p) {
   if (p.asleep) return 'going to sleep';
   if (p.out) return p.place ? `outside: ${String(p.place).replace(/_/g, ' ')}` : 'outside';
