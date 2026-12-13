@@ -12215,3 +12215,9 @@ Watching the stars pulls at me, so I want to read up on stargazing before I dive
 - ask_for (A small brass telescope to mount on my desk.: It is about time I look closer at those lights outside instead of just guessing.): Stargazing tips are sitting there waiting to be looked at.
 - mood: satisfied
 
+## 13/12/2026, 20:44:06
+I want to write a text of my own since I have not tried that yet, and then start stargazing as a hobby.
+> I want to write a text of my own since I have not tried that yet, and then start stargazing as a hobby.
+- do (write a recipe for something that is not food: "Recipe for a quiet evening"): Let's write a short recipe for something that is not food.
+- mood: satisfied
+
