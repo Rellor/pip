@@ -55,12 +55,13 @@ export function findLead(s, query) {
 }
 export const dropLead = (s, lead) => { if (Array.isArray(s.leads)) s.leads = s.leads.filter((l) => l.url !== lead.url); };
 
+const LOOSE = /^(build\w*|mak(e|es|ing)|made|learn\w*|play\w*|writ\w*|draw\w*|paint\w*|cook\w*|read\w*|simple|small|little|home\w*|thing\w*|about|with|from|amateur|modern|early|basic|first)$/;
 // From the day's shelf: a title or two that is near what he likes becomes a lead (once a day).
 export function shelfLeads(s, items, liked, { now = Date.now(), max = 2 } = {}) {
   const today = new Date(now).toISOString().slice(0, 10);
   if (s.leadsDay === today || !items?.length) return [];
   s.leadsDay = today;
-  const want = new Set(liked.flatMap((t) => words(t)).filter((w) => w.length >= 4));
+  const want = new Set(liked.flatMap((t) => words(t)).filter((w) => w.length >= 4 && !LOOSE.test(w))); // ("building clocks" is about clocks: "building" alone offered him a laptop repair)
   const near = items.filter((i) => words(`${i.title} ${i.text ?? ''}`).some((w) => want.has(w) || [...want].some((x) => x.length >= 5 && w.startsWith(x.slice(0, 5)))));
   return addLeads(s, near.slice(0, max).map((i) => ({ title: i.title, url: i.url, site: i.site, snippet: i.text })), { from: 'shelf', now });
 }
