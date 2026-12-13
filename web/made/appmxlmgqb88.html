@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelf Drone</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #151311;
+      color: #cfc6ba;
+      font-family: monospace, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+      user-select: none;
+    }
+    .box {
+      width: 100%;
+      max-width: 380px;
+      background: #211e1a;
+      border: 2px solid #383129;
+      padding: 18px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #e59b4c;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+    .shelf {
+      margin: 16px 0;
+      height: 90px;
+      position: relative;
+      background: #171512;
+      border-radius: 4px;
+      border: 1px solid #2d261f;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding-bottom: 12px;
+    }
+    .plank {
+      position: absolute;
+      bottom: 6px;
+      left: 12px;
+      right: 12px;
+      height: 6px;
+      background: #5a3e26;
+      border-radius: 2px;
+    }
+    .pot {
+      font-size: 28px;
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      transform-origin: bottom center;
+    }
+    .rattle {
+      animation: shake 0.07s infinite alternate;
+    }
+    @keyframes shake {
+      0% { transform: translate(-1px, 0) rotate(-3deg); }
+      100% { transform: translate(1px, -1px) rotate(3deg); }
+    }
+    .readout {
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      color: #9e9385;
+      min-height: 22px;
+    }
+    .warning {
+      color: #e5604c;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #2d2720;
+      border: 1px solid #4a3f33;
+      color: #ede4d8;
+      padding: 10px 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:active {
+      background: #443a2e;
+    }
+    .full {
+      grid-column: span 2;
+      background: #3e3325;
+      padding: 12px;
+      font-weight: bold;
+    }
+    .note {
+      font-size: 0.72rem;
+      color: #6e6458;
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>DRONE &amp; SHELF</h1>
+    <div class="shelf">
+      <span class="pot" id="pot1">🏺</span>
+      <span class="pot" id="pot2">🪨</span>
+      <span class="pot" id="pot3">🥫</span>
+      <div class="plank"></div>
+    </div>
+    <div class="readout" id="readout">drone: quiet</div>
+    <div class="grid">
+      <button class="full" id="toggleBtn">Start Drone (Space)</button>
+      <button id="pitchDown">Pitch - (↓)</button>
+      <button id="pitchUp">Pitch + (↑)</button>
+      <button id="filterDown">Muffle (←)</button>
+      <button id="filterUp">Open (→)</button>
+    </div>
+    <div class="note">Use buttons or Space / Arrows. Under 44 Hz the shelf starts clattering.</div>
+  </div>
+
+  <script>
+    let ctx = null;
+    let o1 = null;
+    let o2 = null;
+    let flt = null;
+    let gain = null;
+    let active = false;
+    let rattleTimer = null;
+
+    let freq = 55;
+    let cutoff = 110;
+
+    const toggleBtn = document.getElementById('toggleBtn');
+    const pitchDown = document.getElementById('pitchDown');
+    const pitchUp = document.getElementById('pitchUp');
+    const filterDown = document.getElementById('filterDown');
+    const filterUp = document.getElementById('filterUp');
+    const readout = document.getElementById('readout');
+    const pots = [
+      document.getElementById('pot1'),
+      document.getElementById('pot2'),
+      document.getElementById('pot3')
+    ];
+
+    function playRattle() {
+      if (!ctx || !active) return;
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = Math.random() < 0.5 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(160 + Math.random() * 260, t);
+      g.gain.setValueAtTime(0.035, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.025);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.onended = function() {
+        osc.disconnect();
+        g.disconnect();
+      };
+      osc.start(t);
+      osc.stop(t + 0.03);
+    }
+
+    function updateRattle(shaking) {
+      if (active && shaking) {
+        if (!rattleTimer) {
+          rattleTimer = setInterval(playRattle, 95);
+        }
+      } else {
+        if (rattleTimer) {
+          clearInterval(rattleTimer);
+          rattleTimer = null;
+        }
+      }
+    }
+
+    function render() {
+      if (!active) {
+        readout.textContent = 'drone: quiet';
+        pots.forEach(function(p) { p.classList.remove('rattle'); });
+        updateRattle(false);
+        return;
+      }
+      const shaking = (freq < 44 && cutoff > 50);
+      updateRattle(shaking);
+      pots.forEach(function(p) { 
+        if (shaking) {
+          p.classList.add('rattle');
+        } else {
+          p.classList.remove('rattle');
+        }
+      });
+      if (shaking) {
+        readout.innerHTML = freq + ' Hz / filter ' + cutoff + ' Hz <span class="warning">[rattling]</span>';
+      } else {
+        readout.textContent = freq + ' Hz / filter ' + cutoff + ' Hz (stable)';
+      }
+    }
+
+    function syncSound() {
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      if (o1) o1.frequency.setTargetAtTime(freq, now, 0.06);
+      if (o2) o2.frequency.setTargetAtTime(freq * 0.993, now, 0.06);
+      if (flt) flt.frequency.setTargetAtTime(cutoff, now, 0.06);
+    }
+
+    function start() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      o1 = ctx.createOscillator();
+      o2 = ctx.createOscillator();
+      flt = ctx.createBiquadFilter();
+      gain = ctx.createGain();
+
+      o1.type = 'triangle';
+      o2.type = 'sine';
+      flt.type = 'lowpass';
+
+      o1.connect(flt);
+      o2.connect(flt);
+      flt.connect(gain);
+      gain.connect(ctx.destination);
+
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + 0.4);
+
+      syncSound();
+      o1.start();
+      o2.start();
+      active = true;
+      toggleBtn.textContent = 'Stop Drone (Space)';
+      render();
+    }
+
+    function stop() {
+      if (!gain || !ctx) return;
+      updateRattle(false);
+      gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.2);
+      setTimeout(function() {
+        if (o1) { o1.stop(); o1.disconnect(); o1 = null; }
+        if (o2) { o2.stop(); o2.disconnect(); o2 = null; }
+        active = false;
+        toggleBtn.textContent = 'Start Drone (Space)';
+        render();
+      }, 220);
+    }
+
+    function toggle() {
+      if (active) { stop(); } else { start(); }
+    }
+
+    function changeFreq(diff) {
+      freq = Math.max(26, Math.min(100, freq + diff));
+      syncSound();
+      render();
+    }
+
+    function changeFilter(diff) {
+      cutoff = Math.max(35, Math.min(260, cutoff + diff));
+      syncSound();
+      render();
+    }
+
+    toggleBtn.addEventListener('click', toggle);
+    pitchDown.addEventListener('click', function() { changeFreq(-2); });
+    pitchUp.addEventListener('click', function() { changeFreq(2); });
+    filterDown.addEventListener('click', function() { changeFilter(-12); });
+    filterUp.addEventListener('click', function() { changeFilter(12); });
+
+    window.addEventListener('keydown', function(e) {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggle();
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        changeFreq(-2);
+      } else if (e.code === 'ArrowUp') {
+        e.preventDefault();
+        changeFreq(2);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        changeFilter(-12);
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        changeFilter(12);
+      }
+    });
+  </script>
+</body>
+</html>
