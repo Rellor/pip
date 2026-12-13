@@ -11960,3 +11960,9 @@ Read about old astronomers mapping the moon.
 - read_book (how old astronomers mapped the moon with ink): Read about old astronomers mapping the moon.
 - mood: curious
 
+## 13/12/2026, 09:00:12
+I want to patch a slow drone on the synth to see how low it can rumble.
+> I want to patch a slow drone on the synth to see how low it can rumble.
+- use (workshop bench): Patch a synth drone
+- mood: curious
+
