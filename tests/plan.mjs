@@ -1,5 +1,6 @@
 // The plan Bas and Pip agreed on, checked piece by piece: he decides his own day, quiet time is real, his pace follows
 // his mood. (More pieces of the plan are checked in the tests of their own parts.)
+process.env.PIP_ONE_WORDING = '1'; // (the game's fixed lines take turns in wording, wording.js: here always the first)
 import assert from 'node:assert/strict';
 delete process.env.PIP_NO_OUT;
 const { byName } = await import('../moves.js');

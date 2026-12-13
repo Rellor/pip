@@ -3,7 +3,7 @@
 // It is a plan he can ignore, never an order. Ticking one off gives a small lift, a few times a day at most, so it cannot be farmed.
 import { saidMaking } from './said.js';
 const MAKE = ['decorate', 'extend_thing', 'change_thing', 'draw', 'make_app', 'update_app', 'make_clothes', 'make_move', 'blueprint'];
-const MAKE_NEW = ['decorate', 'draw', 'make_app', 'make_clothes', 'make_move', 'blueprint', 'record_song', 'build_outside', 'print_thing', 'make_plaything', 'paint_wall'];
+const MAKE_NEW = ['decorate', 'draw', 'make_app', 'make_clothes', 'make_move', 'blueprint', 'record_song', 'build_outside', 'print_thing', 'make_plaything', 'paint_wall', 'write'];
 const NEW_THING = /^\s*(?:(?:build|carve|sculpt|craft|draw|paint|sew|knit|compose|record|print)\b|(?:make|write)\s+(?:a|an|one|some|something)\b)/i; // a goal that names a new thing to make
 const namesNew = (text) => NEW_THING.test(text ?? '') || Boolean(saidMaking(text)); // ("saw some scrap pine and hammer together a tray" names a new thing as well)
 const OUT_NEEDS = [
@@ -23,6 +23,7 @@ const MATCH = {
     if (must) return must.includes(e.as);
     return (e.action === 'go_out' && !['fetch_note', 'check_board'].includes(e.as) && e.place !== 'shop') || ['paint_wall', 'shape_land', 'print_thing', 'build_outside'].includes(e.as);
   },
+  fresh: (e, s, i) => (i.moves ?? []).includes(e.as ?? e.action) || (i.moves ?? []).includes(e.action), // a kind of thing he had not touched for a week (week.js): done when one of its moves really happened
   explore: (e) => (e.action === 'walk_to' && /hall|door|window/i.test(String(e.object ?? ''))) || e.action === 'take_photo' || e.action === 'check_light',
 };
 const dayOf = (now) => new Date(now).toISOString().slice(0, 10);

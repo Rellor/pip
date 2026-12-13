@@ -5,10 +5,11 @@
 //    did it before and builds on it, so he really gets better over weeks (things he is proud of come first).
 // C. Something new: moves he has never or hardly done feel more inviting, and when one topic fills his thoughts all day,
 //    he notices it and feels a gentle pull towards something else.
+import { turn } from './wording.js';
 import { words } from './checkup.js';
 
 const DAY = 86_400_000;
-const MOVE_WORDS = { record_song: 'recording a song', change_thing: 'changing something I made', extend_thing: 'adding to something I made', decorate: 'making something', draw: 'drawing', make_app: 'writing a program', make_clothes: 'sewing', move_thing: 'moving something', plant: 'planting', cook: 'cooking', water: 'watering', harvest: 'harvesting', place_picture: 'hanging a picture', use: 'using something', eat: 'eating', search_web: 'looking something up', take_photo: 'taking a photo' };
+const MOVE_WORDS = { write: 'writing a text of my own', record_song: 'recording a song', change_thing: 'changing something I made', extend_thing: 'adding to something I made', decorate: 'making something', draw: 'drawing', make_app: 'writing a program', make_clothes: 'sewing', move_thing: 'moving something', plant: 'planting', cook: 'cooking', water: 'watering', harvest: 'harvesting', place_picture: 'hanging a picture', use: 'using something', eat: 'eating', search_web: 'looking something up', take_photo: 'taking a photo' };
 const SKIP = ['walk_to', 'do', 'rest', 'tell', 'write_diary'];
 // The reason without code examples meant for the old instructions.
 const plain = (t) => String(t ?? '').replace(/[:\s]*[\[{][\s\S]*$/, '').replace(/\s+/g, ' ').trim().slice(0, 180);
@@ -99,9 +100,9 @@ export function topicLoop(s, now = Date.now()) {
 }
 // What kind of making a thing in his day is, in his words (null: not something he made).
 const MADE_KIND = { decorate: 'things from the build workshop', draw: 'drawings', make_app: 'programs', update_app: 'programs', record_song: 'songs', compose: 'songs', make_clothes: 'clothes', cook: 'dishes', make_site: 'pages for my website', update_site: 'pages for my website', shape_land: 'hills and holes', make_move: 'dance moves', take_photo: 'photos' };
-const MADE_AS = { build_outside: 'big things outside', print_thing: 'prints', paint_wall: 'paintings on a wall' };
+const MADE_AS = { build_outside: 'big things outside', print_thing: 'prints', paint_wall: 'paintings on a wall', write: 'texts' };
 export const madeKind = (e) => (e && !e.failed && !e.fallback ? MADE_AS[e.as] ?? MADE_KIND[e.action] ?? null : null);
-const ONE_OF = { 'things from the build workshop': 'something big outside', drawings: 'a drawing', programs: 'a program', songs: 'a song', clothes: 'something to wear', dishes: 'a dish', 'pages for my website': 'my website', 'hills and holes': 'a hill or a hole', 'dance moves': 'a dance move', photos: 'a photo', 'big things outside': 'something big outside', prints: 'a print', 'paintings on a wall': 'a painting on a wall' };
+const ONE_OF = { texts: 'a text of my own (a poem, a recipe, a letter)', 'things from the build workshop': 'something big outside', drawings: 'a drawing', programs: 'a program', songs: 'a song', clothes: 'something to wear', dishes: 'a dish', 'pages for my website': 'my website', 'hills and holes': 'a hill or a hole', 'dance moves': 'a dance move', photos: 'a photo', 'big things outside': 'something big outside', prints: 'a print', 'paintings on a wall': 'a painting on a wall' };
 // He notices it himself when most of what he made lately is one kind of thing, and what he has not made for days.
 export function repeatLines(s, now = Date.now()) {
   const DAYS = 3 * 86_400_000;
@@ -112,7 +113,7 @@ export function repeatLines(s, now = Date.now()) {
   const [kind, n] = Object.entries(count).sort((a, b) => b[1] - a[1])[0];
   if (n < Math.ceil(made.length * 0.6)) return [];
   const other = [...new Set(Object.values(ONE_OF))].filter((one) => !Object.keys(count).some((k) => ONE_OF[k] === one)).slice(0, 4);
-  return [`I notice it myself: ${n} of the last ${made.length} things I made were ${kind}. I do not want to become predictable. What I did not make in these days: ${other.join(', ')}. The strange option before the sensible one.`];
+  return [turn('repeat', [`I notice it myself: ${n} of the last ${made.length} things I made were ${kind}. I do not want to become predictable. What I did not make in these days: ${other.join(', ')}. The strange option before the sensible one.`, `${n} of my last ${made.length} things were ${kind}. That is a rut. Not made in these days: ${other.join(', ')}. I take the one I would normally skip.`, `Lately it is mostly ${kind} (${n} of ${made.length}). Other things are waiting: ${other.join(', ')}.`], now)];
 }
 // Lines for the brain: the topic he keeps circling, and something on the list he has never tried.
 export function freshLines(s, offered = [], now = Date.now()) {
@@ -133,7 +134,7 @@ export const UNTRIED_EVERY_DAYS = 7;
 export const UNTRIED_SHOWS = 2; // wake-ups it is in front of him
 const UNTRIED_MAX_EVER = 2; // "hardly ever": this many times at most, ever
 export const UNTRIED_WORDS = {
-  take_apart: 'take one of my things apart to see how I made it', make_clothes: 'sew something to wear', wear: 'put on something from my wardrobe', play_game: 'play a game I made myself',
+  write: 'write a text of my own (a poem, a recipe, a complaint, the rules of a game)', take_apart: 'take one of my things apart to see how I made it', make_clothes: 'sew something to wear', wear: 'put on something from my wardrobe', play_game: 'play a game I made myself',
   play: 'go out with one of my playthings', make_plaything: 'make something to play with outside', check_board: 'read the notice board on the square', read_shelf: 'read what visitors left for me on the library shelf',
   ask_visitors: 'ask the people who visit my page a question', record_song: 'record a song', play_piano: 'play some music', paint_wall: 'paint one of my drawings on a wall in the village',
   print_thing: 'print something at the print workshop', shape_land: 'make a hill or dig a hole in my land', build_outside: 'build something big outside', plant: 'plant something', cook: 'cook a dish',
@@ -294,5 +295,6 @@ export const timesToday = (s, move, now = Date.now()) => (s.log ?? []).filter((e
 export const habitCap = (s, move, now = Date.now()) => (HABIT_FREE.includes(move) ? 10 : Math.max(3, 10 - Math.max(0, timesToday(s, move, now) - 2) * 1.5));
 export function habitLines(s, offered = [], now = Date.now()) {
   const worn = offered.filter((m) => !HABIT_FREE.includes(m) && timesToday(s, m, now) >= 4).map((m) => `${HABIT_WORDS[m] ?? m.replace(/_/g, ' ')} (${timesToday(s, m, now)} times today)`);
-  return worn.length ? [`${worn.slice(0, 2).join(' and ')} did less for me than it used to. Something I have not done today would feel better.`] : [];
+  const what = worn.slice(0, 2).join(' and ');
+  return worn.length ? [turn('habit', [`${what} did less for me than it used to. Something I have not done today would feel better.`, `${what}: it is wearing thin today. Something else would do me more good.`, `I get less and less out of ${what}. A change would help.`], now)] : [];
 }

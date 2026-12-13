@@ -3,6 +3,7 @@
 // (a gift, a finished project, a new task, a failed move), he just woke up, or 30 minutes passed without a decision.
 export const DECIDE_EVERY_MIN = 30;
 export const PLAN_LASTS_MIN = 150; // a plan with steps left is kept this long
+import { turn } from './wording.js';
 import { goOptions, hoursInside, CURFEW } from './world.js';
 import { lying } from './strangers.js';
 import { hourNL } from './web/street.js';
@@ -37,7 +38,7 @@ export function wakeReasons(s, { unread = 0, woke = false, now = Date.now() } = 
   const why = [];
   if (woke) why.push('I just woke up');
   if (unread > 0) why.push('Bas wrote to me');
-  if (!s.plan.queue.length) why.push('I finished what I planned');
+  if (!s.plan.queue.length) why.push(turn('planned', ['I finished what I planned', 'nothing is waiting to be done', 'my queue is empty', 'the last thing I set out to do is done'], now));
   const was = s.plan.seen;
   const is = snapshot(s);
   if (was) for (const k of Object.keys(GOT)) if ((is[k] ?? 0) > (was[k] ?? 0)) why.push(GOT[k]);

@@ -1,3 +1,4 @@
+import { turn } from './wording.js';
 // His one big dream. Not a want for the list, not a goal for today: something he really wants to reach, have or do,
 // that takes a long time (Pino has a real train ticket he saves for). He names it himself, when something grips him,
 // and says why. From then on it stays in front of him at every thought, until he reaches it or lets it go.
@@ -38,5 +39,5 @@ export function dreamLines(s, now = Date.now()) {
   if (!d) return [];
   const days = Math.floor((now - Date.parse(d.since)) / DAY);
   const last = (d.steps ?? []).at(-1);
-  return [`MY BIG DREAM${days ? ` (for ${days} day${days === 1 ? '' : 's'} now)` : ' (since today)'}: ${d.text}. Because: ${d.why}${last ? ` The last thing I did for it: ${last.what}.` : ' I have not done anything for it yet.'} It stays in front of me. Is there one small thing I can do for it now?`];
+  return [`MY BIG DREAM${days ? ` (for ${days} day${days === 1 ? '' : 's'} now)` : ' (since today)'}: ${d.text}. Because: ${d.why}${last ? ` The last thing I did for it: ${last.what}.` : ' I have not done anything for it yet.'} ${turn('dream', ['It stays in front of me. Is there one small thing I can do for it now?', 'It is still mine. A small step today, or it waits: both are fine.', 'I have not let it go. What would bring it one bit closer?', 'It will take long. That is why any small part of it counts.'], now)}`];
 }

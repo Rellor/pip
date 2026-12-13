@@ -1,4 +1,5 @@
 // Not only making: pretending a project step makes it real, hunger comes first, and after hours of one kind of thing he wants something else.
+process.env.PIP_ONE_WORDING = '1'; // (the game's fixed lines take turns in wording, wording.js: here always the first)
 import assert from 'node:assert/strict';
 import { realProjectWork } from '../projects.js';
 import { hungerFirst } from '../food.js';
