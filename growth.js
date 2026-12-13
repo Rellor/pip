@@ -9,7 +9,7 @@ import { turn } from './wording.js';
 import { words } from './checkup.js';
 
 const DAY = 86_400_000;
-const MOVE_WORDS = { write: 'writing a text of my own', record_song: 'recording a song', change_thing: 'changing something I made', extend_thing: 'adding to something I made', decorate: 'making something', draw: 'drawing', make_app: 'writing a program', make_clothes: 'sewing', move_thing: 'moving something', plant: 'planting', cook: 'cooking', water: 'watering', harvest: 'harvesting', place_picture: 'hanging a picture', use: 'using something', eat: 'eating', search_web: 'looking something up', take_photo: 'taking a photo' };
+const MOVE_WORDS = { look_telescope: 'looking through my telescope', write: 'writing a text of my own', record_song: 'recording a song', change_thing: 'changing something I made', extend_thing: 'adding to something I made', decorate: 'making something', draw: 'drawing', make_app: 'writing a program', make_clothes: 'sewing', move_thing: 'moving something', plant: 'planting', cook: 'cooking', water: 'watering', harvest: 'harvesting', place_picture: 'hanging a picture', use: 'using something', eat: 'eating', search_web: 'looking something up', take_photo: 'taking a photo' };
 const SKIP = ['walk_to', 'do', 'rest', 'tell', 'write_diary'];
 // The reason without code examples meant for the old instructions.
 const plain = (t) => String(t ?? '').replace(/[:\s]*[\[{][\s\S]*$/, '').replace(/\s+/g, ' ').trim().slice(0, 180);
@@ -134,7 +134,7 @@ export const UNTRIED_EVERY_DAYS = 7;
 export const UNTRIED_SHOWS = 2; // wake-ups it is in front of him
 const UNTRIED_MAX_EVER = 2; // "hardly ever": this many times at most, ever
 export const UNTRIED_WORDS = {
-  write: 'write a text of my own (a poem, a recipe, a complaint, the rules of a game)', take_apart: 'take one of my things apart to see how I made it', make_clothes: 'sew something to wear', wear: 'put on something from my wardrobe', play_game: 'play a game I made myself',
+  look_telescope: 'look through my telescope at the window', write: 'write a text of my own (a poem, a recipe, a complaint, the rules of a game)', take_apart: 'take one of my things apart to see how I made it', make_clothes: 'sew something to wear', wear: 'put on something from my wardrobe', play_game: 'play a game I made myself',
   play: 'go out with one of my playthings', make_plaything: 'make something to play with outside', check_board: 'read the notice board on the square', read_shelf: 'read what visitors left for me on the library shelf',
   ask_visitors: 'ask the people who visit my page a question', record_song: 'record a song', play_piano: 'play some music', paint_wall: 'paint one of my drawings on a wall in the village',
   print_thing: 'print something at the print workshop', shape_land: 'make a hill or dig a hole in my land', build_outside: 'build something big outside', plant: 'plant something', cook: 'cook a dish',

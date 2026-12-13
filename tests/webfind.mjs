@@ -11,7 +11,7 @@ import { webSearch, webQuery, pageWorth, webLeft, browseLeft, countWeb, WEB_BROW
 import { parseFeed, fitItems, htmlText, readPage, refreshShelf, feedsFor, unfit, FEEDS, FEEDS_A_DAY, SHELF_KEEP } from '../feeds.js';
 import { addLeads, leadText, findLead, dropLead, fadeLeads, shownLeads, shelfLeads, LEADS_KEEP, LEADS_SHOWN } from '../leads.js';
 import { browse, browseRoute } from '../curiosity.js';
-import { availableMoves } from '../moves.js';
+import { byName } from '../moves.js';
 
 const para = (t, n = 6) => `${t} `.repeat(n).trim();
 const answer = (results) => async () => ({ ok: true, status: 200, json: async () => ({ results }) });
@@ -102,8 +102,8 @@ assert.ok(webQuery('x'.repeat(200), `I wonder why ${'y '.repeat(200)}`).length <
   // his move says that his why is searched too
   const st = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
   Object.assign(st, { where: null });
-  const mv = availableMoves(st).find((m) => m.name === 'search_web');
-  assert.ok(mv && /\{query, why\}$/.test(mv.line) && /my why is searched with it/.test(mv.line) && mv.line.length < 240, mv?.line);
+  const searchLine = byName('search_web').line(st, now); // (asked by name: his list is a short one, and searching is not on it every time)
+  assert.ok(/\{query, why\}$/.test(searchLine) && /my why is searched with it/.test(searchLine) && searchLine.length < 240, searchLine);
 }
 
 // ---- 4. the day's shelf: titles from feeds, read politely once a day

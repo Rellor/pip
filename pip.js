@@ -105,6 +105,7 @@ import { againLines } from './world.js';
 import { ownWeatherNow, stepPond, codeWeather, weatherLines, weatherPrompt, weatherSchema, fakeWeather, iceWord } from './weather.js';
 import { cannotPlay } from './moves.js';
 import { nameDream, dreamStep, endDream, dreamLines, bigDream } from './dream.js';
+import { isTelescope, giveTelescope, lookThrough, telescopeLines } from './telescope.js';
 import { makePlaything, findPlaything, playJob, playLines, playGame, noteArrival, nextArrival, arrived, madeToday, PLAYTHINGS_PER_DAY } from './play.js';
 import { askVisitors, closeQuestion, takeAnswer, takeShelf, readShelf, noteReply, visitorLine, guestLines, pieceWords, SHELF_KINDS } from './guests.js';
 
@@ -741,7 +742,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
-    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...seldom(s, 'stuff', stuffLines(s)), ...seldom(s, 'carry', carryLines(s)), ...otherLines(s), ...sittingLines(s), ...seldom(s, 'museum', museumLines(s)), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...seldom(s, 'board', boardLines(s)), ...dropLines(s), ...seldom(s, 'belief', beliefLines(s)), ...seldom(s, 'land', [landLine(s)].filter(Boolean)), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...[leadText(s)].filter(Boolean), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...seldom(s, 'dark', darkLines(s)), ...freshLines(s, offered.map((m) => m.name))],
+    fresh: [...owedLines(s), ...againLines(s), ...nudgeLines(s, offered.map((m) => m.name)), ...untriedLines(s, offered.map((m) => m.name)), ...weatherLines(s), ...dreamLines(s), ...retryLines(s), ...hobbyLines(s, offered.map((m) => m.name)), ...wantLines(s), ...guestLines(s), ...paceLines(s), ...offLines(s), ...seldom(s, 'stuff', stuffLines(s)), ...seldom(s, 'carry', carryLines(s)), ...otherLines(s), ...sittingLines(s), ...seldom(s, 'museum', museumLines(s)), ...playLines(s), ...enoughLines(s), ...outLines(s), ...wishLines(s), ...seldom(s, 'board', boardLines(s)), ...dropLines(s), ...seldom(s, 'belief', beliefLines(s)), ...seldom(s, 'land', [landLine(s)].filter(Boolean)), ...challengeLines(s), ...habitLines(s, offered.map((m) => m.name)), ...curiosityLines(s, s.projects), ...[leadText(s)].filter(Boolean), ...restingLines(s), ...tiredLines(s), ...placeLines(s), ...storageLines(s), ...seldom(s, 'dark', darkLines(s)), ...seldom(s, 'scope', telescopeLines(s)), ...freshLines(s, offered.map((m) => m.name))],
     lessons: lessonLines(s, offered.map((m) => m.name)),
     pictures: looking.map((p) => p.id),
     ownWork,
@@ -1733,6 +1734,11 @@ async function wakeUp() {
     const ask = done && state.asks.find((a) => a.status === 'open' && sameText(a.item, done[1]));
     if (ask) {
       Object.assign(ask, { status: 'done', doneAt: new Date().toISOString() });
+      if (isTelescope(ask.item)) { // a telescope is a real one, and it needs a window (telescope.js)
+        const said = giveTelescope(state, Date.now());
+        if (said) { ask.given = ['a brass telescope, at the north window']; addMemory(state, `Bas gave me the telescope I asked for. ${said}`, 9, 'memory', new Date().toISOString()); happened(state, said); console.log('🔭 given: his telescope, at the north window'); }
+        continue;
+      }
       const given = giveForAsk(state, ask.item); // the real thing, in code (gifts.js)
       if (given.length) { ask.given = given; addMemory(state, `Bas gave me what I asked for: ${given.join(', ')}.`, 8, 'memory', new Date().toISOString()); console.log(`🎁 given: ${given.join(', ')}`); }
       else if (!/\b(card|friend|pet|cat|dog|answer|letter|visit|help|window|door|room|house|time)\b/i.test(ask.item)) { const what = noteArrival(state, ask.item); if (what) { ask.given = [what]; addMemory(state, `Bas gave me the ${what} I asked for. It stands by my door, still in its box: I set it up as soon as I can.`, 8, 'memory', new Date().toISOString()); console.log(`🎁 arrived: ${what}`); } } // anything else he asked for: he sets it up himself, and says how it is used (play.js)
@@ -2142,6 +2148,12 @@ async function wakeUp() {
     if (st.action === 'make_clothes') {
       const need = missingTool(state, 'make_clothes');
       st.made = need ? { failed: need } : makeClothes(state.wardrobe, st.details, stepStart);
+    }
+    if (st.action === 'do' && st.as === 'look_telescope') { // he looks through his telescope: the real sky of this moment, through a window (telescope.js). Plain code, no model.
+      const look = lookThrough(state, st.details, stepStart);
+      st.made = look.failed ? look : { look, hint: look.saw };
+      if (look.failed) console.log(`   ✋ no look: ${look.failed}`);
+      else { nudge(state, 'wonder', look.first ? 1.2 : 0.5); nudge(state, 'calm', 0.4); if (look.first) nudge(state, 'joy', 0.5); happened(state, look.saw); addMemory(state, look.first ? `I saw ${look.target} through my telescope for the first time. ${clip(look.saw.replace(/^I carried[^.]*\. /, ''), 220)}` : `I looked at ${look.target} through my telescope, from the ${look.window} window.`, look.first ? 7 : 4, 'memory', new Date(stepStart).toISOString()); console.log(`   🔭 ${look.target} (${look.window} window${look.first ? ', first time' : ''})`); }
     }
     if (st.action === 'make_move') st.made = makeMove(state, st.details, stepStart);
     if (st.action === 'blueprint') st.made = makeBlueprint(state, st.details, new Date(stepStart).toISOString(), Date.now(), steps.slice(0, i).filter((x) => ['search_web', 'read_book'].includes(x.action)).map((x) => `${x.details?.query ?? ''} ${x.details?.topic ?? ''} ${x.found?.title ?? ''}`));
@@ -2733,6 +2745,7 @@ async function wakeUp() {
     if (st.action === 'blueprint') Object.assign(entry, { name: st.made?.blueprint?.name ?? text(d.name, 60), goal: st.made?.blueprint?.goal ?? text(d.goal, 200), mechanisms: (st.made?.blueprint?.mechanisms ?? []).map((m) => ({ part: m.part, uses: m.uses, ok: m.ok })), missing: (st.made?.missing ?? []).map((m) => m.part), failed: st.made?.failed ?? null });
     if (st.action === 'make_move') Object.assign(entry, { name: st.made?.move?.name ?? text(d.name, 40), why: text(d.why, 200), frames: st.made?.move?.frames?.length ?? 0, failed: st.made?.failed ?? null });
     if (st.action === 'do' && text(d.move, 60) && !findMove(state, d.move)) entry.failed = `I have no move called "${text(d.move, 60)}". I design one first with make_move`;
+    if (st.as === 'look_telescope') Object.assign(entry, st.made?.look ? { target: st.made.look.target, sight: st.made.look.kind, window: st.made.look.window, saw: text(st.made.look.saw, 900), view: st.made.look.view, where: st.made.look.where, ...(st.made.look.first ? { first: true } : {}), why: text(d.why, 200) || undefined } : { target: text(d.target, 60), failed: st.made?.failed ?? null });
     if (st.action === 'do') Object.assign(entry, { move: findMove(state, d.move)?.name ?? null, emoji: [...text(d.emoji, 12)].slice(0, 2).join(''), what: text(d.what, 160), feeling: ['fullness', 'energy', 'wonder', 'joy', 'calm'].includes(d.feeling) ? d.feeling : null });
     if (st.action === 'decorate') Object.assign(entry, { uses: (st.made?.entry?.uses ?? []).map((u) => u.label), song: st.made?.entry?.song ?? null, project: text(d.project, 80), name: text(d.name, 60), why: text(d.why, 200), place: withWarn(st.made?.entry?.label ?? (st.made?.printed ? 'at the print workshop, on my shelf of prints' : st.made?.stored ? 'in my chest' : null), st.made), tool: st.made?.tool?.name ?? null, failed: st.made?.failed ?? null });
     if (st.action === 'extend_thing') Object.assign(entry, { name: st.made?.name ?? text(d.name, 60), added: st.made?.added ?? 0, total: st.made?.total ?? 0, side: st.made?.side ?? null, joined: st.made?.joined ?? null, place: withWarn(st.made?.entry?.label ?? null, st.made), failed: st.made?.failed ?? null });
@@ -2944,7 +2957,7 @@ async function wakeUp() {
     thought: text(answer.thought, 200),
     inner: text(answer.inner, 600),
     sent: sent.length > 0,
-    steps: steps.map((st, i) => ({ action: st.action, details: st.details, detail: results[i].detail, thought: st.thought, working_on: st.working_on || undefined, enjoyment: results[i].enjoyment, found: brief(st.found), made: st.made?.entry ? { id: st.made.entry.id, stand: st.made.entry.stand, pos: st.made.entry.pos } : st.made?.ref ? { id: st.made.ref.id, stand: st.made.ref.stand, pos: st.made.ref.pos, height: st.made.ref.height, steps: st.made.ref.steps ?? undefined, used: true, does: st.made.ref.does, motion: st.made.ref.motion } : st.made?.stored ? { chest: true } : st.made?.app ? { app: st.made.app } : null })),
+    steps: steps.map((st, i) => ({ action: st.action, ...(st.as ? { as: st.as } : {}), ...(st.made?.look ? { look: { target: st.made.look.target, window: st.made.look.window } } : {}), details: st.details, detail: results[i].detail, thought: st.thought, working_on: st.working_on || undefined, enjoyment: results[i].enjoyment, found: brief(st.found), made: st.made?.entry ? { id: st.made.entry.id, stand: st.made.entry.stand, pos: st.made.entry.pos } : st.made?.ref ? { id: st.made.ref.id, stand: st.made.ref.stand, pos: st.made.ref.pos, height: st.made.ref.height, steps: st.made.ref.steps ?? undefined, used: true, does: st.made.ref.does, motion: st.made.ref.motion } : st.made?.stored ? { chest: true } : st.made?.app ? { app: st.made.app } : null })),
     action: steps[0].action,
     details: steps[0].details,
     detail: results[0].detail,
