@@ -17,6 +17,7 @@ import { kindOf } from './body.js';
 import { noveltyBoost, untriedNow, nudgeNow, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
 import { restingMove, tiredOf } from './loops.js';
 import { canBrowse, interests, HOBBY_AT } from './curiosity.js';
+import { leadText } from './leads.js';
 import { canAskVisitors, unreadShelf, pieceWords } from './guests.js';
 import { showable, carriedToday } from './museum.js';
 import { canBuildOn } from './sittings.js';
@@ -160,8 +161,8 @@ export const MOVES = [
   { name: 'revise_song', maker: true, line: (s) => `rewrite one section of a song I made (${names((s.studio?.songs ?? []).filter((x) => x.pattern).slice(-3).map((x) => x.name))}): {name, section, why}`, when: (s, n) => (s.studio?.songs ?? []).some((x) => x.pattern) && can(s, 'record_song', n) && instruments(s).length > 0, score: (s) => 0.5 + s.body.creativity / 6 },
   { name: 'play_piano', line: (s) => `${instruments(s).length === 1 ? 'hum or sing a tune' : 'make music'}: {notes like "C4 E4 G4:2 E4:4", instrument: ${instruments(s).join(' or ')}}`, when: (s) => instruments(s).length > 0, score: (s) => 0.8 + s.calm / 10 },
   // --- learning ---
-  { name: 'search_web', line: (s, n) => `look something up online and say why I want to know${wondering(s, n).length ? ` (I came across these and know little about them: ${wondering(s, n).map((t) => (t.length > 44 ? `${t.slice(0, 42)}…` : t)).join(', ')})` : ''}: {query, why}`, when: () => true, score: (s, n) => 0.8 + s.body.curiosity / 3 + (wondering(s, n).length ? 1.0 : 0) },
-  { name: 'browse', line: (s) => `browse the web for a while: the game opens something for me (today's news, a page near what I like, or something new): {}`, when: (s, n) => canBrowse(s, n), score: (s) => 0.7 + s.body.curiosity / 3 + s.body.boredom / 6 + (interests(s).length ? 0 : 1) },
+  { name: 'search_web', line: (s, n) => `look something up online and say why I want to know (my why is searched with it: a real question finds a better page)${wondering(s, n).length ? ` (I came across these and know little about them: ${wondering(s, n).map((t) => (t.length > 44 ? `${t.slice(0, 42)}…` : t)).join(', ')})` : ''}: {query, why}${leadText(s) ? `.${leadText(s)}` : ''}`, when: () => true, score: (s, n) => 0.8 + s.body.curiosity / 3 + (wondering(s, n).length ? 1.0 : 0) + (s.leads?.length ? 0.4 : 0) },
+  { name: 'browse', line: (s) => `browse the web for a while: the game opens something for me (a fresh page about something I like, something a person wrote on their own site, today's news, or something new): {}`, when: (s, n) => canBrowse(s, n), score: (s) => 0.7 + s.body.curiosity / 3 + s.body.boredom / 6 + (interests(s).length ? 0 : 1) },
   { name: 'read_book', line: () => 'read about something and say why I want to: {topic, why}', when: () => true, score: (s) => 0.8 + s.body.curiosity / 4 },
   { name: 'find_picture', line: () => 'find a picture of something online: {query}', when: (s, n) => left(s, 'find_picture', n) > 0, score: (s) => 0.3 + s.body.curiosity / 6 },
   // --- garden and food ---
