@@ -93,7 +93,7 @@ ok('skates need ice that holds, a boat needs open water, and waiting skates pull
   assert.ok(w.forecast.length === 5 && w.forecast.some((d) => d.iceHolds), `a winter with frost freezes the pond: ${forecastText(w.forecast)}`);
   assert.equal(ownWeatherNow(s, jan), true);
   assert.ok(s.weather.own && Number.isFinite(s.weather.temp));
-  assert.match(weatherLines(s, jan)[0], /my own program "\(fake\) a proper winter" \(version 1\)/);
+  assert.match(weatherLines(s, jan)[0], /my own program "\(fake\) a proper winter" \(version 1, 4 rules; I can rewrite it: code_weather\)\. The coming days: /);
   assert.match(weatherPrompt({ soul: 'x', ask: 'warmer', s, now: jan }), /MY PROGRAM AS IT IS NOW/);
   const warm = codeWeather(s, { name: 'Always summer', rules: [{ weather: 'clear', temp: [20, 26], chance: 100 }] }, jan + H);
   assert.match(warm.said, /None of my rules goes below zero, so the pond will never freeze/);

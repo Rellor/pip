@@ -74,7 +74,7 @@ assert.ok(webQuery('x'.repeat(200), `I wonder why ${'y '.repeat(200)}`).length <
   assert.equal(addLeads(s, more, { via: 'sailing toy boats', now }).length, 2, 'not the page he has read');
   assert.equal(addLeads(s, more, { via: 'sailing toy boats', now }).length, 0, 'never twice');
   const line = leadText(s);
-  assert.ok(/Pages I found and have not read \(to read one I give its title as my query\)/.test(line) && line.includes('"Model yacht racing, a short history" (oldboats.example)'), line);
+  assert.ok(/^Pages I found and have not read: /.test(line) && /search_web\) with its title as my query\.$/.test(line) && line.includes('"Model yacht racing, a short history" (oldboats.example)'), line);
   assert.equal(leadText({}), '');
   // he gives the title as his query: as shown, in small letters, or nearly
   assert.equal(findLead(s, 'Model yacht racing, a short history').url, 'https://oldboats.example/history');
@@ -99,12 +99,11 @@ assert.ok(webQuery('x'.repeat(200), `I wonder why ${'y '.repeat(200)}`).length <
   assert.equal(s.leads.length, LEADS_KEEP - 1);
   fadeLeads(s, now + 4 * 86_400_000);
   assert.equal(s.leads.length, 0, 'after a few days they are gone');
-  // on his list of moves
+  // his move says that his why is searched too
   const st = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
-  Object.assign(st, { where: null, leads: [] });
-  addLeads(st, [{ title: 'Model yacht racing, a short history', url: 'https://oldboats.example/history', site: 'oldboats.example' }], {});
+  Object.assign(st, { where: null });
   const mv = availableMoves(st).find((m) => m.name === 'search_web');
-  assert.ok(mv && /\{query, why\}/.test(mv.line) && mv.line.includes('"Model yacht racing, a short history" (oldboats.example)') && /a real question finds a better page/.test(mv.line), mv?.line);
+  assert.ok(mv && /\{query, why\}$/.test(mv.line) && /my why is searched with it/.test(mv.line) && mv.line.length < 240, mv?.line);
 }
 
 // ---- 4. the day's shelf: titles from feeds, read politely once a day
