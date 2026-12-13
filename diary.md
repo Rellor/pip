@@ -12221,3 +12221,8 @@ I want to write a text of my own since I have not tried that yet, and then start
 - do (write a recipe for something that is not food: "Recipe for a quiet evening"): Let's write a short recipe for something that is not food.
 - mood: satisfied
 
+## 13/12/2026, 20:52:10
+I want to start stargazing as a hobby now.
+- do (decide to try watching the stars as a hobby): I want to start stargazing as a hobby now.
+- mood: satisfied
+
