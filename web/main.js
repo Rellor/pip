@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { awakeMinutes } from './sleep.js';
+import { awaySummary, awayDays, howLong } from './away.js';
 import { bridgeScript, remember, sayable, ringing, SAY_QUEUE } from './appbridge.js';
 import { createOutside } from './outside.js';
 import { applyLook } from './look.js';
@@ -5656,7 +5657,9 @@ function renderStatus(s) {
     ? (s._static ? 'Pip has not woken up yet.' : 'Pip has not woken up yet. Press "Wake Pip now".')
     : s._static ? `Pip last woke up ${new Date(s.last.at).toLocaleString()}` : '';
 }
-// "Since you were here": what Pip did while you were away. The page remembers (on this device) when you last looked.
+// "While you were away": a short summary of what Pip did and thought about since you last looked (away.js). The page
+// remembers (on this device) when you last looked. When you were gone longer than his day log reaches, the older
+// days are read from the archive and the summary is drawn again.
 let sinceShown = false;
 function renderSince(s) {
   if (sinceShown) return;
@@ -5666,33 +5669,38 @@ function renderSince(s) {
   keep();
   setInterval(keep, 60_000);
   if (!last || Date.now() - last < 30 * 60_000) return;
-  const after = (iso) => Date.parse(iso) > last;
-  const names = (list, n = 3) => { const u = [...new Set(list.filter(Boolean))]; return `${u.slice(0, n).join(', ')}${u.length > n ? ` and ${u.length - n} more` : ''}`; };
-  const lines = [];
-  const built = (s.decor ?? []).filter((d) => !d.image && after(d.createdAt));
-  if (built.length) lines.push(`🔨 He made ${names(built.map((d) => d.name))}.`);
-  const drew = (s.gallery ?? s.art ?? []).filter((a) => after(a.at ?? a.createdAt));
-  if (drew.length) lines.push(`🎨 He drew ${names(drew.map((a) => `“${a.name}”`))}${drew.some((a) => a.wall) ? ' (some of it on a wall outside)' : ''}.`);
-  const prints = (s.prints ?? []).filter((x) => after(x.at));
-  if (prints.length) lines.push(`🖨️ He printed ${names(prints.map((x) => x.name))}.`);
-  const land = (s.land ?? []).filter((l) => after(l.at));
-  if (land.length) lines.push(`⛰️ He shaped the land: ${names(land.map((l) => l.name))}.`);
-  const out = (s.outings ?? []).filter((o) => !o.errand && after(o.homeAt));
-  if (out.length) lines.push(`🚶 He went out ${out.length} time${out.length === 1 ? '' : 's'}: ${names(out.map((o) => worldPlace(o.place)?.name?.replace(/^my /, 'his ')))}.`);
-  const learned = (s.learned ?? []).filter((l) => after(l.at));
-  if (learned.length) lines.push(`💌 He learned something from ${names(learned.map((l) => l.from))}.`);
-  const log = (s.log ?? []).filter((e) => after(e.at));
-  const read = log.filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed).length;
-  if (read) lines.push(`📚 He looked things up or read ${read} time${read === 1 ? '' : 's'}.`);
-  const kept = (s.wishes ?? []).filter((w) => w.board && w.status === 'kept' && after(w.keptAt ?? w.at)).length;
-  if (kept) lines.push(`📌 He made ${kept} thing${kept === 1 ? '' : 's'} from the notice board.`);
-  if (!lines.length) lines.push(log.length ? `He was busy with small things (${log.length} of them), but made nothing new.` : 'Nothing new. He mostly slept.');
-  const ago = (() => { const m = Math.round((Date.now() - last) / 60000); return m < 90 ? `${m} minutes` : m < 2880 ? `${Math.round(m / 60)} hours` : `${Math.round(m / 1440)} days`; })();
-  const box = $('since');
-  const x = el('button', '✕', 'x'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => { box.hidden = true; });
-  const ul = el('ul'); ul.append(...lines.slice(0, 7).map((l) => el('li', l)));
-  box.replaceChildren(x, el('h3', `Since you were here (${ago} ago)`), ul);
-  box.hidden = false;
+  const draw = (log, thoughts) => {
+    const sum = awaySummary(s, last, { log, thoughts });
+    const box = $('since');
+    const x = el('button', '✕', 'x'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => { box.hidden = true; });
+    const part = (title, lines, max) => {
+      if (!lines.length) return [];
+      const ul = el('ul');
+      ul.append(...lines.slice(0, max).map((l) => el('li', l)));
+      if (lines.length > max) { const more = el('li', `and ${lines.length - max} more`, 'muted'); ul.append(more); }
+      return [el('h4', title), ul];
+    };
+    const kids = [x, el('h3', `While you were away (${howLong(Date.now() - last)})`), el('p', sum.short, 'short')];
+    kids.push(...part('He made', sum.made, 3), ...part('On his mind', sum.mind, 2), ...part('Ideas of his own', sum.ideas, 2)); // the short version
+    const rest = el('div', null, 'rest'); // everything else, behind one button
+    rest.hidden = true;
+    rest.append(...part('He did', sum.did, 8), ...(sum.mind.length > 2 ? part('More on his mind', sum.mind.slice(2), 4) : []), ...(sum.made.length > 3 ? part('He also made', sum.made.slice(3), 8) : []), ...part('In his village', sum.happened, 2));
+    const btns = el('div', null, 'btns');
+    if (rest.childNodes.length) { const more = el('button', 'Show more', 'small'); more.type = 'button'; more.setAttribute('aria-expanded', 'false'); more.addEventListener('click', () => { rest.hidden = !rest.hidden; more.textContent = rest.hidden ? 'Show more' : 'Show less'; more.setAttribute('aria-expanded', String(!rest.hidden)); for (const li of box.querySelectorAll('li.muted')) li.hidden = !rest.hidden; }); btns.append(more); }
+    if (sum.made.length) { const go = el('button', 'See what he made ›', 'small'); go.type = 'button'; go.addEventListener('click', () => showTab('made')); btns.append(go); }
+    kids.push(rest, btns);
+    box.replaceChildren(...kids);
+    box.hidden = false;
+  };
+  draw(s.log ?? [], s.thoughts ?? []);
+  const oldest = Math.min(...(s.log ?? []).map((e) => Date.parse(e.at)).filter(Number.isFinite), Date.now());
+  if (last >= oldest) return; // his day log reaches back far enough
+  const base = localHost ? 'archive/' : `${RAW}archive/`;
+  Promise.all(awayDays(last).map((d) => fetch(`${base}${d}.json?t=${Math.floor(Date.now() / 600_000)}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((days) => {
+    const got = days.filter(Boolean);
+    if (!got.length || $('since').hidden) return;
+    draw([...got.flatMap((d) => d.log ?? []), ...(s.log ?? [])], [...got.flatMap((d) => d.thoughts ?? []), ...(s.thoughts ?? [])]);
+  });
 }
 // The weather on the page: Pip's own (from his state) when he wrote one, else the real sky (outside.js fetches it).
 function syncWeather(s) {

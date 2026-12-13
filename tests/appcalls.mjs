@@ -101,4 +101,12 @@ import { bridgeScript, remember, sayable, ringing, MEMORY_KEYS, MEMORY_CHARS, SA
     assert.ok(bad.errors.length > 0, 'a real mistake is still found');
   }
 }
+// ---- 7. his skill card for a program that talks or calls (howto.js)
+{
+  const { cardsFor, cardText } = await import('../howto.js');
+  assert.deepEqual(cardsFor('a call centre that phones people with odd news').map((c) => c.id), ['talk']);
+  assert.ok(cardsFor('a talking joke machine').map((c) => c.id).includes('talk'));
+  assert.match(cardText(cardsFor('a program that rings a visitor')), /pip\.say\(text/);
+  assert.ok(!cardsFor('a frog game with a score').some((c) => c.id === 'talk'));
+}
 console.log('appcalls: ok');
