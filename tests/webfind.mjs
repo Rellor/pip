@@ -169,6 +169,8 @@ const ATOM = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><ti
   assert.ok(got.every((l) => l.from === 'shelf'));
   assert.equal(shelfLeads(u, s.webShelf.items, ['synthesizers'], { now }).length, 0);
   assert.equal(shelfLeads({ log: [] }, s.webShelf.items, [], { now }).length, 0, 'he likes nothing yet: nothing is pushed at him');
+  assert.equal(shelfLeads({ log: [] }, [{ title: 'Reviving a Mini Laptop with a Custom SSD', url: 'https://h.example/laptop', site: 'h.example', text: 'Building a new drive for an old machine.' }], ['building clocks', 'Night sky'], { now }).length, 0, 'near means the thing itself (clocks), not a loose word like building');
+  assert.equal(shelfLeads({ log: [] }, [{ title: 'A clock that runs on falling sand', url: 'https://h.example/clock', site: 'h.example', text: '' }], ['building clocks'], { now }).length, 1);
 }
 
 // ---- 5. reading a page
