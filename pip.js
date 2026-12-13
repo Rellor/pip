@@ -30,7 +30,7 @@ import { letterDue, weekDigest, letterPrompt, letterSchema, fakeLetter, sendLett
 import { noteLines, noteAnswer, keepWishes, wishLines } from './neighbours.js';
 import { buy, CATALOGUE } from './shop.js';
 import { storyTick } from './story.js';
-import { browse, noteSpark, feel, noteOpinion, viewSchema, viewPrompt, fakeView, toView, keepView, unsaidReads, unsaidLine, keepUnsaid, otherLines, otherGoalLine, plainTopic, practiseInterest, fade as fadeInterests, curiosityLines, startHobby, practiseHobby, dropUntriedHobbies, letGoStale, hobbyLines } from './curiosity.js';
+import { browse, interests, noteSpark, feel, noteOpinion, viewSchema, viewPrompt, fakeView, toView, keepView, unsaidReads, unsaidLine, keepUnsaid, otherLines, otherGoalLine, plainTopic, practiseInterest, fade as fadeInterests, curiosityLines, startHobby, practiseHobby, dropUntriedHobbies, letGoStale, hobbyLines } from './curiosity.js';
 import { applyLight } from './web/lights.js';
 import { designate, spotNote, forHint, fitFact, floorSpot } from './placement.js';
 import { goOn } from './world.js';
@@ -43,7 +43,7 @@ import { sketchPrompt, sketchSchema, fakeSketch, dryRun, budgetNote, keepWithin 
 import { postDrop, sweepDrops, dropLines, fetchJob, learnFrom, takeDeed, findDeed } from './strangers.js';
 import { placeOf } from './web/world.js';
 import { bestHits, searchPlan, thinHits, NO_USE } from './research.js';
-import { webKey, webLeft, countWeb, webSearch } from './websearch.js';
+import { webKey, webLeft, countWeb, webSearch, webQuery, browseLeft } from './websearch.js';
 import { noteLesson, noteWorked, lessonsFor, lessonLines, saveRecipe, markProud, recipesFor, freshLines, untriedLines, nudgeLines, nudgeDone, darkLines, storageLines, placeLines, roomLines, noteResearch, notesFor, habitCap, habitLines } from './growth.js';
 import { warn } from './warn.js';
 import { ensureSkills, practise, skillOf, level, skillLine, maxParts, maxBars } from './skills.js';
@@ -83,6 +83,8 @@ import { makeClothes, wear, takeOff, SLOTS, garmentList, MAX_EXTRAS } from './cl
 const MAX_APP_UPDATES_PER_DAY = 4;
 import { pictureType, pictureSize, ntfyPoll, isFromBas, ntfyText, downloadAttachment } from './inbox.js';
 import { refreshNews } from './news.js';
+import { refreshShelf, shelfItems, offShelf, readPage } from './feeds.js';
+import { addLeads, fadeLeads, shownLeads, findLead, dropLead, shelfLeads } from './leads.js';
 import { tooSimilar } from './repeat.js';
 import { ensureFeelings, stepFeelings, felt, nudge, eatNow, emotionWord, failStep, notHungry } from './feelings.js';
 import { cleanUses, findUse, addUse, stepsProblem } from './uses.js';
@@ -1025,17 +1027,39 @@ async function lookUp(query) {
 // search_web: the whole web when there is a key for it and searches left this day and month (websearch.js), else
 // Wikipedia. A web search that fails or finds nothing to read also ends on Wikipedia, so he never comes back empty for that.
 // (In a test, PIP_FAKE, the real service is never called: PIP_FAKE_WEB names a file with the answer it would give.)
-async function searchFor(s, query, now = Date.now()) {
+// why: his reason goes with it when it holds the real question (webQuery). browse: a search the game makes for him
+// while he browses (pages of the last month, never one he has read).
+async function searchFor(s, query, now = Date.now(), { why = '', browse = false } = {}) {
   const canned = process.env.PIP_FAKE_WEB;
   const key = process.env.PIP_FAKE ? (canned ? 'test' : '') : webKey();
-  if (key && webLeft(s, now) > 0) {
-    countWeb(s, now);
+  if (key && (browse ? browseLeft(s, now) : webLeft(s, now)) > 0) {
+    countWeb(s, now, { browse });
     try {
-      const w = await webSearch(query, { key, ...(canned ? { fetchFn: async () => ({ ok: true, json: async () => JSON.parse(await readFile(canned, 'utf8')) }) } : {}) });
-      if (w?.opened) return { ...w, web: true };
+      const sent = browse ? query : webQuery(query, why);
+      const read = new Set((s.log ?? []).map((e) => e.opened?.url).filter(Boolean));
+      const w = await webSearch(sent, { key, ...(browse ? { timeRange: 'month', skip: (url) => read.has(url) } : {}), ...(canned ? { fetchFn: async () => ({ ok: true, status: 200, json: async () => JSON.parse(await readFile(canned, 'utf8')) }) } : {}) });
+      if (w?.opened) return { ...w, web: true, ...(sent !== query ? { sent } : {}) };
+      if (browse) return null;
     } catch (e) { console.error('⚠️  web search:', e.message, '(Wikipedia instead)'); }
   }
+  if (browse) return null;
   return lookUp(query);
+}
+// He reads on: one of the pages he found and had not read (leads.js). The text is there already when a search found
+// it; a title from the day's shelf is opened now. No search is used for it.
+async function readLead(s, lead) {
+  const cannedPage = process.env.PIP_FAKE_PAGE;
+  const has = lead.text && lead.text.length >= 300;
+  const got = has || (process.env.PIP_FAKE && !cannedPage) ? null : await readPage(lead.url, cannedPage ? { fetchFn: async () => ({ ok: true, headers: { get: () => 'text/html' }, text: async () => readFile(cannedPage, 'utf8') }) } : {});
+  const body = has ? lead.text : got?.text ?? lead.snippet ?? '';
+  dropLead(s, lead);
+  offShelf(s, lead.url);
+  if (body.length < 80) {
+    s.notes.push(`The page "${lead.title}" would not open. It is off my list.`);
+    return { results: [], opened: null };
+  }
+  s.notes.push(`I read on: "${lead.title}"${lead.site ? ` (${lead.site})` : ''}, a page I found ${lead.via ? `when I looked up "${lead.via}"` : 'on the web today'}: ${clip(body, 500)}`);
+  return { results: [], opened: { title: lead.title, url: lead.url, text: body, site: lead.site }, web: true, lead: true };
 }
 async function readAbout(topic) {
   const hit = (await searchHits(topic))[0];
@@ -1603,6 +1627,13 @@ async function wakeUp() {
     state.wokeFromSleep = true; // he may remember a dream
   }
   await refreshNews(state);
+  // The day's shelf of pages from the web (feeds.js), and a title or two near what he likes among his leads (leads.js).
+  if (!process.env.PIP_FAKE || process.env.PIP_FAKE_FEED) {
+    const cannedFeed = process.env.PIP_FAKE_FEED;
+    await refreshShelf(state, cannedFeed ? { read: async () => readFile(cannedFeed, 'utf8') } : {});
+    shelfLeads(state, shelfItems(state), interests(state).map((i) => i.topic));
+  }
+  fadeLeads(state);
   // The "I did this" button in the app is clear: mark that ask as done right away.
   for (const m of state.inbox.filter((x) => !x.read)) {
     const done = /^I did this for you: "(.+)"$/.exec(m.text);
@@ -2487,25 +2518,40 @@ async function wakeUp() {
     try {
       if (st.action === 'search_web' && st.details.query) {
         const q = String(st.details.query);
-        const dup = duplicateSearch(state.log, q);
-        if (dup) { // he already looked this up: he is reminded instead, and it does not feel new
-          st.dupSearch = true;
-          st.search = { results: dup.results ?? [], opened: dup.opened ?? null };
-          nudge(state, 'wonder', -0.5);
-          state.notes.push(`I already looked up "${dup.query}" ${agoText(dup.at, Date.now())}${dup.opened ? ` (${dup.opened.title}: ${clip(dup.opened.text ?? '', 300)})` : ''}. I do not search the same thing again: I look for something different, or I use what I know.`);
-          st.found = st.search.opened;
-          continue;
+        const lead = findLead(state, q);
+        if (lead) { // one of the pages he found and had not read: he reads that one (no new search)
+          lookups++;
+          st.search = await readLead(state, lead);
+        } else {
+          const dup = duplicateSearch(state.log, q);
+          if (dup) { // he already looked this up: he is reminded instead, and it does not feel new
+            st.dupSearch = true;
+            st.search = { results: dup.results ?? [], opened: dup.opened ?? null };
+            nudge(state, 'wonder', -0.5);
+            state.notes.push(`I already looked up "${dup.query}" ${agoText(dup.at, Date.now())}${dup.opened ? ` (${dup.opened.title}: ${clip(dup.opened.text ?? '', 300)})` : ''}. I do not search the same thing again: I look for something different, or I use what I know.`);
+            st.found = st.search.opened;
+            continue;
+          }
+          lookups++;
+          st.search = await searchFor(state, q, Date.now(), { why: st.details.why ?? '' });
+          const o = st.search?.opened;
+          const kept = st.search?.web ? addLeads(state, st.search.more, { via: q }) : [];
+          state.notes.push(o ? (st.search.web ? `Searched the web for "${st.search.sent ?? q}" and read "${o.title}" (${o.site}): ${clip(o.text, 500)}${kept.length ? ` The search found more: ${kept.map((l) => `"${l.title}" (${l.site})`).join('; ')}. I can read one on later (search_web with its title).` : ''}` : `Searched "${q}" and read about ${o.title}: ${clip(o.text, 500)}`) : `Searched "${q}" but found no page that is really about it. Other words may work: the thing itself, in one or two words.`);
         }
-        lookups++;
-        st.search = await searchFor(state, q);
-        const o = st.search?.opened;
-        state.notes.push(o ? (st.search.web ? `Searched the web for "${q}" and read "${o.title}" (${o.site}): ${clip(o.text, 500)}` : `Searched "${q}" and read about ${o.title}: ${clip(o.text, 500)}`) : `Searched "${q}" but found no page that is really about it. Other words may work: the thing itself, in one or two words.`);
       }
       if (st.action === 'browse') { // he browses: the game opens something, and it leaves a spark (curiosity.js)
         lookups++;
-        st.browsed = await browse(state, { wiki: wikiGet, read: readArticle });
+        const cannedPage = process.env.PIP_FAKE_PAGE;
+        const onWeb = !process.env.PIP_FAKE || process.env.PIP_FAKE_WEB || cannedPage;
+        st.browsed = await browse(state, { wiki: wikiGet, read: readArticle, web: onWeb ? {
+          ...((process.env.PIP_FAKE ? process.env.PIP_FAKE_WEB : webKey()) && browseLeft(state) > 0 ? { search: (query) => searchFor(state, query, Date.now(), { browse: true }) } : {}),
+          page: (url) => readPage(url, cannedPage ? { fetchFn: async () => ({ ok: true, headers: { get: () => 'text/html' }, text: async () => readFile(cannedPage, 'utf8') }) } : {}),
+          shelf: shelfItems(state),
+          taken: (url) => offShelf(state, url),
+          leads: (list, via) => addLeads(state, list, { via }),
+        } : null });
         if (st.browsed?.failed) st.made = { failed: st.browsed.failed };
-        else state.notes.push(`Browsing the web I came across ${st.browsed.title}${st.browsed.via ? ` (near ${st.browsed.via})` : ''}: ${clip(st.browsed.text, 300)}`);
+        else state.notes.push(`Browsing the web I came across ${st.browsed.title}${st.browsed.site ? ` (on ${st.browsed.site})` : ''}${st.browsed.via ? ` (near ${st.browsed.via})` : ''}: ${clip(st.browsed.text, 300)}`);
       }
       if (st.action === 'read_book' && st.details.topic) {
         lookups++;
@@ -2548,11 +2594,11 @@ async function wakeUp() {
     const d = st.details;
     const entry = { at: new Date(startedAt + offsets[i] + 1000).toISOString(), action: st.action, thought: st.thought, ...(st.as ? { as: st.as } : {}) }; // "as": a real move (plan, judge...) carried out as a "do"
     if (st.fallback) entry.fallback = true;
-    const page = (p) => (p ? { title: p.title, url: p.url, text: clip(p.text, 1500) } : null);
+    const page = (p) => (p ? { title: p.title, url: p.url, text: clip(p.text, 1500), ...(p.site ? { site: p.site } : {}) } : null);
     if (st.dupSearch) entry.dup = true;
     if (st.sameTune) entry.sameTune = st.sameTune;
-    if (st.action === 'browse') Object.assign(entry, { topic: st.browsed?.via ?? null, opened: st.browsed?.title ? { title: st.browsed.title, url: st.browsed.url, text: st.browsed.text } : null, failed: st.made?.failed ?? null });
-    if (st.action === 'search_web') Object.assign(entry, { query: text(d.query, 160), results: st.search?.results ?? [], opened: page(st.search?.opened), ...(st.search?.web ? { web: true } : {}) });
+    if (st.action === 'browse') Object.assign(entry, { topic: st.browsed?.via ?? null, opened: st.browsed?.title ? { title: st.browsed.title, url: st.browsed.url, text: st.browsed.text, ...(st.browsed.site ? { site: st.browsed.site } : {}) } : null, ...(['fresh', 'shelf'].includes(st.browsed?.from) ? { web: true } : {}), failed: st.made?.failed ?? null });
+    if (st.action === 'search_web') Object.assign(entry, { query: text(d.query, 160), results: st.search?.results ?? [], opened: page(st.search?.opened), ...(st.search?.web ? { web: true } : {}), ...(st.search?.sent ? { sent: text(st.search.sent, 300) } : {}), ...(st.search?.lead ? { lead: true } : {}) });
     if (st.action === 'read_book') Object.assign(entry, { topic: text(d.topic, 160), opened: page(st.read) });
     if (st.view && entry.opened) keepView(state, entry, st.view, Date.parse(entry.at));
     if (['search_web', 'read_book'].includes(st.action) && entry.opened) noteResearch(state, { query: entry.query ?? entry.topic, page: entry.opened, at: entry.at, project: st.details?.project ?? st.forStep?.project }); // his notebook
@@ -2817,6 +2863,7 @@ async function wakeUp() {
     const idea = ideaMade(state, madeText(st));
     if (idea) { addMemory(state, `I had an idea of my own, "${idea.what}", and I made it.`, 6, 'memory', new Date().toISOString()); console.log(`   💡 his own idea, made: ${idea.what}`); }
   }
+  shownLeads(state, { count: true }); // (he saw them on his list this time: they take turns)
   for (const gone of fadeIdeas(state)) console.log(`   💡 an old idea let go: ${gone.what}`);
   if (answer.idea && !steps.some((st) => isMade(st) && sameIdea(answer.idea, madeText(st)))) { // (not when he is making it right now)
     const idea = noteIdea(state, answer.idea);

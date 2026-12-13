@@ -188,25 +188,57 @@ export const canBrowse = (s, now = Date.now()) => browsedToday(s, now) < MAX_BRO
 
 // Where browsing goes this time: { kind: 'near', topic } (a page close to something he likes), { kind: 'news', item },
 // or { kind: 'random' }. random() is passed in for tests.
-export function browseRoute(s, random = Math.random) {
+export function browseRoute(s, random = Math.random, { web = false, shelf = [] } = {}) {
   const c = ensureCurious(s);
   const liked = c.interests.filter((i) => i.score >= 1);
   const seen = new Set(c.sparks.map((x) => key(x.topic)));
   const news = (s.news?.items ?? []).filter((n) => n.topic && !seen.has(key(n.topic)) && !isHeavy(`${n.text} ${n.topic}`));
-  const r = random();
-  if (liked.length && r < 0.55) { // weighted toward what he likes most, but not always the top one
+  const weighted = () => { // toward what he likes most, but not always the top one
     const total = liked.reduce((a, i) => a + i.score, 0);
     let x = random() * total;
-    return { kind: 'near', topic: liked.find((i) => (x -= i.score) <= 0)?.topic ?? liked[0].topic };
+    return liked.find((i) => (x -= i.score) <= 0)?.topic ?? liked[0].topic;
+  };
+  // The real web first, when it is there: a fresh page about something he likes (a search of the last month), or
+  // something from the day's shelf, written by a person on their own site.
+  if (web || shelf.length) {
+    const r0 = random();
+    if (web && liked.length && r0 < 0.35) return { kind: 'fresh', topic: weighted() };
+    if (shelf.length && r0 < 0.7) return { kind: 'shelf', item: shelf[Math.floor(random() * shelf.length)] };
   }
+  const r = random();
+  if (liked.length && r < 0.55) return { kind: 'near', topic: weighted() };
   if (news.length && r < 0.85) return { kind: 'news', item: news[Math.floor(random() * news.length)] };
   return { kind: 'random' };
 }
 
 // One browse: fetches a page and leaves a spark. wiki(params) is a Wikipedia API call, read(title) reads an article.
-export async function browse(s, { wiki, read, random = Math.random, now = Date.now() }) {
-  const route = browseRoute(s, random);
+// A way of looking at something he likes, so the same interest does not give the same pages every time.
+const ANGLES = ['', 'homemade', 'how it works', 'unusual', 'history of', 'a project', 'by hand', 'for the first time'];
+// web (optional, pip.js): { search(query): a search of the last month, or null when there is none left today;
+// page(url): reads a page; shelf: the day's titles; taken(url): that title is used; leads(list, via): pages to keep }.
+export async function browse(s, { wiki, read, random = Math.random, now = Date.now(), web = null }) {
+  let route = browseRoute(s, random, { web: Boolean(web?.search), shelf: web?.shelf ?? [] });
   const seen = new Set(ensureCurious(s).sparks.map((x) => key(x.topic)));
+  const webPage = (page, via, from) => {
+    const spark = noteSpark(s, { topic: page.title, text: page.text, url: page.url, from: 'browse', via }, now);
+    return { title: page.title, text: clip(page.text, 300), url: page.url, site: page.site ?? '', via, from, spark };
+  };
+  if (route.kind === 'fresh') {
+    let found = null;
+    try { found = await web.search(`${route.topic} ${ANGLES[Math.floor(random() * ANGLES.length)]}`.trim()); } catch { found = null; }
+    if (found?.opened?.title && !seen.has(key(found.opened.title)) && !isHeavy(`${found.opened.title} ${String(found.opened.text).slice(0, 600)}`)) {
+      web.leads?.(found.more ?? [], route.topic);
+      return webPage(found.opened, route.topic, 'fresh');
+    }
+    route = { kind: 'near', topic: route.topic }; // nothing new out there today: a page near it from the library
+  }
+  if (route.kind === 'shelf') {
+    const item = route.item;
+    web.taken?.(item.url);
+    const page = (await web.page?.(item.url)) ?? (String(item.text ?? '').length >= 200 ? { title: item.title, url: item.url, site: item.site, text: item.text } : null);
+    if (page && !isHeavy(`${page.title} ${String(page.text).slice(0, 600)}`)) return webPage({ ...page, title: page.title || item.title, site: page.site || item.site }, null, 'shelf');
+    route = browseRoute(s, random); // that page would not open: the old ways
+  }
   let title = null;
   let via = null;
   if (route.kind === 'near') {
