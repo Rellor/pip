@@ -12244,3 +12244,9 @@ I want to take a break from programs and build something big and physical outsid
 - decorate (plain wooden bench): I will go outside to my field and build a wooden bench to look at the snow.
 - mood: curious
 
+## 13/12/2026, 21:20:38
+The wooden bench turned out sturdy enough, but the legs are a bit uneven and it needs a proper sanding.
+> The wooden bench turned out sturdy enough, but the legs are a bit uneven and it needs a proper sanding.
+- change_thing (plain wooden bench): Fix the bench legs
+- mood: curious
+
