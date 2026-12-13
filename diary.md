@@ -11984,3 +11984,8 @@ I finished the shelf drone app, but it rumbles too early before getting properly
 - eat (bread): My tummy is rumbling. I eat something first.
 - mood: focused
 
+## 13/12/2026, 09:32:40
+Fix the pitch curve on the drone app
+- make_app (shelf_drone): Fix the pitch curve on the drone app
+- mood: focused
+

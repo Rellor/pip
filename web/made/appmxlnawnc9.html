@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelf Drone</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #171512;
+    color: #c8beac;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  h1 {
+    font-size: 16px;
+    margin: 4px 0 8px 0;
+    letter-spacing: 1px;
+    color: #e0d5be;
+  }
+  #box {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  canvas {
+    background: #23201a;
+    border: 2px solid #3c362a;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
+  }
+  .controls {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  button {
+    background: #2b261f;
+    color: #d8ceb9;
+    border: 1px solid #484033;
+    border-radius: 4px;
+    padding: 10px 4px;
+    font-family: monospace;
+    font-size: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:active {
+    background: #3e362c;
+  }
+  .readout {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #8c8371;
+  }
+  .legend {
+    font-size: 11px;
+    color: #635b4d;
+    margin-top: 6px;
+    text-align: center;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<div id="box">
+  <h1>SHELF DRONE</h1>
+  <canvas id="cv" width="360" height="220"></canvas>
+  <div class="controls">
+    <button id="btnDown">&larr; -1 Hz</button>
+    <button id="btnToggle">Start</button>
+    <button id="btnUp">+1 Hz &rarr;</button>
+  </div>
+  <div class="readout" id="statusText">Drone: quiet (space / click to run)</div>
+  <div class="legend">Arrow keys: tune frequency | Space: run / mute</div>
+</div>
+
+<script>
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const btnToggle = document.getElementById('btnToggle');
+  const btnDown = document.getElementById('btnDown');
+  const btnUp = document.getElementById('btnUp');
+  const statusText = document.getElementById('statusText');
+
+  let freq = 42;
+  let isRunning = false;
+  let actx = null;
+  let osc = null;
+  let droneGain = null;
+  let rattleGain = null;
+  let noiseSource = null;
+
+  const items = [
+    { name: 'Iron Bolt', target: 45, width: 14, height: 26, x: 70, color: '#827f79' },
+    { name: 'Glass Jar', target: 63, width: 30, height: 42, x: 180, color: '#688c88' },
+    { name: 'Tin Lid', target: 88, width: 38, height: 16, x: 290, color: '#aa986b' }
+  ];
+
+  function setupAudio() {
+    if (actx) return;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    actx = new AudioContextClass();
+
+    osc = actx.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, actx.currentTime);
+
+    droneGain = actx.createGain();
+    droneGain.gain.setValueAtTime(0, actx.currentTime);
+    osc.connect(droneGain);
+    droneGain.connect(actx.destination);
+    osc.start();
+
+    const bufSize = actx.sampleRate;
+    const noiseBuf = actx.createBuffer(1, bufSize, actx.sampleRate);
+    const output = noiseBuf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      output[i] = (Math.random() * 2 - 1) * 0.3;
+    }
+
+    noiseSource = actx.createBufferSource();
+    noiseSource.buffer = noiseBuf;
+    noiseSource.loop = true;
+
+    const filter = actx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1600;
+    filter.Q.value = 4;
+
+    rattleGain = actx.createGain();
+    rattleGain.gain.setValueAtTime(0, actx.currentTime);
+
+    noiseSource.connect(filter);
+    filter.connect(rattleGain);
+    rattleGain.connect(actx.destination);
+    noiseSource.start();
+  }
+
+  function setFrequency(newFreq) {
+    freq = Math.max(25, Math.min(110, newFreq));
+    if (osc && actx) {
+      osc.frequency.setValueAtTime(freq, actx.currentTime);
+    }
+    updateStatus();
+  }
+
+  function toggleSound() {
+    setupAudio();
+    if (actx.state === 'suspended') {
+      actx.resume();
+    }
+    isRunning = !isRunning;
+    if (isRunning) {
+      droneGain.gain.setValueAtTime(0.35, actx.currentTime);
+      btnToggle.textContent = 'Mute';
+    } else {
+      droneGain.gain.setValueAtTime(0, actx.currentTime);
+      rattleGain.gain.setValueAtTime(0, actx.currentTime);
+      btnToggle.textContent = 'Start';
+    }
+    updateStatus();
+  }
+
+  function updateStatus() {
+    if (!isRunning) {
+      statusText.textContent = 'Drone: quiet (' + freq + ' Hz standby)';
+      return;
+    }
+    let rattlingItem = null;
+    for (let i = 0; i < items.length; i++) {
+      if (Math.abs(freq - items[i].target) <= 2) {
+        rattlingItem = items[i].name;
+        break;
+      }
+    }
+    if (rattlingItem) {
+      statusText.textContent = freq + ' Hz: ' + rattlingItem + ' is rattling!';
+    } else {
+      statusText.textContent = freq + ' Hz: wood is holding steady';
+    }
+  }
+
+  btnToggle.addEventListener('click', toggleSound);
+  btnDown.addEventListener('click', () => setFrequency(freq - 1));
+  btnUp.addEventListener('click', () => setFrequency(freq + 1));
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      toggleSound();
+    } else if (e.code === 'ArrowLeft' || e.code === 'ArrowDown') {
+      e.preventDefault();
+      setFrequency(freq - 1);
+    } else if (e.code === 'ArrowRight' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      setFrequency(freq + 1);
+    }
+  });
+
+  let phase = 0;
+  function draw() {
+    phase += freq * 0.04;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+
+    const shelfY = 160;
+    let totalRattle = 0;
+
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const diff = Math.abs(freq - item.target);
+      let intensity = 0;
+      if (isRunning && diff <= 4) {
+        intensity = (4 - diff) / 4;
+      }
+      totalRattle = Math.max(totalRattle, intensity);
+
+      let jx = 0;
+      let jy = 0;
+      if (intensity > 0) {
+        jx = (Math.random() - 0.5) * intensity * 5;
+        jy = (Math.random() - 0.5) * intensity * 3;
+      }
+
+      const drawX = item.x + jx - item.width / 2;
+      const drawY = shelfY - item.height + jy;
+
+      ctx.fillStyle = item.color;
+      ctx.fillRect(drawX, drawY, item.width, item.height);
+
+      ctx.fillStyle = '#171512';
+      ctx.fillRect(drawX + 2, drawY + 2, item.width - 4, 2);
+
+      ctx.fillStyle = intensity > 0.4 ? '#e8a85a' : '#716859';
+      ctx.font = '10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(item.target + 'Hz', item.x, shelfY + 28);
+      ctx.fillText(item.name, item.x, drawY - 8);
+    }
+
+    if (isRunning && rattleGain && actx) {
+      rattleGain.gain.setValueAtTime(totalRattle * 0.18, actx.currentTime);
+    }
+
+    const shelfShake = totalRattle > 0 ? (Math.random() - 0.5) * totalRattle * 2 : 0;
+    ctx.fillStyle = '#534533';
+    ctx.fillRect(20, shelfY + shelfShake, 320, 12);
+    ctx.fillStyle = '#3a3023';
+    ctx.fillRect(20, shelfY + 12 + shelfShake, 320, 4);
+
+    ctx.strokeStyle = '#2d251b';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(50, shelfY + 16);
+    ctx.lineTo(50, shelfY + 45);
+    ctx.moveTo(310, shelfY + 16);
+    ctx.lineTo(310, shelfY + 45);
+    ctx.stroke();
+
+    if (isRunning) {
+      ctx.strokeStyle = '#9e8d69';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let x = 30; x <= 330; x += 4) {
+        const y = 35 + Math.sin(phase + x * 0.05) * (8 + (freq / 110) * 12);
+        if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = '#383226';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(30, 35);
+      ctx.lineTo(330, 35);
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+</script>
+</body>
+</html>
