@@ -85,7 +85,7 @@ import { bridgeScript, remember, sayable, ringing, MEMORY_KEYS, MEMORY_CHARS, SA
   const out = execFileSync('node', ['pip.js'], { cwd: dir, env, encoding: 'utf8', timeout: 240000 });
   const after = JSON.parse(fs.readFileSync(file, 'utf8'));
   const app = after.apps.at(-1);
-  assert.equal(after.apps.length, (s.apps ?? []).length + 1, out.slice(-1500));
+  assert.equal(after.apps.length, new Set((s.apps ?? []).map((a) => a.name.toLowerCase())).size + 1, out.slice(-1500)); // (two with one name in the live state become one first)
   assert.equal(app.calls, 'Hello? Is your fridge running?');
   const kept = fs.readFileSync(path.join(dir, 'web', app.file), 'utf8');
   assert.ok(kept.includes('pip.say(') && !kept.includes('pipApp'), 'the file is his own code, without the helper pasted in');

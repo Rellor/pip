@@ -2270,6 +2270,7 @@ async function wakeUp() {
           twin.updatedAt = new Date().toISOString();
           twin.v = (twin.v ?? 1) + 1;
           twin.bugs = [];
+          if (typeof d.calls === 'string') { if (text(d.calls, 90)) twin.calls = text(d.calls, 90); else delete twin.calls; }
           twin.changes = [...(twin.changes ?? []), { v: twin.v, at: twin.updatedAt, change: text(`written again: ${d.what ?? d.why ?? 'a new version'}`, 160) }].slice(-30);
           st.made = { app: { id: twin.id, file: twin.file, name: twin.name }, changed: true, hint: `I had "${twin.name}" already, so this became version ${twin.v} of it` };
           const trick = noteLearned(state, d.learned, { name: twin.name }); if (trick) console.log(`      🧩 a trick he wrote down: ${trick.text}`);
