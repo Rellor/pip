@@ -179,6 +179,10 @@ const now = Date.parse('2026-12-14T10:00:00Z');
   const s = live();
   ensureBody(s, now);
   delete s.did;
+  s.writings = []; // (the real Pip has written by now: this is about one who never did)
+  s.recent = { ...s.recent, moves: (s.recent?.moves ?? []).filter((m) => m.move !== 'write') };
+  if (s.today?.done) delete s.today.done.write;
+  if (s.ever) delete s.ever.write;
   const un = untouched(s, now);
   assert.ok(un.some((f) => f.key === 'text' && f.days == null), 'he never wrote a text: it is on the list');
   assert.ok(un.every((f) => f.days == null || f.days >= 7));
@@ -227,6 +231,7 @@ const world = (change = () => {}) => {
   if (st.plan) st.plan.queue = [];
   st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
   delete st.menu; delete st.forms; delete st.writings; delete st.tomorrow; delete st.tired; delete st.resting; if (st.recent) st.recent.moves = [];
+  if (st.ever) delete st.ever.write; if (st.did) delete st.did.write; // (the real Pip has written by now: this one has not yet)
   change(st);
   fs.writeFileSync(file, JSON.stringify(st));
   return { work, file, run: (env) => execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', ...env }, timeout: 120_000 }), read: () => JSON.parse(fs.readFileSync(file, 'utf8')), write: (fn) => { const s = JSON.parse(fs.readFileSync(file, 'utf8')); fn(s); fs.writeFileSync(file, JSON.stringify(s)); } };

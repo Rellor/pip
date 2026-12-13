@@ -9,6 +9,7 @@
 import { dayLimits } from './limits.js';
 import { missingTool, NEEDS } from './tools.js';
 import { kitchenIn } from './food.js';
+import { hasTelescope, inView, viewWords, LOOKS_PER_DAY } from './telescope.js';
 import { supportsInfo, onDeskGear, roomThings, roomHasPlenty, roomIsFull } from './decor.js';
 import { allMisplaced } from './placement.js';
 import { notHungry as notHungryReason } from './feelings.js';
@@ -153,7 +154,7 @@ export function askReason(s, now = Date.now()) {
 // A message from Bas he read and has not answered yet (pip.js keeps it for a day and a half).
 const owes = (s, now = Date.now()) => Boolean(s.owed) && now - Date.parse(s.owed.at) < 36 * 3_600_000;
 // What he may do all day long if he likes: these never drop off his list for having been done a lot.
-const FREE = ['eat', 'rest', 'water', 'harvest', 'go_out', 'quiet', 'play', 'play_game', 'play_piano', 'read_book', 'check_board', 'search_web', 'browse'];
+const FREE = ['eat', 'rest', 'water', 'harvest', 'go_out', 'quiet', 'play', 'play_game', 'play_piano', 'read_book', 'check_board', 'search_web', 'browse', 'look_telescope'];
 // Making at home: one of these is always on his list (when it can work now), so he never has to pretend in a free step.
 export const HOME_MAKING = ['decorate', 'draw', 'record_song', 'make_app', 'make_clothes', 'write'];
 export const WILD = 3; // places on his list that go to a different move each time, drawn from everything he could do now
@@ -225,6 +226,8 @@ export const MOVES = [
   { name: 'tell', line: (s, n) => `write a message to Bas${owes(s, n) ? ' (I have not answered what he wrote yet)' : ''}: {text}`, when: (s, n) => s.plan?.unread > 0 || owes(s, n) || (s.body.loneliness >= 7 && daysSince(s.outbox?.filter((m) => m.kind === 'tell').at(-1)?.at, n) >= 1), score: (s, n) => (s.plan?.unread ? 5 : owes(s, n) ? 3.5 : 1) },
   { name: 'answer_visitor', line: (s, n) => `answer a note from a visitor or a traveller (${names(openNotes(s, n).slice(-2).map((v) => v.id))}): {id, text, keep: true or false}`, when: (s, n) => openNotes(s, n).length > 0, score: () => 2 },
   { name: 'buy', line: (s) => `walk to the grocery store and take something home (nothing costs anything in my world: I take what I need): ${shopLine(s)}: {item}`, when: (s, n) => shopOpen(n) && canTake(s, n) && wantsToBuy(s), score: (s) => 0.5 + ((s.fullness ?? 10) <= 5 && !(s.pantry ?? []).some((p) => p.qty > 0) ? 3.5 : 0) + ((s.projects ?? []).some((p) => p.status === 'working' && (p.needs ?? []).length) ? 0.8 : 0) },
+  // His telescope (telescope.js): only when it is dark and clear enough and something stands in front of one of his two windows.
+  { name: 'look_telescope', line: (s, n) => `look through my telescope at the window, at something that is really there now (in view: ${viewWords(s, n)}): {target, why}`, when: (s, n) => hasTelescope(s) && (s.today?.done?.look_telescope ?? 0) < LOOKS_PER_DAY && inView(s, n).list.length > 0, score: (s, n) => 1.5 + (inView(s, n).list.slice(0, 4).some((o) => !s.telescope.seen?.[o.name]) ? 0.9 : 0) + ((s.wonder ?? 5) < 4.5 ? 0.5 : 0) },
   { name: 'check_board', line: (s, n) => `walk to the notice board on the square and read what people in the village are up to${boardNotes(s, n).some((w) => !w.seen) ? ' (there is something new on it)' : ''}. Nobody asks me for anything there: {}`, when: (s, n) => !process.env.PIP_NO_OUT && Boolean(canGo(s, 'board', n).ok) && boardCalls(s, n), score: (s, n) => (boardNotes(s, n).some((w) => !w.seen) ? 1.4 : 0.5) },
   { name: 'fetch_note', line: (s) => `walk to where someone left a note for me (${lying(s)[0]?.where ?? 'in my world'}) and pick it up: {}`, when: (s, n) => !process.env.PIP_NO_OUT && lying(s).length > 0 && Boolean(canGo(s, 'drops', n).ok), score: () => 1.7 },
   { name: 'shape_land', line: (s) => `take the land tool from the land workshop and shape the ground of my world${(s.land ?? []).length ? '' : ' (it is all flat now)'}: {kind: "hill", "hole", or "flat" to undo one, where: "on my land" or a place like "by the pond", size: "small", "medium" or "big", name}`, when: (s, n) => !process.env.PIP_NO_OUT && Boolean(canGo(s, 'land', n).ok) && landToday(s, n) < LAND_PER_DAY && (s.energy ?? 10) > 3, score: (s) => 0.55 + s.body.creativity / 5 + ((s.land ?? []).length ? 0 : 0.5) },

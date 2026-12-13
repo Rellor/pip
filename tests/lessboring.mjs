@@ -10,7 +10,7 @@ import { goalPrompt } from '../goals.js';
 
 const live = () => JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
 const rnd = (seed) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-const fresh = () => { const s = live(); s.today = { ...s.today, done: {} }; s.recent = { ...s.recent, moves: [] }; s.where = null; s.fullness = 8; s.energy = 8; return s; };
+const fresh = () => { const s = live(); s.today = { ...s.today, done: {} }; s.recent = { ...s.recent, moves: [] }; s.where = null; s.fullness = 8; s.energy = 8; delete s.tired; delete s.resting; return s; }; // (his real state of today, without what he happens to be resting from)
 const offered = (s, n = 60, at = Date.parse('2026-12-10T10:10:00Z')) => {
   const count = {};
   for (let i = 0; i < n; i++) for (const m of availableMoves(JSON.parse(JSON.stringify(s)), { now: at + i * 1000, random: rnd(i + 1) })) count[m.name] = (count[m.name] ?? 0) + 1;
