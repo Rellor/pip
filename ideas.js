@@ -1,3 +1,4 @@
+// His own ideas (kept in s.ownIdeas; s.notebook is his research notebook, growth.js).
 // His ideas notebook. In two days of thoughts he had ideas like "think about making a toy boat" and nothing kept them:
 // the next wake-up they were gone, and he said "I finished my goals" 44 times out of 160 and drifted. Now an idea of
 // his own for something to make or try is written down, shown back to him (a few at a time), and crossed off when he
@@ -22,26 +23,26 @@ const NOT_AN_IDEA = /^(null|none|no|nothing|n\/?a|-+|\?+|not now|no idea)\.?$/i;
 export function noteIdea(s, what, { now = Date.now(), from = '' } = {}) {
   const t = String(what ?? '').replace(/\s+/g, ' ').trim().replace(/^(i (want|would like|could|should|might) (to )?|maybe |some ?time |one day )/i, '').replace(/[.!]+$/, '').slice(0, 90);
   if (t.length < 4 || NOT_AN_IDEA.test(t) || !ideaWords(t).length) return null;
-  s.notebook ??= [];
-  const open = s.notebook.filter((i) => !i.madeAt);
+  s.ownIdeas ??= [];
+  const open = s.ownIdeas.filter((i) => !i.madeAt);
   const same = open.find((i) => sameIdea(i.what, t) || sameIdea(t, i.what));
   if (same) { same.again = (same.again ?? 0) + 1; same.lastAt = new Date(now).toISOString(); return null; } // it came back: it stays longer
   const idea = { id: `idea${now.toString(36)}`, what: t, at: new Date(now).toISOString(), ...(from ? { from: String(from).slice(0, 60) } : {}) };
-  s.notebook.push(idea);
-  const keep = s.notebook.filter((i) => !i.madeAt).slice(-IDEAS_KEEP);
-  s.notebook = [...s.notebook.filter((i) => i.madeAt).slice(-12), ...keep];
+  s.ownIdeas.push(idea);
+  const keep = s.ownIdeas.filter((i) => !i.madeAt).slice(-IDEAS_KEEP);
+  s.ownIdeas = [...s.ownIdeas.filter((i) => i.madeAt).slice(-12), ...keep];
   return idea;
 }
 
 // Ideas he did nothing with for a long time are let go.
 export function fadeIdeas(s, now = Date.now()) {
-  if (!s.notebook) return [];
-  const gone = s.notebook.filter((i) => !i.madeAt && now - Date.parse(i.lastAt ?? i.at) > IDEA_DAYS * 86_400_000);
-  if (gone.length) s.notebook = s.notebook.filter((i) => !gone.includes(i));
+  if (!s.ownIdeas) return [];
+  const gone = s.ownIdeas.filter((i) => !i.madeAt && now - Date.parse(i.lastAt ?? i.at) > IDEA_DAYS * 86_400_000);
+  if (gone.length) s.ownIdeas = s.ownIdeas.filter((i) => !gone.includes(i));
   return gone;
 }
 
-export const openIdeas = (s) => (s.notebook ?? []).filter((i) => !i.madeAt);
+export const openIdeas = (s) => (s.ownIdeas ?? []).filter((i) => !i.madeAt);
 
 const dayWord = (at, now) => { const d = Math.floor((now - Date.parse(at)) / 86_400_000); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
 // For his prompt: the newest few, in his own words.
