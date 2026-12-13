@@ -65,6 +65,15 @@ const thought = (text, i = 0) => ({ at: new Date(now - (100 - i) * 600_000).toIS
   // saying it again: then it was a tic, and it is no longer one of his best
   assert.equal(noteLine(s, 'My hands itch to build something so I saw scrap pine for another tray.', { now }), null);
   assert.equal(s.bestLines.length, 0);
+  // his first live day: a tic with one new thing in it is not one of his best ("I finished my plans ... brass counterweight")
+  assert.equal(noteLine(s, 'I finished my plans for today, but the mechanical room project calls to me, so I want to add that small brass counterweight now.', { now }), null);
+  assert.ok(lineScore('The ice is holding, so I might as well skate.', base) > lineScore('The ice is holding, so I want to skate on my project today.', base));
+  // one that got in before is taken out again, and a near repeat removes a line even when the repeat itself scores low
+  s.bestLines = [{ text: 'I finished my plans for today, but the project calls to me.', score: 5, at: new Date(now).toISOString(), shown: 0 }, { text: 'The heron stood on the frozen pond like an umbrella somebody forgot.', score: 5, at: new Date(now).toISOString(), shown: 0 }];
+  s.thoughts.push(thought('The heron stood on the frozen pond like an umbrella somebody forgot.', 99));
+  assert.equal(noteLine(s, 'The heron stood on the frozen pond like an umbrella again.', { now }), null);
+  assert.equal(s.bestLines.length, 0);
+  s.thoughts.pop();
   // the weakest gives way, and they do not stay for ever
   const good = ['The brass crank of my simulation turns stiffly since the frost came.', 'A heron stood on the frozen pond like a forgotten umbrella.', 'Somebody chalked eleven squares, and nobody knows the rules for eleven.', 'My flute answers the kettle when the stove ticks.', 'The oak on the field is holding three kites hostage.', 'Fog swallowed the bakery chimney before breakfast today.', 'Pine shavings curl like little yellow snails on my workbench.', 'The lighthouse lamp blinks slower than my patience tonight.', 'Wool smells of rain even when the sky stays dry.', 'A sparrow inspected my birdhouse and filed a complaint.', 'Moonlight makes my clumsy shelf look almost deliberate.', 'Graphite dust settles on everything except the paper.'];
   for (const [i, g] of good.entries()) noteLine(s, g, { now: now + i });

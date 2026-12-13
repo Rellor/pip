@@ -58,7 +58,7 @@ export function noteGuard(s, hit, { better = false, now = Date.now() } = {}) {
 }
 
 // ---- his best lines
-const ADMIN = /\b(goals?|project|step|plan|list|task|today|finished|done)\b/i; // talk about his day, not about the world
+const ADMIN = /\b(goals?|projects?|steps?|plans?|lists?|tasks?|today|finished|done)\b/i; // talk about his day, not about the world
 const NEEDS = /\b(hungry|hunger|food|eat|tired|sleepy?|rest|thirsty|energy)\b/i; // every creature says these
 export function lineScore(text, thoughts = []) {
   const t = String(text ?? '').trim();
@@ -69,10 +69,11 @@ export function lineScore(text, thoughts = []) {
   let score = mine.length ? (mine.filter((x) => !seen.has(x)).length / mine.length) * 4 : 0; // words he has not used lately
   score += Math.min(4, mine.filter((x) => x.length >= 6).length) * 0.5; // something in it
   score += w.length >= 8 && w.length <= 30 ? 1 : -1.5; // a sentence, not a word and not a speech
-  if (ADMIN.test(t)) score -= 3;
+  if (ADMIN.test(t)) score -= 6; // (on his first live day "I finished my plans for today, but the project calls to me" got in on its brass counterweight)
   if (NEEDS.test(t)) score -= 2;
-  if (/^i (want|need|should|will|am going) to\b/i.test(t)) score -= 1;
+  if (/\bi (want|need|should|will|am going) to\b/i.test(t)) score -= /^i /i.test(t) ? 2.5 : 1.5; // his most used turn of phrase, wherever it stands
   if (leansOn(t, thoughts)) score -= 5;
+  else if (texts(thoughts).filter((x) => opener(x) === opener(t)).length >= 3) score -= 3; // a beginning he has used a few times lately: not a tic yet, not his best either
   return Math.round(score * 10) / 10;
 }
 // A thought he just had: kept when it is good enough and better than the weakest. Call before it joins his thoughts.
@@ -80,11 +81,11 @@ export function noteLine(s, text, { now = Date.now() } = {}) {
   const t = String(text ?? '').replace(/\s+/g, ' ').trim();
   if (t.length < 30 || t.length > 220) return null;
   const score = lineScore(t, s.thoughts);
-  s.bestLines = (s.bestLines ?? []).filter((b) => now - Date.parse(b.at) < BEST_DAYS * DAY);
-  if (score < 3.5) return null;
+  s.bestLines = (s.bestLines ?? []).filter((b) => now - Date.parse(b.at) < BEST_DAYS * DAY && !ADMIN.test(b.text));
   const mine = content(t);
   const alike = s.bestLines.filter((b) => { const o = content(b.text); return o.filter((x) => mine.includes(x)).length >= Math.min(o.length, mine.length) * 0.5; });
-  if (alike.length) { s.bestLines = s.bestLines.filter((b) => !alike.includes(b)); return null; } // he said nearly that before: a line he keeps saying is a tic, not one of his best
+  if (alike.length) { s.bestLines = s.bestLines.filter((b) => !alike.includes(b)); return null; } // he said nearly that before: a line he keeps saying is a tic, not one of his best (whatever this one scores)
+  if (score < 3.5) return null;
   if (texts(s.thoughts).length < 12) return null; // (too few thoughts to know what is new for him)
   if (s.bestLines.length >= BEST_KEEP) {
     const weakest = [...s.bestLines].sort((a, b) => a.score - b.score)[0];
