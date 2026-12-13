@@ -12147,3 +12147,9 @@ My room feels a bit too full, and since I finished my main goals for today, I wa
 - go_out (the square): Walking out to the square to see what is there.
 - mood: focused
 
+## 13/12/2026, 17:15:00
+The mechanical planetarium model on my bookshelf is calling to me, so I will start designing it now.
+> The mechanical planetarium model on my bookshelf is calling to me, so I will start designing it now.
+- make_app (tiny mechanical planetarium simulation): what is in front of me: the idea for the tiny mechanical planetarium
+- mood: focused
+
