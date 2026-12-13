@@ -11978,3 +11978,9 @@ The shelf drone works well, keeping a low rumble without falling apart too fast.
 - update_app (shelf_drone): Patch the slow drone on the synth
 - mood: curious
 
+## 13/12/2026, 09:23:41
+I finished the shelf drone app, but it rumbles too early before getting properly deep. I want to update it to fix the pitch curve.
+> I finished the shelf drone app, but it rumbles too early before getting properly deep. I want to update it to fix the pitch curve.
+- eat (bread): My tummy is rumbling. I eat something first.
+- mood: focused
+
