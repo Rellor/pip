@@ -1,8 +1,8 @@
 {
   "mood": "energetic",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0,
+  "loneliness": 0.02,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -14364,53 +14364,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-13T14:11:06.517Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "The ice is holding, so I might as well skate.",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "play": {
-            "id": "plmx0er1bv",
-            "name": "pair of ice skates",
-            "verb": "skate",
-            "motion": "ride",
-            "place": "pond",
-            "words": "skate my pair of ice skates"
-          }
-        },
-        "thought": "The ice is holding, so I might as well skate.",
-        "enjoyment": 9,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-13T14:19:11.173Z",
+    "via": "outside",
+    "thought": "I am at the pond in the park: I skate my pair of ice skates.",
     "action": "go_out",
     "details": {
-      "play": {
-        "id": "plmx0er1bv",
-        "name": "pair of ice skates",
-        "verb": "skate",
-        "motion": "ride",
-        "place": "pond",
-        "words": "skate my pair of ice skates"
-      }
+      "place": "pond"
     },
-    "enjoyment": 9,
+    "detail": "I am at the pond in the park: I skate my pair of ice skates.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "pond",
+      "phase": "there",
+      "back": "2026-12-13T15:14:06.517Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -14885,21 +14854,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-13T14:11:06.523Z",
-  "fullness": 3.54,
+  "fullness": 3.44,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 4.52,
-  "joy": 5.29,
-  "calm": 6.17,
+  "wonder": 4.22,
+  "joy": 5.2,
+  "calm": 5.91,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-13T14:11:05.421Z",
+  "feelAt": "2026-12-13T14:19:11.159Z",
   "lastAte": "2026-12-13T12:35:56.855Z",
   "studio": {
     "songs": [
@@ -16661,12 +16630,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.73,
-    "curiosity": 2.69,
+    "creativity": 0.81,
+    "curiosity": 2.76,
     "boredom": 0,
-    "loneliness": 0,
+    "loneliness": 0.02,
     "tidiness": 0,
-    "at": "2026-12-13T14:11:05.421Z",
+    "at": "2026-12-13T14:19:11.159Z",
     "coziness": 3.2
   },
   "recent": {
@@ -30447,16 +30416,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-12T10:26:55.870Z",
-      "joy": 5.7,
-      "calm": 5.9,
-      "wonder": 5.9,
-      "energy": 8.9,
-      "mood": "focused",
-      "did": "dream_step",
-      "feel": 5.8
-    },
-    {
       "at": "2026-12-12T10:35:38.529Z",
       "joy": 6,
       "calm": 5.7,
@@ -31927,6 +31886,17 @@
       "mood": "energetic",
       "did": "play",
       "feel": 5.3
+    },
+    {
+      "at": "2026-12-13T14:19:11.173Z",
+      "joy": 5.2,
+      "calm": 5.9,
+      "wonder": 4.2,
+      "energy": 10,
+      "mood": "energetic",
+      "out": true,
+      "place": "pond",
+      "feel": 5.1
     }
   ],
   "opinions": [
