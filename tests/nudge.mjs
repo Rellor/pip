@@ -45,6 +45,7 @@ import { CHANGES, applyChanges } from '../changes.js';
   const file = path.join(work, 'web/state.json');
   const st = JSON.parse(fs.readFileSync(file, 'utf8'));
   Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [] });
+  if (st.plan) st.plan.queue = []; // a step he had waiting must not go first
   st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
   st.changes = (st.changes ?? []).filter((id) => !/a word from Bas: my search/.test(id));
   delete st.nudge; delete st.webSearch;
