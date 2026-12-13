@@ -45,7 +45,7 @@ ok('making lowers creativity, the same kind again and again raises boredom', () 
   const s = fresh();
   s.body.creativity = 9;
   noteMove(s, 'decorate');
-  assert.ok(s.body.creativity <= 5);
+  assert.ok(s.body.creativity <= 7.5 && s.body.creativity < 9);
   const before = s.body.boredom;
   for (let i = 0; i < 4; i++) noteMove(s, 'play_piano');
   assert.ok(s.body.boredom >= before);

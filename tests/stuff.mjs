@@ -44,8 +44,10 @@ ok('a room with plenty still takes a new thing; in a full room it goes to his mu
   ensureBody(s, now);
   const before = byName('decorate').score(s, now);
   noteMove(s, 'decorate', { now });
-  assert.ok(s.body.creativity <= 4.5 && byName('decorate').score(s, now) < before - 1, `after making: urge ${s.body.creativity}`);
-  assert.match(bodyText({ ...fresh(10, 1), energy: 6 }).join(' | '), /I have made enough for now: my hands are quiet, something else can have its turn/);
+  assert.ok(s.body.creativity <= 6.5 && byName('decorate').score(s, now) < before, `after making: urge ${s.body.creativity}`); // (half of what it was: one thing no longer empties him)
+  noteMove(s, 'decorate', { now }); noteMove(s, 'decorate', { now });
+  assert.ok(s.body.creativity <= 2.5 && byName('decorate').score(s, now) < before - 1, `after three: urge ${s.body.creativity}`);
+  assert.match(bodyText({ ...fresh(10, 1), energy: 6 }).join(' | '), /I made a lot just now: my hands can rest, unless an idea pulls at me/);
   assert.match(bodyText({ ...fresh(10, 9), energy: 6 }).join(' | '), /my hands itch to make something/);
 }
 ok('the urge to make steers: quiet right after making, pulling hours later');

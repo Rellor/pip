@@ -43,9 +43,10 @@ export const brainSchema = (names = MOVE_NAMES) => ({
     tasks_answer: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: S, answer: { type: 'STRING', enum: ['yes', 'no'] }, note: S } } },
     received: { type: 'OBJECT', properties: { tools: SA, seeds: SA, ingredients: SA } },
     spark: { type: 'OBJECT', nullable: true, properties: { topic: S, how: { type: 'STRING', enum: ['love', 'like', 'meh', 'dislike', 'doubt'] }, says: S } },
+    idea: { type: 'STRING', nullable: true },
   },
   required: ['reason', 'moves', 'mood'],
-  propertyOrdering: ['reason', 'own_view', 'own_views', 'read_views', 'moves', 'mood', 'remember', 'spark', 'step_done', 'picture_notes', 'tasks_answer', 'received'], // the reason is written first, then the choice (reasoning before the answer helps small models most)
+  propertyOrdering: ['reason', 'own_view', 'own_views', 'read_views', 'moves', 'mood', 'remember', 'spark', 'idea', 'step_done', 'picture_notes', 'tasks_answer', 'received'], // the reason is written first, then the choice (reasoning before the answer helps small models most)
 });
 
 // ctx: { soul, now: "Saturday 10:12, a grey autumn morning", feelings: [..], doing: [..], events: [..], messages: [..],
@@ -72,7 +73,8 @@ export function brainPrompt(ctx) {
   if (ctx.lessons?.length) parts.push(`LESSONS I LEARNED (things that went wrong before; I do them differently now)\n${list(ctx.lessons)}`);
   parts.push(`THINGS I REMEMBER\n${list(ctx.memories)}`);
   parts.push(`MY PROJECTS\n${list(ctx.projects, 'none right now')}`);
-  if (ctx.goals?.length) parts.push(`MY GOALS FOR TODAY (my own; I can change my mind)\n${list(ctx.goals)}`);
+  if (ctx.goals?.length) parts.push(`MY GOALS FOR TODAY (my own; I can change my mind)\n${list(ctx.goals)}${ctx.goalsDone ? `\n${ctx.goalsDone}` : ''}`);
+  if (ctx.ideas?.length) parts.push(`IDEAS I HAD AND HAVE NOT MADE YET (my own. When one pulls at me, I make it; one I no longer care for I just leave)\n${list(ctx.ideas)}`);
   if (ctx.skills) parts.push(`MY SKILLS (they grow when I practise)\n${ctx.skills}`);
   parts.push(`MOVES I CAN MAKE NOW\n${ctx.moves.map((m) => `- ${m.name}: ${m.line}`).join('\n')}`);
   parts.push(`I choose 1 to ${MAX_PICK} moves to do next, in order, from this list only. I do the first one now; the others wait in my queue and happen one after the other, so I can plan a whole trip: several things outside in a row (from one place I go straight on to the next, I do not have to come home in between). For moves where I make something, I only say what and why; I design it when I get to it.
@@ -80,7 +82,7 @@ If I want something that is not in this list (a new thing to do, a thing my worl
 If I finished a step of a project, I say which in step_done (project title and step number).
 I write plain and short, in my own words.
 
-Based on everything above, I answer in JSON, in this order: {"reason": "one or two sentences: what I want now and why", "moves": [{"thought": "a few words", "move": "name", "details": {...}}], "mood": "one word", "remember": "something worth remembering, or null", "spark": {"topic": "something I came across or read about", "how": "love, like, meh, dislike or doubt", "says": "one honest sentence of my own about it: I can be bored, let down, or disagree"} or null}`);
+Based on everything above, I answer in JSON, in this order: {"reason": "one or two sentences: what I want now and why", "moves": [{"thought": "a few words", "move": "name", "details": {...}}], "mood": "one word", "remember": "something worth remembering, or null", "spark": {"topic": "something I came across or read about", "how": "love, like, meh, dislike or doubt", "says": "one honest sentence of my own about it: I can be bored, let down, or disagree"} or null, "idea": "something I would like to make or try some time, that I do not do now: a few words of my own, or null"}`);
   return parts.join('\n\n');
 }
 
@@ -232,6 +234,7 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
   if (sd?.project && Number.isFinite(Number(sd.step))) answer.projects_update.push({ title: clip(sd.project, 80), step_done: [Number(sd.step)] });
   if (Array.isArray(reply?.picture_notes)) answer.picture_notes = reply.picture_notes;
   if (Array.isArray(reply?.tasks_answer)) answer.tasks_answer = reply.tasks_answer;
+  if (typeof reply?.idea === 'string' && clip(reply.idea, 90)) answer.idea = clip(reply.idea, 90); // something he would like to make some time (ideas.js keeps it)
   if (reply?.spark?.topic && reply.spark.how) answer.spark = { topic: clip(reply.spark.topic, 80), how: reply.spark.how, says: clip(reply.spark.says, 200) };
   answer.tools_add = reply?.received?.tools ?? [];
   answer.seeds_add = reply?.received?.seeds ?? [];
@@ -243,7 +246,7 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
 export function fakeReply(moves, random = Math.random) {
   const pool = moves.filter((m) => m.name !== 'tell');
   const forced = process.env.PIP_FAKE_MOVE && moves.find((m) => m.name === process.env.PIP_FAKE_MOVE); // tests: always this move when it is offered
-  if (forced) return { moves: [{ move: forced.name, details: { title: process.env.PIP_FAKE_TITLE ?? '', ...(process.env.PIP_FAKE_WHAT ? { what: process.env.PIP_FAKE_WHAT } : {}), ...(process.env.PIP_FAKE_TEXT ? { text: process.env.PIP_FAKE_TEXT } : {}), ...(process.env.PIP_FAKE_WHY ? { why: process.env.PIP_FAKE_WHY } : {}), name: /"([^"]+)"/.exec(forced.line ?? '')?.[1]?.replace(/ v\d+$/, '') }, thought: '(fake) I want to.' }], reason: '(fake) test', mood: 'calm', remember: null };
+  if (forced) return { ...(process.env.PIP_FAKE_IDEA ? { idea: process.env.PIP_FAKE_IDEA } : {}), moves: [{ move: forced.name, details: { title: process.env.PIP_FAKE_TITLE ?? '', ...(process.env.PIP_FAKE_WHAT ? { what: process.env.PIP_FAKE_WHAT } : {}), ...(process.env.PIP_FAKE_TEXT ? { text: process.env.PIP_FAKE_TEXT } : {}), ...(process.env.PIP_FAKE_WHY ? { why: process.env.PIP_FAKE_WHY } : {}), name: /"([^"]+)"/.exec(forced.line ?? '')?.[1]?.replace(/ v\d+$/, '') }, thought: '(fake) I want to.' }], reason: '(fake) test', mood: 'calm', remember: null };
   if (process.env.PIP_FAKE_STYLE === 'greedy') pool.splice(0, pool.length, ...pool.filter((m) => m.name !== 'ask_for' && m.name !== 'want').slice(0, random() < 0.75 ? 1 : 2).slice(-1)); // like the real model: (almost) always the top move
   const n = 1 + Math.floor(random() * MAX_PICK);
   const picked = [];

@@ -635,6 +635,29 @@ export const CHANGES = [
     },
   },
   {
+    // He wrote "shelf_drone" twice in half an hour (the second time to fix its pitch), so two programs with one name
+    // stood on his computer. They become one: the newer code is its newest version.
+    id: '2026-12-13 one program per name',
+    run(s) {
+      const seen = new Map();
+      const merged = [];
+      for (const a of s.apps ?? []) {
+        const k = String(a.name).toLowerCase();
+        const first = seen.get(k);
+        if (!first) { seen.set(k, a); continue; }
+        first.v = (first.v ?? 1) + 1;
+        first.file = a.file; // the newer code
+        first.updatedAt = a.createdAt;
+        if (a.why) first.why = a.why;
+        first.changes = [...(first.changes ?? []), { v: first.v, at: a.createdAt, change: String(`written again: ${a.why ?? 'a new version'}`).slice(0, 160) }].slice(-30);
+        merged.push(a);
+      }
+      if (!merged.length) return null;
+      s.apps = s.apps.filter((a) => !merged.includes(a));
+      return null;
+    },
+  },
+  {
     id: '2026-12-12 a word from Bas: code can be anything',
     run(s) { // Bas: "They are really good in coding so he can make anything he wants." He had written no program for two weeks: it was hardly ever on his list
       s[s.nudge && (s.nudge.left ?? 0) > 0 ? 'nudgeNext' : 'nudge'] = { move: 'make_app', left: 2, line: 'A word from Bas: "You are good at code, better than you think. With code you can make anything you can think of, not only small things for your room: a machine that talks, a game that grows every day, a prank call centre if that is your kind of fun. If you want something to exist, you can write it." It is on my list (make_app). I do not have to.' };
