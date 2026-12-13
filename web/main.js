@@ -787,14 +787,16 @@ function clothesThumb(c) {
   return url;
 }
 // A small picture of a thing he made (for the grid on the card of the building where he made it).
-function decorThumb(d, size = 160) {
-  const key = `thing|${d.id}|${d.changedAt ?? d.at ?? ''}|${(d.parts ?? []).length}|${size}`;
+// (opts.outside: it stands on grass with Pip beside it, so you see how big it is; opts.wide: a picture twice as wide)
+function decorThumb(d, size = 160, opts = {}) {
+  const key = `thing|${d.id}|${d.changedAt ?? d.at ?? ''}|${(d.parts ?? []).length}|${size}|${opts.outside ? 'o' : ''}${opts.wide ? 'w' : ''}`;
   if (thumbCache.has(key)) return thumbCache.get(key);
   let url = null;
   try {
     thumbRenderer ??= new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     thumbRenderer.setPixelRatio(1);
-    thumbRenderer.setSize(size, size);
+    const wide = opts.wide ? 2 : 1;
+    thumbRenderer.setSize(size * wide, size);
     thumbRenderer.outputColorSpace = renderer.outputColorSpace;
     const sc = new THREE.Scene();
     sc.add(new THREE.HemisphereLight(0xfff4e6, 0xb08a6a, 1.6));
@@ -806,10 +808,27 @@ function decorThumb(d, size = 160) {
     g.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(g);
     const mid = b.getCenter(new V3()), sz = b.getSize(new V3());
-    const r = Math.max(sz.x, sz.y, sz.z, 0.01);
+    let r = Math.max(sz.x, sz.y, sz.z, 0.01);
     sc.add(g);
-    const cam = new THREE.PerspectiveCamera(30, 1, r / 50, r * 40);
-    cam.position.set(mid.x + r * 1.25, mid.y + r * 0.85, mid.z + r * 1.9);
+    if (opts.outside) { // grass under it, and Pip next to it at his real size
+      const who = makePip().group;
+      const k = 1 / (Number(d.scale) > 0 ? Number(d.scale) : 1); // (outside the game builds a thing d.scale times bigger: here Pip shrinks instead)
+      who.scale.setScalar(k);
+      who.updateMatrixWorld(true);
+      const pb = new THREE.Box3().setFromObject(who), ps = pb.getSize(new V3());
+      who.position.set(b.max.x + ps.x * 0.9, b.min.y - pb.min.y, b.max.z - ps.z * 0.2);
+      who.rotation.y = -0.5;
+      sc.add(who);
+      const ground = new THREE.Mesh(new THREE.CircleGeometry(Math.max(r, ps.y) * 2.6, 40), new THREE.MeshLambertMaterial({ color: 0x9cc97f }));
+      ground.rotation.x = -Math.PI / 2; ground.position.set(mid.x, b.min.y - 0.002 * r, mid.z);
+      sc.add(ground);
+      who.updateMatrixWorld(true);
+      const all = new THREE.Box3().setFromObject(g).union(new THREE.Box3().setFromObject(who));
+      all.getCenter(mid); const as = all.getSize(new V3());
+      r = Math.max(as.x / (wide > 1 ? 1.5 : 1), as.y, as.z, 0.01);
+    }
+    const cam = new THREE.PerspectiveCamera(30, wide, r / 50, r * 40);
+    cam.position.set(mid.x + r * (opts.outside ? 0.9 : 1.25), mid.y + r * (opts.outside ? 0.55 : 0.85), mid.z + r * (opts.outside ? 2.3 : 1.9));
     cam.lookAt(mid);
     thumbRenderer.render(sc, cam);
     url = thumbRenderer.domElement.toDataURL('image/png');
@@ -5042,7 +5061,19 @@ function renderDay(s) {
 
 // ---- Everything Pip made, in one place: things, drawings, programs, songs, prints, clothes, photos, hills and holes,
 // moves. Each as a picture with its name, newest first. A row of buttons shows only one kind. A tap opens its card.
-const MADE_TYPES = [['website', '🌐', 'Website'], ['thing', '🛠️', 'Things'], ['drawing', '🎨', 'Drawings'], ['program', '💻', 'Programs'], ['song', '🎵', 'Songs'], ['print', '🖨️', 'Prints'], ['clothes', '👕', 'Clothes'], ['photo', '📷', 'Photos'], ['land', '⛰️', 'Land'], ['move', '🕺', 'Moves']];
+const MADE_TYPES = [['website', '🌐', 'Website'], ['building', '🏠', 'Buildings'], ['outside', '🌳', 'Outside'], ['thing', '🛠️', 'Room things'], ['drawing', '🎨', 'Drawings'], ['program', '💻', 'Programs'], ['song', '🎵', 'Songs'], ['print', '🖨️', 'Prints'], ['clothes', '👕', 'Clothes'], ['photo', '📷', 'Photos'], ['land', '⛰️', 'Land'], ['move', '🕺', 'Moves']];
+// A thing he built outside that you can call a building: by its name, or because you can go inside.
+const BUILDING_WORDS = /\b(room|house|home|observatory|tower|shed|hut|cabin|pavilion|workshop|barn|mill|windmill|bridge|gate|dome|station|tent|greenhouse|lighthouse|shop|temple|castle|stage|bandstand|shelter|studio|kiosk|library|museum|chapel|fort|treehouse|planetarium|hall|cottage|garage|stable|booth|gazebo|pergola|well|fountain)\b/i;
+const isBuilding = (d) => d.kind === 'outside' && (BUILDING_WORDS.test(String(d.name).replace(/_/g, ' ')) || (d.uses ?? []).some((u) => /\b(inside|enter|go in|walk in|sit in)\b/i.test(u.label ?? '')));
+// How big a thing really is in his world (its biggest side, in metres).
+function realSize(d) {
+  let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const p of d.parts ?? []) { const pos = p.pos ?? [0, 0, 0], sz = Array.isArray(p.size) ? p.size : [0.2, 0.2, 0.2]; for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], (pos[i] ?? 0) - (sz[i] ?? 0.2) / 2); hi[i] = Math.max(hi[i], (pos[i] ?? 0) + (sz[i] ?? 0.2) / 2); } }
+  const m = Math.max(...hi.map((h, i) => h - lo[i])) * (Number(d.scale) > 0 ? Number(d.scale) : 1);
+  return Number.isFinite(m) ? m : 0;
+}
+const sizeWord = (m) => (m >= 1 ? `about ${Math.round(m)} m` : m > 0 ? `about ${Math.max(5, Math.round(m * 20) * 5)} cm` : '');
+const BADGE = { building: 'Building', outside: 'Outside', thing: 'Thing', drawing: 'Drawing', program: 'Program', song: 'Song', print: 'Print', clothes: 'Clothes', photo: 'Photo', land: 'Land', move: 'Move', website: 'Website' };
 const MADE_LIST = { thing: 'room', drawing: 'drawings', program: 'apps', song: 'studio', clothes: 'wardrobe', photo: 'photos', move: 'moves' }; // where the long list of each kind is (on the Pip tab)
 let madeFilter = ['all', ...MADE_TYPES.map(([k]) => k)].includes(store('pip-made')) ? store('pip-made') : 'all';
 function madeItems(s) {
@@ -5051,8 +5082,8 @@ function madeItems(s) {
   const add = (x) => { if (x.label && !(Date.parse(x.at) > now)) out.push(x); };
   const why = (t) => (t ? [{ heading: 'Why he made it', quote: t }] : []);
   const thinksOf = (x) => thinks(x);
-  const thing = (d, where) => add({ type: 'thing', icon: '🛠️', img: () => decorThumb(d), label: d.name, sub: where, at: d.createdAt ?? d.at,
-    info: () => ({ title: d.name, icon: '🛠️', subtitle: `Made ${when(d.createdAt ?? d.at)} · ${where}`, image: decorThumb(d, 320), sections: [...whatItIs(d.verb ? 'plaything' : 'thing', d), ...why(d.why), ...thinksOf(d), ...(d.said ? [{ heading: `Why he took it apart (${when(d.goneAt)})`, quote: d.said }] : []), ...(d.uses?.length ? [{ heading: 'What it is for', chips: d.uses.map((u) => u.label) }] : [])] }) });
+  const thing = (d, where) => { const out = d.kind === 'outside' || Boolean(d.verb); const type = isBuilding(d) ? 'building' : out ? 'outside' : 'thing'; const big = out ? sizeWord(realSize(d)) : ''; return add({ type, icon: type === 'building' ? '🏠' : out ? '🌳' : '🛠️', img: () => decorThumb(d, 160, { outside: out, wide: type === 'building' }), label: d.name, sub: out && d.kind === 'outside' && where === 'stands outside' ? [big, String(d.label ?? '').replace(/^outside,? ?(on my land, )?/, '').replace(/\bmy\b/g, 'his') || where].filter(Boolean).join(' · ') : [big, where].filter(Boolean).join(' · '), at: d.createdAt ?? d.at,
+    info: () => ({ title: d.name, icon: '🛠️', subtitle: `Made ${when(d.createdAt ?? d.at)} · ${where}`, image: decorThumb(d, 320), sections: [...whatItIs(d.verb ? 'plaything' : 'thing', d), ...why(d.why), ...thinksOf(d), ...(d.said ? [{ heading: `Why he took it apart (${when(d.goneAt)})`, quote: d.said }] : []), ...(d.uses?.length ? [{ heading: 'What it is for', chips: d.uses.map((u) => u.label) }] : [])] }) }); };
   for (const d of s.decor ?? []) if (!d.image && Array.isArray(d.parts) && d.parts.length) thing(d, d.kind === 'outside' ? (d.readyAt && now < Date.parse(d.readyAt) ? 'being built outside' : 'stands outside') : 'in his room');
   for (const d of s.stored ?? []) if (!d.image && Array.isArray(d.parts) && d.parts.length) thing(d, 'in his chest');
   for (const d of s.playthings ?? []) if (Array.isArray(d.parts) && d.parts.length) thing(d, `to ${d.verb} outside`);
@@ -5064,9 +5095,9 @@ function madeItems(s) {
     info: () => ({ title: a.name, icon: '🎨', subtitle: `${a.wall ? 'Painted on a wall' : 'Drawn'} ${when(a.at ?? a.createdAt)}`, image: a.file, sections: [...whatItIs('drawing', a), ...why(a.why), ...thinksOf(a)] }) }); }
   if (s.site?.file) add({ type: 'website', icon: '🌐', label: s.site.title, sub: `his website · version ${s.site.v}`, at: s.site.updatedAt,
     info: () => ({ title: s.site.title, icon: '🌐', subtitle: `His own website · started ${when(s.site.createdAt)} · version ${s.site.v}`, sections: [...whatItIs('site', s.site), ...why(s.site.why), { heading: 'What he changed last', lines: (s.site.changes ?? []).slice(-4).reverse().map((c) => `Version ${c.v}: ${c.change}`) }, { buttons: [{ label: '🌐 Open his website', run: () => { hideInfo(); openSite(); } }] }] }) });
-  for (const a of s.apps ?? []) add({ type: 'program', icon: '💻', label: a.name, sub: a.v > 1 ? `version ${a.v}` : 'a program', at: a.createdAt,
+  for (const a of s.apps ?? []) add({ type: 'program', icon: '💻', tile: () => programTile(a), label: appLook(a).title ?? a.name, sub: a.v > 1 ? `version ${a.v}` : 'a program', at: a.createdAt,
     info: () => ({ title: a.name, icon: '💻', subtitle: `Written ${when(a.createdAt)}${a.updatedAt && a.updatedAt !== a.createdAt ? ` · changed ${when(a.updatedAt)}` : ''}`, sections: [...whatItIs('program', a), ...why(a.why), ...thinksOf(a), { buttons: [{ label: '▶ Open the program', run: () => openApp(a) }] }] }) });
-  for (const r of s.studio?.songs ?? []) add({ type: 'song', icon: '🎵', label: r.name, sub: `${(r.tracks ?? []).length || 1} part${(r.tracks ?? []).length === 1 ? '' : 's'}`, at: r.createdAt,
+  for (const r of s.studio?.songs ?? []) add({ type: 'song', icon: '🎵', tile: () => songTile(r), label: r.name, sub: `${(r.tracks ?? []).length || 1} part${(r.tracks ?? []).length === 1 ? '' : 's'}`, at: r.createdAt,
     info: () => ({ title: r.name, icon: '🎵', subtitle: `Recorded ${when(r.createdAt)}`, sections: [...whatItIs('song', r), ...why(r.why), ...thinksOf(r), { buttons: [{ label: '▶ Listen', run: () => { const song = trackSong({ tempo: r.tempo, tracks: r.tracks }); if (song) playSong(song); } }] }] }) });
   for (const p of s.prints ?? []) if (Array.isArray(p.parts) && p.parts.length) { const d = { id: `print-${p.id}`, name: p.name, parts: p.parts, at: p.at }; add({ type: 'print', icon: '🖨️', img: () => decorThumb(d), label: p.name, sub: 'on the shelf of prints', at: p.at,
     info: () => ({ title: p.name, icon: '🖨️', subtitle: `Printed ${when(p.at)} · on the shelf at the print workshop`, image: decorThumb(d, 320), sections: [...whatItIs('print', p), ...why(p.why)] }) }); }
@@ -5080,16 +5111,55 @@ function madeItems(s) {
     info: () => ({ title: m.name, icon: '🕺', subtitle: `Thought up ${when(m.createdAt)}`, sections: [...whatItIs('move', m), ...why(m.why), { buttons: [{ label: '▶ Show the move', run: () => { preview = { move: m, start: performance.now(), until: performance.now() + Math.max(3000, (m.duration || 2) * 2000) }; hideInfo(); } }] }] }) });
   return out.sort((a, b) => Date.parse(b.at ?? 0) - Date.parse(a.at ?? 0));
 }
-// A grid of pictures with a name under each. A tap opens the card of that thing.
+// A program looks like a small screen with its icon on it.
+function programTile(a) {
+  const d = el('div', null, 'mtile prog');
+  const bar = el('span', null, 'bar'); bar.append(el('i'), el('i'), el('i'));
+  d.append(bar, el('span', appLook(a).icon ?? '💻', 'big'));
+  return d;
+}
+// A song looks like its own notes: every part a colour, every note a small bar (higher notes sit higher).
+const NOTE_AT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function songTile(r) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'mtile song'); svg.setAttribute('aria-hidden', 'true');
+  const colours = ['#e9855b', '#5b8fd6', '#6dae6b', '#b77bd1'];
+  const tracks = (r.tracks ?? []).slice(0, 4);
+  tracks.forEach((tr, ti) => {
+    const notes = String(tr.notes ?? '').trim().split(/\s+/).slice(0, 48).map((n) => { const [name, len] = n.split(':'); const m = /^([A-G])([#b]?)(\d)/.exec(name.split('+').pop() ?? ''); return { len: Math.max(1, Number(len) || 1), pitch: m ? NOTE_AT[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * Number(m[3]) : name === '-' ? null : -1 }; });
+    const total = notes.reduce((a, n) => a + n.len, 0) || 1;
+    const ps = notes.map((n) => n.pitch).filter((p) => p !== null && p >= 0);
+    const lo = Math.min(...ps, 999), hi = Math.max(...ps, -999);
+    const top = 8 + ti * (84 / Math.max(1, tracks.length)), h = 84 / Math.max(1, tracks.length) - 4;
+    let x = 0;
+    for (const n of notes) {
+      const w = (n.len / total) * 92;
+      if (n.pitch !== null) {
+        const rect = document.createElementNS(NS, 'rect');
+        const up = n.pitch < 0 || hi === lo ? 0.5 : (n.pitch - lo) / (hi - lo);
+        rect.setAttribute('x', (4 + x).toFixed(2)); rect.setAttribute('y', (top + (1 - up) * (h - 5)).toFixed(2)); rect.setAttribute('width', Math.max(0.8, w - 0.6).toFixed(2)); rect.setAttribute('height', '5'); rect.setAttribute('rx', '1.5'); rect.setAttribute('fill', colours[ti % colours.length]);
+        svg.append(rect);
+      }
+      x += w;
+    }
+  });
+  return svg;
+}
+// A grid of pictures with a name under each. Every kind looks like what it is: a building is wide and stands on grass
+// with Pip beside it, a program is a small screen, a song shows its notes. A tap opens the card of that thing.
 function madeGrid(items) {
   const g = el('div', null, 'mgrid');
   for (const x of items) {
-    const b = el('button', null, 'mcell');
+    const b = el('button', null, `mcell k-${x.type}`);
     b.type = 'button';
-    let src = null;
-    try { src = typeof x.img === 'function' ? x.img() : x.img; } catch {}
-    if (src) { const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; b.append(im); } else b.append(el('span', x.icon, 'mico'));
-    b.append(el('b', String(x.label).replace(/_/g, ' ')), el('small', x.sub));
+    const pic = el('span', null, 'mpic');
+    let src = null, tile = null;
+    try { tile = x.tile ? x.tile() : null; src = tile ? null : typeof x.img === 'function' ? x.img() : x.img; } catch {}
+    if (tile) pic.append(tile);
+    else if (src) { const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; pic.append(im); } else pic.append(el('span', x.icon, 'mico'));
+    pic.append(el('span', `${x.icon} ${BADGE[x.type] ?? ''}`.trim(), 'mbadge'));
+    b.append(pic, el('b', String(x.label).replace(/_/g, ' ')), el('small', x.sub));
     b.addEventListener('click', () => showInfo(x.info()));
     g.append(b);
   }

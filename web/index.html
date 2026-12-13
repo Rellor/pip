@@ -565,10 +565,29 @@
   button.sumtile[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--panel); }
   button.sumtile[aria-pressed="true"] small { color:inherit; opacity:.85; }
   /* a grid of pictures of what he made */
-  .mgrid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+  .mgrid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; grid-auto-flow:dense; }
   .mcell { display:flex; flex-direction:column; gap:2px; min-width:0; padding:6px 6px 9px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); font:inherit; text-align:center; cursor:pointer; }
-  .mcell img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; background:var(--bg); }
-  .mcell .mico { display:grid; place-items:center; width:100%; aspect-ratio:1; border-radius:9px; background:var(--chip); font-size:38px; }
+  .mcell .mpic { position:relative; display:block; width:100%; aspect-ratio:1; border-radius:9px; overflow:hidden; background:var(--bg); }
+  .mcell .mpic img, .mcell .mpic .mtile { display:block; width:100%; height:100%; object-fit:cover; }
+  .mcell .mico { display:grid; place-items:center; width:100%; height:100%; background:var(--chip); font-size:38px; }
+  .mcell .mbadge { position:absolute; left:5px; top:5px; padding:2px 7px; border-radius:999px; background:rgba(255,250,243,.92); color:#3b2f2a; font-size:11.5px; font-weight:600; line-height:1.4; box-shadow:0 1px 3px rgba(0,0,0,.18); }
+  /* every kind looks like what it is */
+  .mcell.k-building { grid-column:span 2; }
+  .mcell.k-building .mpic { aspect-ratio:2.06; }
+  .mcell.k-building .mpic, .mcell.k-outside .mpic { background:linear-gradient(#a9d6f5 0%, #dff0fb 62%, #b9dba1 62%, #9cc97f 100%); }
+  .mcell.k-building .mpic img, .mcell.k-outside .mpic img { object-fit:contain; }
+  .mcell.k-thing .mpic { background:linear-gradient(#f3e6d6 0%, #f3e6d6 72%, #d9bf9f 72%, #cfb18d 100%); }
+  .mcell.k-drawing .mpic { padding:7px; background:#e9dccb; }
+  .mcell.k-drawing .mpic img { border-radius:2px; box-shadow:0 1px 4px rgba(0,0,0,.28); background:#fff; }
+  .mcell.k-photo .mpic { padding:6px 6px 16px; background:#fff; border:1px solid var(--line); }
+  .mcell.k-photo .mpic img { border-radius:1px; }
+  .mcell .mpic .mtile.prog { display:grid; place-items:center; background:linear-gradient(160deg, #2b3350, #1c2136); }
+  .mtile.prog .bar { position:absolute; left:0; right:0; top:0; height:18px; padding:6px 0 0 8px; display:flex; gap:4px; background:rgba(255,255,255,.08); }
+  .mtile.prog .bar i { width:6px; height:6px; border-radius:50%; background:#f0976f; } .mtile.prog .bar i:nth-child(2) { background:#f2cf6b; } .mtile.prog .bar i:nth-child(3) { background:#7fcf8a; }
+  .mtile.prog .big { font-size:40px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)); margin-top:10px; }
+  .mcell.k-program .mbadge { top:auto; bottom:5px; }
+  .mtile.song { background:#fbf4ea; background-image:repeating-linear-gradient(#0000 0 11px, #eadccd 11px 12px); }
+  .mcell.k-song .mbadge { top:auto; bottom:5px; }
   .mcell b { margin-top:4px; font-size:13.5px; font-weight:600; line-height:1.25; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .mcell small { font-size:12px; line-height:1.25; color:var(--muted); }
   .madenote { margin:10px 0 12px; font-size:14.5px; }
