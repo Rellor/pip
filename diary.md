@@ -12165,3 +12165,9 @@ The Walnut Orrery simulation feels a bit empty without a background; I want to a
 - make_app (walnut-orrery): I will add a layer of static noise to simulate stars.
 - mood: focused
 
+## 13/12/2026, 17:45:54
+The orrery looks a bit plain against the dark, so I will add a slow pulsing glow to the background rings.
+> The orrery looks a bit plain against the dark, so I will add a slow pulsing glow to the background rings.
+- update_app (walnut-orrery): add glow to the orrery
+- mood: focused
+
