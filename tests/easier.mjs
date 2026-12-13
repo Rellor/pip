@@ -136,7 +136,7 @@ const now = Date.parse('2026-12-13T12:00:00Z');
     const env = { PIP_FAKE_MOVE: 'make_app', PIP_FAKE_TITLE: 'zq hummer', PIP_FAKE_WHAT: 'a zq hummer program' };
     run(dir, env);
     let s = read(file);
-    assert.equal(s.apps.length, (s0.apps ?? []).length + 1);
+    assert.equal(s.apps.length, new Set((s0.apps ?? []).map((a) => a.name.toLowerCase())).size + 1); // (two with one name in the live state become one first)
     const name = s.apps.at(-1).name;
     s.plan.queue = []; s.pace = null; fs.writeFileSync(file, JSON.stringify(s));
     const out = run(dir, { ...env, PIP_CLOCK_SHIFT_MIN: '20' });
