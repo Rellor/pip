@@ -128,8 +128,10 @@ export function noteMove(s, move, { failed = false, mood = null, now = Date.now(
   if (failed) return;
   const b = s.body;
   const fresh = !s.recent.moves.slice(0, -1).some((m) => m.kind === kind);
-  if (kind === 'make') b.creativity = clamp(b.creativity - 4);
-  if (kind === 'music') b.creativity = clamp(b.creativity - 2);
+  // (Making used to cost 4 and music 2: after one thing he was told for hours that his hands were quiet, at 68 of 160
+  // wake-ups in four days, and he gave it as his reason to make nothing. Now it costs half, and the line asks less.)
+  if (kind === 'make') b.creativity = clamp(b.creativity - MAKE_COST);
+  if (kind === 'music') b.creativity = clamp(b.creativity - MUSIC_COST);
   if (kind === 'learn') b.curiosity = clamp(b.curiosity - 3);
   if (kind === 'people') b.loneliness = clamp(b.loneliness - 3);
   if (['search_web', 'browse', 'read_book', 'buy', 'check_board'].includes(move)) b.loneliness = clamp(b.loneliness - 0.5); // at the café, the library, the shop or the board there are people around him: he is not alone there
@@ -154,6 +156,9 @@ export function heardFrom(s) {
   s.body.loneliness = clamp(s.body.loneliness - 4);
 }
 
+export const MAKE_COST = 2; // what making one thing takes from his itch to make (it comes back at 0.6 an hour)
+export const MUSIC_COST = 1;
+export const MADE_PLENTY = 2; // at or under this he is told his hands can rest
 const level = (v, low, high) => (v >= 7 ? high : v <= 3 ? low : null);
 // Short lines for the brain: only what stands out, plus what he keeps repeating.
 export function bodyText(s) {
@@ -161,7 +166,7 @@ export function bodyText(s) {
   const lines = [
     level(s.energy, 'I am tired', 'I am full of energy'),
     s.fullness <= 2 ? 'I am very hungry: I eat something now (there is always food)' : level(s.fullness, 'I am hungry', null),
-    level(b.creativity, 'I have made enough for now: my hands are quiet, something else can have its turn', 'my hands itch to make something'),
+    b.creativity <= MADE_PLENTY ? 'I made a lot just now: my hands can rest, unless an idea pulls at me' : b.creativity >= 7 ? 'my hands itch to make something' : null,
     level(b.curiosity, null, 'I want to find something out'),
     level(b.boredom, null, 'I am bored of doing the same things'),
     level(b.loneliness, null, 'I feel a bit lonely'),

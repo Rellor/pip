@@ -13,6 +13,8 @@ import { archiveOverflow } from './archive.js';
 import { loadSoul } from './soul.js';
 import { seal, unseal, sealSecret, sealState, unsealState, sealFields, PRIVATE } from './seal.js';
 import { applyChanges } from './changes.js';
+import { noteIdea, ideaLines, ideaMade, fadeIdeas, sameIdea } from './ideas.js';
+import { cardsFor, cardText, noteLearned, learnedLines } from './howto.js';
 import { giveForAsk } from './gifts.js';
 import { needsFresh, freshStart } from './fresh.js';
 import { ensureQuota, candidates, count, markOut, read429, MAX_RETRY_WAIT_MS, countBusy, bigPace, headRests, retryBusy, groups } from './models.js';
@@ -713,6 +715,8 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     memories: [...markUsed(recall(s, focus, 5)).map((m) => m.text), ...touch(s, focus)], // (and now and then a faded one that something touched)
     projects: [...projectLines(s), ...s.projects.filter((p) => p.status === 'done').slice(-2).map((p) => `"${p.title}" (done${p.proud ? ', proud of it' : ''})`)],
     goals: (s.intent?.items ?? []).map((i) => `[${i.done ? 'x' : ' '}] ${i.text}`),
+    goalsDone: (s.intent?.items ?? []).length && s.intent.items.every((i) => i.done) ? `All done. That was my plan for today, not my whole day: what comes now is up to me.${ideaLines(s).length ? ' One of my ideas below can be next.' : ''}` : '',
+    ideas: ideaLines(s), // his own ideas he has not made yet (ideas.js)
     skills: skillLine(s),
     moves: offered,
     room: roomLines(s),
@@ -847,7 +851,7 @@ async function makeIt(s, soul, system, st) {
     const lessons = lessonsFor(s, st.action);
     const recipes = current ? [] : recipesFor(s, st.action, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`);
     const notes = notesFor(s, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.why ?? ''} ${st.details?.change ?? ''}`, st.details?.project);
-    const mctx = { site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned)].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s, st)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
+    const mctx = { site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned)].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s, st)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', howto: ['make_app', 'update_app'].includes(st.action) ? cardText(cardsFor(`${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`)) : '', tricks: ['make_app', 'update_app'].includes(st.action) ? learnedLines(s) : [], soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
     const mprompt = makerPrompt(mctx);
     if (process.env.PIP_DUMP) await appendFile(`${process.env.PIP_DUMP}.maker`, `\n\n=================== ${st.action}\n${mprompt}`);
     const think = ['make_app', 'update_app', 'make_site', 'update_site'].includes(st.action) ? { think: 'high' } : {}; // code needs the most thought
@@ -2240,6 +2244,7 @@ async function wakeUp() {
         app.updatedAt = new Date().toISOString();
         if (text(d.why, 200)) app.why = text(d.why, 200);
         app.bugs = []; // it ran without errors
+        { const trick = noteLearned(state, d.learned, { name: app.name }); if (trick) console.log(`      🧩 a trick he wrote down: ${trick.text}`); }
         app.v = (app.v ?? 1) + 1; // each change is a new version, like Pino's train simulator growing day by day
         app.changes = [...(app.changes ?? []), { v: app.v, at: app.updatedAt, change: text(d.change ?? d.what, 160) }].slice(-30);
         st.made = { app: { id: app.id, file: app.file, name: app.name }, changed: true, hint: `version ${app.v}${text(d.change, 120) ? `: ${text(d.change, 120)}` : ''}` };
@@ -2250,6 +2255,25 @@ async function wakeUp() {
       const today = state.apps.filter((a) => isToday(a.createdAt)).length;
       if (wroteApp) st.made = { failed: 'one app per wake-up is enough' };
       else if (!name) st.made = { failed: 'he did not give it a name' };
+      else if (html && state.apps.some((a) => a.name.toLowerCase() === name.toLowerCase())) { // the same program written again (he made "shelf_drone" twice in half an hour to fix its pitch): a new version of it, not a second one
+        const twin = state.apps.find((a) => a.name.toLowerCase() === name.toLowerCase());
+        const before = await readFile(`web/${twin.file}`, 'utf8').catch(() => null);
+        wroteApp = true;
+        await writeFile(`web/${twin.file}`, html);
+        const test = await testApp(twin.file);
+        if (test.errors?.length && before) {
+          await writeFile(`web/${twin.file}`, before);
+          addFixTicket(state, twin.name, test.errors[0]);
+          st.made = { failed: `my new version of ${twin.name} had an error: ${test.errors[0]}. The old version is back, and "fix" is now the first ticket on my board` };
+        } else {
+          twin.updatedAt = new Date().toISOString();
+          twin.v = (twin.v ?? 1) + 1;
+          twin.bugs = [];
+          twin.changes = [...(twin.changes ?? []), { v: twin.v, at: twin.updatedAt, change: text(`written again: ${d.what ?? d.why ?? 'a new version'}`, 160) }].slice(-30);
+          st.made = { app: { id: twin.id, file: twin.file, name: twin.name }, changed: true, hint: `I had "${twin.name}" already, so this became version ${twin.v} of it` };
+          const trick = noteLearned(state, d.learned, { name: twin.name }); if (trick) console.log(`      🧩 a trick he wrote down: ${trick.text}`);
+        }
+      }
       else if (state.apps.length >= MAX_APPS) st.made = { failed: 'his computer is full of apps' };
       else if (today >= MAX_APPS_PER_DAY) st.made = { failed: 'he has already written enough apps for today' };
       else if (!html) st.made = { failed: 'the app did not work out (too big, or not a web page)' };
@@ -2263,6 +2287,7 @@ async function wakeUp() {
         state.apps = [...state.apps, { id, name, title: text(d.title, 22) || null, icon, why: text(d.why, 200), file, createdAt: new Date().toISOString() }];
         st.made = { app: { id, file, name } };
         const test = await testApp(file);
+        if (!test.errors?.length) { const trick = noteLearned(state, d.learned, { name }); if (trick) console.log(`      🧩 a trick he wrote down: ${trick.text}`); } // his own skill card (howto.js)
         if (test.errors?.length) { addFixTicket(state, name, test.errors[0]); st.made.warn = `when I ran it, it showed an error: ${test.errors[0]}. Fixing it is my next ticket`; }
       }
     }
@@ -2782,6 +2807,19 @@ async function wakeUp() {
   noteArc(state, Date.now(), privateTick ? {} : { did: String(((x) => (x.action === 'walk_to' ? (answer.tell ? 'tell' : answer.visitor_answers?.length ? 'answer_visitor' : 'walk_to') : x.as ?? x.action ?? ''))(steps.find((x) => x.action !== 'walk_to') ?? steps[0])).slice(0, 24) }); // his mood over the day, and what he had just done, for the chart on the Today tab (arc.js)
   if (!state.where) state.pace = { min: INTERVAL_MIN, nextAt: new Date(startedAt + INTERVAL_MIN * 60_000).toISOString() }; // when he wants to think again (loop.js)
   for (const name of markForMuseum(state, startedAt - 1000)) console.log(`🏛️  his room is full: ${name} goes to his museum at the next wake-up`);
+  // His ideas notebook (ideas.js): what he made of it is crossed off, a new idea is written down, old ones fade.
+  const madeText = (st) => [st.details?.what, st.details?.name, st.details?.title, st.made?.name, st.made?.entry?.name, st.made?.app?.name, st.made?.song?.name, st.made?.drawn].filter((x) => typeof x === 'string' && x).join(' ');
+  const isMade = (st) => Boolean(st.made) && !st.made.failed && !['search_web', 'read_book', 'browse', 'take_photo', 'find_picture', 'place_picture'].includes(st.action); // (a step that really made something)
+  for (const st of steps) {
+    if (!isMade(st)) continue;
+    const idea = ideaMade(state, madeText(st));
+    if (idea) { addMemory(state, `I had an idea of my own, "${idea.what}", and I made it.`, 6, 'memory', new Date().toISOString()); console.log(`   💡 his own idea, made: ${idea.what}`); }
+  }
+  for (const gone of fadeIdeas(state)) console.log(`   💡 an old idea let go: ${gone.what}`);
+  if (answer.idea && !steps.some((st) => isMade(st) && sameIdea(answer.idea, madeText(st)))) { // (not when he is making it right now)
+    const idea = noteIdea(state, answer.idea);
+    if (idea) console.log(`   💡 an idea for later: ${idea.what}`);
+  }
   // Curiosity: what caught him (his "spark" answer) grows into interests and hobbies; old interests fade (curiosity.js).
   fadeInterests(state);
   if (answer.spark?.topic) {
