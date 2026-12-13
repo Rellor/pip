@@ -1,8 +1,8 @@
 {
   "mood": "energetic",
-  "energy": 8.7,
+  "energy": 9.67,
   "boredom": 0,
-  "loneliness": 0.72,
+  "loneliness": 0.74,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -14372,53 +14372,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-13T13:54:56.159Z",
-    "via": "autopilot",
-    "model": null,
-    "models": {},
-    "tokens": {
-      "calls": 0,
-      "input": 0,
-      "output": 0,
-      "models": {}
-    },
-    "intervalMin": 5,
-    "thought": "I should see what the note says.",
-    "inner": "",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "job": {
-            "place": "drops",
-            "kind": "fetch",
-            "words": "pick up the note someone left by the pond",
-            "drop": "ttpz7fo",
-            "spot": "drop_pond",
-            "name": "a note from Kofi"
-          }
-        },
-        "thought": "I should see what the note says.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-13T14:03:00.542Z",
+    "via": "outside",
+    "thought": "I am at my world: I pick up the note someone left by the pond.",
     "action": "go_out",
     "details": {
-      "job": {
-        "place": "drops",
-        "kind": "fetch",
-        "words": "pick up the note someone left by the pond",
-        "drop": "ttpz7fo",
-        "spot": "drop_pond",
-        "name": "a note from Kofi"
-      }
+      "place": "drops"
     },
-    "enjoyment": 6,
+    "detail": "I am at my world: I pick up the note someone left by the pond.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "drops",
+      "phase": "there",
+      "back": "2026-12-13T14:08:56.159Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -14893,21 +14862,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-13T13:54:56.164Z",
-  "fullness": 3.73,
+  "fullness": 3.64,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 3.97,
-  "joy": 5.18,
-  "calm": 6.43,
+  "wonder": 3.78,
+  "joy": 5.13,
+  "calm": 6.12,
   "emo": {
     "irritated": 0,
     "sad": 0,
     "excited": 0.01
   },
-  "feelAt": "2026-12-13T13:54:56.109Z",
+  "feelAt": "2026-12-13T14:03:00.527Z",
   "lastAte": "2026-12-13T12:35:56.855Z",
   "studio": {
     "songs": [
@@ -16669,12 +16638,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 0.57,
-    "curiosity": 2.55,
+    "creativity": 0.65,
+    "curiosity": 2.62,
     "boredom": 0,
-    "loneliness": 0.72,
+    "loneliness": 0.74,
     "tidiness": 0,
-    "at": "2026-12-13T13:54:56.109Z",
+    "at": "2026-12-13T14:03:00.527Z",
     "coziness": 3.2
   },
   "recent": {
@@ -30461,17 +30430,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-12T10:10:43.846Z",
-      "joy": 5.1,
-      "calm": 5.2,
-      "wonder": 3.9,
-      "energy": 10,
-      "mood": "focused",
-      "out": true,
-      "place": "library",
-      "feel": 4.7
-    },
-    {
       "at": "2026-12-12T10:18:48.172Z",
       "joy": 5.1,
       "calm": 5.2,
@@ -31942,6 +31900,17 @@
       "mood": "energetic",
       "did": "fetch_note",
       "feel": 5.2
+    },
+    {
+      "at": "2026-12-13T14:03:00.542Z",
+      "joy": 5.1,
+      "calm": 6.1,
+      "wonder": 3.8,
+      "energy": 9.7,
+      "mood": "energetic",
+      "out": true,
+      "place": "drops",
+      "feel": 5
     }
   ],
   "opinions": [
