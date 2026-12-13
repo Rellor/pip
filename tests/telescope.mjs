@@ -157,6 +157,7 @@ const owner = (extra = {}) => { const s = { weather: clear, ...extra }; giveTele
   st.asks = [{ id: 'ask-scope', item, why: 'It is about time I look closer at those lights outside instead of just guessing.', since: new Date(Date.now() - 3_600_000).toISOString(), status: 'open' }, ...(st.asks ?? []).filter((a) => !isTelescope(a.item))];
   st.inbox = [...(st.inbox ?? []).map((m) => ({ ...m, read: true })), { id: 'gift-scope', at: new Date().toISOString(), text: `I did this for you: "${item}"`, read: false }];
   fs.writeFileSync(file, JSON.stringify(st));
+  for (const f of fs.readdirSync(path.join(work, 'inbox'))) if (f.endsWith('.json')) fs.rmSync(path.join(work, 'inbox', f)); // (no real post waits in this copy)
   const run = (env) => execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', PIP_NO_OUT: '1', PIP_LONG_MENU: '1', PIP_SKY_AT: '2026-12-13T21:30:00Z', ...env }, timeout: 120_000 });
   const out = run({ PIP_SKY: 'clear', PIP_FAKE_MOVE: 'look_telescope', PIP_FAKE_WHAT: 'Saturn' });
   const s = read();
