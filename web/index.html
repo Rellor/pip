@@ -175,7 +175,13 @@
   .icell small { display:block; color:var(--muted); overflow-wrap:anywhere; }
   .ibtns { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
   .since { background:#fff3e2; color:#3b2f2a; border:1px solid #f0d3ad; border-radius:14px; padding:12px 14px; margin-bottom:14px; position:relative; }
-  .since h3 { margin:0 26px 6px 0; font-size:15px; }
+  .since h3 { margin:0 26px 4px 0; font-size:16px; }
+  .since .short { margin:0 0 4px; font-size:15px; font-weight:600; line-height:1.4; }
+  .since h4 { margin:10px 0 2px; font-size:12.5px; letter-spacing:.04em; text-transform:uppercase; color:#8a5a3c; }
+  .since li.muted { list-style:none; color:#66584f; font-size:13px; }
+  .since .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .since .rest[hidden], .since li[hidden] { display:none; }
+  .since ul { list-style:none; padding-left:0; }
   .since ul { margin:0; padding-left:18px; }
   .since li { margin:3px 0; }
   .since .x { position:absolute; right:8px; top:6px; border:0; background:none; font-size:18px; cursor:pointer; color:#66584f; }
@@ -475,7 +481,18 @@
   #appview[hidden] { display:none; }
   .appbar { display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
   .appbar .muted { font-size:13px; flex:1; }
+  @media (max-width:600px) { .appbar strong { flex:1; } .appbar .muted { order:3; flex:1 0 100%; } } /* on a phone: the name and Close on one line, the note under it */
   #appframe { flex:1; width:100%; border:0; background:#fff; }
+  .ringer { position:fixed; right:16px; bottom:16px; z-index:60; display:flex; align-items:center; gap:12px; max-width:min(420px, calc(100vw - 32px)); padding:14px 16px; background:var(--panel); color:var(--ink, inherit); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 28px #0005; }
+  .ring-icon { font-size:30px; line-height:1; animation:ringwiggle 1s ease-in-out infinite; transform-origin:50% 60%; }
+  .ring-text { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1; font-size:15px; }
+  .ring-text small { font-size:12.5px; opacity:.75; }
+  .ring-btns { display:flex; flex-direction:column; gap:6px; }
+  .ring-btns button { min-height:40px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); font-size:14px; cursor:pointer; background:transparent; color:inherit; }
+  .ring-btns .ring-yes { background:#2f8f5b; border-color:#2f8f5b; color:#fff; font-weight:600; }
+  @keyframes ringwiggle { 0%,100% { transform:rotate(0); } 15% { transform:rotate(-16deg); } 30% { transform:rotate(14deg); } 45% { transform:rotate(-10deg); } 60% { transform:rotate(8deg); } 75% { transform:rotate(0); } }
+  @media (prefers-reduced-motion: reduce) { .ring-icon { animation:none; } }
+  @media (max-width:520px) { .ringer { left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); } }
   .reflect { border-left:3px solid var(--accent); padding-left:12px; }
   .ask { border-left:3px solid var(--accent); padding-left:10px; }
   .mine { border-left:3px solid var(--line); padding-left:10px; }
@@ -554,10 +571,29 @@
   button.sumtile[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:var(--panel); }
   button.sumtile[aria-pressed="true"] small { color:inherit; opacity:.85; }
   /* a grid of pictures of what he made */
-  .mgrid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; }
+  .mgrid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px; grid-auto-flow:dense; }
   .mcell { display:flex; flex-direction:column; gap:2px; min-width:0; padding:6px 6px 9px; border:1px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); font:inherit; text-align:center; cursor:pointer; }
-  .mcell img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:9px; background:var(--bg); }
-  .mcell .mico { display:grid; place-items:center; width:100%; aspect-ratio:1; border-radius:9px; background:var(--chip); font-size:38px; }
+  .mcell .mpic { position:relative; display:block; width:100%; aspect-ratio:1; border-radius:9px; overflow:hidden; background:var(--bg); }
+  .mcell .mpic img, .mcell .mpic .mtile { display:block; width:100%; height:100%; object-fit:cover; }
+  .mcell .mico { display:grid; place-items:center; width:100%; height:100%; background:var(--chip); font-size:38px; }
+  .mcell .mbadge { position:absolute; left:5px; top:5px; padding:2px 7px; border-radius:999px; background:rgba(255,250,243,.92); color:#3b2f2a; font-size:11.5px; font-weight:600; line-height:1.4; box-shadow:0 1px 3px rgba(0,0,0,.18); }
+  /* every kind looks like what it is */
+  .mcell.k-building { grid-column:span 2; }
+  .mcell.k-building .mpic { aspect-ratio:2.06; }
+  .mcell.k-building .mpic, .mcell.k-outside .mpic { background:linear-gradient(#a9d6f5 0%, #dff0fb 62%, #b9dba1 62%, #9cc97f 100%); }
+  .mcell.k-building .mpic img, .mcell.k-outside .mpic img { object-fit:contain; }
+  .mcell.k-thing .mpic { background:linear-gradient(#f3e6d6 0%, #f3e6d6 72%, #d9bf9f 72%, #cfb18d 100%); }
+  .mcell.k-drawing .mpic { padding:7px; background:#e9dccb; }
+  .mcell.k-drawing .mpic img { border-radius:2px; box-shadow:0 1px 4px rgba(0,0,0,.28); background:#fff; }
+  .mcell.k-photo .mpic { padding:6px 6px 16px; background:#fff; border:1px solid var(--line); }
+  .mcell.k-photo .mpic img { border-radius:1px; }
+  .mcell .mpic .mtile.prog { display:grid; place-items:center; background:linear-gradient(160deg, #2b3350, #1c2136); }
+  .mtile.prog .bar { position:absolute; left:0; right:0; top:0; height:18px; padding:6px 0 0 8px; display:flex; gap:4px; background:rgba(255,255,255,.08); }
+  .mtile.prog .bar i { width:6px; height:6px; border-radius:50%; background:#f0976f; } .mtile.prog .bar i:nth-child(2) { background:#f2cf6b; } .mtile.prog .bar i:nth-child(3) { background:#7fcf8a; }
+  .mtile.prog .big { font-size:40px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.4)); margin-top:10px; }
+  .mcell.k-program .mbadge { top:auto; bottom:5px; }
+  .mtile.song { background:#fbf4ea; background-image:repeating-linear-gradient(#0000 0 11px, #eadccd 11px 12px); }
+  .mcell.k-song .mbadge { top:auto; bottom:5px; }
   .mcell b { margin-top:4px; font-size:13.5px; font-weight:600; line-height:1.25; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .mcell small { font-size:12px; line-height:1.25; color:var(--muted); }
   .madenote { margin:10px 0 12px; font-size:14.5px; }
@@ -975,8 +1011,8 @@
 </div>
 
 <div id="appview" hidden>
-  <div class="appbar"><strong id="apptitle"></strong><span class="muted" id="appnote">Made by Pip. It runs in a locked box: no internet, nothing is saved.</span><button id="appclose" class="small" type="button">Close</button></div>
-  <iframe id="appframe" sandbox="allow-scripts" referrerpolicy="no-referrer" title="An app made by Pip"></iframe>
+  <div class="appbar"><strong id="apptitle"></strong><span class="muted" id="appnote">Made by Pip. It runs in a locked box with no internet. It can remember small things on this device, and talk out loud.</span><button id="appclose" class="small" type="button">Close</button></div>
+  <iframe id="appframe" sandbox="allow-scripts" allow="autoplay" referrerpolicy="no-referrer" title="An app made by Pip"></iframe>
 </div>
 
 <script type="importmap">

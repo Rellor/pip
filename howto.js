@@ -2,6 +2,12 @@
 // of him only when he writes that kind. And the tricks he wrote down himself after programs that worked: those are his
 // own cards, and they grow. Plain code picks the cards, no model.
 export const CARDS = [
+  { id: 'talk', title: 'A PROGRAM THAT TALKS OR CALLS', when: /\b(talk\w*|speak\w*|voice|call\w*|phone|ring\w*|announc\w*|answering machine|hotline)\b/i, lines: [
+    'pip.say(text, {pitch, rate}) talks out loud: one short sentence per say. pip.hush() stops it. I also show every line as text, for who has the sound off.',
+    'A call is a list of lines, said one after the other with a pause between them (setTimeout, about 2.5 seconds a line).',
+    'When I give the program "calls" (one short line), it rings on my page. If pip.picked is true a visitor picked up: I start a call at once.',
+    'pip.save(key, value) and pip.load(key, fallback) remember small things on the visitor\'s device (how many calls they took). A "Hang up" button calls pip.hush().',
+  ] },
   { id: 'game', title: 'A GAME', when: /\b(game|score|jump|catch|dodge|maze|race|puzzle|pong|snake|shoot|level|win|lose)\b/i, lines: [
     'One state object (positions, score, over) and one loop: update(dt), draw(), requestAnimationFrame(loop).',
     'Input both ways: keydown/keyup for arrows and space, pointerdown for a tap. I keep which keys are down in an object.',

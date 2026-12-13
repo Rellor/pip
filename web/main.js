@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { awakeMinutes } from './sleep.js';
+import { awaySummary, awayDays, howLong } from './away.js';
+import { bridgeScript, remember, sayable, ringing, SAY_QUEUE } from './appbridge.js';
 import { createOutside } from './outside.js';
 import { applyLook } from './look.js';
 import { makeProps } from './props.js';
@@ -786,14 +788,16 @@ function clothesThumb(c) {
   return url;
 }
 // A small picture of a thing he made (for the grid on the card of the building where he made it).
-function decorThumb(d, size = 160) {
-  const key = `thing|${d.id}|${d.changedAt ?? d.at ?? ''}|${(d.parts ?? []).length}|${size}`;
+// (opts.outside: it stands on grass with Pip beside it, so you see how big it is; opts.wide: a picture twice as wide)
+function decorThumb(d, size = 160, opts = {}) {
+  const key = `thing|${d.id}|${d.changedAt ?? d.at ?? ''}|${(d.parts ?? []).length}|${size}|${opts.outside ? 'o' : ''}${opts.wide ? 'w' : ''}`;
   if (thumbCache.has(key)) return thumbCache.get(key);
   let url = null;
   try {
     thumbRenderer ??= new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     thumbRenderer.setPixelRatio(1);
-    thumbRenderer.setSize(size, size);
+    const wide = opts.wide ? 2 : 1;
+    thumbRenderer.setSize(size * wide, size);
     thumbRenderer.outputColorSpace = renderer.outputColorSpace;
     const sc = new THREE.Scene();
     sc.add(new THREE.HemisphereLight(0xfff4e6, 0xb08a6a, 1.6));
@@ -805,10 +809,27 @@ function decorThumb(d, size = 160) {
     g.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(g);
     const mid = b.getCenter(new V3()), sz = b.getSize(new V3());
-    const r = Math.max(sz.x, sz.y, sz.z, 0.01);
+    let r = Math.max(sz.x, sz.y, sz.z, 0.01);
     sc.add(g);
-    const cam = new THREE.PerspectiveCamera(30, 1, r / 50, r * 40);
-    cam.position.set(mid.x + r * 1.25, mid.y + r * 0.85, mid.z + r * 1.9);
+    if (opts.outside) { // grass under it, and Pip next to it at his real size
+      const who = makePip().group;
+      const k = 1 / (Number(d.scale) > 0 ? Number(d.scale) : 1); // (outside the game builds a thing d.scale times bigger: here Pip shrinks instead)
+      who.scale.setScalar(k);
+      who.updateMatrixWorld(true);
+      const pb = new THREE.Box3().setFromObject(who), ps = pb.getSize(new V3());
+      who.position.set(b.max.x + ps.x * 0.9, b.min.y - pb.min.y, b.max.z - ps.z * 0.2);
+      who.rotation.y = -0.5;
+      sc.add(who);
+      const ground = new THREE.Mesh(new THREE.CircleGeometry(Math.max(r, ps.y) * 2.6, 40), new THREE.MeshLambertMaterial({ color: 0x9cc97f }));
+      ground.rotation.x = -Math.PI / 2; ground.position.set(mid.x, b.min.y - 0.002 * r, mid.z);
+      sc.add(ground);
+      who.updateMatrixWorld(true);
+      const all = new THREE.Box3().setFromObject(g).union(new THREE.Box3().setFromObject(who));
+      all.getCenter(mid); const as = all.getSize(new V3());
+      r = Math.max(as.x / (wide > 1 ? 1.5 : 1), as.y, as.z, 0.01);
+    }
+    const cam = new THREE.PerspectiveCamera(30, wide, r / 50, r * 40);
+    cam.position.set(mid.x + r * (opts.outside ? 0.9 : 1.25), mid.y + r * (opts.outside ? 0.55 : 0.85), mid.z + r * (opts.outside ? 2.3 : 1.9));
     cam.lookAt(mid);
     thumbRenderer.render(sc, cam);
     url = thumbRenderer.domElement.toDataURL('image/png');
@@ -1813,14 +1834,32 @@ function appLook(a) {
   let h = 0; for (const c of raw) h = (h * 31 + c.charCodeAt(0)) % 360;
   return { title, icon, bg: `linear-gradient(145deg, hsl(${h} 70% 78%), hsl(${(h + 40) % 360} 65% 62%))` };
 }
-async function openApp(app) {
+// ---- what a program may do outside its box (appbridge.js): remember small things on this device, and talk out loud
+const appMemory = (id) => { try { const m = JSON.parse(localStorage.getItem(`pip.app.${id}`) ?? '{}'); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; } catch { return {}; } };
+const appDoc = (app, html, extra = '', picked = false) => `<!doctype html><meta http-equiv="Content-Security-Policy" content="${APP_CSP}">${extra}${bridgeScript(app.id, appMemory(app.id), picked)}${html}`;
+function appSays(e) {
+  const d = e.data;
+  if (!d || typeof d !== 'object' || typeof d.pipApp !== 'string') return;
+  const frame = [$('appframe'), document.querySelector('.ph-appframe')].find((f) => f && f.contentWindow === e.source); // only a program that is open
+  const id = frame?.dataset.app;
+  if (!id || d.pipApp !== id) return;
+  if (typeof d.save === 'string') { const next = remember(appMemory(id), d.save, d.value); if (next) { try { localStorage.setItem(`pip.app.${id}`, JSON.stringify(next)); } catch {} } }
+  if (d.hush) { appSaid = 0; try { speechSynthesis.cancel(); } catch {} }
+  const say = sayable(d);
+  if (say) { try { if (appSaid >= SAY_QUEUE) return; const u = new SpeechSynthesisUtterance(say.text); u.pitch = say.pitch; u.rate = say.rate; u.lang = 'en'; appSaid++; u.onend = u.onerror = () => { appSaid = Math.max(0, appSaid - 1); }; speechSynthesis.speak(u); } catch {} }
+}
+let appSaid = 0;
+window.addEventListener('message', appSays);
+async function openApp(app, { picked = false } = {}) {
   try {
     const res = await fetch(`${app.file}?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error('missing');
     const html = await res.text();
     $('appframe').setAttribute('sandbox', 'allow-scripts');
+    $('appframe').setAttribute('allow', 'autoplay');
     $('appnote').textContent = APP_NOTE;
-    $('appframe').srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${APP_CSP}">${html}`;
+    $('appframe').dataset.app = app.id;
+    $('appframe').srcdoc = appDoc(app, html, '', picked);
     $('apptitle').textContent = appLook(app).title;
     $('appview').hidden = false;
   } catch {
@@ -1832,9 +1871,35 @@ function closeApp() {
   $('appframe').srcdoc = '';
   $('appframe').setAttribute('sandbox', 'allow-scripts');
   $('appnote').textContent = APP_NOTE;
+  delete $('appframe').dataset.app; appSaid = 0;
+  try { speechSynthesis.cancel(); } catch {}
+}
+// ---- a program that calls people (app.calls): it rings once a day on the page, and the visitor chooses. Nothing
+// sounds and nothing opens before they pick up.
+const RING_AFTER_MS = 25_000;
+let rang = false;
+let ringPlanned = false;
+function ringVisitor(s) {
+  const app = ringing(s?.apps ?? []);
+  const day = new Date().toISOString().slice(0, 10);
+  let seen = null; try { seen = localStorage.getItem('pip.ring'); } catch {}
+  if (!app || rang || seen === `${day}:${app.id}` || !$('appview').hidden || $('ringer')) return;
+  rang = true;
+  const l = appLook(app);
+  const box = el('div', '', 'ringer'); box.id = 'ringer'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', `${l.title} is calling`);
+  const done = () => { try { localStorage.setItem('pip.ring', `${day}:${app.id}`); } catch {} box.remove(); };
+  const yes = el('button', 'Pick up', 'ring-yes'); yes.type = 'button';
+  const no = el('button', 'Not now', 'ring-no'); no.type = 'button';
+  yes.addEventListener('click', () => { done(); openApp(app, { picked: true }); });
+  no.addEventListener('click', done);
+  const txt = el('div', '', 'ring-text');
+  txt.append(el('strong', `${l.title} is calling`), el('span', String(app.calls).slice(0, 90)), el('small', 'A program Pip wrote. It talks out loud if you pick up.'));
+  const btns = el('div', '', 'ring-btns'); btns.append(yes, no);
+  box.append(el('div', '☎', 'ring-icon'), txt, btns);
+  document.body.append(box);
 }
 // Pip's own website (site.js). It is shown in a box that runs no scripts at all and loads nothing but his own pictures.
-const APP_NOTE = 'Made by Pip. It runs in a locked box: no internet, nothing is saved.';
+const APP_NOTE = 'Made by Pip. It runs in a locked box with no internet. It can remember small things on this device, and talk out loud.';
 const SITE_ORIGIN = 'https://raw.githubusercontent.com';
 const SITE_CSP = `default-src 'none'; style-src 'unsafe-inline'; img-src 'self' ${SITE_ORIGIN} data:; form-action 'none'; base-uri 'none'; frame-src 'none'`;
 async function openSite() {
@@ -4997,7 +5062,19 @@ function renderDay(s) {
 
 // ---- Everything Pip made, in one place: things, drawings, programs, songs, prints, clothes, photos, hills and holes,
 // moves. Each as a picture with its name, newest first. A row of buttons shows only one kind. A tap opens its card.
-const MADE_TYPES = [['website', '🌐', 'Website'], ['thing', '🛠️', 'Things'], ['drawing', '🎨', 'Drawings'], ['program', '💻', 'Programs'], ['song', '🎵', 'Songs'], ['print', '🖨️', 'Prints'], ['clothes', '👕', 'Clothes'], ['photo', '📷', 'Photos'], ['land', '⛰️', 'Land'], ['move', '🕺', 'Moves']];
+const MADE_TYPES = [['website', '🌐', 'Website'], ['building', '🏠', 'Buildings'], ['outside', '🌳', 'Outside'], ['thing', '🛠️', 'Room things'], ['drawing', '🎨', 'Drawings'], ['program', '💻', 'Programs'], ['song', '🎵', 'Songs'], ['print', '🖨️', 'Prints'], ['clothes', '👕', 'Clothes'], ['photo', '📷', 'Photos'], ['land', '⛰️', 'Land'], ['move', '🕺', 'Moves']];
+// A thing he built outside that you can call a building: by its name, or because you can go inside.
+const BUILDING_WORDS = /\b(room|house|home|observatory|tower|shed|hut|cabin|pavilion|workshop|barn|mill|windmill|bridge|gate|dome|station|tent|greenhouse|lighthouse|shop|temple|castle|stage|bandstand|shelter|studio|kiosk|library|museum|chapel|fort|treehouse|planetarium|hall|cottage|garage|stable|booth|gazebo|pergola|well|fountain)\b/i;
+const isBuilding = (d) => d.kind === 'outside' && (BUILDING_WORDS.test(String(d.name).replace(/_/g, ' ')) || (d.uses ?? []).some((u) => /\b(inside|enter|go in|walk in|sit in)\b/i.test(u.label ?? '')));
+// How big a thing really is in his world (its biggest side, in metres).
+function realSize(d) {
+  let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const p of d.parts ?? []) { const pos = p.pos ?? [0, 0, 0], sz = Array.isArray(p.size) ? p.size : [0.2, 0.2, 0.2]; for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], (pos[i] ?? 0) - (sz[i] ?? 0.2) / 2); hi[i] = Math.max(hi[i], (pos[i] ?? 0) + (sz[i] ?? 0.2) / 2); } }
+  const m = Math.max(...hi.map((h, i) => h - lo[i])) * (Number(d.scale) > 0 ? Number(d.scale) : 1);
+  return Number.isFinite(m) ? m : 0;
+}
+const sizeWord = (m) => (m >= 1 ? `about ${Math.round(m)} m` : m > 0 ? `about ${Math.max(5, Math.round(m * 20) * 5)} cm` : '');
+const BADGE = { building: 'Building', outside: 'Outside', thing: 'Thing', drawing: 'Drawing', program: 'Program', song: 'Song', print: 'Print', clothes: 'Clothes', photo: 'Photo', land: 'Land', move: 'Move', website: 'Website' };
 const MADE_LIST = { thing: 'room', drawing: 'drawings', program: 'apps', song: 'studio', clothes: 'wardrobe', photo: 'photos', move: 'moves' }; // where the long list of each kind is (on the Pip tab)
 let madeFilter = ['all', ...MADE_TYPES.map(([k]) => k)].includes(store('pip-made')) ? store('pip-made') : 'all';
 function madeItems(s) {
@@ -5006,8 +5083,8 @@ function madeItems(s) {
   const add = (x) => { if (x.label && !(Date.parse(x.at) > now)) out.push(x); };
   const why = (t) => (t ? [{ heading: 'Why he made it', quote: t }] : []);
   const thinksOf = (x) => thinks(x);
-  const thing = (d, where) => add({ type: 'thing', icon: '🛠️', img: () => decorThumb(d), label: d.name, sub: where, at: d.createdAt ?? d.at,
-    info: () => ({ title: d.name, icon: '🛠️', subtitle: `Made ${when(d.createdAt ?? d.at)} · ${where}`, image: decorThumb(d, 320), sections: [...whatItIs(d.verb ? 'plaything' : 'thing', d), ...why(d.why), ...thinksOf(d), ...(d.said ? [{ heading: `Why he took it apart (${when(d.goneAt)})`, quote: d.said }] : []), ...(d.uses?.length ? [{ heading: 'What it is for', chips: d.uses.map((u) => u.label) }] : [])] }) });
+  const thing = (d, where) => { const out = d.kind === 'outside' || Boolean(d.verb); const type = isBuilding(d) ? 'building' : out ? 'outside' : 'thing'; const big = out ? sizeWord(realSize(d)) : ''; return add({ type, icon: type === 'building' ? '🏠' : out ? '🌳' : '🛠️', img: () => decorThumb(d, 160, { outside: out, wide: type === 'building' }), label: d.name, sub: out && d.kind === 'outside' && where === 'stands outside' ? [big, String(d.label ?? '').replace(/^outside,? ?(on my land, )?/, '').replace(/\bmy\b/g, 'his') || where].filter(Boolean).join(' · ') : [big, where].filter(Boolean).join(' · '), at: d.createdAt ?? d.at,
+    info: () => ({ title: d.name, icon: '🛠️', subtitle: `Made ${when(d.createdAt ?? d.at)} · ${where}`, image: decorThumb(d, 320), sections: [...whatItIs(d.verb ? 'plaything' : 'thing', d), ...why(d.why), ...thinksOf(d), ...(d.said ? [{ heading: `Why he took it apart (${when(d.goneAt)})`, quote: d.said }] : []), ...(d.uses?.length ? [{ heading: 'What it is for', chips: d.uses.map((u) => u.label) }] : [])] }) }); };
   for (const d of s.decor ?? []) if (!d.image && Array.isArray(d.parts) && d.parts.length) thing(d, d.kind === 'outside' ? (d.readyAt && now < Date.parse(d.readyAt) ? 'being built outside' : 'stands outside') : 'in his room');
   for (const d of s.stored ?? []) if (!d.image && Array.isArray(d.parts) && d.parts.length) thing(d, 'in his chest');
   for (const d of s.playthings ?? []) if (Array.isArray(d.parts) && d.parts.length) thing(d, `to ${d.verb} outside`);
@@ -5019,9 +5096,9 @@ function madeItems(s) {
     info: () => ({ title: a.name, icon: '🎨', subtitle: `${a.wall ? 'Painted on a wall' : 'Drawn'} ${when(a.at ?? a.createdAt)}`, image: a.file, sections: [...whatItIs('drawing', a), ...why(a.why), ...thinksOf(a)] }) }); }
   if (s.site?.file) add({ type: 'website', icon: '🌐', label: s.site.title, sub: `his website · version ${s.site.v}`, at: s.site.updatedAt,
     info: () => ({ title: s.site.title, icon: '🌐', subtitle: `His own website · started ${when(s.site.createdAt)} · version ${s.site.v}`, sections: [...whatItIs('site', s.site), ...why(s.site.why), { heading: 'What he changed last', lines: (s.site.changes ?? []).slice(-4).reverse().map((c) => `Version ${c.v}: ${c.change}`) }, { buttons: [{ label: '🌐 Open his website', run: () => { hideInfo(); openSite(); } }] }] }) });
-  for (const a of s.apps ?? []) add({ type: 'program', icon: '💻', label: a.name, sub: a.v > 1 ? `version ${a.v}` : 'a program', at: a.createdAt,
+  for (const a of s.apps ?? []) add({ type: 'program', icon: '💻', tile: () => programTile(a), label: appLook(a).title ?? a.name, sub: a.v > 1 ? `version ${a.v}` : 'a program', at: a.createdAt,
     info: () => ({ title: a.name, icon: '💻', subtitle: `Written ${when(a.createdAt)}${a.updatedAt && a.updatedAt !== a.createdAt ? ` · changed ${when(a.updatedAt)}` : ''}`, sections: [...whatItIs('program', a), ...why(a.why), ...thinksOf(a), { buttons: [{ label: '▶ Open the program', run: () => openApp(a) }] }] }) });
-  for (const r of s.studio?.songs ?? []) add({ type: 'song', icon: '🎵', label: r.name, sub: `${(r.tracks ?? []).length || 1} part${(r.tracks ?? []).length === 1 ? '' : 's'}`, at: r.createdAt,
+  for (const r of s.studio?.songs ?? []) add({ type: 'song', icon: '🎵', tile: () => songTile(r), label: r.name, sub: `${(r.tracks ?? []).length || 1} part${(r.tracks ?? []).length === 1 ? '' : 's'}`, at: r.createdAt,
     info: () => ({ title: r.name, icon: '🎵', subtitle: `Recorded ${when(r.createdAt)}`, sections: [...whatItIs('song', r), ...why(r.why), ...thinksOf(r), { buttons: [{ label: '▶ Listen', run: () => { const song = trackSong({ tempo: r.tempo, tracks: r.tracks }); if (song) playSong(song); } }] }] }) });
   for (const p of s.prints ?? []) if (Array.isArray(p.parts) && p.parts.length) { const d = { id: `print-${p.id}`, name: p.name, parts: p.parts, at: p.at }; add({ type: 'print', icon: '🖨️', img: () => decorThumb(d), label: p.name, sub: 'on the shelf of prints', at: p.at,
     info: () => ({ title: p.name, icon: '🖨️', subtitle: `Printed ${when(p.at)} · on the shelf at the print workshop`, image: decorThumb(d, 320), sections: [...whatItIs('print', p), ...why(p.why)] }) }); }
@@ -5035,16 +5112,55 @@ function madeItems(s) {
     info: () => ({ title: m.name, icon: '🕺', subtitle: `Thought up ${when(m.createdAt)}`, sections: [...whatItIs('move', m), ...why(m.why), { buttons: [{ label: '▶ Show the move', run: () => { preview = { move: m, start: performance.now(), until: performance.now() + Math.max(3000, (m.duration || 2) * 2000) }; hideInfo(); } }] }] }) });
   return out.sort((a, b) => Date.parse(b.at ?? 0) - Date.parse(a.at ?? 0));
 }
-// A grid of pictures with a name under each. A tap opens the card of that thing.
+// A program looks like a small screen with its icon on it.
+function programTile(a) {
+  const d = el('div', null, 'mtile prog');
+  const bar = el('span', null, 'bar'); bar.append(el('i'), el('i'), el('i'));
+  d.append(bar, el('span', appLook(a).icon ?? '💻', 'big'));
+  return d;
+}
+// A song looks like its own notes: every part a colour, every note a small bar (higher notes sit higher).
+const NOTE_AT = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+function songTile(r) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'mtile song'); svg.setAttribute('aria-hidden', 'true');
+  const colours = ['#e9855b', '#5b8fd6', '#6dae6b', '#b77bd1'];
+  const tracks = (r.tracks ?? []).slice(0, 4);
+  tracks.forEach((tr, ti) => {
+    const notes = String(tr.notes ?? '').trim().split(/\s+/).slice(0, 48).map((n) => { const [name, len] = n.split(':'); const m = /^([A-G])([#b]?)(\d)/.exec(name.split('+').pop() ?? ''); return { len: Math.max(1, Number(len) || 1), pitch: m ? NOTE_AT[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12 * Number(m[3]) : name === '-' ? null : -1 }; });
+    const total = notes.reduce((a, n) => a + n.len, 0) || 1;
+    const ps = notes.map((n) => n.pitch).filter((p) => p !== null && p >= 0);
+    const lo = Math.min(...ps, 999), hi = Math.max(...ps, -999);
+    const top = 8 + ti * (84 / Math.max(1, tracks.length)), h = 84 / Math.max(1, tracks.length) - 4;
+    let x = 0;
+    for (const n of notes) {
+      const w = (n.len / total) * 92;
+      if (n.pitch !== null) {
+        const rect = document.createElementNS(NS, 'rect');
+        const up = n.pitch < 0 || hi === lo ? 0.5 : (n.pitch - lo) / (hi - lo);
+        rect.setAttribute('x', (4 + x).toFixed(2)); rect.setAttribute('y', (top + (1 - up) * (h - 5)).toFixed(2)); rect.setAttribute('width', Math.max(0.8, w - 0.6).toFixed(2)); rect.setAttribute('height', '5'); rect.setAttribute('rx', '1.5'); rect.setAttribute('fill', colours[ti % colours.length]);
+        svg.append(rect);
+      }
+      x += w;
+    }
+  });
+  return svg;
+}
+// A grid of pictures with a name under each. Every kind looks like what it is: a building is wide and stands on grass
+// with Pip beside it, a program is a small screen, a song shows its notes. A tap opens the card of that thing.
 function madeGrid(items) {
   const g = el('div', null, 'mgrid');
   for (const x of items) {
-    const b = el('button', null, 'mcell');
+    const b = el('button', null, `mcell k-${x.type}`);
     b.type = 'button';
-    let src = null;
-    try { src = typeof x.img === 'function' ? x.img() : x.img; } catch {}
-    if (src) { const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; b.append(im); } else b.append(el('span', x.icon, 'mico'));
-    b.append(el('b', String(x.label).replace(/_/g, ' ')), el('small', x.sub));
+    const pic = el('span', null, 'mpic');
+    let src = null, tile = null;
+    try { tile = x.tile ? x.tile() : null; src = tile ? null : typeof x.img === 'function' ? x.img() : x.img; } catch {}
+    if (tile) pic.append(tile);
+    else if (src) { const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; pic.append(im); } else pic.append(el('span', x.icon, 'mico'));
+    pic.append(el('span', `${x.icon} ${BADGE[x.type] ?? ''}`.trim(), 'mbadge'));
+    b.append(pic, el('b', String(x.label).replace(/_/g, ' ')), el('small', x.sub));
     b.addEventListener('click', () => showInfo(x.info()));
     g.append(b);
   }
@@ -5541,7 +5657,9 @@ function renderStatus(s) {
     ? (s._static ? 'Pip has not woken up yet.' : 'Pip has not woken up yet. Press "Wake Pip now".')
     : s._static ? `Pip last woke up ${new Date(s.last.at).toLocaleString()}` : '';
 }
-// "Since you were here": what Pip did while you were away. The page remembers (on this device) when you last looked.
+// "While you were away": a short summary of what Pip did and thought about since you last looked (away.js). The page
+// remembers (on this device) when you last looked. When you were gone longer than his day log reaches, the older
+// days are read from the archive and the summary is drawn again.
 let sinceShown = false;
 function renderSince(s) {
   if (sinceShown) return;
@@ -5551,33 +5669,38 @@ function renderSince(s) {
   keep();
   setInterval(keep, 60_000);
   if (!last || Date.now() - last < 30 * 60_000) return;
-  const after = (iso) => Date.parse(iso) > last;
-  const names = (list, n = 3) => { const u = [...new Set(list.filter(Boolean))]; return `${u.slice(0, n).join(', ')}${u.length > n ? ` and ${u.length - n} more` : ''}`; };
-  const lines = [];
-  const built = (s.decor ?? []).filter((d) => !d.image && after(d.createdAt));
-  if (built.length) lines.push(`🔨 He made ${names(built.map((d) => d.name))}.`);
-  const drew = (s.gallery ?? s.art ?? []).filter((a) => after(a.at ?? a.createdAt));
-  if (drew.length) lines.push(`🎨 He drew ${names(drew.map((a) => `“${a.name}”`))}${drew.some((a) => a.wall) ? ' (some of it on a wall outside)' : ''}.`);
-  const prints = (s.prints ?? []).filter((x) => after(x.at));
-  if (prints.length) lines.push(`🖨️ He printed ${names(prints.map((x) => x.name))}.`);
-  const land = (s.land ?? []).filter((l) => after(l.at));
-  if (land.length) lines.push(`⛰️ He shaped the land: ${names(land.map((l) => l.name))}.`);
-  const out = (s.outings ?? []).filter((o) => !o.errand && after(o.homeAt));
-  if (out.length) lines.push(`🚶 He went out ${out.length} time${out.length === 1 ? '' : 's'}: ${names(out.map((o) => worldPlace(o.place)?.name?.replace(/^my /, 'his ')))}.`);
-  const learned = (s.learned ?? []).filter((l) => after(l.at));
-  if (learned.length) lines.push(`💌 He learned something from ${names(learned.map((l) => l.from))}.`);
-  const log = (s.log ?? []).filter((e) => after(e.at));
-  const read = log.filter((e) => ['search_web', 'read_book', 'browse'].includes(e.action) && !e.failed).length;
-  if (read) lines.push(`📚 He looked things up or read ${read} time${read === 1 ? '' : 's'}.`);
-  const kept = (s.wishes ?? []).filter((w) => w.board && w.status === 'kept' && after(w.keptAt ?? w.at)).length;
-  if (kept) lines.push(`📌 He made ${kept} thing${kept === 1 ? '' : 's'} from the notice board.`);
-  if (!lines.length) lines.push(log.length ? `He was busy with small things (${log.length} of them), but made nothing new.` : 'Nothing new. He mostly slept.');
-  const ago = (() => { const m = Math.round((Date.now() - last) / 60000); return m < 90 ? `${m} minutes` : m < 2880 ? `${Math.round(m / 60)} hours` : `${Math.round(m / 1440)} days`; })();
-  const box = $('since');
-  const x = el('button', '✕', 'x'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => { box.hidden = true; });
-  const ul = el('ul'); ul.append(...lines.slice(0, 7).map((l) => el('li', l)));
-  box.replaceChildren(x, el('h3', `Since you were here (${ago} ago)`), ul);
-  box.hidden = false;
+  const draw = (log, thoughts) => {
+    const sum = awaySummary(s, last, { log, thoughts });
+    const box = $('since');
+    const x = el('button', '✕', 'x'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.addEventListener('click', () => { box.hidden = true; });
+    const part = (title, lines, max) => {
+      if (!lines.length) return [];
+      const ul = el('ul');
+      ul.append(...lines.slice(0, max).map((l) => el('li', l)));
+      if (lines.length > max) { const more = el('li', `and ${lines.length - max} more`, 'muted'); ul.append(more); }
+      return [el('h4', title), ul];
+    };
+    const kids = [x, el('h3', `While you were away (${howLong(Date.now() - last)})`), el('p', sum.short, 'short')];
+    kids.push(...part('He made', sum.made, 3), ...part('On his mind', sum.mind, 2), ...part('Ideas of his own', sum.ideas, 2)); // the short version
+    const rest = el('div', null, 'rest'); // everything else, behind one button
+    rest.hidden = true;
+    rest.append(...part('He did', sum.did, 8), ...(sum.mind.length > 2 ? part('More on his mind', sum.mind.slice(2), 4) : []), ...(sum.made.length > 3 ? part('He also made', sum.made.slice(3), 8) : []), ...part('In his village', sum.happened, 2));
+    const btns = el('div', null, 'btns');
+    if (rest.childNodes.length) { const more = el('button', 'Show more', 'small'); more.type = 'button'; more.setAttribute('aria-expanded', 'false'); more.addEventListener('click', () => { rest.hidden = !rest.hidden; more.textContent = rest.hidden ? 'Show more' : 'Show less'; more.setAttribute('aria-expanded', String(!rest.hidden)); for (const li of box.querySelectorAll('li.muted')) li.hidden = !rest.hidden; }); btns.append(more); }
+    if (sum.made.length) { const go = el('button', 'See what he made ›', 'small'); go.type = 'button'; go.addEventListener('click', () => showTab('made')); btns.append(go); }
+    kids.push(rest, btns);
+    box.replaceChildren(...kids);
+    box.hidden = false;
+  };
+  draw(s.log ?? [], s.thoughts ?? []);
+  const oldest = Math.min(...(s.log ?? []).map((e) => Date.parse(e.at)).filter(Number.isFinite), Date.now());
+  if (last >= oldest) return; // his day log reaches back far enough
+  const base = localHost ? 'archive/' : `${RAW}archive/`;
+  Promise.all(awayDays(last).map((d) => fetch(`${base}${d}.json?t=${Math.floor(Date.now() / 600_000)}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null))).then((days) => {
+    const got = days.filter(Boolean);
+    if (!got.length || $('since').hidden) return;
+    draw([...got.flatMap((d) => d.log ?? []), ...(s.log ?? [])], [...got.flatMap((d) => d.thoughts ?? []), ...(s.thoughts ?? [])]);
+  });
 }
 // The weather on the page: Pip's own (from his state) when he wrote one, else the real sky (outside.js fetches it).
 function syncWeather(s) {
@@ -5586,6 +5709,7 @@ function syncWeather(s) {
   else if (land.state.own) { land.state.own = false; land.loadWeather?.(); }
 }
 function render(s) {
+  if (!rang && !ringPlanned && ringing(s.apps ?? [])) { ringPlanned = true; setTimeout(() => ringVisitor(lastState ?? s), RING_AFTER_MS); } // a program of his that calls people rings once, a little after you arrive
   syncWeather(s);
   renderSince(s);
   renderPhone(s);
@@ -6640,9 +6764,9 @@ function renderPhone(s) {
     big.addEventListener('click', () => { $('phone').hidden = true; openApp(a); });
     hd.append(big);
     const fr = document.createElement('iframe');
-    fr.className = 'ph-appframe'; fr.setAttribute('sandbox', 'allow-scripts'); fr.setAttribute('referrerpolicy', 'no-referrer'); fr.title = l.title;
+    fr.className = 'ph-appframe'; fr.setAttribute('sandbox', 'allow-scripts'); fr.setAttribute('allow', 'autoplay'); fr.setAttribute('referrerpolicy', 'no-referrer'); fr.title = l.title; fr.dataset.app = a.id;
     v.append(hd, fr);
-    fetch(`${a.file}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text()).then((html) => { const z = Math.min(1, Math.max(0.45, (fr.clientWidth || 300) / 480)); fr.srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${APP_CSP}"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html{zoom:${z.toFixed(2)}}</style>${html}`; /* made for a big screen: shrunk to fit the phone */ }).catch(() => v.append(el('p', 'I could not open that app.', 'ph-note')));
+    fetch(`${a.file}?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.text()).then((html) => { const z = Math.min(1, Math.max(0.45, (fr.clientWidth || 300) / 480)); fr.srcdoc = appDoc(a, html, `<meta name="viewport" content="width=device-width, initial-scale=1"><style>html{zoom:${z.toFixed(2)}}</style>`); /* made for a big screen: shrunk to fit the phone */ }).catch(() => v.append(el('p', 'I could not open that app.', 'ph-note')));
     return;
   }
   screen.classList.remove('appmode');

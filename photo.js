@@ -1,5 +1,6 @@
 // Pip's camera. It opens the website in a hidden browser, lets the page draw one picture from Pip's eye
 // (the page's "photo mode"), and returns the JPEG. If the browser tools are missing, the photo simply does not work out.
+import { bridgeScript } from './web/appbridge.js';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -140,7 +141,7 @@ export async function testHtml(html) {
     page.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) errors.push(m.text().replace(/\s+/g, ' ').replace(/^Refused to (load|connect|execute)[^']*'([^']{0,60})[^']*'.*$/, 'it tried to load $2 from outside: that is blocked').slice(0, 170)); });
     await page.route(/^https?:\/\//, (r) => r.abort());
     await page.setContent('<!doctype html><body style="margin:0"><iframe id="f" sandbox="allow-scripts" style="border:0;display:block;width:100vw;height:100vh"></iframe>');
-    await page.evaluate(([doc, csp]) => { document.getElementById('f').srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${csp}">${doc}`; }, [String(html), APP_CSP]);
+    await page.evaluate(([doc, csp]) => { document.getElementById('f').srcdoc = `<!doctype html><meta http-equiv="Content-Security-Policy" content="${csp}">${doc}`; }, [`${bridgeScript('test')}${String(html)}`, APP_CSP]); // (with his helper, pip, as on the page)
     await page.waitForTimeout(900);
     const frame = page.frames().find((f) => f !== page.mainFrame());
     const look = async () => (frame ? frame.evaluate(() => ({ seen: (document.body?.innerText ?? '').trim().length + document.querySelectorAll('canvas,svg,img,button,input,select,video').length, wide: document.documentElement.scrollWidth })).catch(() => null) : null);
