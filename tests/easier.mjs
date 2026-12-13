@@ -22,8 +22,8 @@ const now = Date.parse('2026-12-13T12:00:00Z');
   const idea = noteIdea(s, 'I want to make a toy boat for the boat race.', { now });
   assert.equal(idea.what, 'make a toy boat for the boat race');
   assert.equal(noteIdea(s, 'a little toy boat', { now: now + 3_600_000 }), null, 'the same idea again is not a second idea');
-  assert.equal(s.notebook.length, 1);
-  assert.equal(s.notebook[0].again, 1);
+  assert.equal(s.ownIdeas.length, 1);
+  assert.equal(s.ownIdeas[0].again, 1);
   assert.match(ideaLines(s, now + 86_400_000 + 5)[0], /toy boat.*yesterday, and it came back/);
   assert.ok(sameIdea('a toy boat for the boat race', 'small wooden toy boat with a sail') && !sameIdea('a toy boat for the boat race', 'a paper kite') && sameIdea('a kite', 'simple paper kite with a tail'));
   assert.equal(ideaMade(s, 'a simple paper kite'), null);
@@ -33,7 +33,10 @@ const now = Date.parse('2026-12-13T12:00:00Z');
   for (let i = 0; i < IDEAS_KEEP + 3; i++) noteIdea(s, ['a clock that runs backwards', 'a song for the pond', 'a hat for winter', 'a maze game', 'a bird feeder', 'a telescope stand', 'a weather vane', 'a lantern', 'a sundial'][i], { now: now + i * 1000 });
   assert.equal(openIdeas(s).length, IDEAS_KEEP);
   assert.equal(ideaLines(s, now).length, 3);
+  s.notebook = [{ title: 'Moon', query: 'old moon maps', at: '2026-11-01T10:00:00Z' }]; // his research notebook (growth.js) is something else, and is left alone
   const gone = fadeIdeas(s, now + (IDEA_DAYS + 1) * 86_400_000);
+  assert.equal(s.notebook.length, 1);
+  assert.ok(!ideaLines({ notebook: s.notebook }).length);
   assert.equal(gone.length, IDEAS_KEEP);
   assert.equal(openIdeas(s).length, 0);
 }
@@ -93,6 +96,12 @@ const now = Date.parse('2026-12-13T12:00:00Z');
   assert.deepEqual([s.apps[1].v, s.apps[1].file, s.apps[1].why], [3, 'made/a3.html', 'lower threshold']);
   assert.match(s.apps[1].changes.at(-1).change, /written again/);
 }
+// ---- 5b. an idea that strayed into his research notebook moves to its own place
+{
+  const s = { notebook: [{ title: 'Moon', query: 'moon maps', at: '2026-12-13T08:00:00Z' }, { id: 'ideax', what: 'a toy boat', at: '2026-12-13T13:00:00Z' }] };
+  CHANGES.find((c) => c.id === '2026-12-13 ideas have their own page').run(s);
+  assert.deepEqual([s.notebook.length, s.notebook[0].title, s.ownIdeas.length, s.ownIdeas[0].what], [1, 'Moon', 1, 'a toy boat']);
+}
 // ---- 6. in the game
 {
   const root = path.resolve(new URL('..', import.meta.url).pathname);
@@ -101,7 +110,7 @@ const now = Date.parse('2026-12-13T12:00:00Z');
     fs.cpSync(root, dir, { recursive: true, filter: (q) => !q.includes(`${path.sep}.git`) && !q.includes('node_modules') && !q.includes(`${path.sep}web${path.sep}archive`) && !q.includes(`${path.sep}web${path.sep}photos`) });
     const file = path.join(dir, 'web/state.json');
     const s = JSON.parse(fs.readFileSync(file, 'utf8'));
-    Object.assign(s, { energy: 8, fullness: 9, where: null, outings: [], notebook: [], today: { ...(s.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
+    Object.assign(s, { energy: 8, fullness: 9, where: null, outings: [], ownIdeas: [], today: { ...(s.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
     s.inbox = (s.inbox ?? []).map((m) => ({ ...m, read: true }));
     if (s.plan) s.plan.queue = [];
     fs.writeFileSync(file, JSON.stringify(s));
@@ -114,6 +123,7 @@ const now = Date.parse('2026-12-13T12:00:00Z');
     let out = run(dir, { PIP_FAKE_MOVE: 'do', PIP_FAKE_WHAT: 'sit by the window', PIP_FAKE_IDEA: 'a toy boat for the boat race' });
     let s = read(file);
     assert.equal(openIdeas(s).length, 1, out.slice(-800));
+    assert.ok(s.notebook.length >= (JSON.parse(fs.readFileSync(path.join(root, 'web/state.json'), 'utf8')).notebook ?? []).length && s.notebook.every((n) => !n.what), 'his research notebook is left alone');
     assert.match(out, /an idea for later: a toy boat for the boat race/);
     const dump = path.join(dir, 'dump.txt');
     s.plan.queue = []; s.pace = null; fs.writeFileSync(file, JSON.stringify(s));
@@ -121,7 +131,7 @@ const now = Date.parse('2026-12-13T12:00:00Z');
     assert.match(fs.readFileSync(dump, 'utf8'), /IDEAS I HAD AND HAVE NOT MADE YET[^\n]*\n- a toy boat for the boat race \(I thought of it today\)/);
     s = read(file);
     assert.equal(openIdeas(s).length, 0, out.slice(-1500));
-    assert.ok(s.notebook[0].madeAt);
+    assert.ok(s.ownIdeas[0].madeAt);
     assert.ok(s.memories.some((m) => /I had an idea of my own, "a toy boat for the boat race", and I made it/.test(m.text)));
     fs.rmSync(dir, { recursive: true, force: true });
   }

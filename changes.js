@@ -635,6 +635,18 @@ export const CHANGES = [
     },
   },
   {
+    // For a few wake-ups his own ideas were written into his research notebook (the same name in his state, my
+    // mistake). Any idea that landed there moves to its own place; his research notes stay as they are.
+    id: '2026-12-13 ideas have their own page',
+    run(s) {
+      const stray = (s.notebook ?? []).filter((x) => x && typeof x.what === 'string' && !x.title && !x.query);
+      if (!stray.length) return null;
+      s.notebook = s.notebook.filter((x) => !stray.includes(x));
+      s.ownIdeas = [...(s.ownIdeas ?? []), ...stray].slice(-18);
+      return null;
+    },
+  },
+  {
     // He wrote "shelf_drone" twice in half an hour (the second time to fix its pitch), so two programs with one name
     // stood on his computer. They become one: the newer code is its newest version.
     id: '2026-12-13 one program per name',
