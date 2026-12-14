@@ -12376,3 +12376,9 @@ Go to the planetarium since watching the stars is on my mind.
 - go_out (the planetarium): Go to the planetarium since watching the stars is on my mind.
 - mood: grumpy
 
+## 14/12/2026, 14:41:46
+I have been inside enough and want to head out to the green stone for a quiet moment.
+> I have been inside enough and want to head out to the green stone for a quiet moment.
+- go_out (the green stone): Going out to the green stone.
+- mood: grumpy
+
