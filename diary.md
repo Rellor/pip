@@ -12406,3 +12406,9 @@ I have been inside enough and want to head out for some quiet time.
 - go_out (my doorstep): Going to my doorstep for some fresh air.
 - mood: grumpy
 
+## 14/12/2026, 17:16:14
+I am full of energy despite the thunderstorm outside, so I want to start a new project to keep my hands busy.
+> I am full of energy despite the thunderstorm outside, so I want to start a new project to keep my hands busy.
+- do (plan my new project: Build a tiny mechanical planetarium that fits on the bookshelf): Start a project to build the tiny mechanical planetarium that fits on the bookshelf
+- mood: grumpy
+
