@@ -802,13 +802,13 @@ function moveThingRaw(decor, chest, details, atMs, now = Date.now()) {
   if (d.on && e.kind !== 'surface' && !e.image) { // a small thing on the floor (or a wall) put ON something: it becomes a thing on top of it
     if (decor.some((o) => o.base === e.id || String(o.base ?? '').startsWith(`${e.id}#`))) return { failed: 'things stand on it. He takes them off first' };
     const base = findBase(decor, d.on, d);
-    if (!base) return { failed: 'he cannot put it on that: the desk, piano, bookshelf, bed, a thing he made on the floor, or a shelf on the wall will do' };
+    if (!base) return { failed: 'he cannot put it on that: the desk, piano, bed, a thing he made on the floor, or a shelf on the wall will do' };
     const r = placeOn(decor.filter((o) => o !== e), e, copy(), base, null, atMs, now, true);
     return r.failed ? r : keep(r);
   }
   if (e.kind === 'surface' && (d.on || hasXZ)) {
     const base = d.on ? findBase(decor, d.on, d) : baseByKey(decor, baseKeyOf(e));
-    if (!base) return { failed: 'he cannot put it on that: the desk, piano, bookshelf, bed, a thing he made on the floor, or a shelf on the wall will do' };
+    if (!base) return { failed: 'he cannot put it on that: the desk, piano, bed, a thing he made on the floor, or a shelf on the wall will do' };
     const r = placeOn(decor.filter((o) => o !== e), e, copy(), base, hasXZ ? { x: Number(d.x), z: Number(d.z) } : null, atMs, now, true);
     return r.failed ? r : keep(r);
   }
@@ -1774,7 +1774,6 @@ function relayCover(decor, o, now = Date.now(), force = false) {
 export const MIN_SHRINK = 0.6;
 function placeOn(decor, spec, parts, base, want, atMs, now, moving = false) {
   const already = surfaceOthers(decor, base.key, null).length;
-  if (!reachable(base)) return { failed: `the top of ${base.n} is ${r3(base.y)} m high, and I can only reach up to ${base.hung ? 2.2 : PIP.reachUp} m. I put it somewhere lower, or build a shelf or table within reach`, hinted: true };
   const mx = (base.x0 + base.x1) / 2;
   const mz = (base.z0 + base.z1) / 2;
   const alts = spec.noAlt ? [] : supportsInfo(decor).filter((b) => b.key !== base.key && !b.full && !b.high && b.room > 0 && !/^piano$/.test(b.label)).sort((a, b) => Math.hypot(a.cx - mx, a.cz - mz) - Math.hypot(b.cx - mx, b.cz - mz));
@@ -1786,6 +1785,15 @@ function placeOn(decor, spec, parts, base, want, atMs, now, moving = false) {
     }
     return null;
   };
+  // Out of his reach (the top of the 3 m bookshelf). A thing he just made is not thrown away for that: it goes on the
+  // nearest top he can reach, and he is told where it went. (He built a planetarium "for the bookshelf" three times in
+  // one day, and three times it was refused.) Moving a thing up there is still a plain no: nothing is lost then.
+  if (!reachable(base)) {
+    const tooHigh = `the top of ${base.n} is ${r3(base.y)} m high, and I can only reach up to ${base.hung ? 2.2 : PIP.reachUp} m`;
+    const r = moving ? null : elsewhere(tooHigh);
+    if (r) return r;
+    return { failed: `${tooHigh}. I put it somewhere lower, or build a shelf or table within reach`, hinted: true, tooHigh: !moving };
+  }
   if (!spec.keep && already >= maxOn(base)) {
     const r = elsewhere(`${base.n.replace(/^the /, 'my ')} was full (${already} things)`);
     if (r) return r;
@@ -2020,11 +2028,11 @@ function placeWhereRaw(decor, spec, parts, want, atMs, now) {
   const onWhat = spec.on || (want && ZONES[want].kind === 'surface' ? Object.entries(ZONE_BASE).find(([k]) => k === want)?.[1] ?? 'desk' : '');
   if (onWhat) {
     const base = findBase(decor, onWhat, spec);
-    if (!base) return { failed: `he cannot put anything on "${str(onWhat, 40)}": the desk, piano, bookshelf, bed, a thing he made on the floor, or a shelf on the wall (a wall thing with flat boards) will do` };
+    if (!base) return { failed: `he cannot put anything on "${str(onWhat, 40)}": the desk, piano, bed, a thing he made on the floor, or a shelf on the wall (a wall thing with flat boards) will do` };
     const r = placeOn(decor, spec, parts, base, x !== null && z !== null ? { x, z } : null, atMs, now);
-    if (r.failed && r.tooBig) { // too big for every top: it stands on the floor next to it (never shrunk to a toy, never lost)
+    if (r.failed && (r.tooBig || r.tooHigh)) { // too big for every top, or the top is out of his reach: it stands on the floor next to it (never shrunk to a toy, never lost)
       const f = placeFloor(decor, { ...spec, on: undefined }, parts, null, [(base.x0 + base.x1) / 2, (base.z0 + base.z1) / 2], atMs, now);
-      if (f.entry) return { ...f, warn: `${r.failed.split('. I put it')[0]}, so it stands on the floor near it. For a top it has to be smaller, or the top bigger` };
+      if (f.entry) return { ...f, warn: `${r.failed.split('. I put it')[0]}, so it stands on the floor near it. ${r.tooHigh ? 'For a top it needs one within my reach: the desk, or a shelf or table I build' : 'For a top it has to be smaller, or the top bigger'}` };
     }
     return r;
   }
