@@ -12481,3 +12481,9 @@ I want to work on my tiny mechanical planetarium since I finished the first step
 - do (sit on the rug and watch the light move across the floor): That did not work out. I shake it off and sit on the rug and watch the light move across the floor.
 - mood: focused
 
+## 14/12/2026, 19:51:47
+I should read the planetarium guide before trying to fix the height problem again, so I will take some quiet time first.
+> I should read the planetarium guide before trying to fix the height problem again, so I will take some quiet time first.
+- go_out (the library): I need some quiet time to think.
+- mood: focused
+
