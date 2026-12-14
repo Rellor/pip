@@ -12438,3 +12438,9 @@ The top of the bookshelf is too high, so I need to work on my project differentl
 - do (look closely at something in my room I never really looked at): That did not work out. I shake it off and look closely at something in my room I never really looked at.
 - mood: focused
 
+## 14/12/2026, 17:53:12
+I tried to work on the planetarium three times and failed because of the height, so I will plan the project properly instead.
+> I tried to work on the planetarium three times and failed because of the height, so I will plan the project properly instead.
+- do (plan the steps of my project Build a tiny mechanical planetarium that fits on the bookshe): re-plan the planetarium steps so I can actually reach
+- mood: focused
+
