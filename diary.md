@@ -12388,3 +12388,9 @@ I have been inside enough and want to head out to the green stone for a quiet mo
 - go_out (the green stone): Go out to the green stone for a quiet walk.
 - mood: grumpy
 
+## 14/12/2026, 16:35:36
+I want to go check the notice board to see what is new in the village.
+> I want to go check the notice board to see what is new in the village.
+- go_out: Checking the notice board on the square.
+- mood: grumpy
+
