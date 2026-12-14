@@ -12371,3 +12371,8 @@ My desk is crowded and watching the stars keeps pulling at me, so I will move th
 - move_thing (night sky rule simulator): Move the night sky rule simulator next to the wall so my desk is clear.
 - mood: grumpy
 
+## 14/12/2026, 13:34:55
+Go to the planetarium since watching the stars is on my mind.
+- go_out (the planetarium): Go to the planetarium since watching the stars is on my mind.
+- mood: grumpy
+
