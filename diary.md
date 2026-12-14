@@ -12394,3 +12394,9 @@ I want to go check the notice board to see what is new in the village.
 - go_out: Checking the notice board on the square.
 - mood: grumpy
 
+## 14/12/2026, 16:43:48
+My room feels too full, so I will have a quiet moment by the window.
+> My room feels too full, so I will have a quiet moment by the window.
+- do (by the window): Sit by the window and listen to the snow.
+- mood: grumpy
+
