@@ -1,8 +1,8 @@
 {
   "mood": "restless",
-  "energy": 9.5,
+  "energy": 10,
   "boredom": 0,
-  "loneliness": 0.61,
+  "loneliness": 0.63,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -15292,49 +15292,22 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-14T07:24:12.817Z",
-    "via": "brain",
-    "model": "gemini-3.5-flash-lite",
-    "models": {
-      "gemini-3.5-flash-lite": 1
-    },
-    "tokens": {
-      "calls": 1,
-      "input": 3212,
-      "output": 196,
-      "models": {
-        "gemini-3.5-flash-lite": 1
-      }
-    },
-    "intervalMin": 12,
-    "thought": "My legs want out after staying inside for nine hours, and the high ridge at dusk is the right place to watch the sky get dark.",
-    "inner": "My legs want out after staying inside for nine hours, and the high ridge at dusk is the right place to watch the sky get dark.",
-    "sent": false,
-    "steps": [
-      {
-        "action": "go_out",
-        "details": {
-          "place": "the planetarium",
-          "what": "walk up to the high ridge at dusk and watch where the night sky gets dark first",
-          "name": "walk up to the high ridge at dusk and watch where the night sky gets dark first"
-        },
-        "detail": "the planetarium",
-        "thought": "Go outside to the high ridge to watch dusk.",
-        "enjoyment": 6,
-        "found": null,
-        "made": null
-      }
-    ],
+    "at": "2026-12-14T07:32:17.482Z",
+    "via": "outside",
+    "thought": "I am walking to the planetarium.",
     "action": "go_out",
     "details": {
-      "place": "the planetarium",
-      "what": "walk up to the high ridge at dusk and watch where the night sky gets dark first",
-      "name": "walk up to the high ridge at dusk and watch where the night sky gets dark first"
+      "place": "planetarium"
     },
-    "detail": "the planetarium",
-    "enjoyment": 6,
+    "detail": "I am walking to the planetarium.",
+    "enjoyment": 7,
     "new_idea": null,
-    "found": null
+    "found": null,
+    "away": {
+      "place": "planetarium",
+      "phase": "going",
+      "back": "2026-12-14T08:27:12.817Z"
+    }
   },
   "furniture": {
     "plant": {
@@ -15816,21 +15789,21 @@
     ]
   },
   "memoryFadeAt": "2026-12-14T07:24:12.828Z",
-  "fullness": 3.23,
+  "fullness": 3.13,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.5,
-  "joy": 5.41,
-  "calm": 6.77,
+  "wonder": 5,
+  "joy": 5.29,
+  "calm": 6.38,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 1.07
+    "excited": 0.64
   },
-  "feelAt": "2026-12-14T07:24:11.288Z",
+  "feelAt": "2026-12-14T07:32:17.470Z",
   "lastAte": "2026-12-13T19:08:28.454Z",
   "studio": {
     "songs": [
@@ -17592,12 +17565,12 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 2.28,
-    "curiosity": 2.09,
+    "creativity": 2.36,
+    "curiosity": 2.16,
     "boredom": 0,
-    "loneliness": 0.61,
+    "loneliness": 0.63,
     "tidiness": 0,
-    "at": "2026-12-14T07:24:11.288Z",
+    "at": "2026-12-14T07:32:17.470Z",
     "coziness": 2.9
   },
   "recent": {
@@ -31942,17 +31915,6 @@
   ],
   "arc": [
     {
-      "at": "2026-12-12T18:48:37.215Z",
-      "joy": 4.8,
-      "calm": 5.8,
-      "wonder": 5.2,
-      "energy": 10,
-      "mood": "content",
-      "out": true,
-      "place": "field",
-      "feel": 5.3
-    },
-    {
       "at": "2026-12-12T18:56:42.283Z",
       "joy": 4.9,
       "calm": 5.6,
@@ -33406,6 +33368,17 @@
       "mood": "restless",
       "did": "go_out",
       "feel": 5.9
+    },
+    {
+      "at": "2026-12-14T07:32:17.482Z",
+      "joy": 5.3,
+      "calm": 6.4,
+      "wonder": 5,
+      "energy": 10,
+      "mood": "restless",
+      "out": true,
+      "place": "planetarium",
+      "feel": 5.6
     }
   ],
   "opinions": [
