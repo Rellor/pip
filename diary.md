@@ -12271,3 +12271,9 @@ Good night. Pip went to sleep.
 ## 14/12/2026, 07:00:50
 A private moment with Bas.
 
+## 14/12/2026, 07:09:00
+My plants need water before I do anything else. Then I want a moment of quiet to sit by the window.
+> My plants need water before I do anything else. Then I want a moment of quiet to sit by the window.
+- water (basil): water dry basil
+- mood: quiet
+
