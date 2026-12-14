@@ -80,12 +80,17 @@ ok('things he works at with his hands stand within reach, not high on a wall', a
 });
 
 ok('surfaces have a limit and must be within reach; shelves for things hang within reach', async () => {
-  const { makeDecor } = await import('../decor.js');
+  const { makeDecor, moveThing } = await import('../decor.js');
   const small = (name) => ({ name, parts: [{ shape: 'box', size: [0.1, 0.1, 0.1], pos: [0, 0.05, 0], color: '#fff' }], on: 'desk' });
   const decor = [];
   for (let i = 0; i < 2; i++) { const r = makeDecor(decor, small(`cup ${i}`), Date.now()); assert.ok(r.entry, r.failed); decor.push(r.entry); } // the desk: his computer, keyboard, mug and printer, and 2 of his things
   assert.match(makeDecor(decor, small('cup 3'), Date.now()).failed ?? '', /desk is full/);
-  assert.match(makeDecor(decor, { ...small('book'), on: 'bookshelf' }, Date.now()).failed ?? '', /can only reach/);
+  const high = makeDecor(decor, { ...small('book'), on: 'bookshelf' }, Date.now()); // the top of the bookshelf is 3 m up: a new thing is not refused for it, it lands where he can reach
+  assert.ok(high.entry && !high.failed, high.failed);
+  assert.ok(high.entry.pos[1] <= 1.6 && high.entry.base !== 'bookshelf', JSON.stringify(high.entry));
+  assert.match(high.warn ?? '', /can only reach/);
+  const cupOnDesk = decor[0];
+  assert.match(moveThing(decor, [], { name: cupOnDesk.name, on: 'bookshelf' }, Date.now()).failed ?? '', /can only reach/); // moving a thing up there is still a clear no
   const shelf = makeDecor(decor, { name: 'wooden shelf', why: 'to put my cups on', parts: [{ shape: 'box', size: [0.6, 0.04, 0.2], pos: [0, 0, 0], color: '#a0522d' }], wall: 'left', along: -1, height: 2.8 }, Date.now());
   assert.ok(shelf.entry && shelf.entry.pos[1] <= 1.4, JSON.stringify(shelf.entry?.pos ?? shelf.failed));
 });
