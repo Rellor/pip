@@ -20,7 +20,8 @@ import { daySummary } from '../night.js';
 import { makerPrompt } from '../maker.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const live = () => { const s = JSON.parse(fs.readFileSync(path.join(root, 'web/state.json'), 'utf8')); Object.assign(s, { where: null, outings: [], energy: 8, fullness: 9 }); if (s.plan) { s.plan.queue = []; s.plan.unread = 0; } delete s.owed; delete s.menu; delete s.forms; delete s.untried; delete s.nudge; delete s.tired; delete s.resting; if (s.recent) s.recent.moves = []; return s; };
+const live = () => { const s = JSON.parse(fs.readFileSync(path.join(root, 'web/state.json'), 'utf8')); Object.assign(s, { where: null, outings: [], energy: 8, fullness: 9, lastAte: null }); // (lastAte: the real Pip may have eaten after this test's fixed clock)
+  if (s.plan) { s.plan.queue = []; s.plan.unread = 0; } delete s.owed; delete s.menu; delete s.forms; delete s.untried; delete s.nudge; delete s.tired; delete s.resting; if (s.recent) s.recent.moves = []; return s; };
 const H = 3_600_000;
 const DAY = 24 * H;
 const now = Date.parse('2026-12-14T10:00:00Z');
