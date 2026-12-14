@@ -12287,3 +12287,9 @@ sit quietly
 - do (I watch the frost on the glass while the house settles.): sit quietly
 - mood: quiet
 
+## 14/12/2026, 07:24:12
+My legs want out after staying inside for nine hours, and the high ridge at dusk is the right place to watch the sky get dark.
+> My legs want out after staying inside for nine hours, and the high ridge at dusk is the right place to watch the sky get dark.
+- go_out (the planetarium): Go outside to the high ridge to watch dusk.
+- mood: restless
+
