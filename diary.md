@@ -12505,3 +12505,10 @@ I have been staring at the planetarium long enough today, so I will take a walk 
 - decorate (small wooden bench by the pond): Going out to skate on the ice.
 - mood: grumpy
 
+## 14/12/2026, 22:06:35
+Before I slept I looked back at my week. I made too many noisy little things all week and now my workshop is crowded with junk. I spent too much time puttering at screens and completely neglected the dirt outside.
+For tomorrow: Add a visual rattling wobble to shelf_drone when an object hits its resonant pitch.; Walk over to the old stone quarry to map where echoes ring clearest against the rock face.; Clear the dead mulch from the south corner bed and push garlic cloves deep into the soil..
+
+## 14/12/2026, 22:06:35
+Good night. Pip went to sleep.
+
