@@ -262,7 +262,9 @@ async function loadState() {
     ensureFeelings(fresh);
     return fresh;
   }
-  const raw = JSON.parse(await readFile(STATE_FILE, 'utf8'));
+  // What is private was sealed on save: he gets it back in plain text while he runs (seal.js). Without this a message
+  // that came while he slept reached him in the morning as "(private)": he could not read it, and a gift in it never came.
+  const raw = unsealState(JSON.parse(await readFile(STATE_FILE, 'utf8')));
   // Older saves kept requests as one string "item: reason". Carry the open ones over to the asks list.
   if (!raw.asks && Array.isArray(raw.requests)) {
     raw.asks = raw.requests

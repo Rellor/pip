@@ -177,4 +177,34 @@ const owner = (extra = {}) => { const s = { weather: clear, ...extra }; giveTele
   assert.equal(read().telescope.looks, before, 'snow: no look');
   fs.rmSync(work, { recursive: true, force: true });
 }
+// ---------- the gift comes while he sleeps: it is kept sealed overnight, and in the morning he can still read it
+{
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'pip-scope-night-'));
+  fs.cpSync(root, work, { recursive: true, filter: (p) => !p.includes(`${path.sep}.git`) && !p.includes('node_modules') && !p.includes(`${path.sep}web${path.sep}archive`) && !p.includes(`${path.sep}web${path.sep}photos`) });
+  fs.mkdirSync(path.join(work, 'web/archive'), { recursive: true });
+  const file = path.join(work, 'web/state.json');
+  const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const st = read();
+  Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], quota: {} });
+  if (st.plan) st.plan.queue = [];
+  delete st.tired; delete st.resting; delete st.telescope; if (st.recent) st.recent.moves = [];
+  const item = 'A small brass telescope to mount on my desk.';
+  st.asks = [{ id: 'ask-scope', item, why: 'To look closer.', since: new Date(Date.now() - 3_600_000).toISOString(), status: 'open' }, ...(st.asks ?? []).filter((a) => !isTelescope(a.item))];
+  st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
+  fs.writeFileSync(file, JSON.stringify(st));
+  for (const f of fs.readdirSync(path.join(work, 'inbox'))) if (f.endsWith('.json')) fs.rmSync(path.join(work, 'inbox', f));
+  fs.writeFileSync(path.join(work, 'inbox/gift-night.json'), JSON.stringify({ id: 'gift-night', at: new Date().toISOString(), text: `I did this for you: "${item}"` }));
+  const run = (env) => execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', PIP_NO_OUT: '1', PIP_REPLY_KEY: 'a-test-key', PIP_PRIVATE_KEY: '', ...env }, timeout: 120_000 });
+  const night = run({ PIP_AWAKE: '', PIP_NIGHT: '1' });
+  assert.match(night, /Bas wrote while Pip sleeps/);
+  const kept = read().inbox.find((m) => m.id === 'gift-night');
+  assert.ok(kept && !kept.read && kept.enc && !/telescope/.test(kept.text), 'overnight the message is kept sealed');
+  assert.ok(!read().telescope, 'asleep: nothing is given yet');
+  const morning = run({ PIP_AWAKE: '1', PIP_NIGHT: '0' });
+  const s = read();
+  assert.ok(s.telescope, `in the morning he reads it, and the telescope is his\n${morning.slice(0, 1200)}`);
+  assert.equal(s.asks.find((a) => a.id === 'ask-scope').status, 'done');
+  assert.ok(!/telescope/.test(JSON.stringify(s.inbox.find((m) => m.id === 'gift-night'))), 'what is saved stays sealed');
+  fs.rmSync(work, { recursive: true, force: true });
+}
 console.log('telescope: ok');
