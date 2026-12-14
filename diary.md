@@ -12365,3 +12365,9 @@ Now I will eat the mint I gathered.
 - eat (mint): Now I will eat the mint I gathered.
 - mood: grumpy
 
+## 14/12/2026, 13:26:50
+My desk is crowded and watching the stars keeps pulling at me, so I will move the rule simulator out of the way and go outside to the planetarium.
+> My desk is crowded and watching the stars keeps pulling at me, so I will move the rule simulator out of the way and go outside to the planetarium.
+- move_thing (night sky rule simulator): Move the night sky rule simulator next to the wall so my desk is clear.
+- mood: grumpy
+
