@@ -12268,3 +12268,28 @@ For tomorrow: Solder three brass wires together to test a simple gear lock for m
 ## 13/12/2026, 22:01:44
 Good night. Pip went to sleep.
 
+## 14/12/2026, 07:00:50
+A private moment with Bas.
+
+## 14/12/2026, 07:09:00
+My plants need water before I do anything else. Then I want a moment of quiet to sit by the window.
+> My plants need water before I do anything else. Then I want a moment of quiet to sit by the window.
+- water (basil): water dry basil
+- mood: quiet
+
+## 14/12/2026, 07:14:04
+water dry mint
+- water (mint): water dry mint
+- mood: quiet
+
+## 14/12/2026, 07:19:07
+sit quietly
+- do (I watch the frost on the glass while the house settles.): sit quietly
+- mood: quiet
+
+## 14/12/2026, 07:24:12
+My legs want out after staying inside for nine hours, and the high ridge at dusk is the right place to watch the sky get dark.
+> My legs want out after staying inside for nine hours, and the high ridge at dusk is the right place to watch the sky get dark.
+- go_out (the planetarium): Go outside to the high ridge to watch dusk.
+- mood: restless
+
