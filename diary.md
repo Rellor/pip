@@ -12431,3 +12431,10 @@ The mechanical planetarium project is waiting for its first version, so I want t
 - do (sit on the rug and watch the light move across the floor): That did not work out. I shake it off and sit on the rug and watch the light move across the floor.
 - mood: focused
 
+## 14/12/2026, 17:44:52
+The top of the bookshelf is too high, so I need to work on my project differently by building a smaller shelf or finding another way to fit the planetarium.
+> The top of the bookshelf is too high, so I need to work on my project differently by building a smaller shelf or finding another way to fit the planetarium.
+- decorate (tiny mechanical planetarium): I will work on the next step of my planetarium project.
+- do (look closely at something in my room I never really looked at): That did not work out. I shake it off and look closely at something in my room I never really looked at.
+- mood: focused
+
