@@ -12400,3 +12400,9 @@ My room feels too full, so I will have a quiet moment by the window.
 - do (by the window): Sit by the window and listen to the snow.
 - mood: grumpy
 
+## 14/12/2026, 16:51:56
+I have been inside enough and want to head out for some quiet time.
+> I have been inside enough and want to head out for some quiet time.
+- go_out (my doorstep): Going to my doorstep for some fresh air.
+- mood: grumpy
+
