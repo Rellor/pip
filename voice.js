@@ -11,6 +11,8 @@ export const LEAN_AT = 5; // a phrase in this many of them is a tic
 export const OPENER_SHARE = 0.25; // a beginning in this share of them is one too (and at least OPENER_MIN times)
 export const OPENER_MIN = 8;
 export const GUARD_PER_DAY = 20;
+export const SAME_LOOK = 6; // his last thoughts that a new one may not simply repeat
+export const SAME_SHARE = 0.85; // this share of its words again: the same sentence
 export const BEST_KEEP = 10;
 export const BEST_SHOWN = 2;
 export const BEST_DAYS = 21;
@@ -42,6 +44,9 @@ export function leansOn(text, thoughts, best = []) {
   for (const l of leaned(thoughts)) if (l.kind === 'opener' ? opener(t) === l.phrase : ` ${t} `.includes(` ${l.phrase} `)) return l;
   const mine = content(t);
   for (const b of best) { const other = content(b.text); if (other.length >= 4 && other.filter((w) => mine.includes(w)).length / other.length >= 0.7) return { phrase: b.text, n: 1, kind: 'line' }; }
+  // The very sentence of one of his last thoughts, once more (he said "I have been inside enough and want to head out to
+  // the green stone" twice in a row): that is a line he said before too.
+  for (const prev of texts(thoughts).slice(-SAME_LOOK)) { const other = content(prev); if (other.length >= 4 && mine.length <= other.length * 1.5 && other.filter((w) => mine.includes(w)).length / other.length >= SAME_SHARE) return { phrase: prev, n: 1, kind: 'line' }; }
   return null;
 }
 // What is added to his prompt for the second try. (Only now is the phrase named: once, for this one answer.)

@@ -39,6 +39,14 @@ const thought = (text, i = 0) => ({ at: new Date(now - (100 - i) * 600_000).toIS
   assert.equal(leansOn('My kite wants wind, and the field has it.', starts), null);
   // only his last forty count: an old tic is forgiven
   assert.equal(leansOn('I finished my goals early.', [...many, ...Array.from({ length: 40 }, (_, i) => thought(`${varied[i % 12]} ${i}`, i))]), null);
+  // the very sentence of his thought just before, once more: a line he said before (short step labels are left alone)
+  const stone = 'I have been inside enough and want to head out to the green stone for a quiet moment.';
+  const lately = [...varied.map(thought), thought(stone, 50)];
+  assert.deepEqual([leansOn(stone, lately)?.kind, leansOn(stone, lately)?.phrase], ['line', stone]);
+  assert.equal(leansOn('I have been inside enough, and I want to head out to the green stone for one quiet moment.', lately)?.kind, 'line', 'nearly the same words too');
+  assert.equal(leansOn('The green stone is cold today, so I take my scarf and walk the long way round by the pond.', lately), null, 'the same place in a new sentence is fine');
+  assert.equal(leansOn(stone, [thought(stone, 1), ...varied.slice(0, 7).map(thought)]), null, 'seven thoughts ago is long enough');
+  assert.equal(leansOn('water dry mint', [thought('water dry mint', 1)]), null);
   // what he is asked the second time
   assert.ok(/"i finished my goals" in 6 of my last thoughts/.test(guardNote(hit)) && /What I choose to do can stay the same/.test(guardNote(hit)));
   assert.ok(/begin my sentence another way/.test(guardNote(op)));
