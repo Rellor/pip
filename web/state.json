@@ -1,8 +1,8 @@
 {
   "mood": "grumpy",
-  "energy": 9.1,
+  "energy": 9.5,
   "boredom": 0,
-  "loneliness": 0.16,
+  "loneliness": 0.18,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12,12 +12,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-13T15:16:34.732Z",
-      "action": "walk_to",
-      "detail": "computer",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-13T15:16:34.733Z",
       "action": "water",
@@ -310,6 +304,12 @@
       "action": "remove_decoration",
       "detail": "workshop bench",
       "enjoyment": 6
+    },
+    {
+      "at": "2026-12-14T12:33:17.119Z",
+      "action": "go_out",
+      "detail": "my field",
+      "enjoyment": 4
     }
   ],
   "notes": [
@@ -707,7 +707,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 8.777,
+      "weight": 8.775,
       "lastUsed": "2026-12-11T18:17:14.524Z",
       "tier": "long",
       "uses": 16
@@ -718,7 +718,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.172,
+      "weight": 9.17,
       "lastUsed": "2026-12-11T18:09:07.912Z",
       "tier": "long",
       "uses": 19
@@ -729,7 +729,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 8.846,
+      "weight": 8.844,
       "lastUsed": "2026-12-11T15:27:47.453Z",
       "tier": "long",
       "uses": 13
@@ -740,7 +740,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 7.665,
+      "weight": 7.664,
       "lastUsed": "2026-12-10T11:10:35.104Z",
       "tier": "long",
       "uses": 12
@@ -751,7 +751,7 @@
       "text": "My project \"Build a tiny wooden shelf for my bird\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.963,
+      "weight": 6.962,
       "lastUsed": "2026-12-08T10:19:49.528Z",
       "tier": "long",
       "uses": 11
@@ -762,7 +762,7 @@
       "text": "Night sky has become something I love. I could make it a hobby.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.235,
+      "weight": 6.234,
       "lastUsed": "2026-11-29T07:04:27.320Z",
       "tier": "long",
       "uses": 13
@@ -773,7 +773,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.054,
+      "weight": 9.052,
       "lastUsed": "2026-12-11T08:26:35.061Z",
       "tier": "long",
       "uses": 30
@@ -784,7 +784,7 @@
       "text": "Across the street from my door there is a field that is mine: my plot. What is too big or too many for my room can stand there, where everyone in the street sees it. I make something for it with decorate and where: \"outs",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.738,
+      "weight": 6.737,
       "lastUsed": "2026-12-06T12:08:12.102Z",
       "tier": "long",
       "uses": 11
@@ -795,7 +795,7 @@
       "text": "I finished my project \"Learn about the night sky and constellations\" and I am proud of it: It works well as a first version.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.314,
+      "weight": 6.313,
       "lastUsed": "2026-11-29T08:13:24.270Z",
       "tier": "long",
       "uses": 16
@@ -806,7 +806,7 @@
       "text": "Bas changed my world again. The houses of the neighbours are gone: there is a lot of open space now. I can fill it myself (decorate with where: \"outside ...\", as big as I like), or I can ask Bas for a new building or pla",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.414,
+      "weight": 6.413,
       "lastUsed": "2026-11-29T20:24:49.423Z",
       "tier": "long",
       "uses": 11
@@ -817,7 +817,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.4,
+      "weight": 8.398,
       "lastUsed": "2026-12-09T08:43:14.461Z",
       "tier": "long",
       "uses": 24
@@ -828,7 +828,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.206,
+      "weight": 9.204,
       "lastUsed": "2026-12-11T20:49:45.639Z",
       "tier": "long",
       "uses": 22
@@ -839,7 +839,7 @@
       "text": "Bas gave me the flute I asked for: a thin silver flute to blow across. It is in my inventory, so I can play it right away (play_piano with instrument \"flute\").",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.784,
+      "weight": 6.783,
       "lastUsed": "2026-12-10T21:11:30.462Z",
       "tier": "long",
       "uses": 6
@@ -850,7 +850,7 @@
       "text": "I have done building clocks so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.024,
+      "weight": 7.023,
       "lastUsed": "2026-12-02T18:03:06.348Z",
       "tier": "long",
       "uses": 10
@@ -861,7 +861,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.953,
+      "weight": 8.951,
       "lastUsed": "2026-12-14T08:45:54.068Z",
       "tier": "long",
       "uses": 16
@@ -872,7 +872,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.419,
+      "weight": 7.418,
       "lastUsed": "2026-12-07T07:04:05.865Z",
       "tier": "long",
       "uses": 8
@@ -883,7 +883,7 @@
       "text": "What I said about build a mechanical room that mirrors the real night sky was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.05,
+      "weight": 9.048,
       "lastUsed": "2026-12-11T08:13:45.602Z",
       "tier": "long",
       "uses": 18
@@ -894,7 +894,7 @@
       "text": "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.14,
+      "weight": 9.138,
       "lastUsed": "2026-12-11T15:36:14.800Z",
       "tier": "long",
       "uses": 21
@@ -905,7 +905,7 @@
       "text": "Quiet moments and stars help settle the mind.",
       "importance": 6,
       "kind": "memory",
-      "weight": 8.592,
+      "weight": 8.59,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 20
@@ -916,7 +916,7 @@
       "text": "Quiet moments in the library help focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 8.592,
+      "weight": 8.59,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 19
@@ -927,7 +927,7 @@
       "text": "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.402,
+      "weight": 8.4,
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 12
@@ -938,7 +938,7 @@
       "text": "Quiet time settles me better than rushing into another project.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.931,
+      "weight": 9.929,
       "lastUsed": "2026-12-14T07:08:57.449Z",
       "tier": "long",
       "uses": 26
@@ -949,7 +949,7 @@
       "text": "It is market day on the square. I put my week's work on a little table by the notice board. 9 people stopped to look, and one of them looked for a very long time. Nothing is sold here: nothing costs anything. They just l",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.475,
+      "weight": 6.474,
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 4
@@ -960,12 +960,12 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.198,
+      "weight": 6.197,
       "lastUsed": "2026-12-07T16:48:12.904Z",
       "private": true,
       "tier": "long",
       "uses": 2,
-      "enc": "v1.OoNvQB_5CGSgKRkO.I3R02enP7T6P-dgnL473fw.AwUBoB6oQ_QUVMx4DLnoPIALgodLTTF7q2lpAwpXbNo"
+      "enc": "v1.eQK1V2FFSVMfYQok.siTlQFDfmH2m2sNevCZfaw.rt64XAciDMHUlFhjA_H9yWWBf-jbF54JhHD1G3XB7wE"
     },
     {
       "id": "mmxg7s8k860",
@@ -973,7 +973,7 @@
       "text": "Bas gave my search more reach: it finds pages on the whole web now, not only the encyclopedia.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.813,
+      "weight": 9.811,
       "lastUsed": "2026-12-14T07:00:19.013Z",
       "tier": "long",
       "uses": 13
@@ -984,7 +984,7 @@
       "text": "I recorded a song: night flute loop (flute)",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.254,
+      "weight": 6.253,
       "lastUsed": "2026-12-11T13:45:58.981Z",
       "tier": "long",
       "uses": 2
@@ -995,7 +995,7 @@
       "text": "I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument \"flute\"), or put it in ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.813,
+      "weight": 9.811,
       "lastUsed": "2026-12-14T07:00:19.013Z",
       "tier": "long",
       "uses": 8
@@ -1006,7 +1006,7 @@
       "text": "My mint is fully grown and ready to harvest.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.56,
+      "weight": 6.559,
       "lastUsed": "2026-12-14T07:24:11.337Z",
       "tier": "long",
       "uses": 3
@@ -1017,7 +1017,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: I finished all three drawings and they look complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.813,
+      "weight": 9.811,
       "lastUsed": "2026-12-14T07:00:19.013Z",
       "tier": "long",
       "uses": 8
@@ -1028,7 +1028,7 @@
       "text": "I finished my project \"Build a little simulation of moog synthesizer: something that moves by itself\" and I am proud of it: It works well enough as a first step and the filter sounds decent.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.516,
+      "weight": 7.515,
       "lastUsed": "2026-12-12T09:21:43.286Z",
       "tier": "long",
       "uses": 1
@@ -1039,7 +1039,7 @@
       "text": "I need to cook something from what I grew.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.909,
+      "weight": 7.908,
       "lastUsed": "2026-12-14T11:27:56.615Z",
       "tier": "long",
       "uses": 7
@@ -1050,7 +1050,7 @@
       "text": "I am getting into Amateur astronomy. I want to know more about it.",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.149,
+      "weight": 7.148,
       "lastUsed": "2026-12-13T07:01:53.315Z",
       "tier": "long",
       "uses": 1
@@ -1061,7 +1061,7 @@
       "text": "I need to cook a dish from my harvest soon to close that project loop.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.458,
+      "weight": 6.457,
       "lastUsed": "2026-12-14T07:08:57.449Z",
       "tier": "long",
       "uses": 2
@@ -1072,7 +1072,7 @@
       "text": "I need to check my pantry and possibly cook something from my harvest soon.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.573,
+      "weight": 5.566,
       "lastUsed": "2026-12-14T07:08:57.449Z",
       "tier": "short",
       "uses": 1
@@ -1083,12 +1083,12 @@
       "text": "(private)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.595,
+      "weight": 5.588,
       "lastUsed": "2026-12-14T07:00:19.013Z",
       "private": true,
       "tier": "short",
       "uses": 1,
-      "enc": "v1.smX1M_sjSw5cK2-8.A3Fo7Aw4NL-pXFcbO0yAgg.tB-4I1F7RdWDDf6GN4R3Gr6M7TBE0mHz_Khm-eAgWDz2Cb2nrtmmVfbNSUE1GqiQvEq5WTCep8EfG5AUBjw"
+      "enc": "v1.-ri5tQCuMqslmgzU.zjNvRLUMFeye2ic1zWpEug.z83fXF9rB5Qp8HCq56SQGMaQQOmqkiSoleOr3yUOO4llphg0I_r0mv_vRDxkKadsb9IYVC5kEGtOowRTYa4"
     },
     {
       "id": "mmxm7l3jv60",
@@ -1096,12 +1096,12 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.158,
+      "weight": 7.157,
       "lastUsed": "2026-12-14T07:00:19.013Z",
       "private": true,
       "tier": "long",
       "uses": 1,
-      "enc": "v1.zR6B-ZqDDoszVgck.jvMToykkMVFqset24sdIyg.YeNFixBlci5vZFqqPK4tShuKei-83iASP0DlxGUtyf0"
+      "enc": "v1.6Mlja1sTLQb9Frf-.S54T27L_CtNmMWOCF7W1Fg.TiukTYY-URQyglrROLwmiXQ9uwbTZzEWx_3zW8Tk1tk"
     },
     {
       "id": "mmxmbagdo60",
@@ -1109,7 +1109,7 @@
       "text": "I wrote a recipe for something that is not food: \"Recipe for a quiet evening\". Step four is hard. The rest is accurate.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.742,
+      "weight": 5.735,
       "lastUsed": "2026-12-14T07:24:11.337Z",
       "tier": "short",
       "uses": 1
@@ -1120,7 +1120,7 @@
       "text": "I started building my plain wooden bench outside, in front of my house. It is big: it will take me about 1.7 hours of work before it stands.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.286,
+      "weight": 5.28,
       "lastUsed": "2026-12-13T21:11:45.992Z",
       "tier": "short"
     },
@@ -1130,7 +1130,7 @@
       "text": "I should stop making programs for a week and work with my hands on wood or stone instead.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.286,
+      "weight": 5.28,
       "lastUsed": "2026-12-13T21:11:46.001Z",
       "tier": "short"
     },
@@ -1140,7 +1140,7 @@
       "text": "I made plain wooden bench (I need to sit outside without walking all the way to the pond for once.)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.286,
+      "weight": 5.28,
       "lastUsed": "2026-12-13T21:11:46.992Z",
       "tier": "short"
     },
@@ -1150,7 +1150,7 @@
       "text": "I finished my project \"From seed to plate: cook a dish with something I grew\" and I am proud of it: It actually tasted like something I grew myself, which is enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.331,
+      "weight": 8.33,
       "lastUsed": "2026-12-14T07:08:57.449Z",
       "tier": "long",
       "uses": 1
@@ -1161,7 +1161,7 @@
       "text": "I am home again from my field. I walked all the way around my field. 8 things of mine and 1 hill or hole on it so far. I paced out a spot of 6 by 7 steps and stood in the middle of it: something big could stand right her",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.309,
+      "weight": 5.303,
       "lastUsed": "2026-12-13T22:01:24.898Z",
       "tier": "short"
     },
@@ -1171,7 +1171,7 @@
       "text": "Before I slept I looked back at my week: I spent too much time running outside and tweaking app code back and forth today. I missed sitting still with a quiet project that actually stays put. For tomorrow I want: Solder ",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.788,
+      "weight": 5.781,
       "lastUsed": "2026-12-14T07:08:57.449Z",
       "tier": "short",
       "uses": 1
@@ -1182,11 +1182,11 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.193,
+      "weight": 6.186,
       "lastUsed": "2026-12-14T07:00:50.642Z",
       "private": true,
       "tier": "short",
-      "enc": "v1.mQQhUPBVaCx9v0Uh.0r3ubwPV8KmUWxVhmFYnmw.Xr7c3GcI1T7RrG8xJJiiWmr5bbv9yCYWTTIZ8FdZcjk"
+      "enc": "v1.Ott530pKHW4WByr9.Eh_DqXXVq8KP1XMQfmHxSg.RIxai6D7r5KzJC312yaFDlan1yMFNjwhfVDzVK3Yaw8"
     },
     {
       "id": "mmxmxm2j159",
@@ -1194,7 +1194,7 @@
       "text": "I should add a visual buzz animation to shelf_drone next time I code.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.738,
+      "weight": 5.731,
       "lastUsed": "2026-12-14T07:09:00.107Z",
       "tier": "short"
     },
@@ -1204,7 +1204,7 @@
       "text": "watching the stars is a real hobby of mine now: I came back to it on 6 different days, and it started as my own idea.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.715,
+      "weight": 6.707,
       "lastUsed": "2026-12-14T07:24:12.832Z",
       "tier": "short"
     },
@@ -1214,7 +1214,7 @@
       "text": "I had an idea of my own, \"Build a mechanical room that mirrors the real night sky\", and I made it.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.757,
+      "weight": 5.75,
       "lastUsed": "2026-12-14T07:24:12.834Z",
       "tier": "short"
     },
@@ -1224,7 +1224,7 @@
       "text": "I am home again from the planetarium. It was the middle of the day and I went to the planetarium to look at the night. Arcturus was right there, high in the south, behind all that daylight. The stars are always up. The s",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.757,
+      "weight": 5.75,
       "lastUsed": "2026-12-14T08:29:33.112Z",
       "tier": "short"
     },
@@ -1234,7 +1234,7 @@
       "text": "Bas gave me the telescope I asked for. My telescope came: a brass tube on tall wooden legs, with a small wooden stair. I wanted it on my desk. But my desk does not stand at a window, and a telescope with nothing to look ",
       "importance": 9,
       "kind": "memory",
-      "weight": 8.941,
+      "weight": 8.939,
       "lastUsed": "2026-12-14T08:29:33.120Z",
       "tier": "long"
     },
@@ -1244,11 +1244,11 @@
       "text": "(private)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.757,
+      "weight": 5.75,
       "lastUsed": "2026-12-14T08:30:55.788Z",
       "private": true,
       "tier": "short",
-      "enc": "v1.dFhZ33iBJ8CpyTGD.GCdmmvAsjvHTyCbT2euB8Q.ybYFDUh4Da-D0MZGKVjiHZgkF77g6otC6-_tiXb9zscRBqociWA21m2Z1XznHqy4ruktqkijHUThIe4pJGYLAnVbxzhO7Yi4rq-88nN-KL1ysl83Jyf2QOWPlK73OUR5"
+      "enc": "v1.Fn2NB79zXC98aF3w.uamMShkxFkDWZ51le-PpnA.-21hqx26TqalkODQTJnZXelSMQA4rtaYC8Jv0vWfuvHEzbBpoOqiqC4QlCSKid5Tp0r9ScCBNtufLKVBWO4CnByNn8haVEGV4Tw7L7Dljnf2AQm7dHWvutk2PX2wPwyJ"
     },
     {
       "id": "mmxn0jfht60",
@@ -1256,11 +1256,11 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.715,
+      "weight": 6.707,
       "lastUsed": "2026-12-14T08:30:55.792Z",
       "private": true,
       "tier": "short",
-      "enc": "v1.-Ingy5B3GVfBE_9s.SO0KDvP2tJgFPOci3DWQ5Q.AkEUfWTSpJyW6bOf8eQmUaewMZ-XDqE2_egS2qQzUlep6Oy6b-7lG8XoXm5fWlj_P-54Kc9MgckN2bje96tiB2-roeZDZnfeLmH0F5a6xUo72Nb4FmO-f1A"
+      "enc": "v1.BAZEtb9tiw8xpBTe.h2WoFIwF8DwW6Z2C_yXTlA.a4x9pFvHBQvFz3vX-7wGLRBbuPQ7GD6gHhoT4eDYKOh49KA1YnpetMnhC6E-Cp8QDL-vEX1_39Clemw0tjs8SGzTiliBC4UgN7X0KSMH6fw2yf0O3fVZKZk"
     },
     {
       "id": "mmxn0w69k60",
@@ -1268,7 +1268,7 @@
       "text": "I made my own website at the internet café: \"Pip: Built and Wobbled\". Anyone can read it now",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.746,
+      "weight": 7.737,
       "lastUsed": "2026-12-14T08:40:51.349Z",
       "tier": "short"
     },
@@ -1278,7 +1278,7 @@
       "text": "I am home again from the planetarium. I lay on the floor of the planetarium and watched the sky turn. It is too slow to see and I saw it anyway: Arcturus had moved a hand's width when I got up.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.827,
+      "weight": 5.82,
       "lastUsed": "2026-12-14T09:50:35.038Z",
       "tier": "short"
     },
@@ -1288,7 +1288,7 @@
       "text": "The ice on the pond holds firm through the fog.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.827,
+      "weight": 5.82,
       "lastUsed": "2026-12-14T09:50:53.313Z",
       "tier": "short"
     },
@@ -1298,7 +1298,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.874,
+      "weight": 5.867,
       "lastUsed": "2026-12-14T10:55:29.412Z",
       "tier": "short"
     },
@@ -1308,7 +1308,7 @@
       "text": "The ice on the pond held well today.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.874,
+      "weight": 5.867,
       "lastUsed": "2026-12-14T10:55:34.509Z",
       "tier": "short"
     },
@@ -1318,7 +1318,7 @@
       "text": "I am home again from the square. I stood in the middle of the square for a while and let the village go round me.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.933,
+      "weight": 5.926,
       "lastUsed": "2026-12-14T11:19:49.778Z",
       "tier": "short"
     },
@@ -1328,7 +1328,7 @@
       "text": "I should check my telescope when it gets properly dark.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.933,
+      "weight": 5.926,
       "lastUsed": "2026-12-14T11:19:51.536Z",
       "tier": "short"
     },
@@ -1338,7 +1338,7 @@
       "text": "The ice on the pond holds firm.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.946,
+      "weight": 5.939,
       "lastUsed": "2026-12-14T11:27:58.095Z",
       "tier": "short"
     },
@@ -1348,7 +1348,7 @@
       "text": "I am home again from the planetarium. Gear number 10: in. I counted the teeth twice and still had one too many. My star machine runs anyway, with a small limp. 2 to go. With all twelve it can carry the Moon and the plane",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.96,
+      "weight": 5.953,
       "lastUsed": "2026-12-14T12:24:41.595Z",
       "tier": "short"
     }
@@ -1357,15 +1357,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-12-13T22:01:35.412Z",
   "thoughts": [
-    {
-      "at": "2026-12-13T19:00:24.760Z",
-      "text": "(private)",
-      "short": "(private)",
-      "mood": "satisfied",
-      "action": "walk_to",
-      "detail": "(private)",
-      "sealed": "v1.4uz4_sWoSe6PvmXU.C0QiepSdEMyEHDzt-kWv8Q.4e_3MWaeqdxxS3OFkqNVwh1lVLrg4mYJqReu5_gLBtpfZNP4ADVgDDq-fm1LqXxHIu7CjzE6XddorBkKp2z1yFiWiSoB_8vRLr9FoFe4z01SPIBDqPdlk5k52lN7Hmb6Hp9ZGdSChTM9WxIhSU-MfJZf3-mmrjajWu6mJmwtVuitygjWbpYLs1ehKyuTwCXpwiwAXth48k3uanfwG5uJbGOfpwivCKM1w1NT9Q_sT6iMvTuhxK0_VQGtb5oZa8N9rdphGYqcGDAv7Na0lrlBQ4VhsKh19EdByn8ZAv7tQXdorcNkDBZz2lID_SbizBPNhc35lIcg3_IiNPjd2s94a0fDFct3cKzHMDASGvmcCMjMW3RSQTU"
-    },
     {
       "at": "2026-12-13T19:08:28.454Z",
       "text": "eat the warm rice",
@@ -1598,6 +1589,14 @@
       "mood": "grumpy",
       "action": "remove_decoration",
       "detail": "workshop bench"
+    },
+    {
+      "at": "2026-12-14T12:33:17.124Z",
+      "text": "I am hungry and full of energy after being inside, so I will go out to eat something fresh from the garden.",
+      "short": "I am hungry and full of energy after being inside, so I will go out to eat something fresh from the garden.",
+      "mood": "grumpy",
+      "action": "go_out",
+      "detail": "my field"
     }
   ],
   "outbox": [
@@ -1631,7 +1630,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.VpJ5uLtb5DcQmTE6.ClE_S_8disUvBkWgsVse5g.dxIkeoqFwsHDb1PSY5VzxzT_nIHotEhu3w"
+      "enc": "v1.q86jYPUA6sJT1v8k.FOStn3Nx7rApwJ5S06A1nw.YnvbYX97UW_MjzVEmjeH_IKQ0Yq5FXunww"
     },
     {
       "id": "mwnyb3hx",
@@ -1659,7 +1658,7 @@
       "private": true,
       "image": "made/artmwowl7h416.svg",
       "imageName": "rainy autumn window at dusk",
-      "enc": "v1.5cKrhD2pm1vOZONl.SEZdDNQkFoHT43FedByQuQ.v_vmlsn86bWSVKzr7kd83PseKCRilhz-s6ABRItjTTmt66P5VeFpaboHnAkPlXSmUwgOWok3EpSfanQyrliMHx9DdM88yoz0XFIOI_b62WZa4yzL8CwbZhPuhK5B1VL-5C-FHPt-AMEb86_Xsko3S9SYCN3jZ7mR5jjFCZebU52B3ukm9Y9NRJPeTGjZ3kdGfw8PaylpLS1kG2iYrTZYmTT_PGhqhUR001On3kPU8APOq55gHPe0372V9q9NInt5sR5sbmVHhRDHmW50DY2T7EfMFjyU7gl6emT-acU0CsbC0dOoq4EgW2_8Rey4qt-bPYV5XETxjUdD11gJdLnqf9QdU8FP53E_ZFdPe706w7qVvavfiMKeURNS-eTR4BR9PPf1FCbLhuM2Yy5VLBdN0-L2urL-pMpy_i8vxudITxeQMv-tznj2NnZeGSrXuyDvTKRBmnCIQzW2WtkgPrVU5jX21A3ewF9pJAaHHqbZs2NCyedw648QPR4QPRRhuRQ3dkkiMG-X0uSJX8v8Wikf25tG8lSJMUKpCwXhbPJKwEHqLJndzvucjfbaL9_jfkmsMZ8Zg0K1gInFC_3D8Sc7nmaMeB1nPydHF5sXcxkUtfxcSunleat6zQ8UVtDbIAV_1C7kwHw__2KyYM0C43a19iMEKAVAnx2t_v75hfQpYROzjIHGPYzyEniEEJ6f9nCG5CECqiUIJkiTAHY7QN8Rk5M1ftua-qeclAsjxldWeO7al44yVND05m3mNHOPu0xsco4IA5SLIMmLRhReqw4XzvJimvuJqfysAbfSuPCdo1qWwlpZI3ub"
+      "enc": "v1.NYIK4HDEuZULBEzf.n1-J3ugetVxCz0ayeBGwEQ.4ydQQL3qj9y53uOVAtxe4f9y5slZOvMjszjrDhSoaZyHsYQgKFEdEycE-Ng3uIgBwB3TVdCwB0Li8c7f91pB3rQwVfLLPIZLLxy39MJ23LSmOTqf9JExi5izR5CTJMsItJBdb77NZlVOVtIIk01FwmxGxznIGveYJMAd6y8JbBiIQ-HFU2ZQyhYdAug2oL8BleRd1S7N73EIf8XFW1Pm4BPj7cyGCnOeNgPU7DUVcyHlvlP0XUNQ-qFOesOyS-Np_r_l962Uh-6asTN1LbJ4YHPX20lmX813oytIsi9aeEZ_FBABh6WSppT61QXMH7vtq1qYJxweeCZ7Z2Sah_IAdO9d3tJzKUbnUlwqRMv8vIicshhPn-RSqXjAPeqfbtUW4kWtopcTuYtdqZDNr7dxtBKNvs-kKv4WBp2CafwtdF_I3ICeBxQj8DsTZ8mWOp18mDjuLU4s7Iq1U3g6h-foOvJLpRu2-1vUgLUdGba8EWLCdU_E8sUt6YSraj5-_c8akkCEb7Ljmzzn-ldbuCAS6xTc-uAnQQ7KdyXKKFPBnXDBON2Ynf9BdF-i2Q3voR_3z2R5S-CE_ZhgjnVtba_uv0cvd7xbB6dzzgrW72Df0U15ngfI9RasemFKD1NN52HKcVrd7k99JNkZHsM7X9kPLWcLbX-27BVDFQg_AhhIeIL2l9XIb7pq2RMuqxGjJTXZC1JTE-WKyacup838tiktGWSGVdRzn5xAFt-lGmdfosjoKHpmIYmhulg4fA3ZODq7k6rq_SuynduPunKDEebmD6t9bWR_vJtthC7jXKCrdP0TRGg32Mus"
     },
     {
       "id": "mws5lana",
@@ -1667,7 +1666,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.slLrcScsxNnWrXSf.Y6J5G4_IC12YgD9TXfqU2A.9Gj7mxISdMzqmMh-qjNjCt5uR58JcTfTS6K5IHSw9N7cKc0EnACszfUA6Nsa3OdZyM6EDnGzpOMQFqsSrbRwJKclVh4NG3HlVXvnFYdLYG-C2BxckMSoA8CYha1Kjj-40H4OKpRyCYGdzJD8dPG_c58wCof5spIHx1fnjd-pPT4UZP_xRMwX6jDpM0G0Z6Eu"
+      "enc": "v1.klZOP0hpIplNDr-C.ruGFrVqlzh60sE2ujTdQ6Q.gzErwmlgePA2KSGqgcGFtHM4pGwiCysS6x9Ltww9Wb5v-MnaazPJGJb0NiZqyyZcjRLmPJ8sFu9JU7-UOo3cW05mnYK2W5znJaAqIeI6fnY15W-hlv6J5Mfr0fLu1UKNFTIJwF1D-nvKq-pM_Am1jKRBWXgtiI8iBgFAoX4vYHW1AhksFuwExRDHa54Tcuv-"
     },
     {
       "id": "mwt6wllp",
@@ -1681,7 +1680,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.oL2yAec3qxZ6Jlm1.rUQE1wCFfuIRtCJ2pJBGMg.2kjKqi4vcBjd1yUbEmS6bZSnWQg-e_qZbEzeZ6ge1sfU4ibQMsp0-F_AnoyWry9LPXRoKgK7GJxkjCzs6KKgM2J_tZewqvfLulPiphsbwkGuWaCzPK4"
+      "enc": "v1.n5pRc_l4vSlXvp_S.AWWknbq3qBiJnm_6eF9VQw.pLPv5UZOFnu7M3av5_cYiUxuEj-pHjCEJPPgHe0cuLX3bun1P9yX8hUPJIuB38yhxPkYbt3y2yJY0jsiYQGFSM4i2GrqyXLbTbFYDy52IZ_cJkm__Bo"
     },
     {
       "id": "mwtk53by",
@@ -1703,7 +1702,7 @@
       "private": true,
       "image": "made/artmwzid34f30.svg",
       "imageName": "Pendulum clock",
-      "enc": "v1.ic4APDGIaouBDvky.0Dm-EpP6wKxgl46mMR1U8A.TuHuMG20vW431s0gorSI-i1Cd4azmJHflK1_lE7JWsB6qo3rkeLToESoXJFAjyZOGcLWChIeJQGgmO7MILsmXgxIjgm_lBYq9IzkxhIVa6TAQy0iIeuW1HMYY3bWYeO179ms55jYthVKmRmwA27mtZo3tjSIDzI9eX53w-wjU7yQCmIEdG_1mIpyEKAUgGrZujYdFe2NnaggSR0nTRK929VNm3on3piKN7JgnPg3J27q-SJ4Gtnk20O0k2vx4qwuN1-undOCfb-GMfGGpJuaDHwk8q_ZbgtoS6j0LO0-ALVVrvP-OCNJXIEUB8gsr_VevtLZwVk5AkG76MGRUk5Fv-7Uccnco3OWiGSYbaaMLw5Q86AGG2Etw4XipMZgphuHlriF3vV-3iaD-zEMr9Sy_Kw9KcgH24amRsyFyUPG6ZDeKaLVxUlEnK5qdOV_xKFS11NEejmIUeTQNDAkrkvucILXCf3l-2-iWiVP3VRbbx8P4-a9PwsWXYoUcvT3IIS2kbcxBadTxhtd1Nn_iJ_qCiXzc-hvaRd1c7EiNXZ3G1Z3g0KniKcb7PaITye9lVGWgQ9tXddMZOh1ZJh_oZC0c2M3W0CwWTncX1BmXz_X_NH559YuyhBmyg1-2bLim4QLqU84Cd39O3s-_5PqaPhFfMwoo_tf9haAf9Z1dlLyh3oj0EuL-UmzorF6Kp6BQSrblkusw8s4GRTNP-3Z_zMTx1BqnabenCqtLZ-8UigKnjz4dVKtvUlmZl_rQNRn8tEsj7JzEqeTUKLanR_TzeHaMwo-4rEcf6MDD7IozsJgx_0UVyINlGKv-gyR2GJqpd5yWvfMNjBFuMpfxHP4zY1KfS_3N13zs1XCqluCIBzQenx7sdDdcTQZceZsOaLwFRs"
+      "enc": "v1.GYPm55xjDSuofq01.RXy3xgzHSSqFA2KYa9PciQ.awUmCbJL3YEbbIOjBoeGt9A7XQEexqbYegJ0m32zKq2PoKcpN7VHBl2A6bq8Xqg9eemq_5465PQiZzBa7HAdLUqbKZGuK5OiseJmUBapNrl91BetGJAChQ0sIip_I3PqylPSAQrac4TnM2ohoZNXCoobr4OXWD5_ogGI5GOlEZ6B7Bitek6MQE6ZLnmRUwGQd6fbAQAA9gMI86YlAq9i4Lnp6W7dd35oyyb8uTOAORpUCTAz_zI6LttIx3QwDuv5oBiAKO84CBObDZ5IpLIHx5c6ySnBTy2eCKyf1TY6jEq3ZDQXROixexaw4zC_0k9rhvSCpiCk1ochSPMIfGxXH65JpEjJoH3KK17Bg8iG4h53DkCBu9hRt_gjU1kE3IgXu4JJR7AOh89sKb0208UIoo1aybIAGB3wz82ai6qypKCHyEQaBdz1uzR9YG2pCHcyIIYb-G-v4Rn1DOdE3c2-j_bUJN0DdAXVfIOss9_zswa35J7u4P7QSYJo4tiLwZBVs2Mg0CB_lvii9_NBRvnsjvMHzy18IUfg5mf4_cPBMyedzMpIAeLkwfyIZAwjKgu3CCegeHRqKTCa0kT2M7dhKoKtTGmcBwK6mMHKmo3OQ4fD8udv6D9iuUFBSTbncGUPSd4qeb7QtHNx5-FXv5kwX0r0FNyDpUVzrwEw9DzHLOZXbQaUE0srIRtO-kzyzPYHCNWZbsX4cUQBWGHOoQ38qxLCYumSamv_kIFky_79foRynvNEAXEgHOfl_Fjua1QB4aavuYG6Zgzdrz0INmtcd-prl7-F-wx4L_gLFGH5Pcjp5kpPZ0tiNN3K0PlqhmEcngKwMiDKVH0AD8c5WpgoNTqKzxqItOu9ha5x5yTtqo_e7VrpKFJNiDm2zACl9Qs"
     },
     {
       "id": "mx25u19i",
@@ -1711,7 +1710,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.cnzgkK4h1_T7Fa7P.jAmukOC8iVVxnziHLhzYBA.W4efWoKsASpazn2INP78CefMLvPE8DlJAZAVZG7dEbMP0lBP_GVAy3lwtMr5fY7NC5HDlvqAe3W1hAYncVRX_oMLq52ylR-lQXcrv_qmwIA_ppHpY8m9YDjdsPrZSCC_SKNzGtCYLxK3LlLXzxfpbwXwSWsdauu3MEE2nYUhp8AHkof7IE9b1-Mb8iCjWuib9iCH8fd09kGK8WX9fI0E6Pp1DLl6HWcBUc8mHLSi2g"
+      "enc": "v1.xb1Zydb9oVdjNRX9.FbqZUwK2GWlA4mbSDg2SFA.QORAC_K5i3u9d6Z-N_JQXWocF2lx0SsSj_WK-cr1nRmgqv6OwiKZsjhddWie2FnrjbevjvxrnNl0Jw4oZeZ-NZbZTSZsNTw6O15jy9dADpxNXWWbWL3fYSt8mM3YRJu5yRvQ0dG2_acl8ZAMMjdJcYHUw047Z_rycTDio_WWnSbA2lfsPmxDPiJLFNRA0BhAFsnm5Sy7-CmBfveOaPdQo8wGJiuWPGv3QMOAnYSC0g"
     },
     {
       "id": "mx294q9z",
@@ -1733,7 +1732,7 @@
       "private": true,
       "image": "made/artmx9be4jv30.svg",
       "imageName": "my star machine",
-      "enc": "v1.fU8ZzMRZ9br-D8Wu.tpe2gnj2Wd9D55BbHbEFIw.ru_yqwgqJzle8kE9dfRn1iEH4JiVU1a85e9u-gcYtqj26YIk-eWpi1WfQCW_zuYfBVK4GPafZ1-6mqXD0FTVsB6IZSZ9S5OvZz605mW_UDxMaN2neRdT-rUT69S7Pff-DHf7-E6iuJ_Luqs2qC1mxZhc_8dKFhZUBtKz8Vb3MrLGYNjYy3R0r68uyE0PJKNsKpc1wTL4XSuzwHPkavKktVB-OITyoGhxhSCQZeKcmAgCDs0CyaDk6iQFjCisH8NbgQyETOoiRdiTLR-ubLGzl_MVZSracp_rxo7TIMsRtJQZnTLf_w028knhlRMkqwLScoXHmUwivojSjTdOjUWBPOREPmzjWdePTa10TzR43mcZuwHkvH4Cgirq0y5GkncXPFkYc8D2fiJLGvaejEX-VfUz8gwqG8MtvqLpqytG6YKbm4grKs5WyMWieKd0g9v1NH8Sn7nsmmYRW_0CbXyP1iMoUcfv5p7rqa-4acYbMSNiXVAZxEEBOZXeStxSrS3Io5Kbv93Bxdx2HUZuHxo00BjbPvUky_8gG-bkVcL5ADx16aql5ZBL8DkPkTpjmm0gCvMNUiSekdjcy8v5dQcyv9scoOun6BC29VUptKeO1-2kCTEUu6YJTwdAONg4YUEZ_7HBAgjWjdhviCE5fJARViAXYVuCMzoC_drc4YmVxjNF2snItO260VRnQNWZgI4F-hUETQJdIf3WUq76snKwzL8VKi6V7cCW1DYoAcCb74pwwaD7ixiRxZHClNtZ2qsZwel1yOzffySYkf8z_dGRfHssKMN0JMuFgi6-6Q1tKkmALV44uIAUxmvwAliHUpToEvB6Lf1C4OXxV3-dTlLP9kCfdY1vJE9sjtZOJEsfu7bFiGak2AiPv_1Ojz8CqXZeTahrcehJgbHAj3kNZ0082D1ZAFGQM0DmTL4fhwKMh0W8DVtm5q7L5w7jVsaVhwrceSw"
+      "enc": "v1.BaMLXh2aF1AfyU26.YIzX3LWjadYKIRbBDrW8ig.PurywzospdS8hYjjn2OQEcOnZuixNi9L7gQE9v2gDsK0hDflKzhnsWl4QSW5oTSOyi-JV_mPY_Hdafivd7zaoN3L4CbveRjSAtd5zqlysBtZxl1vTX7z8D0Zg2ikqK7Qd-wCfgKuoU_5U3jv1fMgSDI7zpGk8txGztg3EXEdQ4tqUWnP7F-mWDpdLyr5COIKxhL1q8TYFm-DwAwe_Vtk-_G5HR--NEcULZpV_Uj8UZnY15eoSRMHEk392J_4RPJc_qn6nFofYHLHk-EozouWENX8sCzN7MrVwu_9cSQ_cdN1iMktEiwXrVikxfJqzPHmvRLCI99uRuZWL_HT4SwQ8vp_Q8ZzkdwWBB1uSWLOhlrp85JmTJr7lL86DkdquvOTspwzDlfmfVI32v8tJcRFYqduEBIwBgPpc8QpjBfog9tPjGe-1SCRlnB0lWJTnuKc_v12JN4GIF62zCw-rXEta4aY2OYKxfsz2qL12J5oo6HS3ZEgO1h3STz6zitR8m9HdrqvsWHiRG2L-7YWYdUC8SsZUy6udbYKHpleEa8sV129ql2VUSR9hKIVWo2C612rg6pbiNRIllcvVSyHR_oI1B8eHjzjkj33Pt1jbkKSTQvCxgQurYMHEDZCTkrsGV2rBPwmGkh64oDZ9Nps6wkVWgS_0qsksz9gNugm_KrYjEvFzTts6R_DNNevTLprwtGr83GEcXFckukzZk8mKQtqHDExEdXNoIuL2CgxbL4EimHkD3QZHsiqNYCRUEnIXQ5bwUAN_4UQvE6_d_gZbmNh7iuLaX0ANl_pl1FtloeKVdHe6E__loF57HCR0aQHmHmGyw4md8pRDyNtf3BhuNlhV_NtjLsAssjoD8aP6zwmlGrmK-V094LGCMoGGSVQYr4DARmKHLt9LeugxjQag2uHxt-PrPWadX3_qqDLp_oknxJNGDhm0I64R_SHWSOD8Fd4H0o"
     },
     {
       "id": "mxi28r0m",
@@ -1749,7 +1748,7 @@
       "private": true,
       "image": "made/artmxj4cmzx30.svg",
       "imageName": "sketch of the frozen pond",
-      "enc": "v1.-QgwiCv3S6h1dTdE.Zv79sTiKRrKyeDdQo0uYBg.S71RMr1JdJAgjFr2punuZFpv36WZw2NgBKQwpf366VspsiJq7T1bh_srwVxyQLHDdXVxblHTxR20dpTTdQlt6ZjvYKVUqDQKCGgx9uTectBjW7iJwCENnQieQVaKX9SDKf6W9PqFtcw_0D3oC5d9KhrPLW7mDn8TQWQeYOV2Ayb9yAjyRRycMei8ueSX--12WK8vqPKXMpcI2Ug_mdxN8Rsukd4dwitgcpdi6G3vOuqpFZsEHQet-JLkjMioiVQFKh6JHSpy4cFuLO6EyEHhV2pv08I3I8Nd-hfeS1SwNdBokMMzlMMje8gHlbSy10l89IU_JpQ8770L14bhL-epBNNtLrmZrk064hFYDNTVykcBA_43MOPtpynGiVjf1I-zPwDXnCHRsH-ecjOrkXZNP7CPRNApIh1_FYPtuG75uXdJtYs1G23kby8kcF0oevic_jNweOxy-M9AmGEBPeHHv3GK4TJoiTa2X2j9rBBl_c2n6Hk4Bj_52-UDa1LPoVhfUbHe-rrX2fHjb71dCaYh-KhqyVWHXCD3y8hWKKgkhIMG_MeNaaf6hjhuM4zWhM7xIw0XLlpvzCPjIn5bteAfDDMgcSBDVdCra_wwVDZ5mH7A9XSJhN06JHqufJBFGVlsRrRz1vRZW5snP8QCnBy2pQ4rLfd-F3DGPpqzKek4ENixWtlJo6KvDUKebim98RrOSKIq41Juh29uzAND2DUTjGN4z_iadj3vLMPz9GsBTgoFb1U1hpFgm55_z7IbvO7xZ7dW1hhwPo6ccFlEHEFZcUTOP-X_SNhhIAicbyRB1JqYTCZqUffM4swz-hicAnuhqOiZaqg-fDFdqOm6l9nIjjZB980Mk4aW5XP001cbSEhGRObIDf5bhcwqxPqL7QTDad4YalLmsGub8uwWc4sA8KuCtSW6AjE_y6NWJyxM6MCwCoJsFLzDLXUlj0Bl99t82U8RV_k"
+      "enc": "v1.Vd4XCHtI2KVZ3pLj.eyEmqDMczcRF_RM7tE_1Ig.BMu1-BpuF8bdktGUhOxUjYW0oA2w5hCqT0jxtibn8gVlM4CLHC_SqkD60cGT3ug4PokGrWvlQQ_ruvI4jzuz4DaOf5nZ1xXdZKPgZjgsxReOkypIetwa5X9GAz_pqmyjuGwDdyFJ8Yx7j7AEVRUfhJL8sVxyQEsBQgtU6zAIS05SeF6Ts5KXXWDQ0NdNTgI6sUQrADpdTDN2oN_6NE9g9-7e22n9turqnqEebjIViVCT1qqxrsS301DtIjmJasGzh4KoYi77e2XjS3i1f1Y2GNht3S0GM-35LDscRgJUYQDXaQJweSGx7gWrw1mTJa8nzSq7PBZvQDD39b0Hkm6IlSefRfQGphWFOiCqOTqRatjg8aQlBJan6pqaWdEAOAB5I8u1wRen-_8nG8TBEMNwVRazPQ-9dvC7Xzm1_GCqZ1vWA7CjAtHBO_ghz-ttsy2GiconhP5-FJMmeBJPK9g-u4833VRTHWQ2QmH88Xk8qKYWKYy2dRQH3EzgxjEUKXaggFrTc7ywIjDOCx37_WU14DZrujoH5wn6DJg4HoE1tjsj_rxyZBIHf0qNTtHOeql_K1iChcYS7re3E2CEZgaZAINaruX2m4F8T7GM9YGJN-_NsHuRCwGVmeMz476GRUfAN1m_Nf8qW0nEtDtsBNPz6CErOHHpH_RzUNmoVslLK0eIQL75xBkE-f0AjlCGmm1ldQOIE9k6rt9Bmvjufr_jlBaeqlnDg_pGu-yB-CU3S39PnobZE0q8mrUBmRTIpW47MqEkc7cpl3P7WCIF-cpW5_eYomaseccA2PGVESZxZDmWQ2vCNPZvwanJIhC50Y0q35Fpdv1IVQEaD-FZfu7D4o2w1LH2dGa5FuXj1RVm8z_airiwLSCzwg4Bot5Bo2eRChFwM_kOjMzmx1GLk8z_zXvwGlAqua-1k8-bOHbgKGHJQikTQCn5hyHrbiYvKGbi8MmKbxs"
     },
     {
       "id": "mxm7l3jv",
@@ -1757,7 +1756,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.pS4xWzW66Hkxa1rT.QWdHs8lnBk9bC13gNzSI-A.54THLV5et0JylQ1tNCBv9aeWYyQDOzs375IyBaUtpRcNPeI75F4VfrqusXTGNnzMmMFXrtnCLHiIKmZuEfCyl5XsmdQlV4LWvpUHLm3Zl3T5YxNYhnst_oSuZbxLLOjI958a0gRe9PP9"
+      "enc": "v1.w2PVoQDplAWG-7a5.wVAK4nXnxY6i_x53UBTP5Q.wz24GhAIPDvZ5aYEjZBfyAgkYXeX11Cz9BxIaMN-nJk4LG592yALEvdRvEhC3FsycFBxFX_vvbdUo0ic0PtuXn5dH8w1zo6P90_8zy5zJzJGLcYUyN4QeE786AjIvQ63IKi4_QQH9jNS"
     },
     {
       "id": "mxmayllg",
@@ -1771,7 +1770,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.g3FB745KdeM7CGDo.Iz9hIb4QGY_pnkDut4eCNA.lG-7eo_fN5Xm1I4q-uta7OJ3hRR1F-DDx1hEEcype5DQt2w-kBBWsQLvLx3S3t8K414WW-f0x7ZdJxYV1EtZXno"
+      "enc": "v1.roePrtAz5Q8vVCjl.hRX6Gi0zbTLjpWeo3iuqRw.6q9eiSQ7FnMOP9yYP7B8SB-YBXjvUpI4Tw2rJKntTuvRdFsa_2oFnSqRPxybRiLHj1kyWSJxpmHf5-uOabXqs4c"
     },
     {
       "id": "mxn0jfhs",
@@ -1779,7 +1778,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.U_8EdQhBSNtXmR_m.hyT8DOJKAJLEMmY0KC26eA.ZHj76_CJYnAtgkLBNdKkssjS3CkxgiTNJRY_0wwnrO0ww-Xw4nN-OA"
+      "enc": "v1.d_nDo2U0DrnhjD23.d04gWkFyinL9zfDb6tUwOQ.S260sq_hBqSydhiOBpzAteFa9335lkUqel0EwEYkGMCZMy8nkmU6RQ"
     }
   ],
   "inbox": [
@@ -1790,7 +1789,7 @@
       "read": true,
       "private": true,
       "readAt": "2026-11-15T16:05:36.196Z",
-      "enc": "v1.kKfwuJ1rCkknD9V4.gkwygnEOOcW8E_ru1uOZmQ.6smgfh8-_VqN6PtxUKBTpMN3p6I8859wML2xsnvokHkhWSMuTqmaqJZVKb0se00a5vjM3HeLwlwxeGNaxNEnM_6vmtjXZw09tTF7F5uRPpnT7cAm4BIHwtfro3zsWKLYM6ryNvalX5CBcI91Q_JKDmV47sDqsRyK9y2HD3ho45MuWGteNOoeZlrfF39du2Z88XpCITmRDCJANfDvBGaOD3Q"
+      "enc": "v1.nkfFV9xuoT7rk_gx.vEOu1-o5mns3V7dk4WgxSA.rrdbMxITWvUV2nW2arVOV6MvWohDYQvay6nAyGKGyCHWNZE_4UDx_jknu9W4s5V_XaIYaYceo_vT5xl7GDMLJ3mN3wsh-VRwcgctc2clYJIkjn6pn3mV5blfLpD38S1Y1JFVq9_HZBvxhqz1Lk0bKd1uShXU4XbUTINGWjkadcAjlnonKY-ueE1TXIue9FNCpyOP96eaqc0ZDIiHXBLOT8s"
     },
     {
       "id": "mwlvs7vm-1dcd95",
@@ -1800,7 +1799,7 @@
       "picture": "pic2",
       "private": true,
       "readAt": "2026-11-18T09:01:29.550Z",
-      "enc": "v1.FQ6yz-hdH4Fmg5Pk.HG7ZWiDsXM8ku12w4XQxwg.JZyxsXolicOvCiDLS_AJN0vgDbsoaErDuEB3SavVkbDZanjxL2rBdZOzDmpPlg_BvtnSacbi_A-cv6H2G6oVqUw1FUHautdePxXJiE9RVSf3STQIejZAYhax_NGfMfb9U6pJ"
+      "enc": "v1.Y0lEyuIsW9GOZOlz.SSzuAulW0mhTePUxWUiTeQ.f-aEz6ytkAtvWgrcZ-7HcYQzkaUg8TZhGlNgvqzRxT-CJwT8OXhBVxbqyfkStNEii3gsTHHCmlHcBIGToPOY1lzOZK0mWoGblffESt3Bbd5ds0WTSKMEr5z-y9VPzi_JZKiX"
     },
     {
       "id": "mwlw9fsw-0945a1",
@@ -1810,7 +1809,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-18T09:14:20.079Z",
-      "enc": "v1.G3ZeuHFX__qeUkyW.qOjE5llzBUlumXEuJmXovg.sc1AKUFYSsne_lbLJDOl0rn4R4Y7OlCWCTGDKdE0f3XwVHt-P8kXu5wYEEWmjz00gnjXNoP2jPCvXyDqd3IJxQ37ZChARZBRNXXYHyw"
+      "enc": "v1.obWLHeRJBDOurOsD.tV-4IPUAxtmcIPWs03I54A.ninbqn0d6EiOzAhocfs36qm3vSMLrUC0YL45p-8rSJ5PHUwkEIKVxXGYlCDub-CcncB3eOoPUyd6it0EtL73jjJT2LWd8wResKsrJos"
     },
     {
       "id": "mwo6xgl9-c4b54e",
@@ -1820,7 +1819,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.UKu4_Kg8MYO9vAFV.UWvWceWfRnGUBR3oE6QULw.rx3ImKFIPE3paIDCcculy4P9Y1Mx5v29RQD15prMK84h7JAcWDwaN8KmBo0U"
+      "enc": "v1.mZAj1WqJcoh2x_FI.5GgtOARvZDMpaEW0GPGyGw.1dtMbkJf4ewxrPjuTOwbuN_cVt3cHzKNJxVI4MyAlrWqdMgHbBEx_CKbisaa"
     },
     {
       "id": "mwo6xix4-b91b20",
@@ -1830,7 +1829,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.oEM5Y_4Y2x3UqGkg.gn9U-aXhH5X5Z1Mo0NRU_Q.c-hRvTFondiFQaBuM63-QhxS_t9PIXX4cdx_pBzt6bqqgNTVHGYRUWto41foww"
+      "enc": "v1.w2aufUuXGnnUT3v4.k7S771jMDJE0esH3UvrL_A.ynRDE_tuVdduX9hrK_kNbDNyC7zj_FVj59Bqicla04cE-XD3uhmppOr7SCopjw"
     },
     {
       "id": "ntfy-Ur4xzIuJYwqG",
@@ -1841,7 +1840,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-22T18:11:29.446Z",
-      "enc": "v1.pzVcQGuai4P-W7UQ.X3YIf-qcVisbSlnDXYoxkA.VFNp3Q0u3O1lGBanviy1c5UsC4i2VhGCepzcjwa0iXCWnbObGracPFVlrau61dkh8d_cIFWfJ6ep4qj1Z1fwGMCiuHG43ZxhzdVJwb64WLL6nHYVxgrNQ_utlXEkQXYzPuBVNnL6UlrLbLbPqgKjuztDWeuduDdDevaYQKtMKyoWkDqVDcdgzZcaTO3IKXHqh8JHXtbFFrPa7_lC9RczZxVPMPYwWw0V7j8authR6zfg9uUMRAZQipKW94dHNevvNde2wd7AgAqhzbOdMCMMJeEzR9sX498bRjea2mu1JNtTywcM_UEZSB0ZlVpvoP3GggvaYHF59xgC_YVwzgvjMBkt0YD9PyNYgUXHPNzhrYHbCbhJox-QjMMqvoOqUQ3T2r5z8NIph8ImHBH1grqiOnrhdX21OE9o2SsScjSBE5wT_TuPdiXuuoYqVhr5zKbEBCXmrf5zKZJb6lap_BJYKXJLtc-wfQwN9ScjtmslJl3P7lbsr3sorWigUjCFOHu2tIE8jae2elv4-7tg3zniWjKxvarP_Qp98i7hW6mboF1Ohd_GBop9CY_rY5Xyw69LTQwqKApBQZ6cxAIIB_cT7Zps6huTr_anbmr8gF0G_mwof1ve-gatuaBZ8Q9BeUbploSRA0gP1CNWxU5EPwBLHYPjDNL9oHI_n3dapRxU9wAii6WR2GzKbt94tO6hSx6nnr-K4LCJ42bHttPXI7wwwoCGkeMkqQZkABcB-C-oe3X4lrsIdoUDzGHCDsYvMKujW3S7z1myBLKAKFC2dKlg6DQ3w1JJvcxDB6T8BELnGdCvWUNjDZsj"
+      "enc": "v1.nivAbj_ZWa5iUBcy.g19MtLBJdUJh3OFxG5MgMw.nnJDDsJIxtSf0-sNBweReFQj-s_KxoCD8SJavx6T_wMfSSboYt6cZNGLaWkeGr8r4m1ifG2LQowfyRlBscuGYmUl8Tf1kYKZkta5hUThibgMpRETaPdYq9McUdo-gjg65Rn-lDkSa-VNaV1DzE2q1OQsvjNOARMH8Jcztlf7pRh4d1xoAnVTsVzRMwZ_-5WYRcKDOdExzIsJIZ-wOaFzEuEhznC1fqLVkSOt47ljW3mZEVO9XdZ8KJQRxEgZ9I-cmYSP00nJPYujcTC_GfiKKnj_QFlfgjR0ctFkRKZmh0Ztu8cQ2bXO-2c4SZYfzK1RU0d3CDEdBHCiV6tXN5NIQmifYULt8NUP_8mvSRunARVzVM3hKDuBdCHmjV9pjK5avduhlm0PV69AiFsgTHVNwPCJpEY6QVmyr-Cp5C0hIvQRsg9lEzkKydO4IC9MC9cHHDC1VKpwW5vDe9ILR-QGkHwgN7CuAsab1l7829JNq7dSnFKz3Eo1HDq9xMmv5QZXSkkvPM29rV_bSXER1tztb2iukmLtxMa3spHXwzD_EEIg99yvja5xhtFYxeMNAMZscJOC0RZQPz5aful4exoCmHqMgs4ZVUSMaQ_NzFIhuOVSSZhC80oDrbh9kHPic-k1CL04pQXtWDz3oVU3UEMTlBrlLiAMcPFzZuR2wu3VvjrtUnLVn8MV3bGvfaPt2eYWY46Gg3D2lQiuY7y3WL8Ok2C1KDanysPe3OcQBW1P9QPOHfoLggeQlh5t1ciekz6Q28eq6V468ejUxUWQG4s4R961aNNZ7B_SI1OvUEJsiu-BvFPETAkb"
     },
     {
       "id": "mwt7n88q-f052ea",
@@ -1851,7 +1850,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-23T11:58:20.608Z",
-      "enc": "v1.d8RWpnPXmx3gfBNf.aI2eYS7PcpJ7KRna2yZgpg.JH9z_FKBf5lxGIiEs_Mc-4Z51NmcjG4BlPN7DHlSK_IEiRJjnteeoC0duuYJmg"
+      "enc": "v1.FS3HGLcQuTcd2lL_.FyR7gz5lXr96-YePEJ78iw.OxYzLfdDI5kiK3_ktc4XBYpuy2_7Q_UsiJKGkOHL3OQ2h-1gORVwCdWW3ih5GA"
     },
     {
       "id": "weather-mx0u5a09",
@@ -1869,7 +1868,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-29T18:15:58.950Z",
-      "enc": "v1.oWLuJjj7MsVXaZB8.IotHQZIGHEpdg4hU3DNwGQ.byYqxLvPcQmd4nxL0ur9W8JyOG2gjTGEbqu4rffPc4xzbA-0Lw6MZATZdBB6YU5q1VStvBI6QHTiggEmJQIguTQwx2HNK-na5RVIOBms52a1hjVZebErmt6NMzUs35n9KzTWtscwtsaLpNuAQVWYmLzMlEj3-1yoDpwdHjsXhv9TSYqD41xOxj_OJAG46JyLec86k420M2brYlQTOz-ywbLU3BMF5nvNcmkk_xNJvirqQMQFxx3ZRuY64EXQaZsoRD27huUF3onELf1I9h8sZ93OipLZ-fDKqbSTXlC60pV5WsIuFipcqJQKGE1TMS57HV41h14LHJqP8tCv9rHdv13-v1SavJTTymcYqxY3Aa2epjOdrdf5amJk2utda3p-YFl6xi-q3d1BhCPeMb2KCdtJOLa_TN2fu8T0E0Py6O-5OVMdoVJysH2OhHVELaJalf7ID9hTxjJP3JPusjXWOzpdtUnHy6uDd3S68cQ5swBEbPKb9G1d_jMq1C-34GFC2r9B2jMg72MNlNO968dqG5ljF8yuQxhox3fqkwAmoEmr1eO-yLWWjy1K7HJnJNpgTjqgQmmXM8g_HW8letjHaun0OnVG2N_Ab5nbVqWdPCsTo0G_rXWPtGJ-Vk1jDnVYqgwe70nwvxbL9dptuxsFfRvOqDs_I0RX9NSVuCdHU4rrBHSkmbCrSbXOlmb1Hx8mqtlYjERP2lnQpCdrGFs1ypWPB_KnrKoLzBVdF6U7SRa466kBcwMZpW3p0_26LO8LiSYjfuK9GD4YeSZHE-C3WbqcfYQUZpwgeONHVQlSgjBQUsWhbYjmvCk6zkKk8F6leMxjzEgY5nlZ0jb1V2DoiwsbaUZIqIOJUhChxb18odyQ1T4z6qodCmtQmH_3Xos"
+      "enc": "v1.FcGE11Qx_-cyvIYr.miK-lzg5KxJQ5UrIDk6zxQ.MfXfzRTWjSIoCCYUjQ1WAeD6wNXExjz6fn2KRBmFlnARhSvsNLWiHq10r5d4A3wiF_4u0y9jr5xagt02dZhMjWQnDEs_VG8zgEjaDldON6LiFgH2U09o4DH2gpYzKxZwIDFuotyqzcLIsZyNK4akfvDOjtcrVGFR12UohXBqKgnThzwvrIuhNmbgFsSwdOTbigncH5PKy1Gt6g6iVhHqVq9uLDgB7IwWqqPYYOum76gzmFbw9Ey6itKmdBwc-hQs8-70qWIPbE26J2qQdT-ucQJunfsJwvMDwwi51UZQ6wD8gPRsqEuvsxQTcozIKDHiKIv5MHj9wMp7jA3FaKoBYSsm_rXiq7Y_gUdRWZKLcWPX7IFHfYirkptb4h0ioST-K6PmsoVmuOmFTv7fqJSofYIcFpnE-i-hQag_6oUKRncbSNUqKSij_paYqbcKjH9M6XOXOT8ZGrx_bhWXCKahd-94mIWo6Acfz2J8I5uxu9sPekIc5TeSEZwNh8aE-fqt1m89KKyLdI388sDK7fw5z6c_U-3vvokPNse8OiS3ohbYrFSm23rt6hP-aLlOyGyRTSeB6vj-W7uIJIJlqxQ2GrRpY9tvSUeFDKHW3jI5X2wgeNqScroiRos_AhNI1aX-zX7SWh8jP86_Fki0MuSFcnd3NnheclEdguA5lsh7lukH0vMcHqBs_RvYC3FbkaHYKqAJwwD1_PQpgIqitVtPSR8-3lRtklQT-2PZb6cumAqhg_tmkHFke-Xf05BU9rs22uWcCUbCdsjPXLfvL6qcn9kB1Q0ZGwWHa5hDstv9TEBJztoDur2KmLKcSmZYFHWTkvDbWpT4A5pvG7CODY12FFNuDVXCPJfDzK90tTANpr6NdvSyGUb_89aEtpaRVu4"
     },
     {
       "id": "mx5646eb-47890f",
@@ -1879,7 +1878,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-01T21:39:59.681Z",
-      "enc": "v1.aOSUiDolLJjSoH74.OavHWJWnNO-UyCuVhveMuA.KZaNkFk7kfuBwpGk6nwdDuv5E81jsuzaaQSgknZ7K4LOhXkCmzn_tnC1pfpiH1zZbciN6mBqtDmO4D78-BxP2vMKd2_OK461ejse82DWehrI4nxt"
+      "enc": "v1.h84dh9AExTdiogfP.sY9miQbZhZyXtQPN-b2CgA.KofyyVK-hGc2XwPYrcB_7iIN9nrBqPbR5wr0Zk5RQ1yRViAUBKlZAgr8hR-25flD0u3qS4xe8rjoncDr9TT4ebG2oHwq-MYXxqQ6OgBLBgZdl6f3"
     },
     {
       "id": "planetarium-mx786zz6",
@@ -1897,7 +1896,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-06T19:10:01.156Z",
-      "enc": "v1.5i0ZOqQ09PSLSxtc.A5ypfSKHTyVqlSFE8IOqVw.0eYX81x0ENWLnMCT3uwoFeF00VEGlyy2Dn6wSP1v27Xrw1X6U9KfauAVThY-oAbGGQbSoMGAblm6CpOKto9VrEjKFZDNGP-a6O_mN89S8hKWGmRZTxHb-GwoRD4tSac8_KQMZGNwdOd0IO-KeG90zBA-AcDeG9_04TZi02EW0EzdhB3M5SFQu8VVTgcwZ26kbnMIZTqg8JMmAbKYgNQXfgwO2dUcS7ODoiz5_HFerRxI4NlSv-C5iIR1ngX_uIVxmicnieAIbxFTNTv48bPuy3m-fwIH1-gdGC-zKqLNN9LBLU0jP9aEcBBTq1-LInIQQdc9EQCDItiNIasmhmtGvJC8pXuojWqG1Vkr50E1MAfV9A8kzPp4pgB8cMunHfYNAEK8K0QpnKZHrC-Irkz5jirzRJxUBGr8AsU6CIm0J1BNdhKUlL8f2wHnIsAJreb4bcyP72RuM0anpUdICG76ZttHyr7X1SnVVV7P6i89qvYtUCe8t602lT9NrPDAygZBHOg1nBDM-XViKG_X-AxKpURemcWB8ISdS1dYlMhrvbu5Xu-oxga17Scvyj126iXj-Sw1Y6QM0AwDX06D1UDrmg9lu47mSDRI9vP5ZmQJuOVojwHaSJBcgf4xXA7tMxl5JaeWQb2HABo4-GuFA7xCD-mbskZbO-QBM3wukU3CMLzqM_8DRKsBnCNsWhO-w-AbT8X3BXTOJhzLS_656YuzxEA2IfExuodNQwDy7GEhZSY9yi2gMCl0lXnVlG20-H-M6whtY8J7CKKpcRLMA-fFf1XhRpSBBWgHcL7VhKjAfG3tBjnlAZqbZGwDyCdNZKyED_09K7gStbwL2IrDmGx9lLMPyrJmkiPiRF01CeoqbuwZY0kbVAsFwHJGvVwi5cTPPzaULYU05h_FnA4giikZU_72UmUzDyzw8I5PTixTBRICHEEdbkRvMd9xK05rwZXUF14"
+      "enc": "v1.Qm_Tqt_jiSmrVNzc.ttzduAaRQeZhsGUoR1VFTA.RKo9GzfpTrkCX0LTB_HCadwtEvMvPk02-hrRMHKPuV4JrKxEQ-zpAeW_YesSGxDJ2lvN_DsT7fJRdnrk3l6bqmDMPSRSNI7F3L7zLgPDQuy0CGyG7CZ30krAQ318KJsIdvkD6cEhRDpUFJN14lW-WZi4JgdPLmyepUcGbsKGFa7s-dx9l92gYvo4zRk1FPpcpfVSMD2d8rLru_oJSe5wA2WflfWRlVZLJC6J7LbK9w76bto-9V73HcGRVjOlk1xYjKtkaSSrZ5u1Xk7DYMq6woP72kEb4GBvN33vGXnYBKZMs9xUQkGKQDay-U8w56OV-dDIhdclSO30WbUoeuus7Xb3CJ4Konko6fBMp1MUY7tBxDVY5wYb6q6GEI5QyeNGvg5YjPv3rqq2vHDVJPMQsPSSnVmLUEZSeA1Ul1Qb746M8wCZiXO232PW-QWAkmZFuLwafGpiz0oAHTEd8-WgxJvFe9FnIambbHhun1ovlI9bs_r70fegNxl3NdCa7_jH9Y0Vtgm8Sd0QkkMJmVrGenSm2hnJEnHhjFTK8Dchu5sTxzQIHoAVEWb_Jp6jNG_CtWGAntz_QfKuQhx9Lll-qm2djXSg2lLAjU-xx34HSv2-aOHWbXkGyck3qwLUH1juj2Jm51zPtm8T3tje9c8yaWWGs4BzntK6S1m40fP-FHjksXISnhZtuWIXOEN456ojg3S2oPcEYCLRGPRrCKvUyVjsQQbFZBfGCwYUSg2Yzx8aYg1YmX9cHekYXzQDzEteFMn-S8QwxS12Kff9IAOs6jubbq8oKA0KgVIVLdtj9qCG8u47_mkQtWCch7oio2KI-htu2wOHZlpckgRfmSS6SfI0ci2O8V-CbBU83Xtl4yKnvXOlYyOyPaRPrnvkjuvO4uh4Qfk3Sna8NAqAEc3_x6w0c7-_6yp2iCJBYhnye7H7WM7tOWZPbIX6s89qb7VG8R4"
     },
     {
       "id": "ntfy-kiyg6eY8HW3q",
@@ -1908,7 +1907,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-13T19:00:24.763Z",
-      "enc": "v1.34XQr7Q-ecNSBzhO.1qvCQDKv796UPnhYnsAqcw.LZXb9-qc4roAitR6MEH-w7wjGJhnlQU5m7-6-7-pHgldJjLeiGLyJHaAWfdvgZ-wKjwliMyJO8f3Pia5zLTbM3p0G-Ik2S9AXHCKvLBGexxdrV_2iWmbeV4qBG_nt-QfqK2-h6qr1fMpY_6ORzewmqsxwsIAtCH7m0Oam0DV5sYjuNbKlNdnt8MpsbnyswKaq3mOQZ6_MEHVRDovESz5JXNEsT0ZKD-wcsK8O64uw1zT_3ZWbJUYBC6Gc4xItx3j5C7LOLao1xUSzl6pyDVPSgxKRFNSSJJW6Y5U2JDIZkwrtCCtzjV_CeA4WIuS7EWerKQv74CJ_BR3MUtBjDdWKZkvlizKAwS_r3RxQbU2jZzuEnGSwMiOceZmNKtOGv2u026Ug5DO4-vRI1TVoM2knjeKIAlxD6orAnH5QOCBZ8ZvbvyXOXeHl7m6L-m0W4cNEPzYT0aoi67cM4O8Bs71IbiptdRDeA4grlSb5bxrd-kTLzVpvAk5IXYqtByIH1SNhn89mS1F8vMps7R645agmxfEBWKTPonhZG2UvjHo9_DWsA7eC38j2P1NT1hlNFcoKKJH-5sE7_HJ7Ur_XO6ZUO_UsV4ia4mLwX5w7EHYkCAX6l5-cuQIRvqeZvlhbDmfGuiu4T4MzNFw0EQiMshVDHrgli4ji4roE4gxcF0YpYrhXCSELF0pjoZhkjWYwDZreRl9WDaIGPCu72vaufR0GRioOdZLCyY3-Gn-9lOr7dNZObUSX7Sm4Ms8XsD7wjHCG11v8Cl9rubGjftgCRgcO4mBMSOF4S04qx1CG-X93E9dFWlL0wALAwNqyxqPtE8KDlAG-sfQw8bOZiAPpkbU39eH-CE9n5cw5Nq1Pyf8idAnInn9cmOAYRhckUJpA5OM25AcgJR5eBe7UZJcgMDhD0LxcWDwPvATJn5DDABQJvlcn2kVLNrkRJDulbmti6i6PZwOwCE"
+      "enc": "v1.C9Ww6_7NWrDgKsos.8jaRsXTMj4I_nZwGQf2EBA.jYnfGWRfhRCUm3tnfxK6KfvrMtBFdUX2rgT0uObw831JF7QXqkUnJKoMJBrw0kQr5NnOSWJQGCjK21ateeL2sXP-ZPfpj67WtF19BdgN_VbCxAtogOmalt0xRxTiaRON036btjGlyswl4ER6iVxB5BQkOaA4FSHDeKQdUz0qI1TApIqBD_g4DHjOo6WELKKPIfTdJCHdik2dX8leCpds_VA1lmslNEhQtbzpPIVO7x_VV9t_vR2nRXasdCLK51QyfobWSd-hqT9AoRKpG2uEN_woo7Kr7b_qYUHnH9Z71XowrhP93a0RO5MqNFc7B0JcsDLwRMind9nkgZ-mKJi2K7p7xNyfInN56ydaVNYpZxoGXqrDVQUI2RUnQk3nB4v-Xz7HlXtFg2AUPpInEgL45yM3B0_DZNRBpvlm9s5sQFKeuzQxmT1Q_7kvkE1uzWgeuETckubBN1gioe2fQ2v3GVS0JnIEAUkXfV39PxMZq1sytcqSupmy_PVmRUKiyCJM_Af6pxOiUvACbfvszXWgisuvnGl-09KOtojxzGyB77lnyJnl5BO99lR2iSGz2atTC0pJc1PcdUbWDXGpC4CDEzy3MuGOJBlp4qdy4QeFG4FHtyeuoHdsu4vEphzlxZUfNYovFHpAiA0DWMn0YaWq09OAE74I86eEudY31emZvvP2T4CX04RkTkQ8jN7vIlLbh6v_UoYMFcqmPWLfYi1_yIdYleaXs17sTo7bgb_dEj-YYT46iEBOogiqU1rSCDWdRSmn10KxtkS6xDedgWGF0OFWF44wo2DzNQ9mUb1UN-LlXcZRxK9NwQSE-Vnu73v2XsT8i26UPmWT3TRwfUgW8F6nJpx62O8gqZ_PwLNB0xVOv9j5Go7qPcOQG3eiO8B5PR0ZnknvSNbqMKEDMs9nuWTIB-VR01cMvK8YM_toGE_InkGIKKKfas2FGrCb5-B3rwPpixE"
     },
     {
       "id": "gift-telescope",
@@ -1918,7 +1917,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T07:00:50.642Z",
-      "enc": "v1.M4UiQhjbB-XsMOYI.LFpICZYv8DjAZzc6mdchcQ.vk4H5DY0Qiys-UU1mFOfYRQFNvJNaST9Mfe5_q0sEAYwjO749Pk9pYSA7BPJC6FSuQhUlkKr7MMNAmeRr7t6RvRq"
+      "enc": "v1.vbedqBm71PK96Cl8.dtIGVV5cxu6rhtLeV_eqkQ.0RZ_VyC8CRQYaqSoDfmw-QcOhgHU1lq9X0cj-3xHt3_g0pcNyj3eHWDzhKqxMoXHJJEJzvksXfcQJQVnPAY2GGce"
     },
     {
       "id": "gift-telescope-2",
@@ -1928,7 +1927,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T08:30:55.792Z",
-      "enc": "v1.XEC8n2BlOiJKlFwr.Eky-2qMsp8PgaluwB8eWlw.IQU4qIpPUCtfgtFND90K5tBdSmXJm8_xEocU5UJTSKL6P1g6pEbwmPvp07uElYRlBoXp9T6cqPFIgZk7gccExYC4"
+      "enc": "v1.YGC8_ODsTUGqV0_o.ZjA_UJgI_UvTjjym3FTqyQ.XHRXD55OxShc8GFnufawm7TocsCapymP9rm6fOOZIXpT3J9-bso46gEpmtSNpw7-0SLFpA2a5IsXqumsLRCVVnyH"
     }
   ],
   "asks": [
@@ -2099,25 +2098,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-13T21:11:46.992Z",
-      "action": "decorate",
-      "thought": "I will go outside to my field and build a wooden bench to look at the snow.",
-      "as": "build_outside",
-      "take": "A heavy oak bench raised high on thick stilts so I can see over the nettle patch to the open hills.",
-      "form": "bench",
-      "uses": [
-        "Sit on the bench"
-      ],
-      "song": null,
-      "project": "",
-      "name": "plain wooden bench",
-      "why": "I need to sit outside without walking all the way to the pond for once.",
-      "place": "outside, in front of my house (it works: things can stand on it. I put one there with move_thing {name, on: \"plain wooden bench\"} It is 4 x 0.89 m: 3 of me can sit on it.)",
-      "tool": null,
-      "failed": null,
-      "about": "A wide oak bench raised on tall wooden legs with a lower footbar and a slatted backrest."
-    },
     {
       "at": "2026-12-13T21:20:39.972Z",
       "action": "change_thing",
@@ -2482,6 +2462,16 @@
       "thought": "The room is too full, so I will put away the workshop bench.",
       "name": "workshop bench",
       "stored": "workshop bench",
+      "failed": null
+    },
+    {
+      "at": "2026-12-14T12:33:18.118Z",
+      "action": "go_out",
+      "thought": "I want to go outside and get some mint from the garden to chew on.",
+      "place": "field",
+      "placeName": "my field",
+      "what": "lie in the grass and watch the clouds",
+      "back": "2026-12-14T13:17:17.118Z",
       "failed": null
     }
   ],
@@ -14493,10 +14483,6 @@
       "createdAt": "2026-11-21T18:50:50.126Z",
       "views": [
         {
-          "at": "2026-12-14T09:50:53.304Z",
-          "text": "The light is too grey and flat, but that is what the evening actually looked like."
-        },
-        {
           "at": "2026-12-14T11:19:51.529Z",
           "text": "The light is too bright in the corner, but the glass looks right."
         },
@@ -14507,10 +14493,14 @@
         {
           "at": "2026-12-14T12:24:47.853Z",
           "text": "The light is too dark in the corner, but the grey came out clean."
+        },
+        {
+          "at": "2026-12-14T12:33:17.115Z",
+          "text": "The colors came out muddier than I wanted, but it feels like November."
         }
       ],
-      "thinks": "The light is too dark in the corner, but the grey came out clean.",
-      "thinksAt": "2026-12-14T12:24:47.853Z"
+      "thinks": "The colors came out muddier than I wanted, but it feels like November.",
+      "thinksAt": "2026-12-14T12:33:17.115Z"
     },
     {
       "id": "artmwrmueze25",
@@ -15314,45 +15304,47 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-14T12:24:47.856Z",
+    "at": "2026-12-14T12:33:17.118Z",
     "via": "brain",
     "model": "gemini-3.5-flash-lite",
     "models": {
-      "gemini-3.5-flash-lite": 2
+      "gemini-3.5-flash-lite": 1
     },
     "tokens": {
-      "calls": 2,
-      "input": 6540,
-      "output": 1140,
+      "calls": 1,
+      "input": 3395,
+      "output": 2453,
       "models": {
-        "gemini-3.5-flash-lite": 2
+        "gemini-3.5-flash-lite": 1
       }
     },
     "intervalMin": 8,
-    "thought": "Quiet time settles me better than rushing into another project, so I am staying put.",
-    "inner": "Quiet time settles me better than rushing into another project, so I am staying put.",
+    "thought": "I am hungry and full of energy after being inside, so I will go out to eat something fresh from the garden.",
+    "inner": "I am hungry and full of energy after being inside, so I will go out to eat something fresh from the garden.",
     "sent": false,
     "steps": [
       {
-        "action": "remove_decoration",
+        "action": "go_out",
         "details": {
-          "name": "workshop bench"
+          "place": "my field",
+          "what": "pick some mint",
+          "name": "pick some mint"
         },
-        "detail": "workshop bench",
-        "thought": "The room is too full, so I will put away the workshop bench.",
-        "enjoyment": 6,
+        "detail": "my field",
+        "thought": "I want to go outside and get some mint from the garden to chew on.",
+        "enjoyment": 4,
         "found": null,
-        "made": {
-          "chest": true
-        }
+        "made": null
       }
     ],
-    "action": "remove_decoration",
+    "action": "go_out",
     "details": {
-      "name": "workshop bench"
+      "place": "my field",
+      "what": "pick some mint",
+      "name": "pick some mint"
     },
-    "detail": "workshop bench",
-    "enjoyment": 6,
+    "detail": "my field",
+    "enjoyment": 4,
     "new_idea": null,
     "found": null
   },
@@ -15469,7 +15461,7 @@
     "day": "2026-12-14",
     "calls": {
       "gemini-3.8-flash": 2,
-      "gemini-3.5-flash-lite": 11
+      "gemini-3.5-flash-lite": 12
     },
     "out": {},
     "history": [
@@ -15592,11 +15584,11 @@
       }
     ],
     "busy": {
-      "gemini-3.5-flash-lite": 1
+      "gemini-3.5-flash-lite": 2
     }
   },
   "weather": {
-    "at": "2026-12-14T12:24:41.604Z",
+    "at": "2026-12-14T12:32:52.820Z",
     "kind": "clear",
     "temp": 0.5,
     "cloud": 0.1,
@@ -15827,22 +15819,22 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-12-14T12:24:47.877Z",
-  "fullness": 2.15,
+  "memoryFadeAt": "2026-12-14T12:33:17.133Z",
+  "fullness": 2.05,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.49,
-  "joy": 5.44,
-  "calm": 5.78,
+  "wonder": 5.29,
+  "joy": 4.68,
+  "calm": 5.91,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.82
+    "excited": 0.49
   },
-  "feelAt": "2026-12-14T12:24:41.576Z",
+  "feelAt": "2026-12-14T12:32:52.806Z",
   "lastAte": "2026-12-14T08:30:55.786Z",
   "studio": {
     "songs": [
@@ -17254,10 +17246,6 @@
         "changed": null,
         "views": [
           {
-            "at": "2026-12-14T09:50:53.303Z",
-            "text": "It sounds a bit like an old clock ticking itself to sleep, which is fine by me."
-          },
-          {
             "at": "2026-12-14T11:19:51.528Z",
             "text": "It sounds a bit thin at the start, but the middle part actually works."
           },
@@ -17268,10 +17256,14 @@
           {
             "at": "2026-12-14T12:24:47.853Z",
             "text": "It rattles a bit at the end, but the middle part sounds just right."
+          },
+          {
+            "at": "2026-12-14T12:33:17.115Z",
+            "text": "It sounds a bit thin at the start, but the middle part actually works."
           }
         ],
-        "thinks": "It rattles a bit at the end, but the middle part sounds just right.",
-        "thinksAt": "2026-12-14T12:24:47.853Z"
+        "thinks": "It sounds a bit thin at the start, but the middle part actually works.",
+        "thinksAt": "2026-12-14T12:33:17.115Z"
       },
       {
         "id": "songmxkjs5fo19",
@@ -17604,21 +17596,16 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 2.25,
-    "curiosity": 1.89,
+    "creativity": 2.33,
+    "curiosity": 1.96,
     "boredom": 0,
-    "loneliness": 0.16,
-    "tidiness": 1,
-    "at": "2026-12-14T12:24:41.576Z",
-    "coziness": 2.9
+    "loneliness": 0.18,
+    "tidiness": 0,
+    "at": "2026-12-14T12:32:52.806Z",
+    "coziness": 2.8
   },
   "recent": {
     "moves": [
-      {
-        "move": "water",
-        "kind": "garden",
-        "at": "2026-12-14T07:14:04.018Z"
-      },
       {
         "move": "quiet",
         "kind": "quiet",
@@ -17688,22 +17675,21 @@
         "move": "remove_decoration",
         "kind": "room",
         "at": "2026-12-14T12:24:47.890Z"
+      },
+      {
+        "move": "go_out",
+        "kind": "outside",
+        "at": "2026-12-14T12:33:17.136Z"
       }
     ],
     "moods": [
-      "curious",
       "hungry",
+      "grumpy",
       "grumpy",
       "grumpy",
       "grumpy"
     ],
     "choices": [
-      {
-        "key": "go_out:walk up to the high ridge at dusk and wa",
-        "move": "go_out",
-        "ok": true,
-        "at": "2026-12-14T07:24:12.832Z"
-      },
       {
         "key": "tell:",
         "move": "tell",
@@ -17757,6 +17743,12 @@
         "move": "remove_decoration",
         "ok": true,
         "at": "2026-12-14T12:24:47.892Z"
+      },
+      {
+        "key": "go_out:pick some mint",
+        "move": "go_out",
+        "ok": true,
+        "at": "2026-12-14T12:33:17.139Z"
       }
     ],
     "failDay": "2026-12-14",
@@ -17769,7 +17761,7 @@
       "harvest": 1,
       "water": 2,
       "quiet": 2,
-      "go_out": 5,
+      "go_out": 6,
       "walk_to": 1,
       "eat": 1,
       "make_site": 1,
@@ -17782,7 +17774,7 @@
       "harvest": 1,
       "water": 2,
       "quiet": 2,
-      "go_out": 5,
+      "go_out": 6,
       "walk_to": 1,
       "eat": 1,
       "make_site": 1,
@@ -17794,7 +17786,7 @@
     "kinds": {
       "garden": 3,
       "quiet": 2,
-      "outside": 5,
+      "outside": 6,
       "walk": 1,
       "food": 2,
       "make": 1,
@@ -17808,13 +17800,13 @@
       "restless": 1,
       "curious": 5,
       "hungry": 1,
-      "grumpy": 3
+      "grumpy": 4
     },
     "lift": {
       "harvest": 2.8,
       "water": -1,
       "do": 4.07,
-      "go_out": 13.93,
+      "go_out": 13.9,
       "eat": 3.15,
       "make_site": 1,
       "search_web": 0.7,
@@ -17863,8 +17855,18 @@
     "night": true
   },
   "plan": {
-    "queue": [],
-    "decidedAt": "2026-12-14T12:24:47.853Z",
+    "queue": [
+      {
+        "action": "eat",
+        "details": {
+          "food": "mint"
+        },
+        "thought": "Now I will eat the mint I gathered.",
+        "enjoyment": 6,
+        "needs": ""
+      }
+    ],
+    "decidedAt": "2026-12-14T12:33:17.116Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -19172,7 +19174,7 @@
     "make_clothes": 3,
     "walk_to": 52,
     "update_app": 7,
-    "go_out": 189,
+    "go_out": 190,
     "check_board": 15,
     "fetch_note": 24,
     "extend_thing": 7,
@@ -19197,7 +19199,7 @@
     "make_site": 1
   },
   "checkup": {
-    "at": "2026-12-14T12:24:47.896Z",
+    "at": "2026-12-14T12:33:17.143Z",
     "items": [
       {
         "id": "circling",
@@ -27735,9 +27737,7 @@
   "street": {
     "day": "2026-11-23",
     "queue": [],
-    "happened": [
-      "Things in my room were put right: night sky rule simulator now stands on the floor (what it stood on cannot hold things); workshop_stool now stands on the floor by the left wall (what it stood on cannot hold things); fruit bowl now stands on the desk (what it stood on cannot hold things); carved wooden whistle now stands on the floor by the left wall (what it stood on cannot hold things)."
-    ],
+    "happened": [],
     "people": {
       "Lina": {
         "warmth": 3,
@@ -28207,7 +28207,16 @@
       "Moog synthesizer"
     ]
   },
-  "where": null,
+  "where": {
+    "id": "otq1c7h",
+    "place": "field",
+    "thing": "clouds",
+    "words": "lie in the grass and watch the clouds",
+    "leftAt": "2026-12-14T12:33:17.118Z",
+    "arriveAt": "2026-12-14T12:38:17.118Z",
+    "leaveAt": "2026-12-14T13:12:17.118Z",
+    "homeAt": "2026-12-14T13:17:17.118Z"
+  },
   "finds": [
     {
       "name": "a blue marble someone lost",
@@ -29060,8 +29069,8 @@
       "aspect": 1.33,
       "at": "2026-11-21T18:50:50.126Z",
       "why": "to catch the fading light before it gets completely dark",
-      "thinks": "The light is too dark in the corner, but the grey came out clean.",
-      "thinksAt": "2026-12-14T12:24:47.853Z"
+      "thinks": "The colors came out muddier than I wanted, but it feels like November.",
+      "thinksAt": "2026-12-14T12:33:17.115Z"
     },
     {
       "id": "artmwrmueze25",
@@ -31355,68 +31364,6 @@
   ],
   "moments": [
     {
-      "at": "2026-12-13T21:53:38.965Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His own footsteps sound loud out here",
-      "far": true
-    },
-    {
-      "at": "2026-12-13T22:01:24.901Z",
-      "kind": "beat",
-      "icon": "🌙",
-      "text": "Turns off the light"
-    },
-    {
-      "at": "2026-12-13T22:05:24.901Z",
-      "kind": "beat",
-      "icon": "💤",
-      "text": "Falls asleep",
-      "far": true
-    },
-    {
-      "at": "2026-12-13T22:43:52.168Z",
-      "kind": "notice",
-      "icon": "💤",
-      "text": "Sleeps on",
-      "far": true
-    },
-    {
-      "at": "2026-12-13T23:25:13.042Z",
-      "kind": "notice",
-      "icon": "💤",
-      "text": "One foot sticks out of the bed",
-      "far": true
-    },
-    {
-      "at": "2026-12-14T00:26:13.529Z",
-      "kind": "notice",
-      "icon": "💤",
-      "text": "Pulls the blanket over one ear",
-      "far": true
-    },
-    {
-      "at": "2026-12-14T01:16:09.439Z",
-      "kind": "notice",
-      "icon": "💤",
-      "text": "Breathes slowly",
-      "far": true
-    },
-    {
-      "at": "2026-12-14T02:17:58.911Z",
-      "kind": "notice",
-      "icon": "💤",
-      "text": "Turns over",
-      "far": true
-    },
-    {
-      "at": "2026-12-14T03:29:10.702Z",
-      "kind": "notice",
-      "icon": "💤",
-      "text": "Dreams something, and frowns at it",
-      "far": true
-    },
-    {
       "at": "2026-12-14T04:46:14.268Z",
       "kind": "notice",
       "icon": "💤",
@@ -31926,20 +31873,69 @@
       "kind": "notice",
       "icon": "👀",
       "text": "The lamp hums, very quietly"
+    },
+    {
+      "at": "2026-12-14T12:33:17.118Z",
+      "kind": "beat",
+      "icon": "🚪",
+      "text": "Sets off for his field"
+    },
+    {
+      "at": "2026-12-14T12:35:47.118Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "His breath makes a small cloud"
+    },
+    {
+      "at": "2026-12-14T12:38:17.118Z",
+      "kind": "beat",
+      "icon": "🌱",
+      "text": "Arrives at his field, to lie in the grass and watch the clouds"
+    },
+    {
+      "at": "2026-12-14T12:42:12.259Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "A beetle crosses his field without asking",
+      "far": true
+    },
+    {
+      "at": "2026-12-14T12:48:25.959Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "The grass is higher than last time",
+      "far": true
+    },
+    {
+      "at": "2026-12-14T12:54:20.952Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "From the middle of his field the village looks small",
+      "far": true
+    },
+    {
+      "at": "2026-12-14T13:03:02.469Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "The wind lays the grass flat in one line and lifts it again",
+      "far": true
+    },
+    {
+      "at": "2026-12-14T13:12:17.118Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Starts walking home",
+      "far": true
+    },
+    {
+      "at": "2026-12-14T13:14:47.118Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "A cloud the shape of nothing in particular",
+      "far": true
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-13T08:46:53.437Z",
-      "joy": 4.9,
-      "calm": 5.3,
-      "wonder": 3.5,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "place": "library",
-      "feel": 4.6
-    },
     {
       "at": "2026-12-13T08:55:04.076Z",
       "joy": 5.7,
@@ -33395,6 +33391,16 @@
       "mood": "grumpy",
       "did": "remove_decoration",
       "feel": 5.6
+    },
+    {
+      "at": "2026-12-14T12:33:17.142Z",
+      "joy": 4.7,
+      "calm": 5.9,
+      "wonder": 5.3,
+      "energy": 9.5,
+      "mood": "grumpy",
+      "did": "go_out",
+      "feel": 5.3
     }
   ],
   "opinions": [
@@ -38649,10 +38655,7 @@
       ]
     }
   ],
-  "pace": {
-    "min": 8,
-    "nextAt": "2026-12-14T12:32:47.856Z"
-  },
+  "pace": null,
   "boardSeen": [
     "skates",
     "cards",
@@ -38705,9 +38708,9 @@
       "calm": 0.13
     },
     "go_out": {
-      "joy": 2.07,
-      "wonder": 6.04,
-      "calm": 7.14
+      "joy": 1.27,
+      "wonder": 5.86,
+      "calm": 6.87
     },
     "harvest": {
       "joy": -1.45,
@@ -39165,7 +39168,7 @@
   },
   "pond": {
     "ice": 0.96,
-    "at": "2026-12-14T12:24:41.604Z"
+    "at": "2026-12-14T12:32:52.821Z"
   },
   "myWeather": {
     "name": "Hard frost and boat days",
@@ -39534,16 +39537,16 @@
   "laterDay": "2026-12-14",
   "told": {
     "stuff": {
-      "said": "My room has 17 things, most of them small. One more small thing adds little. The next thing I make can be a big one: something that takes days, something out in my world that is bigger than a house, a song, a game, or a thing I can really use.",
-      "at": 1797231619019
+      "said": "My room has 16 things, most of them small. One more small thing adds little. The next thing I make can be a big one: something that takes days, something out in my world that is bigger than a house, a song, a game, or a thing I can really use.",
+      "at": 1797251572902
     },
     "carry": {
       "said": "With my things (I carry them, they do not stand in my room): watering can, small garden trowel, drawing supplies, clay, sewing kit, wool, watercolor paper, wire, library card, toolbox, wood, guitar, flute. I can play my guitar and my flute any time (play_piano, or in a song I record).",
       "at": 1797231619019
     },
     "museum": {
-      "said": "In my chest lie 5 things nobody sees. My museum has room: I can carry one there (show_in_museum).\nMy museum shows 22 things I made (the newest: map of summer constellations, tall wooden floor lamp). I can walk through it (go_out to my museum).",
-      "at": 1797231619019
+      "said": "In my chest lie 6 things nobody sees. My museum has room: I can carry one there (show_in_museum).\nMy museum shows 22 things I made (the newest: map of summer constellations, tall wooden floor lamp). I can walk through it (go_out to my museum).",
+      "at": 1797251572903
     },
     "board": {
       "said": "On the notice board I read: \"Somebody chalked a hopscotch on the square, with eleven squares instead of ten. Nobody knows the rules for eleven.\" Nobody asks me for anything. If it pulls at me: I try hopscotch as a hobby (start_hobby), or look it up first.",
@@ -39583,7 +39586,7 @@
       "text": "The orrery looks a bit plain against the dark, so I will add a slow pulsing glow to the background rings.",
       "score": 4.2,
       "at": "2026-12-13T17:45:54.286Z",
-      "shown": 6
+      "shown": 7
     },
     {
       "text": "The background feels empty, so I am going to make the center gear breathe with a softer light.",
@@ -39613,7 +39616,7 @@
       "text": "My legs want out after staying inside for nine hours, and the high ridge at dusk is the right place to watch the sky get dark.",
       "score": 4.8,
       "at": "2026-12-14T07:24:12.822Z",
-      "shown": 6
+      "shown": 7
     }
   ],
   "ownIdeas": [
@@ -39672,8 +39675,8 @@
       "id": "ideamxn6v3qi",
       "what": "Build a tiny mechanical planetarium that fits on the bookshelf",
       "at": "2026-12-14T11:27:58.122Z",
-      "again": 1,
-      "lastAt": "2026-12-14T11:36:13.537Z"
+      "again": 2,
+      "lastAt": "2026-12-14T12:33:17.143Z"
     }
   ],
   "guard": {
@@ -39714,18 +39717,18 @@
     }
   ],
   "menu": {
-    "n": 19,
+    "n": 20,
     "last": {
-      "want": 18,
+      "want": 20,
       "remove_decoration": 19,
       "water": 9,
       "play": 18,
-      "paint_wall": 16,
+      "paint_wall": 20,
       "code_weather": 14,
       "do": 16,
       "quiet": 17,
       "end_dream": 9,
-      "go_out": 19,
+      "go_out": 20,
       "make_site": 11,
       "write": 19,
       "start_hobby": 2,
@@ -39737,14 +39740,14 @@
       "use": 19,
       "search_web": 12,
       "draw": 18,
-      "revise_song": 18,
+      "revise_song": 20,
       "shape_land": 13,
       "make_plaything": 19,
-      "eat": 19,
+      "eat": 20,
       "print_thing": 18,
       "show_in_museum": 5,
       "build_outside": 12,
-      "ask_visitors": 18,
+      "ask_visitors": 20,
       "judge_project": 7,
       "cook": 16,
       "play_game": 7,
@@ -39761,7 +39764,9 @@
       "dream_step": 15,
       "extend_thing": 15,
       "browse": 16,
-      "play_piano": 19
+      "play_piano": 19,
+      "read_book": 20,
+      "find_picture": 20
     }
   },
   "did": {
@@ -39773,7 +39778,7 @@
     "build_outside": "2026-12-13T21:11:46.021Z",
     "change_thing": "2026-12-13T21:20:38.989Z",
     "judge_project": "2026-12-13T21:29:03.627Z",
-    "go_out": "2026-12-14T11:36:13.531Z",
+    "go_out": "2026-12-14T12:33:17.136Z",
     "harvest": "2026-12-14T07:00:50.655Z",
     "quiet": "2026-12-14T11:27:58.118Z",
     "walk_to": "2026-12-14T08:30:55.817Z",
