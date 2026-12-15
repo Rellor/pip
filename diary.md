@@ -12512,3 +12512,9 @@ For tomorrow: Add a visual rattling wobble to shelf_drone when an object hits it
 ## 14/12/2026, 22:06:35
 Good night. Pip went to sleep.
 
+## 15/12/2026, 07:01:05
+My room feels a bit too full after waking up, so I want to move my workshop_stool out of the way and then work on my planetarium project.
+> My room feels a bit too full after waking up, so I want to move my workshop_stool out of the way and then work on my planetarium project.
+- move_thing (workshop_stool): Move the stool next to the wall so it is out of the way.
+- mood: rested
+
