@@ -12699,3 +12699,9 @@ I want to have a quiet moment by the north window because my room feels a bit fu
 - do (the north window): Sit by the window and listen.
 - mood: restless
 
+## 15/12/2026, 20:11:17
+The garlic needs to be pushed into the frozen dirt before the frost locks the earth solid.
+> The garlic needs to be pushed into the frozen dirt before the frost locks the earth solid.
+- go_out (my field): Clear the south corner and plant the garlic.
+- mood: restless
+
