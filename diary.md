@@ -12723,3 +12723,9 @@ I want some quiet time to listen to the house after being out in the cold all da
 - do (by the north window): Sit by the window and listen.
 - mood: calm
 
+## 15/12/2026, 21:57:21
+I want to look through my telescope at Mizar through the north window because the sky is clear and I am pulled towards the stars.
+> I want to look through my telescope at Mizar through the north window because the sky is clear and I am pulled towards the stars.
+- do (look through my telescope at Mizar): Let us look at Mizar.
+- mood: calm
+
