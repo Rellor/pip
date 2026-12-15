@@ -12729,3 +12729,10 @@ I want to look through my telescope at Mizar through the north window because th
 - do (look through my telescope at Mizar): Let us look at Mizar.
 - mood: calm
 
+## 15/12/2026, 22:13:00
+Before I slept I looked back at my week. I spent far too much time making songs and messing with code while my room filled up with clutter. I missed spending real time getting my hands into the soil.
+For tomorrow: Record the sound of water dripping into an iron bucket to test its pitch.; Sand the plain wooden bench on the porch until it is smooth to touch.; Stitch a sturdy canvas patch over the tear on my elbow..
+
+## 15/12/2026, 22:13:00
+Good night. Pip went to sleep.
+
