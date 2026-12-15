@@ -12593,3 +12593,9 @@ I want to water my mint plant because it is dry and needs tending.
 - water: My plants look dry.
 - mood: calm
 
+## 15/12/2026, 12:33:37
+The garlic needs getting into the frozen ground before the snow gets deeper.
+> The garlic needs getting into the frozen ground before the snow gets deeper.
+- go_out (my field): Clearing the dead mulch and planting the garlic in the south bed.
+- mood: calm
+
