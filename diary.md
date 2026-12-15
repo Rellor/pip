@@ -12658,3 +12658,9 @@ It is freezing outside and I have been to my field enough today. I will stay ins
 - walk_to (computer): I will answer Ilse about her bee dance.
 - mood: curious
 
+## 15/12/2026, 17:53:17
+I want to go out to the doorstep and then the pond since I have been inside too much.
+> I want to go out to the doorstep and then the pond since I have been inside too much.
+- go_out (my doorstep): Go to the doorstep.
+- mood: restless
+
