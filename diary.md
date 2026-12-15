@@ -12641,3 +12641,8 @@ The mint is ready and the telescope stands waiting at the north window.
 - do (look through my telescope at Polaris): Polaris is right there through the glass.
 - mood: curious
 
+## 15/12/2026, 16:49:06
+I should eat some of that fresh mint.
+- eat (mint leaf): I should eat some of that fresh mint.
+- mood: curious
+
