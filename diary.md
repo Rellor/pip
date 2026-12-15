@@ -12605,3 +12605,9 @@ I want to go outside to my field and check on the garlic since the snow is falli
 - go_out (my field): I need to check the garlic in the snow.
 - mood: grumpy
 
+## 15/12/2026, 14:11:25
+The garlic is still waiting in the cold and the ground will freeze harder before long.
+> The garlic is still waiting in the cold and the ground will freeze harder before long.
+- do (Clear the dead mulch from the south corner bed and push garlic cloves deep into the soil): Clearing the south bed now gets the cloves under before it snows more.
+- mood: grumpy
+
