@@ -12623,3 +12623,9 @@ The garlic still needs to go into the cold earth before the ground freezes solid
 - go_out (my field): I need to get outside and finish what I left undone today.
 - mood: grumpy
 
+## 15/12/2026, 15:16:24
+The garlic needs to go into the cold earth before the ground turns iron hard.
+> The garlic needs to go into the cold earth before the ground turns iron hard.
+- go_out (my field): Clear the mulch and get the cloves in.
+- mood: grumpy
+
