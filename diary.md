@@ -12635,3 +12635,9 @@ The sky is clear and cold, and I want to step outside to the north field to look
 - go_out (the north field): Go out to the north field to watch the stars.
 - mood: curious
 
+## 15/12/2026, 16:41:01
+The mint is ready and the telescope stands waiting at the north window.
+> The mint is ready and the telescope stands waiting at the north window.
+- do (look through my telescope at Polaris): Polaris is right there through the glass.
+- mood: curious
+
