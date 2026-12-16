@@ -12977,3 +12977,9 @@ I need some fresh air after staying indoors.
 - do (do a silly little dance to shake it off): That did not work out. I shake it off and do a silly little dance to shake it off.
 - mood: focused
 
+## 16/12/2026, 21:55:04
+The pond ice is too late for today, so I want to look at the stars instead.
+> The pond ice is too late for today, so I want to look at the stars instead.
+- do (look through my telescope at Deneb): Let us see what is through the north window.
+- mood: focused
+
