@@ -12778,3 +12778,9 @@ My hands itch to make something, so I will have a quiet moment by the window and
 - do (by the north window): Sit by the window and do nothing for a bit.
 - mood: restless
 
+## 16/12/2026, 09:52:47
+I want to go out to the pond because the ice holds and it is quiet there.
+> I want to go out to the pond because the ice holds and it is quiet there.
+- go_out (the pond): Go to the pond to see the ice.
+- mood: restless
+
