@@ -12906,3 +12906,9 @@ I have not been to my doorstep today.
 - go_out (my doorstep): I have not been to my doorstep today.
 - mood: restless
 
+## 16/12/2026, 18:19:27
+My room feels too full and my head is restless, so I will go outside to the square for some fresh air and quiet.
+> My room feels too full and my head is restless, so I will go outside to the square for some fresh air and quiet.
+- go_out (the square): Walking out to the square for some air.
+- mood: restless
+
