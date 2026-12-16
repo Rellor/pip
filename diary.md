@@ -12493,3 +12493,365 @@ I have spent too many hours on the planetarium today, so I will take some quiet 
 - go_out (the green stone): I need some quiet time away from the project.
 - mood: quiet
 
+## 14/12/2026, 21:45:36
+I am hungry and full of energy, so I will eat something first before deciding what to work on.
+> I am hungry and full of energy, so I will eat something first before deciding what to work on.
+- eat (rice): I am hungry, time to eat.
+- mood: hungry
+
+## 14/12/2026, 21:56:06
+I have been staring at the planetarium long enough today, so I will take a walk to the pond with my skates.
+> I have been staring at the planetarium long enough today, so I will take a walk to the pond with my skates.
+- decorate (small wooden bench by the pond): Going out to skate on the ice.
+- mood: grumpy
+
+## 14/12/2026, 22:06:35
+Before I slept I looked back at my week. I made too many noisy little things all week and now my workshop is crowded with junk. I spent too much time puttering at screens and completely neglected the dirt outside.
+For tomorrow: Add a visual rattling wobble to shelf_drone when an object hits its resonant pitch.; Walk over to the old stone quarry to map where echoes ring clearest against the rock face.; Clear the dead mulch from the south corner bed and push garlic cloves deep into the soil..
+
+## 14/12/2026, 22:06:35
+Good night. Pip went to sleep.
+
+## 15/12/2026, 07:01:05
+My room feels a bit too full after waking up, so I want to move my workshop_stool out of the way and then work on my planetarium project.
+> My room feels a bit too full after waking up, so I want to move my workshop_stool out of the way and then work on my planetarium project.
+- move_thing (workshop_stool): Move the stool next to the wall so it is out of the way.
+- mood: rested
+
+## 15/12/2026, 07:12:01
+I am hungry and I need to finish the last step of my tiny mechanical planetarium project before I do anything else.
+> I am hungry and I need to finish the last step of my tiny mechanical planetarium project before I do anything else.
+- eat (rice): Eat some food first
+- mood: busy
+
+## 15/12/2026, 07:18:04
+Finish the last step of the planetarium project
+- decorate (bookshelf_mechanical_planetarium): Finish the last step of the planetarium project
+- mood: busy
+
+## 15/12/2026, 07:23:24
+I want to judge my finished planetarium project and then go outside for some air.
+> I want to judge my finished planetarium project and then go outside for some air.
+- do (look closely at my project Build a tiny mechanical planetarium that fits on the bookshe): Judge my planetarium project.
+- mood: thoughtful
+
+## 15/12/2026, 07:28:28
+Go outside to the pond.
+- go_out (the pond): Go outside to the pond.
+- mood: thoughtful
+
+## 15/12/2026, 08:33:06
+I have spent enough time inside today and want to head out to the north field to check on my wooden observatory.
+> I have spent enough time inside today and want to head out to the north field to check on my wooden observatory.
+- go_out (the field): I want to go to the north field and look at my small wooden observatory.
+- mood: thoughtful
+
+## 15/12/2026, 09:21:43
+I have been inside long enough and the winter air is calling me. I will go out to my field to check the garlic.
+> I have been inside long enough and the winter air is calling me. I will go out to my field to check the garlic.
+- go_out (my field): Go outside to the field.
+- mood: focused
+
+## 15/12/2026, 10:02:07
+I want to take a moment to look at the stars and let the quiet settle in after a busy day of making and going out.
+> I want to take a moment to look at the stars and let the quiet settle in after a busy day of making and going out.
+- go_out (the planetarium): I will go out to my planetarium to watch the stars for a bit.
+- mood: calm
+
+## 15/12/2026, 11:06:43
+I want some quiet time by the window to let the day settle, since I have been out enough.
+> I want some quiet time by the window to let the day settle, since I have been out enough.
+- do (by the north window): Sit by the window and do nothing.
+- mood: calm
+
+## 15/12/2026, 11:14:58
+I am full of energy and hungry, so I will eat something first and then go out for a walk.
+> I am full of energy and hungry, so I will eat something first and then go out for a walk.
+- eat (rice): I am hungry and need food.
+- mood: calm
+
+## 15/12/2026, 11:27:04
+I want to go outside to the pond since the ice holds.
+- go_out (the pond): I want to go outside to the pond since the ice holds.
+- mood: calm
+
+## 15/12/2026, 12:14:18
+Clear the dead mulch from the south corner bed and push garlic cloves deep into the soil because it is time.
+> Clear the dead mulch from the south corner bed and push garlic cloves deep into the soil because it is time.
+- water (garlic): the south corner bed needs cleaning
+- do (juggle three imaginary berries): That did not work out. I shake it off and juggle three imaginary berries.
+- mood: calm
+
+## 15/12/2026, 12:16:23
+I want to water my mint plant because it is dry and needs tending.
+> I want to water my mint plant because it is dry and needs tending.
+- water (mint): Water the dry mint.
+- mood: calm
+
+## 15/12/2026, 12:24:53
+
+- water: My plants look dry.
+- mood: calm
+
+## 15/12/2026, 12:33:37
+The garlic needs getting into the frozen ground before the snow gets deeper.
+> The garlic needs getting into the frozen ground before the snow gets deeper.
+- go_out (my field): Clearing the dead mulch and planting the garlic in the south bed.
+- mood: calm
+
+## 15/12/2026, 13:22:14
+I want to go outside to my field and check on the garlic since the snow is falling.
+> I want to go outside to my field and check on the garlic since the snow is falling.
+- go_out (my field): I need to check the garlic in the snow.
+- mood: grumpy
+
+## 15/12/2026, 14:11:25
+The garlic is still waiting in the cold and the ground will freeze harder before long.
+> The garlic is still waiting in the cold and the ground will freeze harder before long.
+- do (Clear the dead mulch from the south corner bed and push garlic cloves deep into the soil): Clearing the south bed now gets the cloves under before it snows more.
+- mood: grumpy
+
+## 15/12/2026, 14:19:43
+I am hungry and full of energy, so I will eat something first before I go out to clear the mulch.
+> I am hungry and full of energy, so I will eat something first before I go out to clear the mulch.
+- eat (butter): I need to eat something first.
+- mood: grumpy
+
+## 15/12/2026, 14:27:51
+The garlic still needs to go into the cold earth before the ground freezes solid.
+> The garlic still needs to go into the cold earth before the ground freezes solid.
+- go_out (my field): I need to get outside and finish what I left undone today.
+- mood: grumpy
+
+## 15/12/2026, 15:16:24
+The garlic needs to go into the cold earth before the ground turns iron hard.
+> The garlic needs to go into the cold earth before the ground turns iron hard.
+- go_out (my field): Clear the mulch and get the cloves in.
+- mood: grumpy
+
+## 15/12/2026, 15:51:08
+The sky is clear and cold, and I want to step outside to the north field to look through my observatory.
+> The sky is clear and cold, and I want to step outside to the north field to look through my observatory.
+- go_out (the north field): Go out to the north field to watch the stars.
+- mood: curious
+
+## 15/12/2026, 16:41:01
+The mint is ready and the telescope stands waiting at the north window.
+> The mint is ready and the telescope stands waiting at the north window.
+- do (look through my telescope at Polaris): Polaris is right there through the glass.
+- mood: curious
+
+## 15/12/2026, 16:49:06
+I should eat some of that fresh mint.
+- eat (mint leaf): I should eat some of that fresh mint.
+- mood: curious
+
+## 15/12/2026, 16:54:30
+I finished my goals for the day and want to clear the garden bed and plant the garlic before the ground freezes.
+> I finished my goals for the day and want to clear the garden bed and plant the garlic before the ground freezes.
+- go_out (my field): Go outside to the south corner bed to clear the mulch and plant garlic.
+- mood: curious
+
+## 15/12/2026, 17:45:11
+It is freezing outside and I have been to my field enough today. I will stay inside and work on my project.
+> It is freezing outside and I have been to my field enough today. I will stay inside and work on my project.
+- walk_to (computer): I will answer Ilse about her bee dance.
+- mood: curious
+
+## 15/12/2026, 17:53:17
+I want to go out to the doorstep and then the pond since I have been inside too much.
+> I want to go out to the doorstep and then the pond since I have been inside too much.
+- go_out (my doorstep): Go to the doorstep.
+- mood: restless
+
+## 15/12/2026, 18:25:32
+Go to the pond.
+- go_out (the pond): Go to the pond.
+- mood: restless
+
+## 15/12/2026, 19:22:11
+I want some quiet after going out so many times today, so I will sit by the window and listen to the rain.
+> I want some quiet after going out so many times today, so I will sit by the window and listen to the rain.
+- do (by my desk window): Sit by the window and do nothing.
+- mood: restless
+
+## 15/12/2026, 19:30:29
+The storm is loud outside and my hands itch to make something, so I will stay in and play a tune on my flute.
+> The storm is loud outside and my hands itch to make something, so I will stay in and play a tune on my flute.
+- play_piano (C4:2 D4:2 E4:4 G4:4): play a quick tune on the flute
+- mood: restless
+
+## 15/12/2026, 19:42:37
+I finished my goals for today and want to play some music.
+> I finished my goals for today and want to play some music.
+- ask_for (a stand for my flute: I keep forgetting where I put it when it is not in my hands.): I want to play my flute.
+- mood: restless
+
+## 15/12/2026, 19:54:53
+The storm is loud and I want to stay inside, so I will record a quiet tune on my flute.
+> The storm is loud and I want to stay inside, so I will record a quiet tune on my flute.
+- record_song (Rain on Iron Pot): I will play a tune on my flute since I have it here.
+- mood: restless
+
+## 15/12/2026, 20:03:10
+I want to have a quiet moment by the north window because my room feels a bit full and I need to settle down.
+> I want to have a quiet moment by the north window because my room feels a bit full and I need to settle down.
+- do (the north window): Sit by the window and listen.
+- mood: restless
+
+## 15/12/2026, 20:11:17
+The garlic needs to be pushed into the frozen dirt before the frost locks the earth solid.
+> The garlic needs to be pushed into the frozen dirt before the frost locks the earth solid.
+- go_out (my field): Clear the south corner and plant the garlic.
+- mood: restless
+
+## 15/12/2026, 20:52:04
+I have been outside enough today, so I want to stay in and look at the stars through my telescope.
+> I have been outside enough today, so I want to stay in and look at the stars through my telescope.
+- do (look through my telescope at Saturn): look at the stars
+- mood: calm
+
+## 15/12/2026, 21:00:30
+I want to go outside to the library since I haven't been there today, and then look at the stars.
+> I want to go outside to the library since I haven't been there today, and then look at the stars.
+- go_out (the library): Go to the library
+- mood: calm
+
+## 15/12/2026, 21:49:16
+I want some quiet time to listen to the house after being out in the cold all day.
+> I want some quiet time to listen to the house after being out in the cold all day.
+- do (by the north window): Sit by the window and listen.
+- mood: calm
+
+## 15/12/2026, 21:57:21
+I want to look through my telescope at Mizar through the north window because the sky is clear and I am pulled towards the stars.
+> I want to look through my telescope at Mizar through the north window because the sky is clear and I am pulled towards the stars.
+- do (look through my telescope at Mizar): Let us look at Mizar.
+- mood: calm
+
+## 15/12/2026, 22:13:00
+Before I slept I looked back at my week. I spent far too much time making songs and messing with code while my room filled up with clutter. I missed spending real time getting my hands into the soil.
+For tomorrow: Record the sound of water dripping into an iron bucket to test its pitch.; Sand the plain wooden bench on the porch until it is smooth to touch.; Stitch a sturdy canvas patch over the tear on my elbow..
+
+## 15/12/2026, 22:13:00
+Good night. Pip went to sleep.
+
+## 16/12/2026, 07:00:33
+I am full of energy and my hands itch to make something, so I will go outside to look around and shape the land.
+> I am full of energy and my hands itch to make something, so I will go outside to look around and shape the land.
+- eat (butter): My tummy is rumbling. I eat something first.
+- mood: energetic
+
+## 16/12/2026, 07:11:10
+I want to keep working on my mechanical planetarium since my hands itch to make something today.
+> I want to keep working on my mechanical planetarium since my hands itch to make something today.
+- do (go on building bookshelf_mechanical_planetarium): Work on the planetarium project
+- mood: energetic
+
+## 16/12/2026, 07:17:00
+My legs want out and my room feels small after nine hours inside. I will go outside for a walk.
+> My legs want out and my room feels small after nine hours inside. I will go outside for a walk.
+- go_out (the pond): Go outside to the pond since the ice holds.
+- mood: restless
+
+## 16/12/2026, 08:25:16
+The morning fog keeps me inside, so I will record the sound of water dripping into an iron bucket.
+> The morning fog keeps me inside, so I will record the sound of water dripping into an iron bucket.
+- record_song (Tin Funnel Scale): Water dripping into the bucket might give a clean pitch in this cold room.
+- mood: calm
+
+## 16/12/2026, 08:33:26
+The cold air makes me want to hear how my songs sound again before I go out.
+> The cold air makes me want to hear how my songs sound again before I go out.
+- eat (butter): The kitchen calls for a warm bite of butter before I move.
+- mood: hungry
+
+## 16/12/2026, 08:38:41
+I want to go outside to the pond because the ice holds and I have not been out for days.
+> I want to go outside to the pond because the ice holds and I have not been out for days.
+- go_out (the pond): I will go to the pond to see the ice.
+- mood: curious
+
+## 16/12/2026, 09:43:51
+My hands itch to make something, so I will have a quiet moment by the window and listen to the house.
+> My hands itch to make something, so I will have a quiet moment by the window and listen to the house.
+- do (by the north window): Sit by the window and do nothing for a bit.
+- mood: restless
+
+## 16/12/2026, 09:52:47
+I want to go out to the pond because the ice holds and it is quiet there.
+> I want to go out to the pond because the ice holds and it is quiet there.
+- go_out (the pond): Go to the pond to see the ice.
+- mood: restless
+
+## 16/12/2026, 11:00:32
+I am restless and my room feels like it is crowding me, so I will mend my clothes and head to the square to break this loop of staying inside.
+> I am restless and my room feels like it is crowding me, so I will mend my clothes and head to the square to break this loop of staying inside.
+- make_clothes (sturdy canvas patch): The tear on my elbow is annoying.
+- mood: restless
+
+## 16/12/2026, 11:08:37
+I want to see if that note on the square is worth my time.
+- go_out (the square): I want to see if that note on the square is worth my time.
+- mood: restless
+
+## 16/12/2026, 11:24:47
+My plants look sad.
+- water (basil, mint): My plants look sad.
+- mood: restless
+
+## 16/12/2026, 11:29:53
+My room feels too full and I am restless, so I will go out to the library for some quiet space.
+> My room feels too full and I am restless, so I will go out to the library for some quiet space.
+- go_out (the library): I need to get out of this crowded room.
+- mood: restless
+
+## 16/12/2026, 12:34:35
+I am full of energy and restless, so I want to go outside for a change of scenery.
+> I am full of energy and restless, so I want to go outside for a change of scenery.
+- go_out (the square): Go to the square for a change
+- mood: restless
+
+## 16/12/2026, 12:50:59
+I am restless and my room feels too full, so I will eat something and go out to the square to see what is on the notice board.
+> I am restless and my room feels too full, so I will eat something and go out to the square to see what is on the notice board.
+- eat (butter): I am very hungry
+- mood: restless
+
+## 16/12/2026, 12:59:04
+I want to see what people are up to
+- go_out: I want to see what people are up to
+- mood: restless
+
+## 16/12/2026, 13:07:30
+My hands itch to make something, so I will build a small music box that plays only when the room gets cold.
+> My hands itch to make something, so I will build a small music box that plays only when the room gets cold.
+- decorate: I want to try building the music box now.
+- do (tell my plant what went wrong and how it felt): That did not work out. I shake it off and tell my plant what went wrong and how it felt.
+- mood: restless
+
+## 16/12/2026, 13:10:08
+The desk is cluttered and the stars are calling, so I will fetch the note on the square before stepping outside to the planetarium.
+> The desk is cluttered and the stars are calling, so I will fetch the note on the square before stepping outside to the planetarium.
+- go_out: Walking over to the square to see what was left for me.
+- mood: restless
+
+## 16/12/2026, 13:26:19
+The stars are calling to me, so I am heading out to the planetarium to look at them.
+> The stars are calling to me, so I am heading out to the planetarium to look at them.
+- go_out (the planetarium): I will go out to the planetarium.
+- mood: restless
+
+## 16/12/2026, 14:23:55
+My desk is crowded and my head is restless, so I will answer that note about the tree and then head to the museum for some quiet.
+> My desk is crowded and my head is restless, so I will answer that note about the tree and then head to the museum for some quiet.
+- walk_to (computer): That note about the tree was nice, I'll reply.
+- go_out (my museum): I have been to the pond too much today, the museum is quiet and undisturbed.
+- mood: restless
+
+## 16/12/2026, 15:06:48
+The evening is settling in and I want to stretch my legs outside after being cooped up, so I am heading out to the green stone.
+> The evening is settling in and I want to stretch my legs outside after being cooped up, so I am heading out to the green stone.
+- go_out (the green stone): Walking over to the quiet fields.
+- mood: restless
+
