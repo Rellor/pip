@@ -12890,3 +12890,8 @@ The stool is in the way of the simulator, and I am restless and want to do somet
 - move_thing (workshop_stool): Get this stool out of the way.
 - mood: restless
 
+## 16/12/2026, 17:20:57
+I need to get moving outside, maybe clear my head.
+- go_out (the square): I need to get moving outside, maybe clear my head.
+- mood: restless
+
