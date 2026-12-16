@@ -12942,3 +12942,8 @@ I want to cook something simple since I am hungry and have not eaten yet.
 - eat (a handful of nuts): My tummy is rumbling. I eat something first.
 - mood: hungry
 
+## 16/12/2026, 20:18:40
+I am hungry, time to cook.
+- cook: I am hungry, time to cook.
+- mood: hungry
+
