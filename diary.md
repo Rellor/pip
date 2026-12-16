@@ -12901,3 +12901,8 @@ I am full of energy and my hands itch to make something, so I will take a quiet 
 - do (by the window): I want a quiet moment by the window to settle my restless head.
 - mood: restless
 
+## 16/12/2026, 17:53:17
+I have not been to my doorstep today.
+- go_out (my doorstep): I have not been to my doorstep today.
+- mood: restless
+
