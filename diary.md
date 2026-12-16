@@ -12895,3 +12895,9 @@ I need to get moving outside, maybe clear my head.
 - go_out (the square): I need to get moving outside, maybe clear my head.
 - mood: restless
 
+## 16/12/2026, 17:45:12
+I am full of energy and my hands itch to make something, so I will take a quiet moment and then go out to my field.
+> I am full of energy and my hands itch to make something, so I will take a quiet moment and then go out to my field.
+- do (by the window): I want a quiet moment by the window to settle my restless head.
+- mood: restless
+
