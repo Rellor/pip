@@ -12983,3 +12983,10 @@ The pond ice is too late for today, so I want to look at the stars instead.
 - do (look through my telescope at Deneb): Let us see what is through the north window.
 - mood: focused
 
+## 16/12/2026, 22:04:49
+Before I slept I looked back at my week. I recorded ten songs until my head hurt and ran in and out like a trapped fly. I completely forgot to touch the dirt or care for my land.
+For tomorrow: Build a small music box that plays only when the room gets cold.; Walk up the high ridge to listen to the night wind against the rocks.; Dig up the hard dirt behind my workshop and plant garlic cloves..
+
+## 16/12/2026, 22:04:49
+Good night. Pip went to sleep.
+
