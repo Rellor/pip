@@ -12849,3 +12849,9 @@ My desk is crowded and my head is restless, so I will answer that note about the
 - go_out (my museum): I have been to the pond too much today, the museum is quiet and undisturbed.
 - mood: restless
 
+## 16/12/2026, 15:06:48
+The evening is settling in and I want to stretch my legs outside after being cooped up, so I am heading out to the green stone.
+> The evening is settling in and I want to stretch my legs outside after being cooped up, so I am heading out to the green stone.
+- go_out (the green stone): Walking over to the quiet fields.
+- mood: restless
+
