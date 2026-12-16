@@ -43,7 +43,7 @@ assert.ok(build.when(fresh(), now) && build.score(fresh()) > build.score(fresh({
 const b = toAnswer({ moves: [{ move: 'build_outside', details: { what: 'a giant wooden clock', why: 'I dreamed of it', where: 'by the pond', metres: 6 }, thought: 'x' }], reason: 'r', mood: 'calm' }, ['build_outside']).steps[0];
 assert.deepEqual([b.action, b.as, b.make, b.details.where, b.details.metres, b.details.what], ['decorate', 'build_outside', true, 'outside by the pond', 6, 'a giant wooden clock']);
 const plain = toAnswer({ moves: [{ move: 'build_outside', details: { what: 'a big piano' }, thought: 'x' }], reason: 'r', mood: 'calm' }, ['build_outside']).steps[0];
-assert.deepEqual([plain.details.where, plain.details.metres], ['outside on my field', 4], 'no place named: his own field, a few metres big');
+assert.deepEqual([plain.details.where, plain.details.metres], ['outside on my field', undefined], 'no place named: his own field; no size named: the game picks one that fits the thing (style.js)');
 assert.equal(toAnswer({ moves: [{ move: 'build_outside', details: { what: 'a bench', where: 'outside in front of my house' }, thought: 'x' }], reason: 'r', mood: 'calm' }, ['build_outside']).steps[0].details.where, 'outside in front of my house');
 // a wall nobody has painted yet is more inviting
 const paint = byName('paint_wall');

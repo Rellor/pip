@@ -308,6 +308,24 @@ const SHAPE_GEO = {
   torus: (s) => new THREE.TorusGeometry(s[0], s[1], 10, 24),
   capsule: (s) => new THREE.CapsuleGeometry(s[0], s[1], 6, 12),
 };
+// What a part is made of (style.js: wood, brick, stone, metal, roof, plaster). What Pip builds outside is drawn with the
+// same skins as the houses of his village, at their real size: [skin, metres one tile covers].
+const MAT_GRAIN = { wood: ['planks', 0.9], brick: ['brick', 1.3], stone: ['stone', 1.7], metal: ['metal', 0.7], roof: ['roof', 1.1], plaster: ['plain', 1.5] };
+const matMaps = new Map();
+function matMap(p, scale = 1) {
+  const m = MAT_GRAIN[p.mat];
+  if (!m) return grain('plain');
+  const s = p.size;
+  let [w, h] = [s[0] * 2, s[0] * 2];
+  if (p.shape === 'box' || p.shape === 'roundbox') [w, h] = s[1] <= s[0] && s[1] <= s[2] ? [s[0], s[2]] : s[2] <= s[0] ? [s[0], s[1]] : [s[2], s[1]]; // its big face
+  else if (p.shape === 'cylinder') [w, h] = [Math.max(s[0], s[1]) * 6.28, s[2]];
+  else if (p.shape === 'cone') [w, h] = [s[0] * 6.28, s[1]];
+  const kind = p.mat === 'wood' && w > h * 1.5 ? 'boards' : m[0]; // a plank lying down: the boards run along it
+  const rx = Math.max(1, Math.round((w * scale) / m[1])), ry = Math.max(1, Math.round((h * scale) / m[1]));
+  const key = `${kind}|${rx}|${ry}`;
+  if (!matMaps.has(key)) matMaps.set(key, grain(kind, rx, ry));
+  return matMaps.get(key);
+}
 function buildDecor(d) {
   const g = new THREE.Group();
   if (d.image) {
@@ -338,7 +356,7 @@ function buildDecor(d) {
     if (!geo) continue;
     const mesh = new THREE.Mesh(
       geo(p.size, p),
-      new THREE.MeshStandardMaterial({ color: p.color, ...(ROUGH && !p.glass ? { map: grain('plain') } : {}), roughness: p.glass ? 0.1 : p.soft ? 0.96 : ROUGH ? 0.9 : 0.7, emissive: p.glow ? p.color : 0x000000, emissiveIntensity: p.glow ? 0.9 : 0, ...(p.glass ? { transparent: true, opacity: 0.2, depthWrite: false } : {}) })
+      new THREE.MeshStandardMaterial({ color: p.color, ...(ROUGH && !p.glass ? { map: p.mat && !p.glow ? matMap(p, d.scale || 1) : grain('plain') } : {}), roughness: p.glass ? 0.1 : p.mat === 'metal' ? 0.55 : p.soft ? 0.96 : ROUGH ? 0.9 : 0.7, ...(p.mat === 'metal' ? { metalness: 0.35 } : {}), emissive: p.glow ? p.color : 0x000000, emissiveIntensity: p.glow ? 0.9 : 0, ...(p.glass ? { transparent: true, opacity: 0.2, depthWrite: false } : {}) })
     );
     mesh.position.set(...p.pos);
     mesh.rotation.set(...p.rot.map((r) => (r * Math.PI) / 180));
@@ -5741,16 +5759,22 @@ function renderMemory(s) {
   const times = (n) => `${n} time${n === 1 ? '' : 's'}`;
   const hobbyLevel = (i) => (i.score >= 6 && (i.practice ?? 0) >= 12 ? ['🏅', 'mastered'] : i.own && !(i.practice > 0) ? ['🌱', 'wants to try it'] : i.own && (i.practice ?? 0) < 6 ? ['🌱', 'trying it'] : i.score >= 6 ? ['💛', 'hobby'] : ['✨', 'interest']);
   fill($('hobbies'), ints.length ? ints.slice(0, 8).map((i) => { const [icon, lvl] = hobbyLevel(i); return el('li', `${icon} ${lvl}: ${i.topic} (${i.own ? 'his own idea, ' : ''}did it ${times(i.practice ?? 0)})${i.own && i.why ? ` — “${i.why}”` : ''}`); }) : [el('li', 'No interests yet. Browsing is how he finds them, or he thinks of one himself.', 'muted')]);
-  { // what he practises: how often he did each kind of thing in his whole life (his body counts every move), and what he never tried
-    const ever = s.ever || {};
-    const KINDS = [['🎶', 'playing music', ['play_piano']], ['🎛️', 'recording songs', ['record_song', 'compose']], ['🎨', 'drawing', ['draw']], ['🖌️', 'painting walls', ['paint_wall']], ['🔨', 'building things', ['decorate']], ['🛠️', 'making his things better', ['change_thing', 'extend_thing']], ['🏗️', 'building big outside', ['build_outside']], ['🖨️', '3D printing', ['print_thing']], ['🧩', 'writing programs', ['make_app', 'update_app']], ['🌐', 'his website', ['make_site', 'update_site']], ['🍳', 'cooking', ['cook']], ['🌱', 'gardening', ['plant', 'water', 'harvest']], ['🚶', 'going outside', ['go_out']], ['📖', 'reading', ['read_book']], ['💻', 'looking things up', ['search_web', 'browse']], ['✍️', 'his diary', ['write_diary']], ['📷', 'taking photos', ['take_photo']], ['🧵', 'sewing', ['make_clothes']], ['⛰️', 'shaping the land', ['shape_land']], ['🕺', 'inventing dances', ['make_move']], ['🪁', 'out with his things', ['play']], ['🎮', 'playing his games', ['play_game']], ['🏛️', 'his museum', ['show_in_museum']], ['❓', 'asking his visitors', ['ask_visitors']]];
-    const rows = KINDS.map(([icon, name, moves]) => ({ icon, name, n: moves.reduce((a, m) => a + (ever[m] || 0), 0) }));
-    const done = rows.filter((r) => r.n > 0).sort((a, b) => b.n - a.n), never = rows.filter((r) => !r.n);
-    const top = Math.max(1, ...done.map((r) => r.n));
-    $('practhead').hidden = $('practlist').hidden = !done.length;
-    fill($('practlist'), done.slice(0, 10).flatMap((r) => { const bar = el('div', null, 'bar'); const i = document.createElement('i'); i.style.width = `${Math.max(3, Math.round((r.n / top) * 100))}%`; bar.append(i); return [el('span', `${r.icon} ${r.name}`), bar, el('span', `${r.n} time${r.n === 1 ? '' : 's'}`, 'n')]; }));
-    $('practnever').hidden = !never.length || !done.length;
-    $('practnever').textContent = never.length ? `Never tried yet: ${never.map((r) => r.name).join(', ')}.` : '';
+  { // his skills: only what he really gets better at (skills.js). A skill grows when he does it and it works, and a
+    // little when he reads about it; a higher level lets him make more. (Before, this listed how often he did every
+    // move in the game, walks and searches too. Those are things he does, not skills.)
+    const SK = { music: ['🎶', 'Music', (l) => `songs up to ${Math.min(16, 2 + l * 2)} bars`], painting: ['🎨', 'Drawing and painting'], sculpture: ['🗿', 'Making things', (l) => `things of up to ${Math.min(40, 6 + l * 4)} parts`], woodwork: ['🪚', 'Woodwork', (l) => `furniture of up to ${Math.min(40, 6 + l * 4)} parts`], sewing: ['🧵', 'Sewing'], gardening: ['🌱', 'Gardening'], cooking: ['🍳', 'Cooking'], coding: ['🧩', 'Writing programs'] };
+    const rows = Object.entries(SK).map(([key, [icon, name, gives]]) => { const xp = Number(s.skills?.[key]) || 0; const lvl = Math.min(10, 1 + Math.floor(Math.sqrt(xp / 2))); const from = 2 * (lvl - 1) ** 2, to = 2 * lvl ** 2; return { icon, name, xp, lvl, part: lvl >= 10 ? 1 : (xp - from) / (to - from), gives: gives ? gives(lvl) : '' }; });
+    const mine = rows.filter((r) => r.xp > 0).sort((x, y) => y.xp - x.xp), never = rows.filter((r) => !r.xp);
+    $('practhead').hidden = $('practlist').hidden = $('practhow').hidden = !mine.length;
+    fill($('practlist'), mine.flatMap((r) => {
+      const bar = el('div', null, 'bar');
+      bar.title = r.lvl >= 10 ? 'the highest level' : `${Math.round(r.part * 100)}% of the way to level ${r.lvl + 1}`;
+      const i = document.createElement('i'); i.style.width = `${Math.max(4, Math.round(((r.lvl - 1 + r.part) / 10) * 100))}%`; bar.append(i);
+      const label = el('span', null, 'sk'); label.append(el('span', `${r.icon} ${r.name}`), ...(r.gives ? [el('small', r.gives, 'muted')] : []));
+      return [label, bar, el('span', `level ${r.lvl} of 10`, 'n')];
+    }));
+    $('practnever').hidden = !never.length || !mine.length;
+    $('practnever').textContent = never.length ? `Not started yet: ${never.map((r) => r.name.toLowerCase()).join(', ')}.` : '';
   }
   { // his one big dream (dream.js): what it is, why, and what he did for it
     const d = s.bigDream ?? null, past = (s.pastDreams ?? []).at(-1) ?? null;
@@ -5868,8 +5892,6 @@ function renderMind(s) {
   const goals = s.intent?.items || [];
   const goalText = (g) => g.text.replace(/\s*\([a-z_]+\)/g, '').replace(/:\s*/, ': ');
   fill($('goals'), goals.map((g) => el('li', g.gone ? `✕ ${goalText(g)} (he let this go: ${String(g.gone).replace(/^I have/, 'he has')})` : `${g.done ? '✓' : '○'} ${goalText(g)}`, g.done || g.gone ? 'done' : '')));
-  const skills = Object.entries(s.skills || {}).filter(([, xp]) => xp > 0);
-  if ($('skills')) fill($('skills'), skills.length ? skills.map(([k, xp]) => el('span', `${k} ${Math.min(10, 1 + Math.floor(Math.sqrt(xp / 2)))}`, 'chip')) : [el('span', 'just starting', 'muted')]);
   const interests = s.interests || [];
   fill($('interests'), interests.length ? interests.map((i) => el('span', i, 'chip')) : [el('span', 'none yet', 'muted')]);
   // Parts of his mind with nothing in them yet are left out, so the page stays short.

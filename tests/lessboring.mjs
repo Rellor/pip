@@ -94,7 +94,7 @@ const offered = (s, n = 60, at = Date.parse('2026-12-10T10:10:00Z')) => {
   const out = execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', PIP_FAKE_MOVE: 'do', PIP_FAKE_WHAT: 'Build a plain wooden rack zq to clear the floor' }, timeout: 120_000 });
   assert.ok(out.includes('he really makes it (decorate)'), out.slice(0, 600));
   const s = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.ok(s.decor.length === before + 1 && /rack zq/.test(s.decor.at(-1).name), 'the rack stands in his room');
+  assert.ok(s.decor.length >= before && /rack zq/.test(s.decor.at(-1).name) && s.decor.filter((d) => /rack zq/.test(d.name)).length === 1, 'the rack stands in his room'); // (by name: his wake-up may also tidy what stood double outside)
   assert.ok(s.log.some((e) => e.action === 'decorate' && /rack zq/.test(e.name ?? '') && !e.failed));
   fs.rmSync(work, { recursive: true, force: true });
 }
