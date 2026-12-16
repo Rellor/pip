@@ -165,7 +165,7 @@ const owner = (extra = {}) => { const s = { weather: clear, ...extra }; giveTele
   const ask = s.asks.find((a) => a.id === 'ask-scope');
   assert.equal(ask.status, 'done'); assert.ok(/window/.test(ask.given[0]), 'the want came true, at the window');
   assert.ok(!(s.arrivals ?? []).some((a) => isTelescope(a.what)) && !(s.playthings ?? []).some((p) => isTelescope(p.name)), 'it is not a plaything in a box');
-  const e = s.log.find((x) => x.as === 'look_telescope');
+  const e = s.log.findLast((x) => x.as === 'look_telescope'); // (the newest: the real Pip has looked through it by now)
   assert.ok(e, `he looked\n${out.slice(-1500)}`);
   assert.equal(e.target, 'Saturn'); assert.equal(e.window, 'west'); assert.equal(e.view.type, 'saturn'); assert.ok(e.first && /rings/.test(e.saw) && !e.failed);
   assert.equal(s.telescope.at, 'west'); assert.equal(s.telescope.seen.Saturn.n, 1);

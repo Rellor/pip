@@ -193,9 +193,9 @@ const now = Date.parse('2026-12-14T10:00:00Z');
   const fam = FAMILIES.find((f) => f.key === 'clothes');
   noteMove(s, 'make_clothes', { now });
   assert.equal(s.did.make_clothes, new Date(now).toISOString(), 'the game keeps when he last did each move');
-  assert.equal(lastTouched(s, fam, now), now);
+  assert.ok(lastTouched(s, fam, now) >= now, 'touched now (or later, when the real Pip made clothes after this test\'s clock)');
   assert.ok(!untouched(s, now).some((f) => f.key === 'clothes'));
-  assert.ok(untouched(s, now + 8 * DAY).some((f) => f.key === 'clothes'), 'eight days later it is untouched again');
+  assert.ok(untouched(s, Math.max(now, lastTouched(s, fam, now)) + 8 * DAY).some((f) => f.key === 'clothes'), 'eight days later it is untouched again');
   assert.ok('done' in daySummary({ today: { day: 'x', done: { draw: 2, do: 5, eat: 1 } } }) && daySummary({ today: { day: 'x', done: { draw: 2, do: 5, eat: 1 } } }).done.draw === 2, 'a kept day counts every move');
 
   const w = weekLines(s, now);

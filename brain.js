@@ -155,7 +155,7 @@ export function toAnswer(reply, offered = MOVE_NAMES) {
     }
     if (name === 'build_outside') { // a thing made out in his world: the same making as decorate, at a place outside
       const where = clip(d.where ?? d.place ?? '', 60).replace(/^\s*outside\s*/i, '') || 'on my field';
-      steps.push({ action: 'decorate', as: 'build_outside', details: { what: clip(d.what ?? d.name, 140), why: clip(d.why, 200), ...(clip(d.form, 60) ? { form: clip(d.form, 60) } : {}), ...(d.project ? { project: d.project } : {}), where: `outside ${where}`, ...(Number(d.metres) > 0 ? { metres: Number(d.metres) } : { metres: 4 }) }, thought, enjoyment: 7, needs: '', make: true });
+      steps.push({ action: 'decorate', as: 'build_outside', details: { what: clip(d.what ?? d.name, 140), why: clip(d.why, 200), ...(clip(d.form, 60) ? { form: clip(d.form, 60) } : {}), ...(d.project ? { project: d.project } : {}), where: `outside ${where}`, ...(Number(d.metres) > 0 ? { metres: Number(d.metres) } : {}) }, thought, enjoyment: 7, needs: '', make: true });
       continue;
     }
     if (name === 'write') { // a text of his own, in one of many forms (forms.js): the smart model writes it, like a design

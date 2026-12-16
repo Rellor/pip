@@ -67,7 +67,8 @@ const THINK_ROOM = 3000; // these models think before they answer, and the think
 import { ensureBehaviors, behaviorProblem } from './behaviors.js';
 import { preflight, MAX_SONGS_PER_DAY } from './limits.js';
 import { ensureBlueprints, makeBlueprint, markBuilt, capabilityGuide, blueprintGaps, requestAbility } from './blueprints.js';
-import { settleRoom, isOutside, purposeProblem, purposeHint, setFronts, rehangPictures, enoughOf, fullKinds, kindsWord, wantsOneMore, roomThings, roomHasPlenty, roomIsFull, ROOM_FULL, makeDecor, updateDecor, storeAway, MAX_STORED, takeOut, squareUp, cleanParts, placeTool, takeTool, composeSong, extendThing, sizeOf, placePicture, printPhoto, removePicture, moveThing, setChest, setFurniture, accessProblem, ART_MAX, MAX_PER_DAY } from './decor.js';
+import { villageFit, fitVillage, VILLAGE_NOTE } from './style.js';
+import { settleRoom, twinOutside, placeOfOutside, oneOfEachOutside, isOutside, purposeProblem, purposeHint, setFronts, rehangPictures, enoughOf, fullKinds, kindsWord, wantsOneMore, roomThings, roomHasPlenty, roomIsFull, ROOM_FULL, makeDecor, updateDecor, storeAway, MAX_STORED, takeOut, squareUp, cleanParts, placeTool, takeTool, composeSong, extendThing, sizeOf, placePicture, printPhoto, removePicture, moveThing, setChest, setFurniture, accessProblem, ART_MAX, MAX_PER_DAY } from './decor.js';
 import { cleanSvg, sketchStyle, MAX_ART_PER_DAY } from './art.js';
 import { cleanApp, applyEdits, MAX_APPS, MAX_APPS_PER_DAY } from './apps.js';
 import { lessonsFrom, themeFatigue } from './mirror.js';
@@ -310,7 +311,11 @@ async function loadState() {
   moveMusicBack(state); // once: the piano and studio things come back from the old studio (no memory of it: Bas wants it forgotten)
   keepWindowsClear(state);
   const tidied = settleRoom(state.decor); // nothing floats: what stands on something really stands on it (decor.js)
-  if (tidied.length) happened(state, `Things in my room were put right: ${tidied.slice(0, 4).join('; ')}.`);
+  if (tidied.length) happened(state, `Things of mine were put right: ${tidied.slice(0, 4).join('; ')}.`);
+  state.stored = Array.isArray(state.stored) ? state.stored : [];
+  for (const line of oneOfEachOutside(state.decor, state.stored)) happened(state, `${line}.`);
+  const fitted = fitVillage(state.decor); // what stands outside fits his village: a size he can use, the village's materials (style.js)
+  if (fitted.length) happened(state, `Things I built outside were made to fit: ${fitted.slice(0, 3).join('; ')}.`);
   state.studio ??= { songs: [] };
   state.studio.songs = Array.isArray(state.studio.songs) ? state.studio.songs : [];
   return state;
@@ -946,7 +951,7 @@ async function makeIt(s, soul, system, st) {
     const lessons = lessonsFor(s, st.action);
     const recipes = current ? [] : recipesFor(s, st.action, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`);
     const notes = notesFor(s, `${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.why ?? ''} ${st.details?.change ?? ''}`, st.details?.project);
-    const mctx = { form: form ? `${form.how || `${form.say}.`}${form.key === 'map' && formMove(st) !== 'decorate' ? ` What I built out there myself: ${s.decor.filter((x) => x.kind === 'outside').slice(-6).map((x) => x.name).join(', ') || 'nothing yet'}.` : ''}` : '', site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned)].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s, st)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', howto: ['make_app', 'update_app'].includes(st.action) ? cardText(cardsFor(`${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`)) : '', tricks: ['make_app', 'update_app'].includes(st.action) ? learnedLines(s) : TRICK_KIND[st.action] && !st.details?.print ? learnedLines(s, 4, TRICK_KIND[st.action]) : [], tricksOf: { drawing: 'DRAWINGS', thing: 'THINGS', song: 'SONGS' }[TRICK_KIND[st.action]] ?? 'PROGRAMS', soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
+    const mctx = { form: form ? `${form.how || `${form.say}.`}${form.key === 'map' && formMove(st) !== 'decorate' ? ` What I built out there myself: ${s.decor.filter((x) => x.kind === 'outside').slice(-6).map((x) => x.name).join(', ') || 'nothing yet'}.` : ''}` : '', site: ['make_site', 'update_site'].includes(st.action) ? siteMaterial(s) : '', spot: st.action === 'decorate' ? [spotNote(s, st.details), budgetNote(planned), isOutside(st.details?.where) ? VILLAGE_NOTE : null].filter(Boolean).join('\n') : '', drawn: st.action === 'draw' ? `${drawnNote(s, st)}${st.as === 'paint_wall' ? '\nTHIS ONE IS NOT FOR PAPER: I paint it big on a wall outside in my world, like a mural. So: a few strong shapes and colours that can be read from across the street, no frame and no paper edge, the whole picture filled.' : ''}` : '', howto: ['make_app', 'update_app'].includes(st.action) ? cardText(cardsFor(`${st.details?.what ?? ''} ${st.details?.name ?? ''} ${st.details?.change ?? ''}`)) : '', tricks: ['make_app', 'update_app'].includes(st.action) ? learnedLines(s) : TRICK_KIND[st.action] && !st.details?.print ? learnedLines(s, 4, TRICK_KIND[st.action]) : [], tricksOf: { drawing: 'DRAWINGS', thing: 'THINGS', song: 'SONGS' }[TRICK_KIND[st.action]] ?? 'PROGRAMS', soul, step: st, rules: makerSpec(st.action), room, skill, current, build, bugs: appNow?.bugs?.join('; ') || (/^fix /.test(String(st.details?.change ?? '')) ? st.details.change : ''), lessons, recipes, notes, have: st.action === 'record_song' ? `${[...instruments(s), 'drums'].join(', ')} (only these)` : `tools: ${s.tools.map((t) => t.name).join(', ') || 'none yet'}` };
     const mprompt = makerPrompt(mctx);
     if (process.env.PIP_DUMP) await appendFile(`${process.env.PIP_DUMP}.maker`, `\n\n=================== ${st.action}\n${mprompt}`);
     const think = ['make_app', 'update_app', 'make_site', 'update_site'].includes(st.action) ? { think: 'high' } : {}; // code needs the most thought
@@ -2005,8 +2010,17 @@ async function wakeUp() {
       const out = isOutside(st.details.where);
       const placed = { ...designate(state, st.details), ...(out ? { worldOpen: [...new Set([...unlockedKeys(state), ...knownKeys(state)])] } : {}) }; // no place said: the game puts it where it belongs. Outside: only where he knows the way
       const built = settle(sizeWords(cleanParts(st.details.parts) ?? [], st.details.name), { kind: placeKind({ ...st.details, ...placed }) }); // the builder makes it hold together (build.js); a "tiny" thing is tiny
-      const sized = keepWithin(out && Number(st.details.metres) > 0 ? built.parts : roomScale(built.parts, st.details), st.planned?.fit); // (never bigger than what the dry run showed to fit)
-      st.made = makeDecor(state.decor, { ...st.details, ...placed, parts: sized, uses: st.uses }, stepStart); // built at the size of his room (outside: as big as he said)
+      const vf = out ? villageFit(built.parts, { name: st.details.name || st.details.what, metres: st.details.metres, big: st.as === 'build_outside' }) : null; // outside: a size that fits what it is, a seat he can sit on, the village's materials (style.js)
+      if (vf?.metres) st.details.metres = vf.metres;
+      const sized = keepWithin(out && Number(st.details.metres) > 0 ? vf.parts : roomScale(vf?.parts ?? built.parts, st.details), st.planned?.fit); // (never bigger than what the dry run showed to fit)
+      const twin = out && state.stored.length < MAX_STORED ? twinOutside(state.decor, st.details.name) : null; // built again under the same name: a new version, not a second one beside it
+      const twinAt = twin ? state.decor.indexOf(twin) : -1;
+      if (twin) state.decor.splice(twinAt, 1);
+      st.made = makeDecor(state.decor, { ...st.details, ...placed, ...(twin ? { prefer: placeOfOutside(twin) } : {}), parts: sized, uses: st.uses }, stepStart); // built at the size of his room (outside: as big as he said)
+      if (st.made?.entry && out) st.made.entry.village = 1;
+      if (st.made?.entry && vf?.notes.length) st.made.hint = `${st.made.hint ? `${st.made.hint} ` : ''}${vf.notes.map((x) => x[0].toUpperCase() + x.slice(1)).join('. ')}.`;
+      if (twin && !st.made?.entry) state.decor.splice(twinAt, 0, twin); // it did not work out: the old one stays
+      else if (twin) { state.stored.push({ ...twin, storedAt: new Date(stepStart).toISOString() }); st.made.hint = `${st.made.hint ? `${st.made.hint} ` : ''}I already had ${/^(a|an|the|my)\s/i.test(twin.name) ? twin.name : `a ${twin.name}`} standing outside: this new one took its place, and the old one is in my chest.`; }
       if (st.made?.entry && !out && !st.made.entry.readyAt && !st.made.entry.image) { const n = startSittings(st.made.entry, stepStart); if (n > 1) st.made.hint = `${st.made.hint ? `${st.made.hint} ` : ''}It is a big thing, so it takes ${n} days: today only the frame stands. I go on with it tomorrow (build_on).`; } // a thing takes a few sittings (sittings.js)
       if (st.made?.entry?.readyAt) { const hours = Math.round((Date.parse(st.made.entry.readyAt) - Date.parse(st.made.entry.at)) / 360_000) / 10; addMemory(state, `I started building my ${st.made.entry.name} ${st.made.entry.label}. It is big: it will take me about ${hours} hours of work before it stands.`, 6, 'memory', new Date(stepStart).toISOString()); }
       const oldCloth = /^(.+) already lies over /.exec(st.made.failed ?? '')?.[1];

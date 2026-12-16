@@ -116,6 +116,7 @@ const triple = (v, lo, hi) => {
 };
 
 // Turns whatever Pip wrote into a clean list of parts, or null when nothing usable is left.
+export const MATS = ['wood', 'brick', 'stone', 'metal', 'roof', 'plaster'];
 export function cleanParts(raw) {
   if (!Array.isArray(raw)) return null;
   const parts = [];
@@ -132,6 +133,7 @@ export function cleanParts(raw) {
       rot: triple(p.rot, -360, 360),
       color: typeof p.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(p.color) ? p.color : '#cccccc',
       glow: p.glow === true,
+      ...(MATS.includes(p.mat) ? { mat: p.mat } : {}), // what it is made of (style.js): the page draws it like the houses of his village
     });
   }
   return parts.length ? parts : null;
@@ -151,13 +153,36 @@ function halfSize(p) {
   }
 }
 
+// Half the size of a part along x, y and z as it really lies once it is turned (the page turns a part around x, then y,
+// then z). Before, a turned part counted as its longest side in every direction: a 1 m rail lying flat counted as 1 m
+// tall, so the game thought a bench reached down to where only that rail "was", and the bench hung in the air.
+export function turnedHalf(p) {
+  const e = halfSize(p);
+  const rot = p.rot ?? [0, 0, 0];
+  if (!rot.some((r) => r) || p.shape === 'sphere') return e;
+  const [x, y, z] = rot.map((r) => (Number(r) * Math.PI) / 180);
+  const [a, b, c, d, f, g] = [Math.cos(x), Math.sin(x), Math.cos(y), Math.sin(y), Math.cos(z), Math.sin(z)];
+  const R = [[c * f, -c * g, d], [a * g + b * f * d, a * f - b * g * d, -b * c], [b * g - a * f * d, b * f + a * g * d, a * c]];
+  const [s0, s1, s2] = p.size;
+  const round = (row, axis, half, r) => Math.abs(row[axis]) * half + r * Math.sqrt(Math.max(0, 1 - row[axis] ** 2)); // a round shape along one axis
+  switch (p.shape) {
+    case 'box':
+    case 'roundbox': return R.map((row) => Math.abs(row[0]) * e[0] + Math.abs(row[1]) * e[1] + Math.abs(row[2]) * e[2]);
+    case 'cylinder': return R.map((row) => round(row, 1, s2 / 2, Math.max(s0, s1)));
+    case 'cone': return R.map((row) => round(row, 1, s1 / 2, s0));
+    case 'torus': return R.map((row) => s0 * Math.sqrt(Math.max(0, 1 - row[2] ** 2)) + s1);
+    default: return R.map((row) => Math.abs(row[1]) * (s1 / 2) + s0); // capsule
+  }
+}
+// How far the lowest point of a thing is above (or below) where it stands, in its own measure. 0 when it stands right.
+export const lowestOf = (parts) => Math.min(...(parts ?? []).filter((p) => Array.isArray(p?.pos) && Array.isArray(p?.size)).map((p) => p.pos[1] - turnedHalf(p)[1]));
+
 // Moves the parts so the object sits on its surface (or hangs flat on a wall) and works out how much to shrink it.
 function fit(parts, kind, lim = {}) {
   const min = [Infinity, Infinity, Infinity];
   const max = [-Infinity, -Infinity, -Infinity];
   for (const p of parts) {
-    let e = halfSize(p);
-    if (p.rot.some((r) => r)) e = e.map(() => Math.max(...e)); // turned parts: use their biggest size every way
+    const e = turnedHalf(p); // turned parts: as they really lie
     for (let i = 0; i < 3; i++) {
       min[i] = Math.min(min[i], p.pos[i] - e[i]);
       max[i] = Math.max(max[i], p.pos[i] + e[i]);
@@ -216,7 +241,34 @@ export function makeDecor(decor, details, atMs, now = Date.now()) {
   if (enough) return { failed: enough.why, hinted: true };
   const parts = cleanParts(d.parts);
   if (!parts) return { failed: 'the shapes did not work out' };
-  return placeParts(decor, { name, why: str(d.why, 200), project: str(d.project, 80), where: d.where, metres: d.metres, worldOpen: d.worldOpen, parts, song: cleanSong(d.song), uses: d.uses, tool: toolKind(d.tool), x: d.x, z: d.z, near_xz: d.near_xz, on: d.on, wall: d.wall, along: d.along, height: d.height, turn: d.turn, ceiling: d.ceiling, next_to: d.next_to, level: d.level, keep: d.keep === true }, atMs, now);
+  return placeParts(decor, { name, why: str(d.why, 200), project: str(d.project, 80), where: d.where, metres: d.metres, worldOpen: d.worldOpen, prefer: d.prefer, parts, song: cleanSong(d.song), uses: d.uses, tool: toolKind(d.tool), x: d.x, z: d.z, near_xz: d.near_xz, on: d.on, wall: d.wall, along: d.along, height: d.height, turn: d.turn, ceiling: d.ceiling, next_to: d.next_to, level: d.level, keep: d.keep === true }, atMs, now);
+}
+
+// ---- One of each outside. He built his "night_sky_mechanical_room" a second time and both stood side by side on his
+// land; when he then changed "it", the change went to the old one. A thing built again under the same name is a new
+// version of it: it takes the old one's place, and the old one goes into his chest (kept, not thrown away).
+const sameName = (n) => String(n ?? '').toLowerCase().replace(/[_\-]+/g, ' ').replace(/^\s*(a|an|the|my)\s+/, '').replace(/\s+/g, ' ').trim();
+export const twinOutside = (decor, name) => (sameName(name) ? (decor ?? []).find((x) => x.kind === 'outside' && !x.image && sameName(x.name) === sameName(name)) ?? null : null);
+// Where a thing outside stands, as a place its new version can take: { x, z, label, rotY, spot }.
+export const placeOfOutside = (o) => (o?.pos ? { x: r3(o.pos[0] - TOWN_X), z: o.pos[2], label: o.label, rotY: o.rotY ?? 0, spot: o.spot } : null);
+// Puts right what already stands double: of things outside with the same name, the one he worked on last stays and the
+// others go into his chest. Returns what was done, in his words (nearly always nothing).
+export function oneOfEachOutside(decor, stored, now = Date.now()) {
+  const done = [];
+  const touched = (o) => Date.parse(o.changedAt ?? o.at ?? o.createdAt ?? 0) || 0;
+  const groups = new Map();
+  for (const o of decor) if (o.kind === 'outside' && !o.image && sameName(o.name)) groups.set(sameName(o.name), [...(groups.get(sameName(o.name)) ?? []), o]);
+  for (const list of groups.values()) {
+    if (list.length < 2) continue;
+    const keep = [...list].sort((a, b) => touched(b) - touched(a))[0];
+    for (const o of list) {
+      if (o === keep || stored.length >= MAX_STORED) continue;
+      decor.splice(decor.indexOf(o), 1);
+      stored.push({ ...o, storedAt: new Date(now).toISOString() });
+      done.push(`I had two things called ${o.name} standing outside, so the older one is in my chest now and the one I worked on last stands`);
+    }
+  }
+  return done;
 }
 
 // ---- The chest: things he does not want in the room right now are kept, not deleted.
@@ -730,7 +782,10 @@ function moveThingRaw(decor, chest, details, atMs, now = Date.now()) {
     return { name: pic.name, entry: pic, label: pic.label, warn: h.warn };
   }
   const mine = (x) => !x.image && !x.art && x.zone;
-  let e = decor.find((x) => mine(x) && x.name.toLowerCase() === n) ?? decor.find((x) => mine(x) && (x.name.toLowerCase().includes(n) || n.includes(x.name.toLowerCase())));
+  let e = decor.find((x) => mine(x) && x.name.toLowerCase() === n);
+  const fk = e ? null : furnitureKey(n);
+  const itself = fk && [fk, FURNITURE[fk].n, FURNITURE[fk].n.replace(/^the /, ''), `my ${fk}`].includes(n); // "bookshelf" is the bookshelf, not his "bookshelf_mechanical_planetarium"
+  if (!e && !itself) e = decor.find((x) => mine(x) && (x.name.toLowerCase().includes(n) || n.includes(x.name.toLowerCase())));
   if (!e && furnitureKey(n) && turnRad(d.turn) !== null) return { failed: 'furniture stands square to the walls: only things he made on the floor can be turned' };
   if (!e && furnitureKey(n)) return moveFurniture(decor, furnNow, furnitureKey(n), d, atMs, now);
   if (!e) return { failed: 'there is nothing with that name in his room' };
@@ -1944,6 +1999,8 @@ function placeOutside(decor, spec, parts, atMs, now, moving = false) {
     at: new Date(atMs + 6000).toISOString(), createdAt: new Date(now).toISOString(),
     ...(!moving && buildMinutes(metres) ? { readyAt: new Date(atMs + 6000 + buildMinutes(metres) * 60_000).toISOString() } : {}), // big: it stands only after he built it
   });
+  const pref = spec.prefer && Number.isFinite(spec.prefer.x) && Number.isFinite(spec.prefer.z) ? spec.prefer : null; // a new version of a thing that stood there: the same place when it fits
+  if (pref && !inWay(pref.x, pref.z)) return { entry: { ...entry(pref.x, pref.z, pref.label ?? 'outside on my land, beside the square', pref.rotY ?? 0), ...(pref.spot ? { spot: pref.spot } : {}) } };
   if (!spot || spot.key === 'plot') {
     const spots = [];
     for (let x = PLOT.x0 + hw + 0.6; x <= PLOT.x1 - hw - 0.6; x += 1) for (let z = PLOT.z0 + hd + 0.8; z <= PLOT.z1 - hd - 0.6; z += 1) spots.push([x, z, (x - PLOT.x0) * 1.6 + Math.abs(z - (PLOT.z0 + PLOT.z1) / 2) * 0.35]);
@@ -2321,6 +2378,14 @@ function levelRiders(decor, at = new Date().toISOString()) {
 export function settleRoom(decor, now = Date.now()) {
   const fixed = [];
   const at = new Date(now).toISOString();
+  for (const o of decor) { // gravity for the thing itself: its lowest point is where it stands (on the floor, on a top, on the ground outside)
+    if (!['floor', 'surface', 'outside'].includes(o.kind) || o.image || o.cover || !o.parts?.length) continue;
+    const low = lowestOf(o.parts);
+    if (!Number.isFinite(low) || Math.abs(low) * (o.scale || 1) < 0.02) continue;
+    o.parts = o.parts.map((p) => ({ ...p, pos: [p.pos[0], r3(p.pos[1] - low), p.pos[2]] }));
+    o.updatedAt = at;
+    if (low > 0) fixed.push(`${o.name} hung ${Math.round(low * (o.scale || 1) * 100) / 100} m in the air, so it stands on the ${o.kind === 'surface' ? 'top' : 'ground'} now`);
+  }
   for (const o of decor) { if (liesFlat(o)) o.flat = true; else if (o.flat) delete o.flat; } // for the page: he walks over a rug he made
   for (const o of decor.filter((x) => x.cover && x.pos)) { // cloth first: things stand on it
     const laid = relayCover(decor, o, now);

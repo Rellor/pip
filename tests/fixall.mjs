@@ -147,6 +147,7 @@ const live = () => JSON.parse(fs.readFileSync(new URL('../web/state.json', impor
     Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
     st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
     if (st.plan) st.plan.queue = [];
+    { const seen = new Set(); st.decor = st.decor.filter((d) => d.kind !== 'outside' || (!seen.has(d.name) && seen.add(d.name))); } // (what stands double outside is tidied at his wake-up: not what these tests count)
     change(st);
     fs.writeFileSync(file, JSON.stringify(st));
     return { work, file };
@@ -154,25 +155,25 @@ const live = () => JSON.parse(fs.readFileSync(new URL('../web/state.json', impor
   const run = (work, env) => execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', PIP_NO_OUT: '1', PIP_FAKE_MOVE: 'do', ...env }, timeout: 120_000 });
   // "saw scrap pine and hammer together a tray": no making word in it, and still the tray is made
   {
-    let before = 0;
-    const { work, file } = setUp((st) => { before = st.decor.length; });
+    let before = new Set(); // (by id: his wake-up may also tidy what stood double outside, so the count alone can stay the same)
+    const { work, file } = setUp((st) => { before = new Set(st.decor.map((d) => d.id)); });
     const out = run(work, { PIP_FAKE_WHAT: 'Saw some scrap pine and hammer together a tray zq for my desk' });
     assert.ok(out.includes('he really makes it (decorate)'), out.slice(0, 800));
     const s = JSON.parse(fs.readFileSync(file, 'utf8'));
-    assert.equal(s.decor.length, before + 1, 'the tray stands in his room');
+    assert.equal(s.decor.filter((d) => !before.has(d.id)).length, 1, 'the tray stands in his room');
     assert.ok(s.log.some((e) => e.action === 'decorate' && !e.failed));
     assert.ok(!(s.curious?.interests ?? []).some((i) => /\s[|—–]\s/.test(i.topic)), 'the one-time change ran');
     fs.rmSync(work, { recursive: true, force: true });
   }
   // the same odd free step for the third time: the small model says what it means, and the thing is made
   {
-    let before = 0;
+    let before = new Set();
     const said = 'knock up a wobbly zq thing from odds and ends';
-    const { work, file } = setUp((st) => { before = st.decor.length; st.today.said = [said, said]; });
+    const { work, file } = setUp((st) => { before = new Set(st.decor.map((d) => d.id)); st.today.said = [said, said]; });
     const out = run(work, { PIP_FAKE_WHAT: said, PIP_FAKE_KIND: 'make_thing', PIP_FAKE_KIND_WHAT: 'a wobbly zq stand' });
     assert.ok(/said 3 times today: it means make_thing/.test(out) && out.includes('he really makes it (decorate)'), out.slice(0, 800));
     const s = JSON.parse(fs.readFileSync(file, 'utf8'));
-    assert.equal(s.decor.length, before + 1);
+    assert.equal(s.decor.filter((d) => !before.has(d.id)).length, 1);
     assert.equal(s.today.meant?.[0]?.kind, 'make_thing');
     fs.rmSync(work, { recursive: true, force: true });
   }
