@@ -12884,3 +12884,9 @@ The workshop_stool blocks the simulator, so moving it clears my space. Adding a 
 - decorate (workshop_stool): The stool blocks my access to the simulator.
 - mood: restless
 
+## 16/12/2026, 17:15:53
+The stool is in the way of the simulator, and I am restless and want to do something useful.
+> The stool is in the way of the simulator, and I am restless and want to do something useful.
+- move_thing (workshop_stool): Get this stool out of the way.
+- mood: restless
+
