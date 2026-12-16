@@ -12872,3 +12872,9 @@ I will sit by the north window and watch the sky for a while.
 - do (north window): I will sit by the north window and watch the sky for a while.
 - mood: calm
 
+## 16/12/2026, 16:52:19
+I am full of energy and want to use my telescope since the stars keep pulling at me.
+> I am full of energy and want to use my telescope since the stars keep pulling at me.
+- do (look through my telescope at Vega through the west window): Let's look at Vega through the west window.
+- mood: curious
+
