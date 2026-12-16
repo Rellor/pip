@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Heavy Plates</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: #151618;
+      color: #9d9ea3;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    header {
+      text-align: center;
+      padding: 4px 0;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #d6d7dc;
+      letter-spacing: 1.5px;
+    }
+    p.sub {
+      margin: 4px 0 0 0;
+      font-size: 0.72rem;
+      color: #63646a;
+    }
+    .controls {
+      background: #1e1f23;
+      border: 1px solid #2e2f35;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+    }
+    .row label {
+      width: 80px;
+      color: #888990;
+    }
+    .row input[type=range] {
+      flex: 1;
+      margin: 0 8px;
+      accent-color: #8f6c40;
+      height: 4px;
+    }
+    .val {
+      width: 50px;
+      text-align: right;
+      color: #c99354;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .plate {
+      background: #24252a;
+      border: 2px solid #36373f;
+      box-shadow: inset 1px 1px 0 #444650, 0 4px 8px rgba(0,0,0,0.45);
+      border-radius: 6px;
+      padding: 16px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .plate .name {
+      font-weight: bold;
+      font-size: 0.82rem;
+      color: #c0c1c8;
+    }
+    .plate .hz {
+      font-size: 0.68rem;
+      color: #676870;
+    }
+    .plate .key {
+      font-size: 0.6rem;
+      color: #4a4b52;
+      border: 1px solid #36373d;
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-top: 2px;
+    }
+    .plate.active {
+      background: #312920;
+      border-color: #9c6e32;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.7), 0 0 10px rgba(180, 120, 50, 0.25);
+      transform: translateY(1px);
+    }
+    .plate.active .name {
+      color: #ffd8a0;
+    }
+    .plate.active .hz {
+      color: #d19452;
+    }
+    .shudder {
+      animation: shake 0.05s infinite alternate;
+    }
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-1px, 0.8px); }
+      100% { transform: translate(0.8px, -0.6px); }
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    button.btn {
+      flex: 1;
+      padding: 9px;
+      background: #222327;
+      border: 1px solid #3d3e46;
+      color: #a0a1a8;
+      font-family: inherit;
+      font-size: 0.78rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button.btn:active {
+      background: #191a1d;
+    }
+    button#stop-btn {
+      border-color: #553333;
+      color: #c86b6b;
+    }
+    #start-mask {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(18, 19, 21, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 20px;
+      text-align: center;
+    }
+    #start-mask p {
+      font-size: 0.8rem;
+      color: #888990;
+      max-width: 250px;
+      line-height: 1.4;
+      margin: 8px 0 16px 0;
+    }
+    #start-mask button {
+      padding: 12px 24px;
+      font-size: 0.9rem;
+      background: #6e4e26;
+      color: #f0e6dc;
+      border: 1px solid #946933;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div id="start-mask">
+    <div style="font-size: 1.1rem; color: #dedfe4; font-weight: bold;">Heavy Plates</div>
+    <p>Eight thick tones. Touch or hold number keys 1 to 8.</p>
+    <button id="wake-btn">Turn on Audio</button>
+  </div>
+
+  <div class="container" id="board">
+    <header>
+      <h1>HEAVY PLATES</h1>
+      <p class="sub">Hold two together to hear the beat</p>
+    </header>
+
+    <div class="controls">
+      <div class="row">
+        <label for="pitch-range">Pitch bias</label>
+        <input type="range" id="pitch-range" min="-20" max="20" value="0">
+        <span class="val" id="pitch-val">0 Hz</span>
+      </div>
+      <div class="row">
+        <label for="vol-range">Master vol</label>
+        <input type="range" id="vol-range" min="0" max="100" value="75">
+        <span class="val" id="vol-val">75%</span>
+      </div>
+    </div>
+
+    <div class="grid" id="plate-grid"></div>
+
+    <div class="actions">
+      <button class="btn" id="stop-btn">Stop All Tones</button>
+    </div>
+  </div>
+
+  <script>
+    const plateData = [
+      { id: 0, name: "Mud Well", freq: 43, type: "sine", key: "1" },
+      { id: 1, name: "Wet Iron", freq: 52, type: "triangle", key: "2" },
+      { id: 2, name: "Sickly Beat", freq: 58, type: "sawtooth", detune: 3, key: "3" },
+      { id: 3, name: "Toad Belly", freq: 65, type: "square", filter: 130, key: "4" },
+      { id: 4, name: "Deep Floor", freq: 38, type: "sine", key: "5" },
+      { id: 5, name: "Lead Bell", freq: 82, type: "sine", filter: 190, key: "6" },
+      { id: 6, name: "Dull Motor", freq: 96, type: "sawtooth", filter: 160, key: "7" },
+      { id: 7, name: "Coal Seam", freq: 114, type: "triangle", key: "8" }
+    ];
+
+    let ctx = null;
+    let masterGain = null;
+    let lowFilter = null;
+    let pitchBias = 0;
+    const activeVoices = {};
+    const domElements = {};
+
+    function initAudio() {
+      if (!ctx) {
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
+        lowFilter = ctx.createBiquadFilter();
+        lowFilter.type = "lowpass";
+        lowFilter.frequency.setValueAtTime(220, ctx.currentTime);
+
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.75, ctx.currentTime);
+
+        lowFilter.connect(masterGain);
+        masterGain.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
+      document.getElementById('start-mask').style.display = 'none';
+    }
+
+    function updateShudder() {
+      const board = document.getElementById('board');
+      if (Object.keys(activeVoices).length > 0) {
+        board.classList.add('shudder');
+      } else {
+        board.classList.remove('shudder');
+      }
+    }
+
+    function startPlate(id) {
+      if (!ctx) initAudio();
+      if (activeVoices[id]) return;
+
+      const item = plateData[id];
+      const baseF = Math.max(20, item.freq + pitchBias);
+
+      const osc1 = ctx.createOscillator();
+      osc1.type = item.type;
+      osc1.frequency.setValueAtTime(baseF, ctx.currentTime);
+
+      const oscs = [osc1];
+
+      if (item.detune) {
+        const osc2 = ctx.createOscillator();
+        osc2.type = item.type;
+        osc2.frequency.setValueAtTime(baseF + item.detune, ctx.currentTime);
+        oscs.push(osc2);
+      }
+
+      let localDest = lowFilter;
+      let customFilter = null;
+      if (item.filter) {
+        customFilter = ctx.createBiquadFilter();
+        customFilter.type = "lowpass";
+        customFilter.frequency.setValueAtTime(item.filter, ctx.currentTime);
+        customFilter.connect(lowFilter);
+        localDest = customFilter;
+      }
+
+      const vGain = ctx.createGain();
+      vGain.gain.setValueAtTime(0.001, ctx.currentTime);
+      vGain.gain.setTargetAtTime(0.45, ctx.currentTime, 0.04);
+      vGain.connect(localDest);
+
+      oscs.forEach(o => {
+        o.connect(vGain);
+        o.start();
+      });
+
+      activeVoices[id] = {
+        oscs: oscs,
+        gain: vGain,
+        baseFreq: item.freq,
+        detune: item.detune || 0
+      };
+
+      if (domElements[id]) {
+        domElements[id].classList.add('active');
+      }
+      updateShudder();
+    }
+
+    function stopPlate(id) {
+      const voice = activeVoices[id];
+      if (!voice || !ctx) return;
+
+      voice.gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
+      const now = ctx.currentTime;
+      setTimeout(() => {
+        voice.oscs.forEach(o => {
+          try { o.stop(now + 0.06); o.disconnect(); } catch (err) {}
+        });
+        voice.gain.disconnect();
+      }, 80);
+
+      delete activeVoices[id];
+      if (domElements[id]) {
+        domElements[id].classList.remove('active');
+      }
+      updateShudder();
+    }
+
+    function stopAll() {
+      Object.keys(activeVoices).forEach(id => stopPlate(id));
+    }
+
+    const grid = document.getElementById('plate-grid');
+    plateData.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'plate';
+      div.innerHTML = '<span class="name">' + p.name + '</span>' +
+                      '<span class="hz">' + p.freq + ' Hz</span>' +
+                      '<span class="key">key ' + p.key + '</span>';
+
+      div.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        try { div.setPointerCapture(e.pointerId); } catch (err) {}
+        startPlate(p.id);
+      });
+
+      const release = (e) => {
+        e.preventDefault();
+        stopPlate(p.id);
+      };
+
+      div.addEventListener('pointerup', release);
+      div.addEventListener('pointercancel', release);
+
+      grid.appendChild(div);
+      domElements[p.id] = div;
+    });
+
+    const pitchInput = document.getElementById('pitch-range');
+    const pitchVal = document.getElementById('pitch-val');
+    pitchInput.addEventListener('input', () => {
+      pitchBias = parseInt(pitchInput.value, 10);
+      pitchVal.textContent = (pitchBias > 0 ? '+' : '') + pitchBias + ' Hz';
+      if (ctx) {
+        Object.keys(activeVoices).forEach(id => {
+          const v = activeVoices[id];
+          const f = Math.max(20, v.baseFreq + pitchBias);
+          v.oscs[0].frequency.setTargetAtTime(f, ctx.currentTime, 0.05);
+          if (v.oscs[1]) {
+            v.oscs[1].frequency.setTargetAtTime(f + v.detune, ctx.currentTime, 0.05);
+          }
+        });
+      }
+    });
+
+    const volInput = document.getElementById('vol-range');
+    const volVal = document.getElementById('vol-val');
+    volInput.addEventListener('input', () => {
+      const v = parseInt(volInput.value, 10);
+      volVal.textContent = v + '%';
+      if (masterGain && ctx) {
+        masterGain.gain.setTargetAtTime(v / 100, ctx.currentTime, 0.03);
+      }
+    });
+
+    document.getElementById('stop-btn').addEventListener('click', stopAll);
+    document.getElementById('wake-btn').addEventListener('click', initAudio);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+      }
+      if (e.repeat) return;
+      const match = plateData.find(p => p.key === e.key);
+      if (match) {
+        startPlate(match.id);
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const match = plateData.find(p => p.key === e.key);
+      if (match) {
+        stopPlate(match.id);
+      }
+    });
+  </script>
+</body>
+</html>
