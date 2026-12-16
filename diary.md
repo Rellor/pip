@@ -12855,3 +12855,54 @@ The evening is settling in and I want to stretch my legs outside after being coo
 - go_out (the green stone): Walking over to the quiet fields.
 - mood: restless
 
+## 16/12/2026, 15:58:06
+My room feels restless and full, so I want to step outside into the crisp air and clear my head.
+> My room feels restless and full, so I want to step outside into the crisp air and clear my head.
+- go_out (my field): I need some air and haven't been to my field yet today.
+- mood: restless
+
+## 16/12/2026, 16:38:36
+The winter cold is settling in and I want to spend some quiet time looking through the north window at the stars.
+> The winter cold is settling in and I want to spend some quiet time looking through the north window at the stars.
+- eat (pancakes): My tummy is rumbling. I eat something first.
+- mood: calm
+
+## 16/12/2026, 16:46:41
+I will sit by the north window and watch the sky for a while.
+- do (north window): I will sit by the north window and watch the sky for a while.
+- mood: calm
+
+## 16/12/2026, 16:52:19
+I am full of energy and want to use my telescope since the stars keep pulling at me.
+> I am full of energy and want to use my telescope since the stars keep pulling at me.
+- do (look through my telescope at Vega through the west window): Let's look at Vega through the west window.
+- mood: curious
+
+## 16/12/2026, 17:06:19
+The workshop_stool blocks the simulator, so moving it clears my space. Adding a detail to the star machine keeps my big dream moving forward.
+> The workshop_stool blocks the simulator, so moving it clears my space. Adding a detail to the star machine keeps my big dream moving forward.
+- decorate (workshop_stool): The stool blocks my access to the simulator.
+- mood: restless
+
+## 16/12/2026, 17:15:53
+The stool is in the way of the simulator, and I am restless and want to do something useful.
+> The stool is in the way of the simulator, and I am restless and want to do something useful.
+- move_thing (workshop_stool): Get this stool out of the way.
+- mood: restless
+
+## 16/12/2026, 17:20:57
+I need to get moving outside, maybe clear my head.
+- go_out (the square): I need to get moving outside, maybe clear my head.
+- mood: restless
+
+## 16/12/2026, 17:45:12
+I am full of energy and my hands itch to make something, so I will take a quiet moment and then go out to my field.
+> I am full of energy and my hands itch to make something, so I will take a quiet moment and then go out to my field.
+- do (by the window): I want a quiet moment by the window to settle my restless head.
+- mood: restless
+
+## 16/12/2026, 17:53:17
+I have not been to my doorstep today.
+- go_out (my doorstep): I have not been to my doorstep today.
+- mood: restless
+
