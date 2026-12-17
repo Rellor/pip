@@ -13008,3 +13008,9 @@ I want to work on my bookshelf mechanical planetarium because I am on day two an
 - do (go on building bookshelf_mechanical_planetarium): finish the third day of my planetarium
 - mood: focused
 
+## 17/12/2026, 08:22:26
+I finished the planetarium and want to go outside to dig up the hard dirt behind my workshop and plant garlic cloves.
+> I finished the planetarium and want to go outside to dig up the hard dirt behind my workshop and plant garlic cloves.
+- go_out (my field): I will go outside to my field to plant the garlic.
+- mood: focused
+
