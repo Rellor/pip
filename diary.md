@@ -13043,3 +13043,8 @@ My desk is too crowded.
 - move_thing (night_sky_slider_box): My desk is too crowded.
 - mood: focused
 
+## 17/12/2026, 10:50:25
+I should finish that goal before I get distracted again.
+- go_out (behind my workshop): I should finish that goal before I get distracted again.
+- mood: focused
+
