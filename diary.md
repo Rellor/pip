@@ -13032,3 +13032,9 @@ I want to head outside to the pond because the air in here feels too stale and h
 - go_out (the pond): Going out for some cold air.
 - mood: focused
 
+## 17/12/2026, 10:37:14
+My room feels too full so I am moving my stool and clearing my desk. Then I am finally going to plant those garlic cloves I have been putting off.
+> My room feels too full so I am moving my stool and clearing my desk. Then I am finally going to plant those garlic cloves I have been putting off.
+- move_thing (workshop_stool): Get the stool out of the way so I can actually walk.
+- mood: focused
+
