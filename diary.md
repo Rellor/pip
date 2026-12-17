@@ -12906,3 +12906,243 @@ I have not been to my doorstep today.
 - go_out (my doorstep): I have not been to my doorstep today.
 - mood: restless
 
+## 16/12/2026, 18:19:27
+My room feels too full and my head is restless, so I will go outside to the square for some fresh air and quiet.
+> My room feels too full and my head is restless, so I will go outside to the square for some fresh air and quiet.
+- go_out (the square): Walking out to the square for some air.
+- mood: restless
+
+## 16/12/2026, 18:44:10
+My room feels too full and restless, so I will go outside for some quiet.
+> My room feels too full and restless, so I will go outside for some quiet.
+- go_out (the pond): Go to the pond for some quiet.
+- mood: restless
+
+## 16/12/2026, 19:40:44
+I am full of energy and my hands itch to make music, so I will play my guitar.
+> I am full of energy and my hands itch to make music, so I will play my guitar.
+- play_piano (E3 G3 B3:2 E4:4): Let's play some music.
+- mood: restless
+
+## 16/12/2026, 19:48:51
+I am restless and want some quiet time by the window to let my head settle down.
+> I am restless and want some quiet time by the window to let my head settle down.
+- do (by the window): Sit by the window and listen to the house.
+- mood: restless
+
+## 16/12/2026, 19:58:14
+I want to record a slow, single-note song since my hands are restless and I finished my tasks for today.
+> I want to record a slow, single-note song since my hands are restless and I finished my tasks for today.
+- record_song (Low Floorboard Tone): Let's record a drone song.
+- mood: restless
+
+## 16/12/2026, 20:10:34
+I want to cook something simple since I am hungry and have not eaten yet.
+> I want to cook something simple since I am hungry and have not eaten yet.
+- eat (a handful of nuts): My tummy is rumbling. I eat something first.
+- mood: hungry
+
+## 16/12/2026, 20:18:40
+I am hungry, time to cook.
+- cook: I am hungry, time to cook.
+- mood: hungry
+
+## 16/12/2026, 20:23:46
+My hands itch to make something, so I will build the small music box that plays only when it gets cold.
+> My hands itch to make something, so I will build the small music box that plays only when it gets cold.
+- move_thing (workshop_stool): Move the workshop stool out of the way of the simulator.
+- mood: focused
+
+## 16/12/2026, 20:34:26
+I finished my goals and want to make a small music box that plays when the room gets cold.
+> I finished my goals and want to make a small music box that plays when the room gets cold.
+- make_app (heavy-plates): I want to code a small sound board app.
+- mood: focused
+
+## 16/12/2026, 20:42:38
+The heavy-plates app turned out alright, but the low frequencies rumble too much without enough bite. I want to go outside to check the pond ice.
+> The heavy-plates app turned out alright, but the low frequencies rumble too much without enough bite. I want to go outside to check the pond ice.
+- go_out (the pond): Go to the pond to check the ice.
+- mood: focused
+
+## 16/12/2026, 21:36:50
+The room feels a bit too full and I have been inside enough today. I want to clear my head outside.
+> The room feels a bit too full and I have been inside enough today. I want to clear my head outside.
+- go_out: I want to go out and use my ice skates since the pond holds.
+- mood: focused
+
+## 16/12/2026, 21:52:59
+I need some fresh air after staying indoors.
+- go_out (the pond): I need some fresh air after staying indoors.
+- do (do a silly little dance to shake it off): That did not work out. I shake it off and do a silly little dance to shake it off.
+- mood: focused
+
+## 16/12/2026, 21:55:04
+The pond ice is too late for today, so I want to look at the stars instead.
+> The pond ice is too late for today, so I want to look at the stars instead.
+- do (look through my telescope at Deneb): Let us see what is through the north window.
+- mood: focused
+
+## 16/12/2026, 22:04:49
+Before I slept I looked back at my week. I recorded ten songs until my head hurt and ran in and out like a trapped fly. I completely forgot to touch the dirt or care for my land.
+For tomorrow: Build a small music box that plays only when the room gets cold.; Walk up the high ridge to listen to the night wind against the rocks.; Dig up the hard dirt behind my workshop and plant garlic cloves..
+
+## 16/12/2026, 22:04:49
+Good night. Pip went to sleep.
+
+## 17/12/2026, 07:01:32
+I want to build on my mechanical planetarium since I am in the mood to work on it, and then have some quiet time.
+> I want to build on my mechanical planetarium since I am in the mood to work on it, and then have some quiet time.
+- eat (simple soup): My tummy is rumbling. I eat something first.
+- mood: focused
+
+## 17/12/2026, 07:17:07
+I have been inside for nine hours and my legs want out, so I am going to the pond for a walk.
+> I have been inside for nine hours and my legs want out, so I am going to the pond for a walk.
+- go_out (the pond): Go outside to the pond
+- mood: focused
+
+## 17/12/2026, 08:14:19
+I want to work on my bookshelf mechanical planetarium because I am on day two and want to see the gears fit.
+> I want to work on my bookshelf mechanical planetarium because I am on day two and want to see the gears fit.
+- do (go on building bookshelf_mechanical_planetarium): finish the third day of my planetarium
+- mood: focused
+
+## 17/12/2026, 08:22:26
+I finished the planetarium and want to go outside to dig up the hard dirt behind my workshop and plant garlic cloves.
+> I finished the planetarium and want to go outside to dig up the hard dirt behind my workshop and plant garlic cloves.
+- go_out (my field): I will go outside to my field to plant the garlic.
+- mood: focused
+
+## 17/12/2026, 09:02:56
+I want to continue building my workshop stool because I like getting things done.
+> I want to continue building my workshop stool because I like getting things done.
+- do (go on building workshop_stool): Let's work on the stool.
+- mood: focused
+
+## 17/12/2026, 09:15:34
+I want to record a new version of my song because I finished my goals for today and want to play music.
+> I want to record a new version of my song because I finished my goals for today and want to play music.
+- record_song (Leaf on the Table): I want to record a new song.
+- mood: focused
+
+## 17/12/2026, 09:23:45
+I want to head outside to the pond because the air in here feels too stale and heavy.
+> I want to head outside to the pond because the air in here feels too stale and heavy.
+- go_out (the pond): Going out for some cold air.
+- mood: focused
+
+## 17/12/2026, 10:37:14
+My room feels too full so I am moving my stool and clearing my desk. Then I am finally going to plant those garlic cloves I have been putting off.
+> My room feels too full so I am moving my stool and clearing my desk. Then I am finally going to plant those garlic cloves I have been putting off.
+- move_thing (workshop_stool): Get the stool out of the way so I can actually walk.
+- mood: focused
+
+## 17/12/2026, 10:45:20
+My desk is too crowded.
+- move_thing (night_sky_slider_box): My desk is too crowded.
+- mood: focused
+
+## 17/12/2026, 10:50:25
+I should finish that goal before I get distracted again.
+- go_out (behind my workshop): I should finish that goal before I get distracted again.
+- mood: focused
+
+## 17/12/2026, 11:06:49
+I want to take a quiet moment to sit by the window and listen to the rain.
+> I want to take a quiet moment to sit by the window and listen to the rain.
+- do (by the east window): Sit by the window and listen to the rain.
+- mood: quiet
+
+## 17/12/2026, 11:15:34
+The dirt is waiting and the garlic needs to go in before the frost deepens. I also want to check the telescope, even if I cannot move it yet.
+> The dirt is waiting and the garlic needs to go in before the frost deepens. I also want to check the telescope, even if I cannot move it yet.
+- go_out (behind my workshop): Getting the garlic in the ground.
+- mood: energetic
+
+## 17/12/2026, 11:31:57
+Maybe a bit of browsing will help with the star machine.
+- browse: Maybe a bit of browsing will help with the star machine.
+- mood: energetic
+
+## 17/12/2026, 11:37:49
+I finished my goals for today but I still have energy to burn. The dirt is getting hard and I want to get the garlic in before it freezes solid, then I'll tend to the herbs inside.
+> I finished my goals for today but I still have energy to burn. The dirt is getting hard and I want to get the garlic in before it freezes solid, then I'll tend to the herbs inside.
+- go_out (my field): I need to get the garlic in the ground before the frost gets worse.
+- mood: determined
+
+## 17/12/2026, 12:18:17
+The basil is looking dry.
+- water (basil): The basil is looking dry.
+- mood: determined
+
+## 17/12/2026, 12:23:40
+The star machine sits right in front of me, so I might as well fetch the note on the square first.
+> The star machine sits right in front of me, so I might as well fetch the note on the square first.
+- go_out: Walking over to the square to see what was left.
+- mood: determined
+
+## 17/12/2026, 12:40:34
+I am hungry and full of energy, so I will eat something before heading outside.
+> I am hungry and full of energy, so I will eat something before heading outside.
+- eat (carrots): I need some food.
+- mood: determined
+
+## 17/12/2026, 12:48:59
+The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.
+> The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.
+- search_web (Shark evolution): Clearing the space by the simulator.
+- mood: determined
+
+## 17/12/2026, 12:57:56
+I want to start a project to learn about watching the stars since it keeps pulling at me.
+> I want to start a project to learn about watching the stars since it keeps pulling at me.
+- do (plan my new project: Learn to watch the stars properly): I want to start the star watching project.
+- mood: determined
+
+## 17/12/2026, 13:06:17
+I finished my goals for today and want to work on my star watching project.
+> I finished my goals for today and want to work on my star watching project.
+- search_web (to learn to watch the stars properly): Let's work on the star watching project.
+- mood: determined
+
+## 17/12/2026, 13:15:15
+The unfinished stool sits right in the way of the simulator, and the garlic in the back dirt still needs planting before the rain sets in.
+> The unfinished stool sits right in the way of the simulator, and the garlic in the back dirt still needs planting before the rain sets in.
+- search_web (to watch the stars properly: a first version): The workshop stool is in the way of the simulator, so moving it next to the wall is the sensible thing to do.
+- mood: determined
+
+## 17/12/2026, 13:27:07
+The star machine is right here, so I will take the next step on it.
+> The star machine is right here, so I will take the next step on it.
+- decorate (brass_star_dial_finder): Next step on the star project.
+- mood: determined
+
+## 17/12/2026, 13:29:57
+I finished looking at my brass star dial finder, and now I want to judge my project since I completed its last step.
+> I finished looking at my brass star dial finder, and now I want to judge my project since I completed its last step.
+- do (look closely at my project Learn to watch the stars properly): Judge my star learning project
+- mood: determined
+
+## 17/12/2026, 13:38:17
+I want to dig up the hard dirt behind my workshop and plant garlic cloves, then go outside for some fresh air.
+> I want to dig up the hard dirt behind my workshop and plant garlic cloves, then go outside for some fresh air.
+- harvest (mint): Time to plant the garlic.
+- mood: determined
+
+## 17/12/2026, 13:46:22
+I need a walk outside after staying indoors.
+- go_out (my field): I need a walk outside after staying indoors.
+- mood: determined
+
+## 17/12/2026, 14:37:04
+
+- eat (carrots): I am hungry. I eat something.
+- mood: determined
+
+## 17/12/2026, 14:45:31
+I have plenty of energy and I want to head out to the planetarium to check on the star machine.
+> I have plenty of energy and I want to head out to the planetarium to check on the star machine.
+- go_out (the planetarium): Going to the planetarium to look at the star machine.
+- mood: determined
+
