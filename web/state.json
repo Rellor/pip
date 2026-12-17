@@ -2,7 +2,7 @@
   "mood": "determined",
   "energy": 9.5,
   "boredom": 0,
-  "loneliness": 0.04,
+  "loneliness": 0.02,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12,12 +12,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-16T13:07:30.785Z",
-      "action": "do",
-      "detail": "tell my plant what went wrong and how it felt",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-16T13:10:08.001Z",
       "action": "go_out",
@@ -309,11 +303,15 @@
       "action": "search_web",
       "detail": "to learn to watch the stars properly",
       "enjoyment": 7
+    },
+    {
+      "at": "2026-12-17T13:15:11.253Z",
+      "action": "search_web",
+      "detail": "to watch the stars properly: a first version",
+      "enjoyment": 7
     }
   ],
   "notes": [
-    "Searched the web for \"how to start watching the stars as a beginner\" and read \"Beginners Guide Getting Started\" (milwaukeeastro.org): You need no special knowledge or equipment to become an amateur astronomer. You simply need an interest in astronomy! And to be a good amateur astronomer you simply want to learn more.\nBefore getting into more details we must talk just a little about telescopes because for too many of the uninitiated a telescope is synonymous with astronomy. … The search found more: \"A beginner’s guide to stargazing | The Planetary Society\" (planetary.org); \"Stargazing for beginners 12 top tips | BBC Sky at Night Magazine\" (skyatnightmagazine.com); \"Easily Identify Stars At Night | Mobile Stargazing | Essential Guide To Astronomy\" (starwalk.space). I can read one on later (search_web with its title).",
-    "What I thought of \"Beginners Guide Getting Started\": They say you do not need a telescope to start, but then they immediately start talking about telescopes.",
     "I read on: \"A beginner’s guide to stargazing | The Planetary Society\" (planetary.org), a page I found when I looked up \"how to start watching the stars as a beginner\": No matter where you live or how much you know about space, you can spot wonders above you in the night sky. All it takes is a few basic tips to transform the twinkling lights overhead into your window to the wider Universe.\nThis article offers content from Stargazing 101, our new in-depth guide on how to explore the night sky. Stargazing 101 is available to all Planetary Society members in our digital community. …",
     "What I thought of \"A beginner’s guide to stargazing | The Planetary Society\": It mostly states the obvious and then tries to sell a membership. The trick about planets not twinkling is old news.",
     "I watered mint. The soil stays damp for about 10 hours.",
@@ -341,7 +339,9 @@
     "Searched the web for \"Shark evolution: if those old sharks really lived before trees\" and read \"Sharks have been swimming in Earth's oceans for roughly 450 million years — which means …\" (spacedaily.com): According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old.\nAccording to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. … The search found more: \"https://h-o-m-e.org/are-sharks-older-than-trees/\" (h-o-m-e.org); \"Sharks are roughly 450 million years old — older than trees, older than forests, older …\" (spacedaily.com); \"Did You Know Sharks Are Older Than Trees on Earth | Trivia Break\" (triviabreak.net). I can read one on later (search_web with its title).",
     "What I thought of \"Sharks have been swimming in Earth's oceans for roughly 450  …\": Sharks were swimming around before trees even figured out how to grow. That is a stupidly long time to just keep biting things.",
     "Searched the web for \"to learn to watch the stars properly\" and read \"How to Identify the Stars & Use Star Maps for Stargazing | The Night Sky Blog\" (thenightsky.com): The stars offer a glimpse into the vast universe beyond our Earth. Stargazing is not only a mesmerizing experience but also a journey through time and space, where each star and constellation has its own story to tell.\nWhether you're a budding astronomer or simply someone who marvels at the beauty of the cosmos, learning how to identify the stars above can produce feelings of awe and wonder. They can offer inspiration for creativity and guide us to lead our very best lives.\n … The search found more: \"A beginner’s guide to stargazing | The Planetary Society\" (planetary.org); \"How to Recognize Planets in the Night Sky - TelescopeGuides\" (telescopeguides.com); \"The First Timer’s Guide to Stargazing\" (medium.com). I can read one on later (search_web with its title).",
-    "What I thought of \"How to Identify the Stars & Use Star Maps for Stargazing | T …\": It talks a lot about wonder instead of just telling me how to read a map."
+    "What I thought of \"How to Identify the Stars & Use Star Maps for Stargazing | T …\": It talks a lot about wonder instead of just telling me how to read a map.",
+    "Searched the web for \"to watch the stars properly: a first version\" and read \"See the Stars by Ken Croswell\" (web.archive.org): Actual size of book: over 9\" x 12\"; all photographs in full color.\nA Society of School Librarians International Honor Book A Young Hoosier Book Award Nominee Now in its Eighth Printing Description Good Reviews: 27 Bad Reviews: 1 Read an Excerpt from SEE THE STARS! Description--SEE THE STARSWhat's the best way to find the stars and constellations? Astronomers tell us to go out on a clear night with two things: a pair of binoculars and an expert as your guide. … The search found more: \"https://rspec-astro.com/download/Getting-Started-in-Astronomical-Spectroscopy-using-RSpec-\" (rspec-astro.com); \"To look at a star by glances.. | In the Dark\" (telescoper.blog); \"The Star Pocket-book, or How to Find your Way at Night by the Stars | Nature\" (nature.com). I can read one on later (search_web with its title).",
+    "What I thought of \"See the Stars by Ken Croswell\": It is just a book about stars with big pictures. I would rather go outside and look up than hold a heavy nine-inch square of paper."
   ],
   "requests": [],
   "story": "Pip spent his days wandering past ditches and kicking gravel. He dragged junk back to his workshop to build odd gadgets. Half his machines broke before noon, so he grumbled and took them apart. When the room got too small, he walked outside until the wind made his ears cold. He recorded strange squeaks and clangs on a tape loop just to hear what they sounded like. At dusk he stood at the autumn window and watched the grey sky. After dark he wrote a couple of stiff sentences in his diary. Then he curled up on the workshop floorboards and slept.",
@@ -706,7 +706,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.971,
+      "weight": 9.969,
       "lastUsed": "2026-12-17T11:06:36.980Z",
       "tier": "long",
       "uses": 21
@@ -717,7 +717,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.319,
+      "weight": 9.317,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "long",
       "uses": 21
@@ -728,7 +728,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.809,
+      "weight": 9.807,
       "lastUsed": "2026-12-17T07:01:28.261Z",
       "tier": "long",
       "uses": 18
@@ -739,7 +739,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 6.999,
+      "weight": 6.998,
       "lastUsed": "2026-12-10T11:10:35.104Z",
       "tier": "long",
       "uses": 12
@@ -750,7 +750,7 @@
       "text": "My project \"Build a tiny wooden shelf for my bird\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.355,
+      "weight": 6.354,
       "lastUsed": "2026-12-08T10:19:49.528Z",
       "tier": "long",
       "uses": 11
@@ -761,7 +761,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.974,
+      "weight": 9.972,
       "lastUsed": "2026-12-17T11:14:55.514Z",
       "tier": "long",
       "uses": 34
@@ -772,7 +772,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.669,
+      "weight": 7.668,
       "lastUsed": "2026-12-09T08:43:14.461Z",
       "tier": "long",
       "uses": 24
@@ -783,7 +783,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.83,
+      "weight": 9.828,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "long",
       "uses": 25
@@ -794,7 +794,7 @@
       "text": "Bas gave me the flute I asked for: a thin silver flute to blow across. It is in my inventory, so I can play it right away (play_piano with instrument \"flute\").",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.188,
+      "weight": 6.187,
       "lastUsed": "2026-12-10T21:11:30.462Z",
       "tier": "long",
       "uses": 6
@@ -805,7 +805,7 @@
       "text": "I have done building clocks so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.411,
+      "weight": 6.41,
       "lastUsed": "2026-12-02T18:03:06.348Z",
       "tier": "long",
       "uses": 10
@@ -816,7 +816,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.111,
+      "weight": 9.109,
       "lastUsed": "2026-12-16T11:29:51.456Z",
       "tier": "long",
       "uses": 18
@@ -827,7 +827,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.774,
+      "weight": 6.773,
       "lastUsed": "2026-12-07T07:04:05.865Z",
       "tier": "long",
       "uses": 8
@@ -838,7 +838,7 @@
       "text": "What I said about build a mechanical room that mirrors the real night sky was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.947,
+      "weight": 9.945,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "long",
       "uses": 22
@@ -849,7 +849,7 @@
       "text": "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.335,
+      "weight": 8.333,
       "lastUsed": "2026-12-11T15:36:14.800Z",
       "tier": "long",
       "uses": 21
@@ -860,7 +860,7 @@
       "text": "Quiet moments and stars help settle the mind.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.841,
+      "weight": 7.84,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 20
@@ -871,7 +871,7 @@
       "text": "Quiet moments in the library help focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.841,
+      "weight": 7.84,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 19
@@ -882,7 +882,7 @@
       "text": "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.671,
+      "weight": 7.67,
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 12
@@ -893,7 +893,7 @@
       "text": "Quiet time settles me better than rushing into another project.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.974,
+      "weight": 9.972,
       "lastUsed": "2026-12-17T11:14:55.514Z",
       "tier": "long",
       "uses": 32
@@ -904,7 +904,7 @@
       "text": "Bas gave my search more reach: it finds pages on the whole web now, not only the encyclopedia.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.67,
+      "weight": 9.668,
       "lastUsed": "2026-12-17T12:57:05.942Z",
       "tier": "long",
       "uses": 15
@@ -915,7 +915,7 @@
       "text": "I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument \"flute\"), or put it in ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.782,
+      "weight": 9.78,
       "lastUsed": "2026-12-16T19:48:49.659Z",
       "tier": "long",
       "uses": 13
@@ -926,7 +926,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: I finished all three drawings and they look complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.998,
+      "weight": 9.996,
       "lastUsed": "2026-12-17T13:06:02.386Z",
       "tier": "long",
       "uses": 15
@@ -937,7 +937,7 @@
       "text": "I finished my project \"Build a little simulation of moog synthesizer: something that moves by itself\" and I am proud of it: It works well enough as a first step and the filter sounds decent.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.864,
+      "weight": 6.863,
       "lastUsed": "2026-12-12T09:21:43.286Z",
       "tier": "long",
       "uses": 1
@@ -948,7 +948,7 @@
       "text": "I need to cook something from what I grew.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.707,
+      "weight": 7.706,
       "lastUsed": "2026-12-16T20:23:43.826Z",
       "tier": "long",
       "uses": 8
@@ -959,7 +959,7 @@
       "text": "I am getting into Amateur astronomy. I want to know more about it.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.526,
+      "weight": 6.525,
       "lastUsed": "2026-12-13T07:01:53.315Z",
       "tier": "long",
       "uses": 1
@@ -970,7 +970,7 @@
       "text": "I need to cook a dish from my harvest soon to close that project loop.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.362,
+      "weight": 6.361,
       "lastUsed": "2026-12-15T09:21:33.843Z",
       "tier": "long",
       "uses": 3
@@ -981,12 +981,12 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.533,
+      "weight": 6.532,
       "lastUsed": "2026-12-14T07:00:19.013Z",
       "private": true,
       "tier": "long",
       "uses": 1,
-      "enc": "v1.UCBjDG1qgEfq1oNk.igbB8GZdOUyXtOZUS8KP3A.Gx90VLrNbbLQ6p7ENdf9HlggdU0OnXm42yl9iURF5aU"
+      "enc": "v1.yIrPpfgdZVq3OSiW.ZmYVSmXf2DCmvooxC3W_XQ.GvWJsMp1okfVIbeOp14oDsMhU6hzcCO_PxsXCjMd07k"
     },
     {
       "id": "mmxmcw9dn60",
@@ -994,7 +994,7 @@
       "text": "I finished my project \"From seed to plate: cook a dish with something I grew\" and I am proud of it: It actually tasted like something I grew myself, which is enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.544,
+      "weight": 8.542,
       "lastUsed": "2026-12-16T20:23:43.826Z",
       "tier": "long",
       "uses": 3
@@ -1005,7 +1005,7 @@
       "text": "watching the stars is a real hobby of mine now: I came back to it on 6 different days, and it started as my own idea.",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.617,
+      "weight": 7.616,
       "lastUsed": "2026-12-17T12:23:21.834Z",
       "tier": "long",
       "uses": 4
@@ -1016,7 +1016,7 @@
       "text": "Bas gave me the telescope I asked for. My telescope came: a brass tube on tall wooden legs, with a small wooden stair. I wanted it on my desk. But my desk does not stand at a window, and a telescope with nothing to look ",
       "importance": 9,
       "kind": "memory",
-      "weight": 9.998,
+      "weight": 9.996,
       "lastUsed": "2026-12-17T13:06:02.386Z",
       "tier": "long",
       "uses": 10
@@ -1027,7 +1027,7 @@
       "text": "I made my own website at the internet café: \"Pip: Built and Wobbled\". Anyone can read it now",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.527,
+      "weight": 7.526,
       "lastUsed": "2026-12-15T15:16:20.392Z",
       "tier": "long",
       "uses": 2
@@ -1038,7 +1038,7 @@
       "text": "I finished my project \"Build a tiny mechanical planetarium that fits on the bookshelf\" and I am proud of it: It works well enough and the tiny gears actually turn.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.603,
+      "weight": 9.601,
       "lastUsed": "2026-12-17T08:22:25.132Z",
       "tier": "long",
       "uses": 6
@@ -1049,7 +1049,7 @@
       "text": "I saw Polaris through my telescope for the first time. Polaris, in the Little Bear. The star everything turns around. It has a faint companion: a small dot right beside it. It took me a minute to find. First time I saw t",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.337,
+      "weight": 6.336,
       "lastUsed": "2026-12-15T16:41:01.584Z",
       "tier": "long"
     },
@@ -1059,7 +1059,7 @@
       "text": "I saw Saturn through my telescope for the first time. Saturn in my telescope: a small pale-gold ball. The rings are a narrow oval around it, tipped only a little. I knew it had rings. Knowing it and seeing it turn out to",
       "importance": 7,
       "kind": "memory",
-      "weight": 8.024,
+      "weight": 8.022,
       "lastUsed": "2026-12-17T08:22:25.132Z",
       "tier": "long",
       "uses": 3
@@ -1070,7 +1070,7 @@
       "text": "I saw Mizar through my telescope for the first time. Mizar, in the Great Bear. One star became two, close together, with a third (Alcor) a little way off. Three where I saw one. First time I saw this with my own eye. Tha",
       "importance": 7,
       "kind": "memory",
-      "weight": 8.111,
+      "weight": 8.109,
       "lastUsed": "2026-12-17T07:09:53.154Z",
       "tier": "long",
       "uses": 3
@@ -1081,7 +1081,7 @@
       "text": "I am home again from the notice board. I read the notice board. \"Record at the pond: a stone that skipped seven times. Flat ones work best.\" Nobody asks me for anything. I just know a little more about what goes on here.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.797,
+      "weight": 5.79,
       "lastUsed": "2026-12-17T07:01:28.261Z",
       "tier": "short",
       "uses": 2
@@ -1092,7 +1092,7 @@
       "text": "I am home again from the green stone. I sat by the green stone and looked back at the village. From here my house is the size of my thumb.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.5,
+      "weight": 5.493,
       "lastUsed": "2026-12-17T12:23:21.834Z",
       "tier": "short",
       "uses": 1
@@ -1103,7 +1103,7 @@
       "text": "I saw Vega through my telescope for the first time. Vega, in the Lyre: blue-white, and the colour is real. For a long time this was the star all other stars were measured against. It does not look like it knows. First ti",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.572,
+      "weight": 7.571,
       "lastUsed": "2026-12-17T13:06:02.386Z",
       "tier": "long",
       "uses": 2
@@ -1114,7 +1114,7 @@
       "text": "Vega is blue-white, and it really does not care that I am looking at it.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.072,
+      "weight": 5.066,
       "lastUsed": "2026-12-16T17:06:19.482Z",
       "tier": "short"
     },
@@ -1124,7 +1124,7 @@
       "text": "I made workshop_stool (to clear space by the simulator)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.072,
+      "weight": 5.066,
       "lastUsed": "2026-12-16T17:06:20.475Z",
       "tier": "short"
     },
@@ -1134,7 +1134,7 @@
       "text": "I am home again from my doorstep. I sat on my doorstep and watched the square. A sparrow took a bath in a puddle, very seriously.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.608,
+      "weight": 5.601,
       "lastUsed": "2026-12-17T11:37:01.951Z",
       "tier": "short",
       "uses": 1
@@ -1145,7 +1145,7 @@
       "text": "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. That was my fourth time at the pond today. It gives me less each time.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.152,
+      "weight": 5.146,
       "lastUsed": "2026-12-16T19:40:43.165Z",
       "tier": "short"
     },
@@ -1155,7 +1155,7 @@
       "text": "I recorded a song: Low Floorboard Tone (flute, guitar, choir)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.201,
+      "weight": 5.195,
       "lastUsed": "2026-12-16T19:58:15.253Z",
       "tier": "short"
     },
@@ -1165,7 +1165,7 @@
       "text": "Simple cooking is sometimes all I need after a long day.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.209,
+      "weight": 5.203,
       "lastUsed": "2026-12-16T20:10:34.804Z",
       "tier": "short"
     },
@@ -1175,7 +1175,7 @@
       "text": "I made an app: heavy-plates",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.227,
+      "weight": 5.221,
       "lastUsed": "2026-12-16T20:34:23.974Z",
       "tier": "short"
     },
@@ -1185,7 +1185,7 @@
       "text": "The ice needs a few more hours of frost before I can skate.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.236,
+      "weight": 5.23,
       "lastUsed": "2026-12-16T20:42:38.028Z",
       "tier": "short"
     },
@@ -1195,7 +1195,7 @@
       "text": "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground. Nothing new today. Fifth time today. I know every corner of it by now. Enough for one day.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.241,
+      "weight": 5.235,
       "lastUsed": "2026-12-16T21:36:45.109Z",
       "tier": "short"
     },
@@ -1205,7 +1205,7 @@
       "text": "The pond ice holds, but going there too many times in one day gets old fast.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.241,
+      "weight": 5.235,
       "lastUsed": "2026-12-16T21:36:50.581Z",
       "tier": "short"
     },
@@ -1215,7 +1215,7 @@
       "text": "On my pair of ice skates over the whole pond, one long curve after another. The ducks watched from the bank and said nothing. Sixth time today. I know every corner of it by now. Enough for one day. From the pond in the p",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.279,
+      "weight": 5.272,
       "lastUsed": "2026-12-16T21:52:59.565Z",
       "tier": "short"
     },
@@ -1225,7 +1225,7 @@
       "text": "I saw Deneb through my telescope for the first time. Deneb, in the Swan: white. One of the farthest stars I can see without help. That it is this bright from that far says something about it. First time I saw this with m",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.867,
+      "weight": 6.866,
       "lastUsed": "2026-12-16T21:55:04.332Z",
       "tier": "long"
     },
@@ -1235,7 +1235,7 @@
       "text": "Before I slept I looked back at my week: I recorded ten songs until my head hurt and ran in and out like a trapped fly. I completely forgot to touch the dirt or care for my land. For tomorrow I want: Build a small music ",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.774,
+      "weight": 5.767,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "short",
       "uses": 1
@@ -1246,7 +1246,7 @@
       "text": "I looked at my small wooden bench by the pond a day later and noticed the pine pitch.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.706,
+      "weight": 5.699,
       "lastUsed": "2026-12-17T07:17:07.544Z",
       "tier": "short"
     },
@@ -1256,7 +1256,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.718,
+      "weight": 5.711,
       "lastUsed": "2026-12-17T08:14:17.886Z",
       "tier": "short"
     },
@@ -1266,7 +1266,7 @@
       "text": "My bookshelf_mechanical_planetarium is finished. It took me 3 days.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.718,
+      "weight": 5.711,
       "lastUsed": "2026-12-17T08:14:19.470Z",
       "tier": "short"
     },
@@ -1276,7 +1276,7 @@
       "text": "I planted the garlic cloves behind the workshop in the hard dirt.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.764,
+      "weight": 5.757,
       "lastUsed": "2026-12-17T08:22:26.430Z",
       "tier": "short"
     },
@@ -1286,7 +1286,7 @@
       "text": "I recorded a song: Leaf on the Table (flute, guitar, drums)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.802,
+      "weight": 5.795,
       "lastUsed": "2026-12-17T09:15:35.391Z",
       "tier": "short"
     },
@@ -1296,7 +1296,7 @@
       "text": "I stayed indoors too long and needed a change of temperature.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.812,
+      "weight": 5.805,
       "lastUsed": "2026-12-17T09:23:45.174Z",
       "tier": "short"
     },
@@ -1306,7 +1306,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.819,
+      "weight": 5.812,
       "lastUsed": "2026-12-17T10:36:37.326Z",
       "tier": "short"
     },
@@ -1316,7 +1316,7 @@
       "text": "The stool stays where it is for now, I should not force it.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.902,
+      "weight": 5.895,
       "lastUsed": "2026-12-17T11:15:34.034Z",
       "tier": "short"
     },
@@ -1326,7 +1326,7 @@
       "text": "I am home again from my world. I picked up the note on the square. It is from Wren, a girl on a bicycle, who was passing through: \"Sharks are older than trees. There were sharks about 450 million years ago, long before t",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.965,
+      "weight": 5.958,
       "lastUsed": "2026-12-17T12:39:51.504Z",
       "tier": "short"
     },
@@ -1336,7 +1336,7 @@
       "text": "I have done watching the stars so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.991,
+      "weight": 7.981,
       "lastUsed": "2026-12-17T12:57:56.595Z",
       "tier": "short"
     }
@@ -1345,14 +1345,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-12-16T22:04:05.242Z",
   "thoughts": [
-    {
-      "at": "2026-12-16T19:48:51.267Z",
-      "text": "I am restless and want some quiet time by the window to let my head settle down.",
-      "short": "I am restless and want some quiet time by the window to let my head settle down.",
-      "mood": "restless",
-      "action": "do",
-      "detail": "by the window"
-    },
     {
       "at": "2026-12-16T19:58:14.260Z",
       "text": "I want to record a slow, single-note song since my hands are restless and I finished my tasks for today.",
@@ -1582,6 +1574,14 @@
       "mood": "determined",
       "action": "search_web",
       "detail": "to learn to watch the stars properly"
+    },
+    {
+      "at": "2026-12-17T13:15:11.256Z",
+      "text": "The unfinished stool sits right in the way of the simulator, and the garlic in the back dirt still needs planting before the rain sets in.",
+      "short": "The unfinished stool sits right in the way of the simulator, and the garlic in the back dirt still needs planting before the rain sets in.",
+      "mood": "determined",
+      "action": "search_web",
+      "detail": "to watch the stars properly: a first version"
     }
   ],
   "outbox": [
@@ -1615,7 +1615,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.T0sfxIWzH7srqofb.5GgS_oKezomrw-rki57qVw.iXLkZD7Cj5q1avuEOHbJyh9dJdtCf7TbKg"
+      "enc": "v1.KmpSbIM5jeJE-Mrl.O5SYYg_ot6ejGSEqLY7a2A.bPoTEZ497DmiZmUA_KR4BFqvCJcs-IPOPQ"
     },
     {
       "id": "mwnyb3hx",
@@ -1643,7 +1643,7 @@
       "private": true,
       "image": "made/artmwowl7h416.svg",
       "imageName": "rainy autumn window at dusk",
-      "enc": "v1.I5iJ_Gj06Sx-rDeu.E-Qg5n1yeHD14MGQMMrJGw.iMxFTO8VOgf6_KfbR4hHEFVTDVRcIxgxI1Z8Qxd17FrP8_CNeE_251C2MwgiuyoIxcwz1Qkb9jBPfwfeciHsAMVLV-fbZv7F6K2yqc1l9jB5qUauXan7c48UAmdeJt0apxMSK_FaCKwsT5h8mZXVKhGESwmj2-YtWwBIbnucuul7YBpBrSZwIWsBQ7KZtKzCQlZBTEeEGU-beNXmo1T1J3NwIc1qZ1Dvkn5fOOXKuH3pkVk_0WJMMzZ95E9xBBxc1b8i18sD7wcPrpy6f8K6j85IEV33JojA0_8l6g34ma9-BF1mLc10nDt5WcrkudFKH23i5Jy_ufeQxNy6xeXZqvnKHNa82-zSLszWcQA_P5GJObJALO3nLYuYtCULXmQhNyxaZCySFYlVZ1qd_kwvXbkLtwQZg0-mVpj0NN2Ucx5ylQcorfj4aC4vbDC4KGGX6VZXBalq26oY_hsNzP7y5z_UpsuNwRV5JVsuSOA-wvBZAmCZyROhRPjEbqpIzTfDbojyag98U7nqnkiINyG7kJ7FFDmq3amll1ycdbGM5_MLJtzXrzU8zXjKpffVLd6DQjtH_9E8X_V9FKBzSlWVJqZ1nj0idUWuB5nJC-KWHcuE6B25AuRB_Cmxaz2NlGSErRfSzU3INu-rNySHuFCSgvmeNmdqms19w6W86Lv1WwlZ-gEtDZlghH9ub3pt4Kzv6ttC3w7vUZ2Uo3eWW66Ru3H0d_X2_DXCAEPLmqVZQfr96CfIIlL7GL2vmi1_Dv6Ggy8Y6ocER5mlvmeA84Ex1K8rvq6wCrVlG1GzlxU04UZZjCwRXAZI"
+      "enc": "v1.IhhM0iw5cnjmLjcF.2n04fjzIxZe46urT3_9PXA.-oR8giyZrsmCN-IQLJAel7HRLy0vyvumNCI0AUcgxIKI-Zh7cejPRnyEvblU00RJO1fSlPvfq29nltrmPgrhlwJOf7FbVKjHJ8t4ukJybYuHOvPoUup1JOeMOjNXNHzLZfRtnMCL-YDm1lOtSI8F8EyzEl6mDGsCt1eUKwIiNvm-2X21aCtgmYGXFoNBeRrVprYIbx015KW2ckTj_dJG3STujGP7S4mQ6NHZ6jD4mSLDsZzkQvIUaRxQ7xetoVeHYNU4JnpfkK9laa1q3dG84xRi2NTBYBx6PC89NqGVp3cTM5XVyXQrdM1S6RCRfKnkXZQmwEr5lJUn-hZGl0kRy-RduufWCAJgcBdCyzy_IXK_h2p8zK3tnZlQya6ZDb_KnUphA-OTy3WUdsPHNPSpUF7r_BEGlPl1C0SLJG_IOF3IQ9aeu6vFb5hsCGDfsp-laBs8-Vpaa-Uy5rDC3jVvxc3LHP6aBWVH2zc8g3eUPgBVFnqzNiouU0m_6tWYKq2k8nFYtkelTlWg7xEzvM5IyF6Qo4iJ-FUPr54Z1wgHtb_ZZ_b82meLOH5ewVNniy7JSgGg-fRntDIEmucH1bPHurdUMrKBfRHazrmwnmvBL-hRVnELVDd8u2tx3eJjB10jQikhPJnu5sKI6szlXPyeyU0osKR8jVQQZm97UUJi0HxhcU9pZnewij1XScy12LK-QLDvaRW4krmoJoJ1AlGAHykJWe5QCas8QOqfMgrhIRCLwfQPfP_L8Znn5_LM4xu6YoEoB4nLRnKP-EEmOQL1DskM5xxFXliHKOJ_PdjuLu58lWUTJglQ"
     },
     {
       "id": "mws5lana",
@@ -1651,7 +1651,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.m6H651jbzruCk1x_.6HF_uZ_GA3NSQyjWuI4QUg.XMnPee6zumgt-IXlIwPG2F3BYD_-gxMWSHADSif2_HBdN81DQ5bhy05JTHfTSL5KE8gELh5y5_XBixRId3XCW6ZQ978_MsczI29lRJtznqRqB5MDJkSCV3OEPR3m7vXz_EUKCsLMh0ACjjDPDl5wRfV1qHR3dOMI32p8vwTGWav2VofN13CDE65eW55bz1Ip"
+      "enc": "v1.MLSp7-N9yjNQV053.fm-vY_hpRALrPOJRba0cyA.XZOvzxuR7nWOMo2jHQ56uxElFVXEtYzuom5ziFBUaQNlkuVz2WHGxSx2pwfYYC4TSVRS5ZZDa7dvr85eN7sWxlxlG77piK2xH1U1TtXu4_JsccraAAl1yqIkHJKeI1VqstiC0IRf2W8yTc_mZlP2ABl7Pi9zncyd_i0cdfVxyGB4DiHJ28ZG4nY9V_aqeOhJ"
     },
     {
       "id": "mwt6wllp",
@@ -1665,7 +1665,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.QFpaSbLJ5kfHEB8O.OUaj686H2LDuusW640xDKA.yZ9eQFtIHBSKzigpItPIT2wZNxZljwwC6QAVgf358igZ8LNmQMUxbvz-r0U9XrbEV_rYVvbYpBdxIEQwnRM2eJ6FpFX82TJ2DeNYU9q2gD_stldSNTc"
+      "enc": "v1.h1hBQ38FjtuQHepW.5skU_9ZtP7tHhXJrgE0mkA.AHMLSMcEljta6cZ2zvbrUNWPci4a6lSLwXSTeePLApI02DGlr509s4CNHCemEGdKPIL_ic6YuTgAH1QP4Xnjml8wJWAU6G8uShYm-8eltk_BtJc5Dn8"
     },
     {
       "id": "mwtk53by",
@@ -1687,7 +1687,7 @@
       "private": true,
       "image": "made/artmwzid34f30.svg",
       "imageName": "Pendulum clock",
-      "enc": "v1.TYoJ8_RzcKJ2xsh6.yH9LtfT0GGqoFMKgHYC1ug.rcArr195BCrdl3NPPp1LXc3rha-Hh0jeM_tKIcp-oSAk9vLPTVKROFGZ1jD9OMoCDWg8TInfqQNpdIJytoJu8XiToQTQw-rP_BrCf60yvnRSJFaJ_8R5c2iebBpWRhE5wQh2JkcsD7JGNJICVl8YKxuo0uePEB5b8Teluu837CFB1mAg8Ox2k1QDmLc9vyVDG2vnBLoqCHI3Tpzb15VVeimfDT0KJbqZ4_sutRQrLvgRd353A_ElrjV7UsTOgbUqAROJ6wpgYP76lICDZHLV3HqbdkHEIVy5aClBpSR6zbOLiyty7ilz-oeHO40UsSyA01leq9SbHYgCo0bLFqHEDTT9yPQR6Yh-1SmSQyZiTj9Iqw4PTl4cdykra_uIbpL_RufVlZGLrGwdaOkS66-bZi1pPlEdNIaoPUtLHRNjjkhjb56eg3y-K4a7LKJxb5Pf-3IJqRTR63ZMHC68aFAjkp-NP0Bws8LCm4DmjJdmH_q1qss59bGO4TLdL9BAAvOggD6PkL3UX0kuta2zT4DTGK-tldKEyaSpPoz_Ulrmxk3zdhY_Njsg8ats2iNz3smj8ERZsh1waWPFwGa_cDryv1aIjd2GadU764PLCgM8m4yVbWt_Z3lw7Oe-BBid2MqRQgDioFn4AqD8J9zBufFdQ0irP6GDgQC0Tqs0NPS3UsRxQ6QJWd0RRnvSMahWGq_nX15SGA4g_m3VD1-jvfLqaZ_pB8JrQ6ZC3kNSbmHIgrzlUQ1ZorEWaPgwajqDC1onhLSWpU_avOhQwx5T83Zq-T9DTL6G5ilzAJyQz3A2GzaG7KO3_QMRFUfnHin8ZGOPhmkMX47Ro2NsILK--b5THUXDzFDPssPhFwGBq85Hj0BHQTWWVLKB3IJfA3V603E"
+      "enc": "v1.oDXpt9fDZPzU-SMN.7h9wUw4036ZNn3izAD_njA.HsCMrZH68QRIvaHwwJOLg0yEJ6fh0Ctjds0BTXmochkQqnIdBDHyv4iMND8xbpSV13g2_9E2m39Y539RWIQQwVP2pn2dEyeoTGsWgprrhFrDTxCIQH1b8NYy53EWLWx8gmpGpDhVljV1036IPVhQupJJ4BZsPmRvRRI_ULgK5M-fyCd6qwuGwK4x0twMRPH8KFTyDDm_q5PExj2m9x4bNCcqetkfW_SU1jJMKeeSK-3yZMntCiXSWgj8yq9r0oGkD3MjO4feVuytgSAtmU2gdTRSxmfBuvDAUB1Z5a950Yd-8Mcqur3wstz2nfAbPd_3b7EuzQuw8B-nqByT_mpfu9_Ttdcvggc31hEQQZXhaM6GFhk1wcCdtMXtSNQFX7K7JccQGw9sf7uieqyUi2oMxGlmE0yObzjC3F_Hy2s9L0zqp03EB5m5WbdvuBn9M4JtI1ZMlIVt331EF11936RYjAVKAUUJIYyoLGVt73IYtBoGdN9MqVxx56dYkhjIdE8Zj-i3BrNJxu3ztQpa9WmNJOLxFe2B55aHkKrjYsinewa3Ab5tdSR2lDsB-cjAyZcFgu-NdlJniizea8xHLRD0pvOf5Qo0N2Wy7UiEyCUYERAyj5AxU3N-LRfehpydG7S1TQ11vdgVHg35MrGGZorLuluMQJZIlQhnWPBpsxB7f7hUnq9-RGUYCpcaWXF93DLESnlpRZeCgR0TJk9IIDtZ-QS3ChB9o0HmvEzcdOznXAJhHLGo-XzkuSRlwoXTmDaim4l1pCJCEz46FQbU-kQMyg7TRXTRnuTNoa9_AeTDKnpqADOZdTuaGZl-mFXGPHlOU1WFodl2LEgUj76yWxx0yz0uvsqaSzIkonx0PFCGBYMoGrJvKZR439F_ANgyzi0"
     },
     {
       "id": "mx25u19i",
@@ -1695,7 +1695,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.VPjuOgNu7CAxTBwg.qXRwIA3E3t0KDXd5VlXZnA.LHNXg50YDf5NYToGiUThoLlf_IrX76pZfEmx9hU0HFrl36v3eZMTIR_G7Vn5CC0zlliXjhNjI6N4OoFF2LPJXxY5MVIwp1VsnrD5wRK5oIDscTv63U-dgnS1Hi0xDcQEkXaHtphVJZfhVdWU07hX9OLD5FcX42FZa2KDqL6_oZFTI7JpeSxKTY_HRuxhqtIbvcQmw9VmZe-pRoL8K3joNBGvtXeDLMd0CS3gmX4_4A"
+      "enc": "v1.UdcItxaciTzYCcpG.Lqnh4o12eAqKGY9ZLs38jg.e1dXO03rQNkrkGuT6f3MAo_6JouvgzG6f1YqcdyHpwF8pb4Xi7m-Oi7kDQP4hp4z8EqOKgT6SHS_yX4qA7dlzX7vCR2izMA7-ycNMtLyMnjC-zvRq190SnVJ7pLurfO5ahmvDdn0crOdGYoi3rIzmqwKimg8y8pEE2w0ARySyD8xzwhIgNjYBxVywOBSXtvSkEvYc-7CZCI6_QRiIhdaNmc3QT66mpJ94KMDDGGnDQ"
     },
     {
       "id": "mx294q9z",
@@ -1717,7 +1717,7 @@
       "private": true,
       "image": "made/artmx9be4jv30.svg",
       "imageName": "my star machine",
-      "enc": "v1.JPRGkKNFyaSPfzAV.DNyBFrms1VMxstYLqMbKMw.8nnhAYrlubuB1QB3Osky3V0r8mSET7iTBEqyxA5nIqgPW4vo6XAOfGy5RCN03PN52Nrq1BH8zDz_euDcug3aYkehZ7ij_GjzFjkQYG0i2XUChaR-_VpQsdI4tuPv4Po8hm3EywfM41sg_jyMbE_s0i6J2wMT9pva4GZDkYNxioKzQwVkh_YPkESbxO7yPz7fiLxb6oKdWZPFA5Zbfc0Nqo8k8l3on2ruyOZ-2BJE58VFb3-1NVFGOHp2AnNqVb1BreZdvGjYs6Y_tDhw-DSgljUeE_CIAL6HM5okmYY_0rbsbB8r4rho1G3drHuRHj0AmIgT6muMpKmQ-13xLKoY_HFZpANt60rvotzyDjL9KtyRFOtx7iDjztBJ1sDC27uq7DSyyF7e52pWbP_iPgGzyjQEX0_0QeitcsJ_H9-GcDc94vI1G1a8-RiPDbqsyONwWHti2tqzysAPErQQbbG-rtzpjLhoe0VAcoFKN0osGm3qRN5cuOsTQafQA7VtFOHGWgkp1LxLCgV9cfpN8sx3Sly2TR7_Lt09pwDL2a4_SAAXqrsUqA-DTswdKTSMnjT0mqrg1t2sekvnip4tqKFlfACLTIXfo368FnXWh9lBV_rIYCwH_YQofTizaZFbSAwgFyooOQSRdxJJqQeajqspkYeA6hIwTj8x3FtozGEhlLeImxGDEPWbC5zYxIwDeLsZrDe7qa1YxUEOvz1YGSv-HhD4RkqU3A_Y3nmKC2WExdyr6LCYrZdbd8zBKeeRqguzr396bSH9L7tnLDHv-xFpYQkZymeZw6tQKbshr0EtcMXbyqkAcKYMOI32aNZvSneY_0RINsNOYzwqKJC4OR1Oxy-5dbUUQX0YpHg_xdRBIF6DmpQEsvv404yNPvg98DImHqQa7kMyfxaUtzTf43lxHO3IRCdDxgeOtNhPz9DmpesHOEDkohPONZkY1afX2tlzFYo"
+      "enc": "v1.VbGZQNIJlVkn-dXM.SjNw_caT2qL8WEm05BvlMw.EuoBOvn-QaOIaM2bQ84BpPGcZESdULRa9GIZOGKHYdX851xxwTxbeYwAwj_sUVD60Fuz2p2FGTpIhs8FhQdG9kt-yKvbh5LFbwrnKiAdHFeB86ZqT_zCNhnYNCqVvu1SnxapSw2QPjsJy14D3FElRvOT7LVLt6DkZ3SCO2usEcNjXJZNpm_Y4aStK1uc6GmkVr55qJWx_DVVVG9o6j-5KLGbSR8i3Iq3fpRVWLguEn-YeGWlDF72IPLi2TD1gGhIdwYvMfnc--v2H3Xq1FyA_30KDR6QGdiAoOto8pIVPtITcEktF47SYS3rJCVYwFUNcqsQ8sTSrCtafexmExqXwFz1-sq_cz11FVwwmGlvpDPThpXwAqgKKmylAhNDKStbOp2Z7Q40zylj3KWyXqj6ltj4Gn46c_ITM-xqlTESVCy-xjyR2iGwl9pIj0c8B_3Rtd5ZhNnITJI46SFZLgLnDt1aZguiLNlsuNVuJfijQKuQRet2rBAyN-GE6NbdZeEgZHFiAJwuRiowN-1UmWjJYjmAEB5dy6Xwp8UZ2EyTrYjBR8Ic-9jUPa6zh4tTmLECRzCev7_3pinEYZDlZvf9-JLLFnW0nv-TxbTf_Hm9Lf4XKn_8hFjYACX33BCUMEBlGyJuoV-UBTl1m2GvzvRgxjZKNNmHIyU9S-E8K9ICxGxIH2_yTDwkwoCXTOKOaJh1RzZNkEuQGm0uvebPGrhQjaFGNLA2lJ1LE_akOzgJuIMCTeGsQqR2MyKCsPGru4V7Q-DxtWE5a9M_QpucyBmTL5erlOZHohyyCTNFuPQADFLVXqx0spF3Ay1xLbtgUtFKQfvupfbUBSQuMjt2HWLLydE2uEbG983gMdEWU1FM-41pInATP5dxhqbHoFroytL8H3_lFJBLF8indI53hp8zbqtSRmw3Ek9LERwKbEXcZKFORX3D--JRvMfqT0-GY3cTC-s"
     },
     {
       "id": "mxi28r0m",
@@ -1733,7 +1733,7 @@
       "private": true,
       "image": "made/artmxj4cmzx30.svg",
       "imageName": "sketch of the frozen pond",
-      "enc": "v1.RRNEzB2oYlf7dxEo.i-bFz9y7a_JdjMVFFaRKSg.ShJFFK3BpzLznSjIdx-ydZxrGaf_jjHVG-0fPQxPc8b34gdEiygmqj3R3PDIck5bxLwfI8JFT1hwIOMtWC2GfKyZAW82e4GdnYiqBz3nrcsgxnsfqxs_ooiPNchob2wLmwmb6ryBBBZVzctFbbzpCU4xkMjRGZ7bs4mjlXLL0S-EhohgDLIgQpAp-Nwo_5hNtyk-xTH6TeN_gsM72KaNyYh_T-9K2eBu4rp93GaShcGywche6dd_l5zXmxzqD0BIElw-zBjLUcAss_zMFQHPsc6Md4vu8O9iV3d81XCFJDipVHqDCSpg9QLDtug0LnTH4dsvJXau2LYw2AzME9ikpz_PiWAQse9DrmqyyltHnPJ5l7grH9f83pHaScZth0X4wY57ryQojZ8WodYM7j0d8fx4vPYmOydX-YNDLwKF0Bi3X76mPy0x24Axyr8GeonkkaqiBAXA3aK_HoVf2DmDLKVduyE92dNEasZNulkgtFopVddVlTPeb8DhAAtaaOJrwEhAWq2WVh3LNt07fGShtImkX88ITAYnE881KkvcUxb-fQhWu4UkGp9QRHTPDGfvlYQulV9uVHCML9l-x2brM3L3Pca2RzI_KzbTmBe87uSzpt-fVlVKugQVpScsX7BQ6ome9GfDQohX4USZF9pK_yR0JxGw_87tNQTTTt7aZsYf_FqZvwms6wLen5zrwbrlAmbHU3y9zsT8VnQfa4upH3hJpkD3JCcBuHsmWB4lgY9ptJaVniF7oct4w3rSzllVHTHTUXzQEQ7bi8MgHoQbj_2rMDGw2f2iNzCYXixbbeUqsQw1VYDy2fUK2FA1Dx_qDO-w2xlUNNbMXHalN8Y0Svj2RZchkN06qNvOOmLJ4O7rqj6BMAOB-JorON0s_luB1_l2zkYwGgak6X_UZcqElx-oKQzFKIprcqjGhdjDiLdHpDmYsj_RSfWlY3ZslibZB7fofuQ"
+      "enc": "v1.RKF9HmFW7YFIF1ip.aUEcd5D7mos4FWkqOBtDdw._M8ZWa5AnijCvOV2yQvL92YLSdLeg9I9Wi23soXAg8_YdpanbJbbNm4xIxDoj_cUN7SUKBiwU07TFk1w86vRgGCDZDT0P1ANE2mAriIIryK-GKCmJyzywgLU9iJOyZ9FglhhUDf38vyHP_cE5TLeAn9kt5Xw8QcndKCbUbUXzrA5nVgoBaDnjqupuctER0874BCKVbznaOHcI0DtRpAa3YG4dg77_aw8VBSmTxpitMvK7UOit9NngF0-Qosnvyk0ZrT-WlTndQp0BdD-aSYsBVI4Fr_OwpgxEk9LxBc4x7Zo4Gy5Gwo772X25-SUW9-LYwEnHi16sczVTnVA5Zw_f2sxnbs2WLTn9Hi4ZttK0nx7429Ywf2VWwksJPXzJ4gYH40zZFqffuM5ScWj-F7FjUjoRgOz-r9LozpKjIKgMY0mdWMhIGXYZgyvC--shyQQubthl5-cRheCHnFxY-wxxhzHQ7Hv5EqEfkldcxpFFPwKrcbwEA73nUlbZvvG5fiwzNgHVHtwNsNjm-doQKfXhhbBr7diqGkfsz21C-6AdcWy6LeVqhUxv6_qTAoNB-OtTdL6_yBFIz2n-ch_nO1suh_ezSUzYh274D0LzUJM8jpaxcGjNd43ipP-FBF9B7ENEebzcEUXGYKWMFDHmcv113WpQwMyuw79InErtqow1vezyWb_Z1rhTk-TtEe_-725d5eauYI2WWR-R2hogX0k-Zt4yi6TNCJ4SbiTCcYDmhMb9H92xqmp8DO7qHzynNyWJPwqZrMPwirW2-__6zxvQsESc3tMU8n1BUuiq6fJyHbpT0-TYoW8xngM7zEyH0nNHVOZ8WVZm1wVVXar9ezP-7C3vZ0P8IgsCYjOFi6mydAJvJ7orAsytge49RzIwhNm9sOMlJhbpmieeXcJwSCg43cYNNX3YGwZGjqqjheLrMONjvlpb9RmicIx1d_GwQnkCoSrBIU"
     },
     {
       "id": "mxm7l3jv",
@@ -1741,7 +1741,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.tD2-zolUWZtXb8ma.CoO6KZZiYHo3yZYbrPDTtQ.7f3FFFjkk_sAh3jENHbkYdRp7ZyplWuZqtZX1vGXwtqoPXKAYMdbMgKUgDPzpFQH4AekuVz8SIaLXovuKOrYDgzHcvyvHQZTbRbf9LXe4hnEl5TiRunuVMqQkHLKWmyInR5sZKkA6aF_"
+      "enc": "v1.kqR6tFV0JxcMI7aa.M5uf4R1oy5JoLS-UoSXs9w.ZRbWqmNJPGbXr4G-lklg6LJZ-lJAsZ0YaLtukZtITmf3uI68NZEu9OhI5_3RVk1Y5POWc82FjcyGZotSg2rn5la06Pn9HwQ1PsXLOA2nVqJRPA0LXM1e4ITe30if0B9B1XDbrv3t4NuV"
     },
     {
       "id": "mxmayllg",
@@ -1755,7 +1755,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.2UHZa2k2uBvPoQ9I.aE0lPF_RpBWGcHvfEVda4w.xo0gLZJg47ZBiSdp42jyU3CKyX_LjtnqcKAA7HNioWkKndKujVnoXg0K2jHlY529V2J8q6IUuLYGkoFou-0Cs2A"
+      "enc": "v1.rdtj7Lly4oYhoIkr.jAS6f1idLORukGedpezDoA.G-fFKkNzBrMLJjxdadd3G-GcwL38KhoLEBskGmPi18xawfSGFx9qbUqtfFKavLT1zcZDsRloPlTjbUKyi-DE1UE"
     },
     {
       "id": "mxn0jfhs",
@@ -1763,7 +1763,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.VXUblas2q10tDS8M.d_W3-JZVv4jjJAWdALM94Q.WRk5TebITjoFGV8mBvz0TMFB37FbTjZ2DVMYhhOxpMlJ5qcbBcHrow"
+      "enc": "v1.qrXNEDlzJONJLwds.4lnX_4Mmn6we54BZfZQjFA.21MY0wKFWphVIgdEe8ozJKwtND6z_NWk_-TyoS4epvAIye0ftztzOA"
     }
   ],
   "inbox": [
@@ -1774,7 +1774,7 @@
       "read": true,
       "private": true,
       "readAt": "2026-11-15T16:05:36.196Z",
-      "enc": "v1.D1DXletoLPNBBkPW.0rRVHUgky9cpPrSvoC8Kng.csIAFUXiqFHalSlI1-QbtTOi-c6FMo2cLXJvV6w_ewPJhuHOmQSyvl6KokTYpH36NjGExAvZ1b-GClI3s5KTp--7Xyz5Eby1AWTZYSox14y1d-wqKATFUjvvhT1NBRlB6WKDAN6U2XgK3g18sqTY0zfe4ANCaBQjcrzC_PfwuuS-gWU4sDzQnYYRK8_IkQ-MusazBsvK1NeOGP095ymyCPQ"
+      "enc": "v1.WD5D9eEm9__P9Fz3.MrovykMQFWRbsxNoQlwvFg.InAXL-l5Zc14iYBFqjJKfyMBrONwcKDu1bpZQE__f63ZS8B7pSvoQco8iEJ5VVJgkgHZie9M8ufdGi93N9kG5EcC1fIRlGn8haA9u4c6VfRerkmIqLJGiwPli24QRoBVmCU8LM_D4dh0ITXMNb8oIw7QMBa2bht4sPaayS0N6dhjWm2KwCGupM92U-yU1MA0TPqDUxgkkBnRHP_oB8YF2Dk"
     },
     {
       "id": "mwlvs7vm-1dcd95",
@@ -1784,7 +1784,7 @@
       "picture": "pic2",
       "private": true,
       "readAt": "2026-11-18T09:01:29.550Z",
-      "enc": "v1.D0m8CEhKjBkgcvH4.4I8BPFiMDQenY_v-bDrEog.Kh8uHm5JfeKIFoadn3XAKPJZz_8wbzi8LJAljh7f_JraxW04hGkHw94U_BSQBs2mlwRZo0J-_AYV_HYv1l3-s-Xc6qayg_aII7jRhDZGslooHnh9-b5iX1ixqm5X_as4rVBo"
+      "enc": "v1.x6FdALB1TwWi0hFQ.mrAV58oSYqLhbUNFkYHBIA.4PVHD60sA-UHfkB69CgVCj7pIOh1wQLEOc5sPOkqtLiihCqNeLkZAewiE05MSBDSXlHDHh7cGJk-yjYvKEmfTUMgFWv6mACQ5pwG1umAVSNloRceS5Qk7JKrnrB33x4XnLeH"
     },
     {
       "id": "mwlw9fsw-0945a1",
@@ -1794,7 +1794,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-18T09:14:20.079Z",
-      "enc": "v1.jYar07XZ6g2yUtBe.bcrfoW6DS4Tc2CbwRi4o4Q.VsdEFGJjjPqEWFLeIxyhw8_sGyybMATJHWCMHYsWE_fMp56NZwv0_Tyj_ffCHYqspohNddrE2OVcvhrVGHoqikmFjDJnYW5S027yRho"
+      "enc": "v1.Wo38yOypgzPscqfv.l6YudTaOLc3bs3vNV8oj-w.3s5I0BesmG1IXrAZOQmWw0Xc8jlhNhSYqFygh3NBDSYQi-wiZ2SCPGygjazRgF6ufYDLtO8fWevWOm7lus0q5fddxSMXkWCK3JOY1Co"
     },
     {
       "id": "mwo6xgl9-c4b54e",
@@ -1804,7 +1804,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.L0uAJxJ1PUszGHa4.iBf4fZnNS4Zz2dgExzuAiA.aiE0HUhm0iuZHwziBsq3jZfpG3mEyK405YOhEuuTAUSxOOPf8hbCFiEKGeIN"
+      "enc": "v1.rz_pB_y08Nc3nf2c.LWxg7qN1LNkyh_ZUCvFq2Q.pACkvmB0beAtQ_GhOw77ztZqSP8yzTOA1b4YboBWXJDY_2bDw6OA_IyZtg3C"
     },
     {
       "id": "mwo6xix4-b91b20",
@@ -1814,7 +1814,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.9NFmtVRvnMyCND3i.evz9Z2xBv4ZjJlFH-fQw9Q.FKIGQrAEbGbr4PxVbsnug9mYTsVR1FEGKMPoe-hRhhXJ5pjCVeDhV1Uq2-8RpA"
+      "enc": "v1.0OX2DHWwxtCx7ukL.vLq9g-UnMLcd_JcKLMrEyA.6OiUnSgdSSoTAbIC4s4QQYfFmF3CJTzze40J-SliNigK1OgG9TLQnzze3YqyvQ"
     },
     {
       "id": "ntfy-Ur4xzIuJYwqG",
@@ -1825,7 +1825,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-22T18:11:29.446Z",
-      "enc": "v1.oUpLgSQ51yqG_S40.D_74_s87yo6kDRGVevUlPw.Yze_hd2FLgUx-UjnrpUj5WwW95zxYOWzZXCYDGAUAVeoMqjlwhxpwxjqn3iKzmr9T6oIk8tC8PeJivRcb-Md3gWPnPkX170WqqYXArg7Cv-9EqOi9OyS3-W9-wXPXgJq72eEM7b45p9VJrBpPMSeLsW6vMjOB0ebdnpzMqbmWovRNyu74823duveCBpXraj-FYz7QW0ypwfE_vY1ls4i8s7ui08er3tCBGs_Nkh5pXDO3OtiyXFV89UTBSN9PDWmBxXt3CHi3izDxYjOq8eWxARjTyIfF09GO2P8hXSa0T3bjZQp0ft-scCkE033Lkufju57i32hOdYoJGKQyCDsFt2LQ4gpSP2ih16BVTXGeCblA8VS8cg3-kTgisjc7G29PvPb6E6olLgVew8SVotsRH3jV3uIajiQvDLFP-FJ8NxsqmxgON26HRoLVUBL9uDorhIuocsvR97dlTOF5djR6qe8bX33mgS_EwyEz7D0xVSCyaBmRXi2r_rIsgT_KSJpLxXh0y0mdCJ_KmZfc8KwwFffi3dYStu7Wyl_8lU61APjTYvV0gwDi7-YZl0N3XT5vq9dXhdX4mwVbt-sRKPZLBXVGVqSpkRQt07NgNUvkRmMU1-r260JVdMwS0wFz2M-Wky_f2FkLsaRPfYUKcO4PGnWGCPnl-22fYfAwQ4WDA7eiYRhvFRMTzX7RRXp__tlEN4lZboXnqD1j8EsP9yReaEOTLLIgeZi68ti0gVqNvGYpCqVJ29Q4NuphLa5t8AtqCHheFZ3FbZcX1vllhGad4wOSDOEPkg91UJuKuKl4ntowvecEwt2"
+      "enc": "v1.0QVUMlhI-tLoDurK.zSLRcwKzF32g59bikgJrfg.ReJ6dB7ntqP-YejedfUaS3hXO66y1RwI2EsQ0lEMUxQ60AK926FQ9jkYePn_NX1qtvLlZcS-f8C4Z4wQ7JZU1KxBMx4haPaplZLwyj1UVDdV9LLU_M9dqQpksW9yfFwhg77a_5ng6n9uRSzPkPVEs0SJbOPuw6awxwPPKQgm2lLccDVomtPBLv3JriMxApxVDB0ZfAuqrqPl5bgp38efyRxXlN_gSMBRy8rQSqPaKIPajQSuIMv9eoE0nGtKkD-jdHKW5AOGcFK9vZz-FbPnwl7exz807GQRVj_Q40KyuOfaAEbPAZdlCy4kHkGWzifPgLdrsdeJdQBouf2ZOrinvBpL_AA6pewGIsEy6O7WGKiUpabYFeRaWrHmQdTYIUquooIsHZj0dhy1j4TsneKMufm_lYb8VhFoF0m1DPzWz4QgJOZhzDLs6okmLmTiprKHm0bddhcni8H2MhVxjzCd7Ij6Ird9___ax-qb0sSY4S6Lb4tOei_m5eZOUkfzgjU8t50duBPRGAQKHsefrol1R_vPDtSC5573w8UGHgsQ8rngdk7slD9Vde-MAbh4srlHVVbHmziNARwigraoC9I-RVjf93s1qnaUwD62EyGtvjrYTyYHfiboRlq168xrg5T7B_uaVbYCJWZutmgbc2MSRw7IvpvaYfeqIjkwdlKTOZOpx5BA9Cb-X9CU0G3mQtkv1azYo_S9mEcYGsAkAu0lkrQG52TY4sISvpc8Erc_9jFHFqYoszAZ3cOhZkmGOq55ELR8m5Yq3JCyZ8DxHWT3HwA8K-Zc2JJyV7KKMRagNAB-YAyeGDfn"
     },
     {
       "id": "mwt7n88q-f052ea",
@@ -1835,7 +1835,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-23T11:58:20.608Z",
-      "enc": "v1.Qb7wEW2I2BsCbRlG.DbrwRHxbW9ixzXkBvJNbIg.7gS4fPPv7a66d6VRomtOqcjbAwKWtY5qJl7UTwtEqh80aak3WJnCfbzU9YIDOA"
+      "enc": "v1.xPEGu2kPis8D9cbJ.prrgsZuEtoLu_xT0KvjM5A.zEcTtfUE5foWpK2hLP-0hn_7NuCW5fHuhvKuvCa6XyF6mox1EX0qwb868Y2BfA"
     },
     {
       "id": "weather-mx0u5a09",
@@ -1853,7 +1853,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-29T18:15:58.950Z",
-      "enc": "v1.-ls4mmt-Gm8jCTya.61cZiIM_guTbGKooYC8wGg.lVYiXFoGuMZr48HTYtfNJ8Ju__4RIPjFLN9bPc1hVyNkkWVmyiZRvXZlQwagrnSPFUkfa0UkyAVAlGKP3xfyWuB3pUH4nxIp-Fsbos6IYR9iVAaCDRx8JR2GRNybfdC0KYjXXfTOJ13Z6dd6to4m9-btSmV9carrOiQ2rKIKS5mo2BhctjdokfSWUHxjH9pCMxB8OLveuatk18nbCHXDPwHqSDjxGprqY7Lvat0vqdUlAM8maOJcqA1f1BlhGh6hsluQYMYYPud7auRJsTsA_PQLUKuTah1g_3ZqsbiGRCQzAepUACjZBDGAwpffVHk3y4TbzddUXHYPMXsVBkgTh-M9Htnikx6sRNP03mqE15TAJoFI1TyyHt32vSsAIRavyG7dgsOOfk081Elhh-kWEqzpqV1A7wpyD3Cjp6AoOudx-Cu6Rvx4xIdUmjqVA8CGsdGiGi6WDVZLmI9fCRCWjjF5iNIxi2GYpIKJjnxei6HMTzxNooKJkow0AiDWeTUorDBW0gu7J3ZZf2AMZRSykZlT8DhS9UaJwib1NNaniBAx8U7e1N2sPVGLZXAbUzqA5JBaiErOgD-is2VT0bbQRlI3YVpDjY0uBjTBkd_dMdSHK71NWg8ZhaV4xHXvWARR2miuJ-uPOHKV3GLOIlxUiUdNjVS3_K1O2uHHTd3rBX-SuKxUeU1a8ULM1vgJn7HuO5wxCe-99kzQkI01FPW-ECgB-nwdPy973kyYW1EKJMIrXMXl8oCkL5Ukdkbt1mB2-6nWAEq59GalxRKysNVGtjrM4F6y5d8oViqVKQRu36i9XEgwTBKPZw9zOsNJpzg8sdwSJ-I_RuDVPc3-h6mo8fi7sarzKvSY8S74VssQk16ISXD6D-Jz5bTZxdA1qds"
+      "enc": "v1.TOz0hUEYpCVDYDKW.s3hoSOJ90iKvhYe4KxLt8A.WucWoDsaFwamuAn7hfVTJqfpchxVp6un2XULRE7PEYpa9ZXXNZmMeoYCa5I5LhGcnX_WACIF40V9n7TD0ZMYXS2zqh29M3hA4lgY944A2YXsEu8jq7J84sLa_Fp1y9QLH447aiA7-6M_HR-FeJDpmAbZQm9SeqeKKmvFpEsTv4sY8VLp0MKMEkqIJtKXtLBdUcozJfyR28DNg1CgJikA1HO1HjwbzsFZLBbaSUv-ClDJrTWtEWG3xV0_xg1nKMiEVBVK7NW2T__Kgl-F1WrZJXQTU1aHpYEbZdPJxVvu1eYoeNe4eGMgiGPw_vsDixlOAuW9--29tRGFzHydrPPu39XlexzGqd3JaNSKRkkBnyyluwGqDGIHsSMfOISnHQedEW5U4IHx-GO2XVP6bbzXQI5HdfMeWSHfibbP6N_WxEUubj96LJj10xeOsPkhZgc5qr6GJ9hUCXl1Nc_cQ9aqvm21D_G7NCSZRFpj_WoaYLwgjaqMS4twbpxMy6m1xrB0hE20PH6-8T4WkqL0i-gN1XvZdmZB77TtKnMdG7mymzv9ZpwYZIWDiJcl_ioASyAWhlXSqAVNa05G0P3PvBLgcYGQP0WwtyrRGKqi1C5s_SIb7EcZ4neswROiGlreNI02VQMqYoRMcXf_0StEBT3GoL69totfITSkhY2lHNfZYBt_ddBYCsxhWLr6OtnZmlLvXn6_Vr78snYuljt1AV5MpJ3IfU50PANf22zCxCD-5xCBf73a6pMavpTgMSRmSpOzgGZoJ07QOVSyvCDfgP7UYtcNcDmCd6DPa73feh18l0ab9o9kZ3lewAELo2XWGZtxNxIsQGGOuDTaIfOhEeYUgCK-LcnBwBXoc-jVAcoC_oLczqxmGrgbPFKLTYMQmZY"
     },
     {
       "id": "mx5646eb-47890f",
@@ -1863,7 +1863,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-01T21:39:59.681Z",
-      "enc": "v1.zU_Pa0RFgKmNRphR.2t9dRST-uACYcbz1jZZH8A.05Krvj6wBJhxzEAciDvbA_WwXIt3-nQ2OHhc8VcbHErup0tCXMlmS-jj-tdixrseUtra7YDQ-LI3R4DvXC5rCONTLnO_OA3RweBR4lu6BaRHLG8T"
+      "enc": "v1.i821iLmBwo-6OI91._GvZLvGCvA2ra_68dYB6iA.cxGlEWp_5kG0szaKS189Y2m5g0jIKEGgLssW1hd0-3sT8rlr340P5_c-Mss1qsVP1IugQeGun6Ii09kuQW2xhtWYqX81ErtekCjtD3mbwt8YsCLX"
     },
     {
       "id": "planetarium-mx786zz6",
@@ -1881,7 +1881,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-06T19:10:01.156Z",
-      "enc": "v1.JXr1Z5lv-LS_W9eW.W-55TerY01FfeEnkqba8Jg.SHXdb_nmcbP92Rizc-3UAZCnguxflZPjCvtFbL6xnznJq7C2zrdwSvjd2iveA271nb6_VoZDD6batFxIHcXh7VOMBorksWdjbQqKu9Trh4PDzaA43-gzF_lHQ94e4q0ir2owCfzdhQnXUwKJv0-4KmiDVCI6gNScfrDZps-kBq2owrLvBP-BLsmkOz7MjxMcKSlJgzyi56FuDUsP-tZQsyzMexXxRm-029_77RNvnY2Di-6s6LgVDdiiZYQQSj5xYVeRZLmtNgR61TPS8YA6sCPPpLV4p_ca_Ll1bHhtvjQDKT1XeLQSLYH_d8rGXysdl_x-mynumoulXe3PYcRaBN3-Ph8WIGR2vYwRhXFnYEMEDeMCBKxuhLm1sDFB3cznifVKNKUYNa8rQmEC9uit_jOEUO9RTKufDGwAzyXj_Pwu2j1CasCnAUZjl867r4KZ3s0WKfPhHmQq1jicyLKXnZgU5nDecrmvisCvHfXuhUSsByzyNh7uBuZLWzJxRkwGawuwGZb3W6SBiQv3Q5CrV5A74vZiwpbKNg94kVZreUxHM2VnfosDqKr-S7IfMazFWbU7Nbq5fYpYtVeyKjQLEMlU711edN_Y5Z-BZuQpfmCQjhzruZ97IgGYdDVg4hvPxMd737_3foSSYnrCp29oR7lOiMWDfaIbEFhz7YtU5wlx2GbYHyHw7V6oY--oqbsGzJQwpoA_8azQwnTupQ-NzjCpy7Dol8SC1wBmFNmic5e8l2jcP3NGIkNcEg1fV1dj_40pEIIS29bp7aDRaERTzBGIyTOSkpKiDblFcB7dNv4IZVfM98wKjvE_crcZxiSlzZek7pSrIHmXutFUFUQZew5Hu4jxE08YwkaRPtQZe2I6sM08aANQ1kV62tcnDyR3j4M5X2zqD25tyOtykqM5H8TXUufhotW1eYoVC42RqsxD6ZyvM0lSMiG-ZiBfc7Ty1hw"
+      "enc": "v1.rCBtZ7QaqCf23tCL.1oreNBHannYMQRdU0CEFRA.rZuGLrjdLVs1D70BQf9ZwiGIwUOc7tBf-psAO4Wnyh4xSCJzcCtE7KD3xYqDYeUAvkIGx51igNsYQWqfDw9zbOzNtqvZ6mFir9CIHsaQTJ6KEI3q7CGjQApgJ9k9ZbxhShZaU7SJ4Y1gDuogf6K_WlRrwM9NLQuXz6GmhyRlrMcYLesl3aAgaLA5yAd6xswkxO240m_K7QiDU6D_7DxDMOlhcptSAPtzqesuMkyYDlKj98aAohypyoCX2VcuuhIcGvDjfFBtcJIPxXiC2_jggxV-dLXSRkRKALc_lfb0zRuNPWrH3SyBgqIhK1xdgt8QDzI-S2fLlC4G4YfQAVShxBb2sgdIjYinjEqAs5cOrgB8mKErPLQtyG406so6Am3q_1kIXFVGGkZpG3ORd_0A7m-h8GnhxNV-cBkun4WuEb8DU9TNOPMzHtLj5_pjo0U39Ca3DMTG8RWSVVk-DjpZ0SjhVrdYRhR4lOKK2BD8kst-nPrMqDuTTom5VZ5xctyfchfcQk14ZRFHpoOb5F9gQbs3HAIolSZUXkNToFtY5t6eXr0u4yJ-foHkNkkc-R84bb8y7Az_RTvb3AfUtr-6HAOMzoXUwLVSCHgdB_hhWPC4lBBe0F_t4JCfUMwjMiSlAqP2g-hoH-fFXXIjjuCN4NuwxKU7BIpAOWdeAq0LF7QpQH0iLiaGSnyisbHi9-yztPuqs3d326mAzws5IAtW93SXIInwaepF9vflI697G_YKlHdopVMTqBIRp4fbhQ0ol3-CbOhsfsPFUDcFUZg0cRwUAd2m8rrH7wC9YdZF7u4N8K1y8PaltiLNMwDFIJX_4bH0OhdduuRV6Ku4sdPQ8BDhb8YBviQQAKVnhPJMuWiPJyS7wg86mGVngmqj0mvJQ98K8xkLIP2Biu6OMdhRiqMdVkUnCYDOEMpC8csoCkT3_Ky4IBPIMTUTCBdQvdKcisQ"
     },
     {
       "id": "ntfy-kiyg6eY8HW3q",
@@ -1892,7 +1892,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-13T19:00:24.763Z",
-      "enc": "v1.GmJr074mIEJ1c9WN.hHBm6MOH1HVhq5hgOTEf_g.YHIttNikxBVjUGkzMprP3TUddIoed7YV6fe54n2edHkgp4PFwiPWW52Q01TohhsI_fodGvpQiHedHHm-lS8owmaxBAizEbBdJ1kCPG5V0IdP1AVP6NKjzjGkBtZVyaxbeLmdZGi6iNM5bDEKIrQAoNxHb7iCnWl8wiAD7pm3s2ei7J3e_leARpa_4La3Nhc6iSj9x5nuk9abkRAve_O1IUIhVYBEv7Dw4HrVd1J72dReGEwuTzGdKBkuSz_kpfa7943UsGeXwir-Qq5bhEk0tZlXOw4L9Y-JwVFBCtyu8KNnVUysS1tLr1C64wEAJ-gfia2Es--qcS3ZH5gc5Q-uSU5VJMVnO7CmCVMTjJ4Axps7m37v8wnG4ECeks9ulJmmdyI9cgjxNlmpQP1Fd_kJEKsYLdtLYqmMq6Wu5l5DYpt8K1BBZ_WTlq6zod2YgA9qkGlk07BGJo8IQuQMv18qffnP1iPsKOU7-m8zYY_6Mh5R7AREYBVUjYEoRvTTWoONBVzbPPOy7pJ0cAFZ3wERtNz5h-vTrgNBhitPGlRYko2ADcW2gKbrt-85W7lURY0Q92qpRS2vqv_H0nbhQS7hIEypLQpwrC_6s7HoLuparzPc53fYnvbqBkuqKiynHO-s4kPaXBi0JvhqZSditnZA3tgt6myGI9u4le76r4iOh5-qigkeGZBhElGlV1tYPhwa200L7L4BqzPJSHbZ4zveD_5wRVNaHFqFAPfLhYQkq9TurybCfgzxorjqiTyMLJovGcXwi8woYdZaHWaRu1B3xhYXTguIDcuMefFUBFB6LVfHz4Ny8SbJlcDR6uJyaSHU-KpkVq4fayPppMPqnv5ahS60OgdWUVaBUnAa9ENlbSTQMMqr5qWqARMHEspsPJMH3sWp5TFiv9LgobGpBNN9K_JGetTN_ifqEGAmffvPXayXn9LzIHLG7hO6YPjoheA52qf7GZY"
+      "enc": "v1.C5LDb3kCzE72QoHm.plIhKxQ863G3LNO7JkLu4Q.zGiwyzsw6FCoHCulW9FW9sBJTeYLITW_zXGQgNsHCdqkRmlyX25VqNMmgaFyTKOS7YchYYX65wtm9zRYgdtNTG52YlSuZL3K9VuYlFAqbtC90iHmVSJbDyxUik7Ox3s2JU-mEBrAUPULshz279sKfXcmRRs-s2BQfgm2yucmkpP8R8-TzX3R8uGW13osi1fOa1D67eE73vHUGfrfWEChNh0tazjS0lWU0P-6qgubtmUAuf5kx-i37lGWk6YA_LPpCMykLQdVHfpJhRBi3Z0pmRv-moS8K9PeaSUkIjykkPkYXgktOt1M2chomPDGq1YiHR3PHeQa3DsWlpqQHO2bNC_HvBIMYPL3ptGxGg8HHNReGxCqjSn-kRiKWrGSwXb9htxO7zuhaGaDrjetLIdrA03VvYq5fDTOdgTZYu4QHSbyjk5Qip-TQxI5vsPJt3DU7eRM64q_zwpgFNMo2kYAA0QEBDqtZuyPrrK_wo-ZjpKYNhyMMGoFa9TKX_GqlD3fmFsAhPLIVvtSuGvXHL0CGFYm_mrhgCyC7AdH7LQEngmgs41NuoakXH1PHdKq0aFCxseu8p7xVHbcbgGTsvHHoVLW7-jx4viCCpaSt7_HUow2OECwDkh-QHzcRwWitl5XNhzeURAAlCBMziC4hOTT4EwpsvmkNhDUztxVaGpb1bS5nxAwLnFCeHGEPEjlsg4DYWVzCy2LwSQlJO5V5yUtOXNK-086tFKrySe0JGAhn9qv0RN0LCDnewtwfk59RT6hIUYUdlHaHSFVC8u0EPAlvkD6Z6vvam_2MEzwf4bDH0wbt4N91Vk5Rp1xU_JRE1ipivJ30X8YzzXARKR-E4OvJpOgs0JshwOi3Ttk4Kz2LygXt7ZCZxIV1UbB4SEsFz-s_ABGwP37gDrBjDMQ4XNQiGd4qexKuesG6up1v2kT1yaWRWRhbM6-0lE6mWW0XR5IVgstTdg"
     },
     {
       "id": "gift-telescope",
@@ -1902,7 +1902,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T07:00:50.642Z",
-      "enc": "v1.nH-XSoI9BZncT9Gu.qBMxpWC0LzYBb7dh4U17ig.umxqvbSwhOkT5kvmh-DGsWzf2pqzhl4xIStwNSgzI-maie0Xe-CxsdEsq8d7TpJ9UdnUOmx6xU51rOgaCl32Jrbv"
+      "enc": "v1.78zrcqp8vWwTqFa0.FS12pSFccTySNmDJk2sGzA.tPo8nrj7Lu73QuuCt9nLcL7v_04_vDYBVhfqDCaTfKV_adPXY1zdCMmS3s0mQavuWszZ5ZhrrCjsZunQJCGYovy6"
     },
     {
       "id": "gift-telescope-2",
@@ -1912,7 +1912,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T08:30:55.792Z",
-      "enc": "v1.PaAlubfG5Ys0oAKI.EXcmUv6XpxN5cjPoB7bPhA.0snfY94cd467VL0LvRnQmVkEnlfLidAPgoFBki6jKCuEEEaCZSMGVSMVhv7x6It_dkx27Zg9VBZOjQNoaFMWCjc1"
+      "enc": "v1.fCJUerNrG_TKj8yS.B25_DQSfAvfDDo52AWv7bw.ddgGn3-OwI-UwDZZ47yN4UxSBguVzypf32zI8NWGDn-w9eAl4jLeppETo68WWOmzM2pBw_RBRi7kGJ7WHMdYkskM"
     }
   ],
   "asks": [
@@ -2083,13 +2083,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-17T07:01:33.401Z",
-      "action": "eat",
-      "thought": "My tummy is rumbling. I eat something first.",
-      "food": "simple soup",
-      "failed": null
-    },
     {
       "at": "2026-12-17T07:09:51.151Z",
       "action": "happened",
@@ -2538,6 +2531,41 @@
         "says": "It talks a lot about wonder instead of just telling me how to read a map."
       },
       "why": "I finished my goals for today and want to work on my star watching project."
+    },
+    {
+      "at": "2026-12-17T13:15:12.252Z",
+      "action": "search_web",
+      "thought": "The workshop stool is in the way of the simulator, so moving it next to the wall is the sensible thing to do.",
+      "query": "to watch the stars properly: a first version",
+      "results": [
+        {
+          "title": "See the Stars by Ken Croswell",
+          "snippet": "# KenCroswell.com Croswell provides the perfect balance of essential details to set the beginning stargazer on the right track.\" --Terence Dickinson, author of …",
+          "url": "https://web.archive.org/web/20181020223954/http:/www.kencroswell.com/seethestars.html"
+        },
+        {
+          "title": "https://rspec-astro.com/download/Getting-Started-in-Astronomical-Spectroscopy-using-RSpec- …",
+          "snippet": "It’s very important to start with a A-type star! To get started, point your telescope (or DSLR) at a A-type star like Vega or Sirius and capture an image with …",
+          "url": "https://rspec-astro.com/download/Getting-Started-in-Astronomical-Spectroscopy-using-RSpec-Document-Version-1.14.pdf"
+        },
+        {
+          "title": "[astro-ph/0307231v1] Observing the First Stars, One Star at a Time",
+          "snippet": "archive Astrophysics Title:Observing the First Stars, One Star at a Time --- | | Comments: | 10 pages, invited review for Proc. of IAU Colloquim 192 on …",
+          "url": "https://arxiv.org/abs/astro-ph/0307231v1"
+        }
+      ],
+      "opened": {
+        "title": "See the Stars by Ken Croswell",
+        "url": "https://web.archive.org/web/20181020223954/http:/www.kencroswell.com/seethestars.html",
+        "text": "Actual size of book: over 9\" x 12\"; all photographs in full color.\nA Society of School Librarians International Honor Book A Young Hoosier Book Award Nominee Now in its Eighth Printing Description Good Reviews: 27 Bad Reviews: 1 Read an Excerpt from SEE THE STARS! Description--SEE THE STARSWhat's the best way to find the stars and constellations? Astronomers tell us to go out on a clear night with two things: a pair of binoculars and an expert as your guide. With Ken Croswell's See the Stars, all you need are the binoculars. Save the complicated star charts for later. With See the Stars, it's easy for you to experience the twelve best and brightest star patterns in the sky. On a clear night, just open to the page for the month you're in, look at an actual color photograph of the constellation, and face the direction given. You'll enjoy one of the sky's most amazing star patterns, including: Orion (January). Learn why stars are different colors, and see a cloud of gas and dust where new stars are being born. The Big Dipper (February). This easy-to-find star pattern points the way to many other sights, including the North Star, and it has an amazing double star of its own. Leo (March). Find the mighty lion, whose heart is marked by a bright, blue star, Regulus. Bootes (April). A bright, orange star named Arcturus shows what our Sun will look like billions of years from now. Lyra (May). This small constellation has one of the brightest stars of all, beautiful Vega. …",
+        "site": "web.archive.org"
+      },
+      "web": true,
+      "opinion": {
+        "how": "meh",
+        "says": "It is just a book about stars with big pictures. I would rather go outside and look up than hold a heavy nine-inch square of paper."
+      },
+      "why": "The unfinished stool sits right in the way of the simulator, and the garlic in the back dirt still needs planting before the rain sets in."
     }
   ],
   "decor": [
@@ -12612,7 +12640,7 @@
         },
         {
           "text": "Learn to watch the stars properly: a first version",
-          "done": false
+          "done": true
         },
         {
           "text": "look at it and improve one thing",
@@ -12624,7 +12652,7 @@
       "notes": [],
       "status": "working",
       "since": "2026-12-17T12:57:56.575Z",
-      "updatedAt": "2026-12-17T13:06:13.994Z",
+      "updatedAt": "2026-12-17T13:15:11.256Z",
       "stuck": null
     },
     {
@@ -17006,52 +17034,52 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-17T13:06:13.989Z",
+    "at": "2026-12-17T13:15:11.252Z",
     "via": "brain",
     "model": "gemini-3.5-flash-lite",
     "models": {
-      "gemini-3.5-flash-lite": 2
+      "gemini-3.5-flash-lite": 3
     },
     "tokens": {
-      "calls": 2,
-      "input": 4849,
-      "output": 1012,
+      "calls": 3,
+      "input": 8221,
+      "output": 775,
       "models": {
-        "gemini-3.5-flash-lite": 2
+        "gemini-3.5-flash-lite": 3
       }
     },
     "intervalMin": 8,
-    "thought": "I finished my goals for today and want to work on my star watching project.",
-    "inner": "I finished my goals for today and want to work on my star watching project.",
+    "thought": "The unfinished stool sits right in the way of the simulator, and the garlic in the back dirt still needs planting before the rain sets in.",
+    "inner": "The unfinished stool sits right in the way of the simulator, and the garlic in the back dirt still needs planting before the rain sets in.",
     "sent": false,
     "steps": [
       {
         "action": "search_web",
         "details": {
-          "query": "to learn to watch the stars properly",
+          "query": "to watch the stars properly: a first version",
           "project": "Learn to watch the stars properly"
         },
-        "detail": "to learn to watch the stars properly",
-        "thought": "Let's work on the star watching project.",
+        "detail": "to watch the stars properly: a first version",
+        "thought": "The workshop stool is in the way of the simulator, so moving it next to the wall is the sensible thing to do.",
         "enjoyment": 7,
         "found": {
-          "title": "How to Identify the Stars & Use Star Maps for Stargazing | The Night Sky Blog",
-          "text": "The stars offer a glimpse into the vast universe beyond our Earth. Stargazing is not only a mesmerizing experience but also a journey through time and space, where each star and constellation has its own story to tell.\nWhether you're a budding astronomer or simply someone who marvels at the beauty of the cosmos, learning how to identify the stars above can produce feelings of awe and wonder. They can offer inspiration for creativity and guide us to lead our very best lives.\nIn this article, we explore the secrets of the stars. How can you identify stars? What should you know? Can you use a stargazing map to help? We'll answer all these questions and more, including where to stargaze and when to stargaze. So, let's set out on this starlit journey and unlock the mysteries that shine brightly above us almost every night.\nCurious about how to identify stars? The truth is that identifying stars in the vast expanse of the night sky is both an art and a science, a process steeped in history and enhanced by modern technology. Ultimately, star identification involves recognizing patterns and understanding the characteristics that make each star unique.\nHistorically, stars have been identified using a system of constellations, which are patterns of stars that form recognizable shapes in the sky. These constellations, often based on mythological figures, animals, or objects, have been used for millennia to navigate and tell stories.\nIn the modern era, with gadgets and technology, astronomers have developed a more systematic approach. Stars are cataloged using precise coordinates, much like a cosmic GPS system. These coordinates are based on the star's position in the sky and its celestial latitude and longitude, known as right ascension and declination. This system allows astronomers to pinpoint a star's location at any given time.\nStars can also be classified and identified by their characteristics, such as luminosity, color, temperature, size, and composition. The most commonly used system for this is the Hertzsprung-Russell diagram, which categorizes stars based on their brightness and temperature.\nHowever, for the sake of this article, let's focus on how to identify stars and constellations using a simple star map poster and other techniques. The truth is you don't have to be an expert astronomer to look into the wonders of the night sky.\nIt’s time to find the star"
+          "title": "See the Stars by Ken Croswell",
+          "text": "Actual size of book: over 9\" x 12\"; all photographs in full color.\nA Society of School Librarians International Honor Book A Young Hoosier Book Award Nominee Now in its Eighth Printing Description Good Reviews: 27 Bad Reviews: 1 Read an Excerpt from SEE THE STARS! Description--SEE THE STARSWhat's the best way to find the stars and constellations? Astronomers tell us to go out on a clear night with two things: a pair of binoculars and an expert as your guide. With Ken Croswell's See the Stars, all you need are the binoculars. Save the complicated star charts for later. With See the Stars, it's easy for you to experience the twelve best and brightest star patterns in the sky. On a clear night, just open to the page for the month you're in, look at an actual color photograph of the constellation, and face the direction given. You'll enjoy one of the sky's most amazing star patterns, including: Orion (January). Learn why stars are different colors, and see a cloud of gas and dust where new stars are being born. The Big Dipper (February). This easy-to-find star pattern points the way to many other sights, including the North Star, and it has an amazing double star of its own. Leo (March). Find the mighty lion, whose heart is marked by a bright, blue star, Regulus. Bootes (April). A bright, orange star named Arcturus shows what our Sun will look like billions of years from now. Lyra (May). This small constellation has one of the brightest stars of all, beautiful Vega. Cygnus (June). Watch out for two black holes--mysterious dead stars from which nothing can escape. Scorpius (July). Find bright, red Antares, a star that rivals the beauty of the planet Mars. Sagittarius (August). Use this teapot pattern to find the center of our Galaxy. Cassiopeia (September). Here shines a yellow star like our Sun. Does it support alien life? Perseus (October). Find Algol, a star that fades and brightens every 2 days and 21 hours. Auriga (November). Can you see Epsilon Aurigae? Once every 27 years, something huge passes in front of it, dimming it for two years at a time. Taurus (December). Here are the two best star clusters in the sky--plus a star that points the way to the edge of our Galaxy's disk of stars. \"This is a book I wish I had at age 11 when I was a novice stargazer. Croswell provides the perfect balance of essential details to set the beginning stargazer on the right t"
         },
         "made": null
       }
     ],
     "action": "search_web",
     "details": {
-      "query": "to learn to watch the stars properly",
+      "query": "to watch the stars properly: a first version",
       "project": "Learn to watch the stars properly"
     },
-    "detail": "to learn to watch the stars properly",
+    "detail": "to watch the stars properly: a first version",
     "enjoyment": 7,
     "new_idea": null,
     "found": {
-      "title": "How to Identify the Stars & Use Star Maps for Stargazing | The Night Sky Blog",
-      "text": "The stars offer a glimpse into the vast universe beyond our Earth. Stargazing is not only a mesmerizing experience but also a journey through time and space, where each star and constellation has its own story to tell.\nWhether you're a budding astronomer or simply someone who marvels at the beauty of the cosmos, learning how to identify the stars above can produce feelings of awe and wonder. They can offer inspiration for creativity and guide us to lead our very best lives.\nIn this article, we explore the secrets of the stars. How can you identify stars? What should you know? Can you use a stargazing map to help? We'll answer all these questions and more, including where to stargaze and when to stargaze. So, let's set out on this starlit journey and unlock the mysteries that shine brightly above us almost every night.\nCurious about how to identify stars? The truth is that identifying stars in the vast expanse of the night sky is both an art and a science, a process steeped in history and enhanced by modern technology. Ultimately, star identification involves recognizing patterns and understanding the characteristics that make each star unique.\nHistorically, stars have been identified using a system of constellations, which are patterns of stars that form recognizable shapes in the sky. These constellations, often based on mythological figures, animals, or objects, have been used for millennia to navigate and tell stories.\nIn the modern era, with gadgets and technology, astronomers have developed a more systematic approach. Stars are cataloged using precise coordinates, much like a cosmic GPS system. These coordinates are based on the star's position in the sky and its celestial latitude and longitude, known as right ascension and declination. This system allows astronomers to pinpoint a star's location at any given time.\nStars can also be classified and identified by their characteristics, such as luminosity, color, temperature, size, and composition. The most commonly used system for this is the Hertzsprung-Russell diagram, which categorizes stars based on their brightness and temperature.\nHowever, for the sake of this article, let's focus on how to identify stars and constellations using a simple star map poster and other techniques. The truth is you don't have to be an expert astronomer to look into the wonders of the night sky.\nIt’s time to find the star"
+      "title": "See the Stars by Ken Croswell",
+      "text": "Actual size of book: over 9\" x 12\"; all photographs in full color.\nA Society of School Librarians International Honor Book A Young Hoosier Book Award Nominee Now in its Eighth Printing Description Good Reviews: 27 Bad Reviews: 1 Read an Excerpt from SEE THE STARS! Description--SEE THE STARSWhat's the best way to find the stars and constellations? Astronomers tell us to go out on a clear night with two things: a pair of binoculars and an expert as your guide. With Ken Croswell's See the Stars, all you need are the binoculars. Save the complicated star charts for later. With See the Stars, it's easy for you to experience the twelve best and brightest star patterns in the sky. On a clear night, just open to the page for the month you're in, look at an actual color photograph of the constellation, and face the direction given. You'll enjoy one of the sky's most amazing star patterns, including: Orion (January). Learn why stars are different colors, and see a cloud of gas and dust where new stars are being born. The Big Dipper (February). This easy-to-find star pattern points the way to many other sights, including the North Star, and it has an amazing double star of its own. Leo (March). Find the mighty lion, whose heart is marked by a bright, blue star, Regulus. Bootes (April). A bright, orange star named Arcturus shows what our Sun will look like billions of years from now. Lyra (May). This small constellation has one of the brightest stars of all, beautiful Vega. Cygnus (June). Watch out for two black holes--mysterious dead stars from which nothing can escape. Scorpius (July). Find bright, red Antares, a star that rivals the beauty of the planet Mars. Sagittarius (August). Use this teapot pattern to find the center of our Galaxy. Cassiopeia (September). Here shines a yellow star like our Sun. Does it support alien life? Perseus (October). Find Algol, a star that fades and brightens every 2 days and 21 hours. Auriga (November). Can you see Epsilon Aurigae? Once every 27 years, something huge passes in front of it, dimming it for two years at a time. Taurus (December). Here are the two best star clusters in the sky--plus a star that points the way to the edge of our Galaxy's disk of stars. \"This is a book I wish I had at age 11 when I was a novice stargazer. Croswell provides the perfect balance of essential details to set the beginning stargazer on the right t"
     }
   },
   "furniture": {
@@ -17166,7 +17194,7 @@
   "quota": {
     "day": "2026-12-17",
     "calls": {
-      "gemini-3.5-flash-lite": 20,
+      "gemini-3.5-flash-lite": 23,
       "gemini-3.6-flash": 1,
       "gemini-3.5-flash": 1,
       "gemini-3.1-flash-lite": 3
@@ -17299,11 +17327,11 @@
     },
     "busy": {
       "gemini-3.6-flash": 1,
-      "gemini-3.5-flash-lite": 16
+      "gemini-3.5-flash-lite": 19
     }
   },
   "weather": {
-    "at": "2026-12-17T13:06:02.342Z",
+    "at": "2026-12-17T13:14:22.986Z",
     "kind": "rain",
     "temp": 4.7,
     "cloud": 0.9,
@@ -17311,7 +17339,7 @@
     "own": true,
     "rule": 5,
     "name": "Hard frost and boat days",
-    "ice": 0.68
+    "ice": 0.67
   },
   "news": {
     "date": "2026-12-17",
@@ -17536,22 +17564,22 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-12-17T13:06:17.124Z",
-  "fullness": 4.7,
+  "memoryFadeAt": "2026-12-17T13:15:15.511Z",
+  "fullness": 4.6,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 7.83,
-  "joy": 4.46,
-  "calm": 5.43,
+  "wonder": 7.46,
+  "joy": 4.29,
+  "calm": 5.34,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.33
+    "excited": 0.2
   },
-  "feelAt": "2026-12-17T13:06:02.322Z",
+  "feelAt": "2026-12-17T13:14:22.966Z",
   "lastAte": "2026-12-17T12:40:34.417Z",
   "studio": {
     "songs": [
@@ -19428,21 +19456,16 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 3.24,
-    "curiosity": 0.89,
+    "creativity": 3.32,
+    "curiosity": 0,
     "boredom": 0,
     "loneliness": 0,
     "tidiness": 0,
-    "at": "2026-12-17T13:06:02.322Z",
+    "at": "2026-12-17T13:14:22.966Z",
     "coziness": 1.4
   },
   "recent": {
     "moves": [
-      {
-        "move": "move_thing",
-        "kind": "room",
-        "at": "2026-12-17T10:37:14.765Z"
-      },
       {
         "move": "move_thing",
         "kind": "room",
@@ -19512,6 +19535,11 @@
         "move": "search_web",
         "kind": "learn",
         "at": "2026-12-17T13:06:14.989Z"
+      },
+      {
+        "move": "search_web",
+        "kind": "learn",
+        "at": "2026-12-17T13:15:12.252Z"
       }
     ],
     "moods": [
@@ -19522,12 +19550,6 @@
       "determined"
     ],
     "choices": [
-      {
-        "key": "go_out:checking the ice",
-        "move": "go_out",
-        "ok": true,
-        "at": "2026-12-17T09:23:45.192Z"
-      },
       {
         "key": "do:move the workshop_stool next to the wall",
         "move": "do",
@@ -19581,6 +19603,12 @@
         "move": "work_on_project",
         "ok": true,
         "at": "2026-12-17T13:06:17.138Z"
+      },
+      {
+        "key": "work_on_project:learn to watch the stars properly",
+        "move": "work_on_project",
+        "ok": true,
+        "at": "2026-12-17T13:15:15.526Z"
       }
     ],
     "failDay": "2026-12-17",
@@ -19600,7 +19628,7 @@
       "browse": 1,
       "water": 1,
       "fetch_note": 1,
-      "search_web": 2,
+      "search_web": 3,
       "start_project": 1
     },
     "tried": {
@@ -19614,7 +19642,7 @@
       "browse": 1,
       "water": 1,
       "fetch_note": 1,
-      "search_web": 2,
+      "search_web": 3,
       "start_project": 1
     },
     "kinds": {
@@ -19624,7 +19652,7 @@
       "music": 1,
       "room": 2,
       "quiet": 1,
-      "learn": 3,
+      "learn": 4,
       "garden": 1,
       "play": 1
     },
@@ -19632,7 +19660,7 @@
       "focused": 10,
       "quiet": 1,
       "energetic": 2,
-      "determined": 7
+      "determined": 8
     },
     "lift": {
       "eat": 1.27,
@@ -19642,7 +19670,7 @@
       "move_thing": -0.5,
       "browse": 0.5,
       "water": 1,
-      "search_web": 2.17
+      "search_web": 2.44
     }
   },
   "skills": {
@@ -19686,7 +19714,7 @@
   },
   "plan": {
     "queue": [],
-    "decidedAt": "2026-12-17T13:06:13.988Z",
+    "decidedAt": "2026-12-17T13:15:11.251Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -21031,7 +21059,7 @@
     "eat": 161,
     "water": 72,
     "do": 572,
-    "search_web": 87,
+    "search_web": 88,
     "read_book": 44,
     "record_song": 23,
     "change_thing": 29,
@@ -21086,7 +21114,7 @@
     "look_telescope": 5
   },
   "checkup": {
-    "at": "2026-12-17T13:06:17.141Z",
+    "at": "2026-12-17T13:15:15.529Z",
     "items": [
       {
         "id": "circling",
@@ -26809,12 +26837,6 @@
   ],
   "notebook": [
     {
-      "at": "2026-12-11T17:52:43.001Z",
-      "query": "standing workshop lamp construction",
-      "title": "DE700325C - Free-standing workshop lamp with adjustable lamp attached to a flexi",
-      "text": "sich bekannt. Es wird hierdurch ermöglicht, die Leuchte je nach Bedarf an verschiedenen Stellen einstecken und verwenden zu können. Ein Nachteil dieser bekannten Einrichtung wird, sondern auch Unfälle durch den elektrischen Strom herbeigeführt werden können.Free-standing workshop lamp with adjustable, on a flexible one known. This makes it possible to use the lamp as required on different mittels besonderer Kabelleitung bewirkter Stromzuführung schon bekannt.Furthermore, interchangeable lights a"
-    },
-    {
       "at": "2026-12-11T19:21:52.809Z",
       "query": "Bird Migration",
       "title": "Bird migration",
@@ -26928,6 +26950,13 @@
       "query": "to learn to watch the stars properly",
       "title": "How to Identify the Stars & Use Star Maps for Stargazing | The Night Sky Blog",
       "text": "The stars offer a glimpse into the vast universe beyond our Earth. Stargazing is not only a mesmerizing experience but also a journey through time and space, where each star and constellation has its own story to tell. Whether you're a budding astronomer or simply someone who marvels at the beauty of the cosmos, learning how to identify the stars above can produce feelings of awe and wonder. They can offer inspiration for creativity and guide us to lead our very best lives. In this article, we e",
+      "project": "Learn to watch the stars properly"
+    },
+    {
+      "at": "2026-12-17T13:15:12.252Z",
+      "query": "to watch the stars properly: a first version",
+      "title": "See the Stars by Ken Croswell",
+      "text": "Actual size of book: over 9\" x 12\"; all photographs in full color. A Society of School Librarians International Honor Book A Young Hoosier Book Award Nominee Now in its Eighth Printing Description Good Reviews: 27 Bad Reviews: 1 Read an Excerpt from SEE THE STARS! Description--SEE THE STARSWhat's the best way to find the stars and constellations? Astronomers tell us to go out on a clear night with two things: a pair of binoculars and an expert as your guide. With Ken Croswell's See the Stars, al",
       "project": "Learn to watch the stars properly"
     }
   ],
@@ -29532,7 +29561,7 @@
         "from": "search",
         "via": null,
         "at": "2026-12-17T13:06:17.122Z",
-        "shown": 0
+        "shown": 1
       }
     ],
     "interests": [
@@ -29557,15 +29586,15 @@
       },
       {
         "topic": "watching the stars",
-        "score": 10.8,
+        "score": 10.3,
         "own": true,
         "doing": "stars",
         "why": "Nobody planned it. I kept doing it.",
         "since": "2026-12-13T18:58:04.114Z",
-        "practice": 13,
-        "goes": 24,
-        "practisedAt": "2026-12-17T13:06:17.137Z",
-        "last": "2026-12-17T13:06:17.139Z",
+        "practice": 14,
+        "goes": 25,
+        "practisedAt": "2026-12-17T13:15:15.525Z",
+        "last": "2026-12-17T13:15:15.526Z",
         "moves": [
           "look_telescope"
         ]
@@ -33349,42 +33378,6 @@
   ],
   "moments": [
     {
-      "at": "2026-12-17T08:14:20.466Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Go on building bookshelf mechanical planetarium"
-    },
-    {
-      "at": "2026-12-17T08:16:32.670Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“finish the third day of my planetarium”"
-    },
-    {
-      "at": "2026-12-17T08:20:17.485Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "The clock in his head says it is later than he thought"
-    },
-    {
-      "at": "2026-12-17T08:22:26.424Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for his field"
-    },
-    {
-      "at": "2026-12-17T08:24:56.424Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "Far off, a door closes"
-    },
-    {
-      "at": "2026-12-17T08:27:26.424Z",
-      "kind": "beat",
-      "icon": "🌱",
-      "text": "Arrives at his field, to walk around his field and pick a spot to build on"
-    },
-    {
       "at": "2026-12-17T08:32:11.356Z",
       "kind": "notice",
       "icon": "👀",
@@ -33907,20 +33900,45 @@
       "kind": "beat",
       "icon": "🚶",
       "text": "Walks back home"
+    },
+    {
+      "at": "2026-12-17T13:15:12.252Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks to the internet café"
+    },
+    {
+      "at": "2026-12-17T13:16:28.892Z",
+      "kind": "beat",
+      "icon": "▶️",
+      "text": "Types: “to watch the stars properly: a first version”"
+    },
+    {
+      "at": "2026-12-17T13:18:09.482Z",
+      "kind": "think",
+      "icon": "💭",
+      "text": "“The workshop stool is in the way of the simulator, so moving it next to the wall is the sensible thing to do.”"
+    },
+    {
+      "at": "2026-12-17T13:19:33.307Z",
+      "kind": "beat",
+      "icon": "⏳",
+      "text": "Reads what he found"
+    },
+    {
+      "at": "2026-12-17T13:20:30.490Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "A cable hangs where a cable should not hang"
+    },
+    {
+      "at": "2026-12-17T13:22:37.722Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks back home"
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-16T09:35:11.658Z",
-      "joy": 5.1,
-      "calm": 5.3,
-      "wonder": 3.3,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "place": "pond",
-      "feel": 4.6
-    },
     {
       "at": "2026-12-16T09:43:51.977Z",
       "joy": 7.1,
@@ -35392,6 +35410,16 @@
       "mood": "determined",
       "did": "search_web",
       "feel": 5.9
+    },
+    {
+      "at": "2026-12-17T13:15:15.527Z",
+      "joy": 4.3,
+      "calm": 5.3,
+      "wonder": 7.5,
+      "energy": 9.5,
+      "mood": "determined",
+      "did": "search_web",
+      "feel": 5.7
     }
   ],
   "opinions": [
@@ -35544,6 +35572,12 @@
       "how": "meh",
       "says": "It talks a lot about wonder instead of just telling me how to read a map.",
       "at": "2026-12-17T13:06:14.989Z"
+    },
+    {
+      "topic": "See the Stars by Ken Croswell",
+      "how": "meh",
+      "says": "It is just a book about stars with big pictures. I would rather go outside and look up than hold a heavy nine-inch square of paper.",
+      "at": "2026-12-17T13:15:12.252Z"
     }
   ],
   "board": [
@@ -40690,7 +40724,7 @@
   ],
   "pace": {
     "min": 8,
-    "nextAt": "2026-12-17T13:14:13.989Z"
+    "nextAt": "2026-12-17T13:23:11.252Z"
   },
   "boardSeen": [
     "plane",
@@ -40780,8 +40814,8 @@
       "calm": 0
     },
     "search_web": {
-      "joy": -4.02,
-      "wonder": 17.27,
+      "joy": -4.03,
+      "wonder": 16.49,
       "calm": 0
     },
     "rest": {
@@ -41209,8 +41243,8 @@
     }
   },
   "pond": {
-    "ice": 0.68,
-    "at": "2026-12-17T13:06:02.342Z"
+    "ice": 0.67,
+    "at": "2026-12-17T13:14:22.987Z"
   },
   "myWeather": {
     "name": "Hard frost and boat days",
@@ -41423,9 +41457,9 @@
   },
   "webSearch": {
     "day": "2026-12-17",
-    "today": 2,
+    "today": 3,
     "month": "2026-12",
-    "thisMonth": 14,
+    "thisMonth": 15,
     "browsed": 0
   },
   "owed": null,
@@ -41599,6 +41633,39 @@
   "leadsDay": "2026-12-17",
   "leads": [
     {
+      "title": "The Star Pocket-book, or How to Find your Way at Night by the Stars | Nature",
+      "url": "https://www.nature.com/articles/096256b0",
+      "site": "nature.com",
+      "snippet": "Abstract THIS little manual not only provides an easy means of becoming familiar with the chief constellations and individual stars, but also shows how this …",
+      "text": "Thank you for visiting nature.com. You are using a browser version with limited support for CSS. To obtain the best experience, we recommend you use a more up to date browser (or turn off compatibility mode in Internet Explorer). In the meantime, to ensure continued support, we are displaying the site without styles and JavaScript.\nTHIS little manual not only provides an easy means of becoming familiar with the chief constellations and individual stars, but also shows how this knowledge may be made practically useful in the determination of position and direction during night marches. The book contains several useful tables giving among other details the time of year when certain stars transit at midnight, the highest altitudes of stars in various latitudes, and pairs of bright stars which transit at the same time. These simul-transit pairs, when vertical, mark the meridian, and also serve as pointers to a celestial pole. The new issue of the book includes some additional notes on the use of the stars as direction and time finders; and it should be found particularly helpful to soldiers and scouts at the present time.\nThe Star Pocket-book, or How to Find your Way at Night by the Stars.\nBy R. Weatherhead. Second impression. Pp. 92. (London: Longmans, Green and Co., 1915.) Price 1s. net.\nThe Star Pocket-book, or How to Find your Way at Night by the Stars . Nature 96, 256 (1915).\nAnyone you share the following link with will be able to read this content:\nSorry, a shareable link ",
+      "from": "search",
+      "via": "to watch the stars properly: a first version",
+      "at": "2026-12-17T13:15:12.025Z",
+      "shown": 1
+    },
+    {
+      "title": "To look at a star by glances.. | In the Dark",
+      "url": "https://telescoper.blog/2010/03/09/to-look-at-a-star-by-glances",
+      "site": "telescoper.blog",
+      "snippet": "To look at a star by glances–to view it in a side-long way, by turning toward it the exterior portions of the retina (more susceptible of feeble impressions of ",
+      "text": "I’ve blogged before about my love of classic detective stories and about the intriguing historical connections between astronomy and forensic science. However, I recently finished reading a book that gave me a few more items to hang on that line of thought so I thought I’d do a quick post about them today.\nI picked up a copy of The Suspicions of Mr Whicher by Kate Summerscale when I saw it in a stack of discounted books in Tesco a few monthsa go. I thought it might be mildly diverting, so I bought it. It turned out to be a fascinating read. I won’t spoil it by telling too much about the story, but it is basically an investigation into the circumstances surrounding a real-life murder that happened on 30th June 1860. The case involved a truly shocking crime, the brutal slaying of a young boy, but it also offers great insights into the history of the Criminal Investigation Division (CID) of the Metropolitan Police, which was based at Scotland Yard from about 1842 onwards. Mr Jack Whicher was the Yard’s most celebrated detective at the time, but this crime went unsolved until, about five years later, the perpetrator walked into a police station and confessed to the murder.\nIn telling the story, Kate Summerscale touches on a lot of fascinating social history. For example, I had never realised that in the early days of the CID people were strongly opposed to the idea that plain clothes policemen might be snooping about so all detectives were required to wear their uniforms even whe",
+      "from": "search",
+      "via": "to watch the stars properly: a first version",
+      "at": "2026-12-17T13:15:12.025Z",
+      "shown": 1
+    },
+    {
+      "title": "https://rspec-astro.com/download/Getting-Started-in-Astronomical-Spectroscopy-using-RSpec-",
+      "url": "https://rspec-astro.com/download/Getting-Started-in-Astronomical-Spectroscopy-using-RSpec-Document-Version-1.14.pdf",
+      "site": "rspec-astro.com",
+      "snippet": "It’s very important to start with a A-type star! To get started, point your telescope (or DSLR) at a A-type star like Vega or Sirius and capture an image with …",
+      "text": "Getting Started in Astronomical Spectroscopy with RSpec © 2024 Field Tested Systems 1 Getting Started in Astronomical Spectroscopy with RSpec Document Version 1.14. To check for more recent versions, click this link. Introduction This document is a basic introduction to capturing and processing calibrated astronomical spectra using the RSpec software and either a Star Analyser grating or a slit spectrometer. The Star Analyser grating is designed specifically for astronomical spectroscopy. It mounts on your telescope or DSLR camera just like any other 1.25″ filter. It’s easy to use and produces clear, easy-to-work-with spectra. These spectra are like those that a prism produces. Once you capture a spectrum on a camera sensor, you can use RSpec to convert the image data into a profile intensity graph. These graphs have dips and peaks that are caused by absorption and emission of light by stellar gases. Using these spectral features, you can often determine the chemical composition of the star as well as other physical properties, including star type and approximate temperature, and sometimes radial velocity, etc. RSpec is also an excellent tool for processing spectra produced by high-end slit spectrometers. Everything in this document applies to slit spectra also, except the section on wavelength calibration. If you are using a slit spectrometer, see video 29 at this link for information on using RSpec to calibrate slit spectra. For additional tutorials on using RSpec to captur",
+      "from": "search",
+      "via": "to watch the stars properly: a first version",
+      "at": "2026-12-17T13:15:12.025Z",
+      "shown": 1
+    },
+    {
       "title": "The First Timer’s Guide to Stargazing",
       "url": "https://medium.com/berts-blog/the-first-timer-s-guide-to-stargazing-cb7bdff32b9e",
       "site": "medium.com",
@@ -41630,39 +41697,6 @@
       "via": "to learn to watch the stars properly",
       "at": "2026-12-17T13:06:15.443Z",
       "shown": 1
-    },
-    {
-      "title": "Did You Know Sharks Are Older Than Trees on Earth | Trivia Break",
-      "url": "https://www.triviabreak.net/sharks-older-trees-earth",
-      "site": "triviabreak.net",
-      "snippet": "Sharks glide through the world’s oceans as living relics of a time before forests covered the land. These apex predators have existed for roughly 450 million …",
-      "text": "Sharks glide through the world’s oceans as living relics of a time before forests covered the land. These apex predators have existed for roughly 450 million years, while trees—the towering plants we know today—appeared around 350 million years ago. That means sharks older than trees is not just a catchy phrase but a mind-bending fact about evolutionary history. This surprising truth challenges our assumptions about which life forms came first and reveals just how ancient sharks really are.\nThe notion that sharks predate trees sounds impossible at first. Trees seem so fundamental to life on Earth that imagining a world without them feels strange. Yet the fossil record tells a different story, one where cartilaginous fish swam in ancient seas long before the first woody plants took root on land.\nSharks have existed for approximately 450 million years, making them older than trees by roughly 100 million years.\nThe earliest trees with woody trunks and complex root systems appeared during the Devonian period, around 350 million years ago.\nSharks survived four of the five major mass extinction events that wiped out most other species on Earth.\nModern sharks retain many features of their ancient ancestors, including cartilaginous skeletons that rarely fossilize.\nSharks predate not only trees but also dinosaurs, which appeared roughly 230 million years ago.\nThe evolutionary success of sharks stems from their adaptability and efficient body design perfected over hundreds of millions ",
-      "from": "search",
-      "via": "Shark evolution",
-      "at": "2026-12-17T12:48:45.431Z",
-      "shown": 2
-    },
-    {
-      "title": "Sharks are roughly 450 million years old — older than trees, older than forests, older …",
-      "url": "https://spacedaily.com/t-sharks-are-roughly-450-million-years-old-older-than-trees-older-than-forests-older-than-the-first-broad-leaves-when-they-first-appeared-life-on-land-was-still-mostly-low-simple-mats-of",
-      "site": "spacedaily.com",
-      "snippet": "The careful wording matters. Modern sharks are not 450-million-year-old animals preserved unchanged from the Ordovician. Living sharks are the products of long ",
-      "text": "Sharks are roughly 450 million years old — older than trees, older than forests, older than the first broad leaves. When they first appeared, life on land was still mostly low, simple mats of early plants, and nothing had yet learned how to grow into a forest.\nTo say that sharks are older than trees sounds like one of those comparisons made for effect.\nSharks are roughly 450 million years old — older than trees, older than forests, older than the first broad leaves. When they first appeared, life on land was still mostly low, simple mats of early plants, and nothing had yet learned how to grow into a forest.\nTo say that sharks are older than trees sounds like one of those comparisons made for effect. In this case, the comparison is not empty. The shark line reaches back into a version of Earth where the land had not yet become the vertical, shaded, root-bound world we now recognise.\nThe careful wording matters. Modern sharks are not 450-million-year-old animals preserved unchanged from the Ordovician. Living sharks are the products of long evolution, extinction and replacement. But fossil evidence from early cartilaginous-fish relatives, including chondrichthyan-like scales from the Middle Ordovician, places the deeper shark lineage roughly 450 million years in the past.\nThat pushes the story of sharks into a time before forests, before true trees, and before broad leaves became a familiar part of terrestrial life. When early members of the shark line were already leaving tra",
-      "from": "search",
-      "via": "Shark evolution",
-      "at": "2026-12-17T12:48:45.431Z",
-      "shown": 2
-    },
-    {
-      "title": "https://h-o-m-e.org/are-sharks-older-than-trees/",
-      "url": "https://h-o-m-e.org/are-sharks-older-than-trees",
-      "site": "h-o-m-e.org",
-      "snippet": "It’s a question that has been asked for decades, and one that scientists have long debated: Are sharks older than trees? The answer is a resounding yes. Sharks ",
-      "text": "It’s a question that has been asked for decades, and one that scientists have long debated: Are sharks older than trees? The answer is a resounding yes. Sharks have been around for at least 420 million years, whie the earliest species of tree, the now-extinct Archaeopteris, lived around 350 million years ago.\nSharks are the oldest living creatures on Earth and the only survivors from four global mass extinctions. They have been able to survive these mass extinctions thanks to their evolutionary adaptability and durability. This is evidenced by the fact that many ancient shark species still exist today and that some shark species have remained relatiely unchanged over time.\nThis makes them not only older than trees, but also older than humanity, older than Mount Everest, and even older than dinosaurs! In fact, the Coelacanth fish is one of the oldest kown fish still alive today with fossil evidence dating back 410 million years.\nWhile sharks may be older than trees, they are also much more fragile due to their immobility and slow reproductive rate. Unlike trees wich can regenerate after damage or destruction by producing new growth from existing pieces of wood or roots, sharks must be carefully protected in order to ensure their future survival on our planet.\nIt is remarkable to think that these ancient creatures have been around since before humans existed – a true testament to thir incredible resilience and adaptability!\nTrees, specifically the now-extinct species Archaeopte",
-      "from": "search",
-      "via": "Shark evolution",
-      "at": "2026-12-17T12:48:45.431Z",
-      "shown": 2
     }
   ],
   "laterDay": "2026-12-17",
@@ -41681,7 +41715,7 @@
     },
     "board": {
       "said": "On the notice board I read: \"Record at the pond: a stone that skipped seven times. Flat ones work best.\" Nobody asks me for anything. If it pulls at me: I try skimming stones as a hobby (start_hobby), or look it up first.",
-      "at": 1797491393160
+      "at": 1797513263042
     },
     "belief": {
       "said": "Something I know about myself by now: small things around the house wakes me up (it did on 26 of my days).\nSomething I know about myself by now: going outside settles me (it did on 19 of my days).",
@@ -41747,19 +41781,13 @@
       "text": "Maybe a bit of browsing will help with the star machine.",
       "score": 3.6,
       "at": "2026-12-17T11:31:45.301Z",
-      "shown": 4
+      "shown": 5
     },
     {
       "text": "The star machine sits right in front of me, so I might as well fetch the note on the square first.",
       "score": 4.4,
       "at": "2026-12-17T12:23:40.265Z",
-      "shown": 4
-    },
-    {
-      "text": "The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.",
-      "score": 4.5,
-      "at": "2026-12-17T12:48:44.356Z",
-      "shown": 3
+      "shown": 5
     }
   ],
   "ownIdeas": [
@@ -41837,18 +41865,18 @@
       "id": "ideamxrgqpm1",
       "what": "Build a small heater element for the star machine gear assembly",
       "at": "2026-12-17T11:15:34.057Z",
-      "again": 2,
-      "lastAt": "2026-12-17T12:48:59.958Z"
+      "again": 3,
+      "lastAt": "2026-12-17T13:15:15.528Z"
     }
   ],
   "guard": {
     "day": "2026-12-17",
-    "n": 4,
-    "better": 3,
+    "n": 5,
+    "better": 4,
     "last": {
       "phrase": "i want to",
       "kind": "opener",
-      "at": "2026-12-17T12:57:56.568Z"
+      "at": "2026-12-17T13:15:11.249Z"
     }
   },
   "codeTricks": [
@@ -41884,20 +41912,20 @@
     }
   ],
   "menu": {
-    "n": 124,
+    "n": 125,
     "last": {
       "want": 124,
-      "remove_decoration": 124,
-      "water": 124,
+      "remove_decoration": 125,
+      "water": 125,
       "play": 124,
       "paint_wall": 123,
       "code_weather": 121,
       "do": 121,
-      "quiet": 121,
+      "quiet": 125,
       "end_dream": 80,
-      "go_out": 124,
+      "go_out": 125,
       "make_site": 11,
-      "write": 119,
+      "write": 125,
       "start_hobby": 112,
       "decorate": 120,
       "make_app": 122,
@@ -41916,26 +41944,26 @@
       "build_outside": 121,
       "ask_visitors": 123,
       "judge_project": 45,
-      "cook": 116,
+      "cook": 125,
       "play_game": 116,
       "tell": 11,
-      "harvest": 121,
+      "harvest": 125,
       "buy": 110,
       "record_song": 117,
       "check_board": 113,
       "start_project": 123,
-      "update_app": 121,
+      "update_app": 125,
       "update_site": 112,
       "write_diary": 85,
       "take_apart": 115,
-      "dream_step": 111,
+      "dream_step": 125,
       "extend_thing": 15,
       "browse": 119,
       "play_piano": 113,
       "read_book": 115,
       "find_picture": 121,
       "answer_visitor": 122,
-      "work_on_project": 124,
+      "work_on_project": 125,
       "phone": 58,
       "plan_project": 32,
       "take_out": 35,
@@ -41951,7 +41979,7 @@
     "write": "2026-12-13T20:44:06.648Z",
     "start_hobby": "2026-12-13T20:52:10.014Z",
     "water": "2026-12-17T12:18:17.084Z",
-    "search_web": "2026-12-17T13:06:14.989Z",
+    "search_web": "2026-12-17T13:15:12.252Z",
     "build_outside": "2026-12-14T21:56:06.684Z",
     "change_thing": "2026-12-13T21:20:38.989Z",
     "judge_project": "2026-12-15T07:23:24.859Z",
