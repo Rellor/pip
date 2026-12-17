@@ -13054,3 +13054,9 @@ I want to take a quiet moment to sit by the window and listen to the rain.
 - do (by the east window): Sit by the window and listen to the rain.
 - mood: quiet
 
+## 17/12/2026, 11:15:34
+The dirt is waiting and the garlic needs to go in before the frost deepens. I also want to check the telescope, even if I cannot move it yet.
+> The dirt is waiting and the garlic needs to go in before the frost deepens. I also want to check the telescope, even if I cannot move it yet.
+- go_out (behind my workshop): Getting the garlic in the ground.
+- mood: energetic
+
