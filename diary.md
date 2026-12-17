@@ -13065,3 +13065,9 @@ Maybe a bit of browsing will help with the star machine.
 - browse: Maybe a bit of browsing will help with the star machine.
 - mood: energetic
 
+## 17/12/2026, 11:37:49
+I finished my goals for today but I still have energy to burn. The dirt is getting hard and I want to get the garlic in before it freezes solid, then I'll tend to the herbs inside.
+> I finished my goals for today but I still have energy to burn. The dirt is getting hard and I want to get the garlic in before it freezes solid, then I'll tend to the herbs inside.
+- go_out (my field): I need to get the garlic in the ground before the frost gets worse.
+- mood: determined
+
