@@ -13124,3 +13124,9 @@ I finished looking at my brass star dial finder, and now I want to judge my proj
 - do (look closely at my project Learn to watch the stars properly): Judge my star learning project
 - mood: determined
 
+## 17/12/2026, 13:38:17
+I want to dig up the hard dirt behind my workshop and plant garlic cloves, then go outside for some fresh air.
+> I want to dig up the hard dirt behind my workshop and plant garlic cloves, then go outside for some fresh air.
+- harvest (mint): Time to plant the garlic.
+- mood: determined
+
