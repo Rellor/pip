@@ -13038,3 +13038,8 @@ My room feels too full so I am moving my stool and clearing my desk. Then I am f
 - move_thing (workshop_stool): Get the stool out of the way so I can actually walk.
 - mood: focused
 
+## 17/12/2026, 10:45:20
+My desk is too crowded.
+- move_thing (night_sky_slider_box): My desk is too crowded.
+- mood: focused
+
