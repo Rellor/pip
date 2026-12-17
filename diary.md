@@ -13224,3 +13224,10 @@ I want to go outside for a quiet walk because I have been inside too long and ne
 - go_out (the square): Go out to the square for a short walk
 - mood: calm
 
+## 17/12/2026, 22:00:38
+Before I slept I looked back at my week. I spent half the week recording songs and staring at screens, which made my head buzzing and stiff. My hands need to push through cold real dirt instead of fiddling with wires indoors.
+For tomorrow: Build a mechanical model of the moon phases with little brass gears for my museum.; Climb past the birch thicket to check how the frost sits in the hollows.; Dig up the frozen crust behind the workshop and push the garlic cloves deep into the earth..
+
+## 17/12/2026, 22:00:38
+Good night. Pip went to sleep.
+
