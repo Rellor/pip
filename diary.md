@@ -13014,3 +13014,9 @@ I finished the planetarium and want to go outside to dig up the hard dirt behind
 - go_out (my field): I will go outside to my field to plant the garlic.
 - mood: focused
 
+## 17/12/2026, 09:02:56
+I want to continue building my workshop stool because I like getting things done.
+> I want to continue building my workshop stool because I like getting things done.
+- do (go on building workshop_stool): Let's work on the stool.
+- mood: focused
+
