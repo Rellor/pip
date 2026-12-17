@@ -13071,3 +13071,8 @@ I finished my goals for today but I still have energy to burn. The dirt is getti
 - go_out (my field): I need to get the garlic in the ground before the frost gets worse.
 - mood: determined
 
+## 17/12/2026, 12:18:17
+The basil is looking dry.
+- water (basil): The basil is looking dry.
+- mood: determined
+
