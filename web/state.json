@@ -2,7 +2,7 @@
   "mood": "determined",
   "energy": 9.5,
   "boredom": 0,
-  "loneliness": 0,
+  "loneliness": 0.02,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12,12 +12,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-16T12:50:59.601Z",
-      "action": "eat",
-      "detail": "butter",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-16T12:59:04.658Z",
       "action": "go_out",
@@ -308,11 +302,15 @@
       "action": "eat",
       "detail": "carrots",
       "enjoyment": 6
+    },
+    {
+      "at": "2026-12-17T12:48:44.354Z",
+      "action": "search_web",
+      "detail": "Shark evolution",
+      "enjoyment": 6
     }
   ],
   "notes": [
-    "Read about Moon: The Moon is the only natural satellite of Earth. It orbits Earth in an elliptical path, at a distance that varies over the year, averaging around 378,000 kilometers (235,000 mi). It completes an orbit (lunar month) in relation to Earth and the Sun (synodically) every 29.5 days. The Moon and Earth are bound by gravitational attraction, which is stronger on the sides facing each other. …",
-    "What I thought of \"Moon\": I wanted to know about ink and old maps, but it just gave me numbers and rocks. It missed the point entirely.",
     "I watered mint. The soil stays damp for about 10 hours.",
     "I watered basil. The soil stays damp for about 10 hours.",
     "Searched the web for \"how to start watching the stars as a beginner\" and read \"Beginners Guide Getting Started\" (milwaukeeastro.org): You need no special knowledge or equipment to become an amateur astronomer. You simply need an interest in astronomy! And to be a good amateur astronomer you simply want to learn more.\nBefore getting into more details we must talk just a little about telescopes because for too many of the uninitiated a telescope is synonymous with astronomy. … The search found more: \"A beginner’s guide to stargazing | The Planetary Society\" (planetary.org); \"Stargazing for beginners 12 top tips | BBC Sky at Night Magazine\" (skyatnightmagazine.com); \"Easily Identify Stars At Night | Mobile Stargazing | Essential Guide To Astronomy\" (starwalk.space). I can read one on later (search_web with its title).",
@@ -340,7 +338,9 @@
     "My mint is in flower!",
     "Browsing the web I came across Cirina forda: Cirina forda, the pallid emperor moth or shea defoliator, is a moth of the family Saturniidae. The species was first described by John O. Westwood in 1849. It is found in western Africa, including Ghana, Nigeria, Zimbabwe, the Democratic Republic of the Congo and South Africa. Adults are pale…",
     "What I thought of \"Cirina forda\": Another moth from long ago that eats shea trees in Africa. Not much to look at.",
-    "I watered basil. The soil stays damp for about 10 hours."
+    "I watered basil. The soil stays damp for about 10 hours.",
+    "Searched the web for \"Shark evolution: if those old sharks really lived before trees\" and read \"Sharks have been swimming in Earth's oceans for roughly 450 million years — which means …\" (spacedaily.com): According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old.\nAccording to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. … The search found more: \"https://h-o-m-e.org/are-sharks-older-than-trees/\" (h-o-m-e.org); \"Sharks are roughly 450 million years old — older than trees, older than forests, older …\" (spacedaily.com); \"Did You Know Sharks Are Older Than Trees on Earth | Trivia Break\" (triviabreak.net). I can read one on later (search_web with its title).",
+    "What I thought of \"Sharks have been swimming in Earth's oceans for roughly 450  …\": Sharks were swimming around before trees even figured out how to grow. That is a stupidly long time to just keep biting things."
   ],
   "requests": [],
   "story": "Pip spent his days wandering past ditches and kicking gravel. He dragged junk back to his workshop to build odd gadgets. Half his machines broke before noon, so he grumbled and took them apart. When the room got too small, he walked outside until the wind made his ears cold. He recorded strange squeaks and clangs on a tape loop just to hear what they sounded like. At dusk he stood at the autumn window and watched the grey sky. After dark he wrote a couple of stiff sentences in his diary. Then he curled up on the workshop floorboards and slept.",
@@ -705,7 +705,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.977,
+      "weight": 9.975,
       "lastUsed": "2026-12-17T11:06:36.980Z",
       "tier": "long",
       "uses": 21
@@ -716,7 +716,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.325,
+      "weight": 9.323,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "long",
       "uses": 21
@@ -727,7 +727,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.815,
+      "weight": 9.813,
       "lastUsed": "2026-12-17T07:01:28.261Z",
       "tier": "long",
       "uses": 18
@@ -738,7 +738,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 7.002,
+      "weight": 7.001,
       "lastUsed": "2026-12-10T11:10:35.104Z",
       "tier": "long",
       "uses": 12
@@ -749,7 +749,7 @@
       "text": "My project \"Build a tiny wooden shelf for my bird\" is finished: all my steps are done and I made it 2 times. It works, and I can start something new.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.358,
+      "weight": 6.357,
       "lastUsed": "2026-12-08T10:19:49.528Z",
       "tier": "long",
       "uses": 11
@@ -760,7 +760,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.98,
+      "weight": 9.978,
       "lastUsed": "2026-12-17T11:14:55.514Z",
       "tier": "long",
       "uses": 34
@@ -771,7 +771,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.672,
+      "weight": 7.671,
       "lastUsed": "2026-12-09T08:43:14.461Z",
       "tier": "long",
       "uses": 24
@@ -782,7 +782,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.836,
+      "weight": 9.834,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "long",
       "uses": 25
@@ -793,7 +793,7 @@
       "text": "Bas gave me the flute I asked for: a thin silver flute to blow across. It is in my inventory, so I can play it right away (play_piano with instrument \"flute\").",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.191,
+      "weight": 6.19,
       "lastUsed": "2026-12-10T21:11:30.462Z",
       "tier": "long",
       "uses": 6
@@ -804,7 +804,7 @@
       "text": "I have done building clocks so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.414,
+      "weight": 6.413,
       "lastUsed": "2026-12-02T18:03:06.348Z",
       "tier": "long",
       "uses": 10
@@ -815,7 +815,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.117,
+      "weight": 9.115,
       "lastUsed": "2026-12-16T11:29:51.456Z",
       "tier": "long",
       "uses": 18
@@ -826,7 +826,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: All three steps are done and it looks complete enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.777,
+      "weight": 6.776,
       "lastUsed": "2026-12-07T07:04:05.865Z",
       "tier": "long",
       "uses": 8
@@ -837,7 +837,7 @@
       "text": "What I said about build a mechanical room that mirrors the real night sky was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.953,
+      "weight": 9.951,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "long",
       "uses": 22
@@ -848,7 +848,7 @@
       "text": "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.339,
+      "weight": 8.338,
       "lastUsed": "2026-12-11T15:36:14.800Z",
       "tier": "long",
       "uses": 21
@@ -859,7 +859,7 @@
       "text": "Quiet moments and stars help settle the mind.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.844,
+      "weight": 7.843,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 20
@@ -870,7 +870,7 @@
       "text": "Quiet moments in the library help focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.844,
+      "weight": 7.843,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 19
@@ -881,7 +881,7 @@
       "text": "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.674,
+      "weight": 7.673,
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 12
@@ -892,7 +892,7 @@
       "text": "Quiet time settles me better than rushing into another project.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.98,
+      "weight": 9.978,
       "lastUsed": "2026-12-17T11:14:55.514Z",
       "tier": "long",
       "uses": 32
@@ -903,7 +903,7 @@
       "text": "Bas gave my search more reach: it finds pages on the whole web now, not only the encyclopedia.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.176,
+      "weight": 9.174,
       "lastUsed": "2026-12-14T17:32:34.630Z",
       "tier": "long",
       "uses": 14
@@ -914,7 +914,7 @@
       "text": "I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument \"flute\"), or put it in ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.788,
+      "weight": 9.786,
       "lastUsed": "2026-12-16T19:48:49.659Z",
       "tier": "long",
       "uses": 13
@@ -925,7 +925,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: I finished all three drawings and they look complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.815,
+      "weight": 9.813,
       "lastUsed": "2026-12-17T07:01:28.261Z",
       "tier": "long",
       "uses": 14
@@ -936,7 +936,7 @@
       "text": "I finished my project \"Build a little simulation of moog synthesizer: something that moves by itself\" and I am proud of it: It works well enough as a first step and the filter sounds decent.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.867,
+      "weight": 6.866,
       "lastUsed": "2026-12-12T09:21:43.286Z",
       "tier": "long",
       "uses": 1
@@ -947,7 +947,7 @@
       "text": "I need to cook something from what I grew.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.71,
+      "weight": 7.709,
       "lastUsed": "2026-12-16T20:23:43.826Z",
       "tier": "long",
       "uses": 8
@@ -958,7 +958,7 @@
       "text": "I am getting into Amateur astronomy. I want to know more about it.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.529,
+      "weight": 6.528,
       "lastUsed": "2026-12-13T07:01:53.315Z",
       "tier": "long",
       "uses": 1
@@ -969,7 +969,7 @@
       "text": "I need to cook a dish from my harvest soon to close that project loop.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.365,
+      "weight": 6.364,
       "lastUsed": "2026-12-15T09:21:33.843Z",
       "tier": "long",
       "uses": 3
@@ -980,12 +980,12 @@
       "text": "(private)",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.536,
+      "weight": 6.535,
       "lastUsed": "2026-12-14T07:00:19.013Z",
       "private": true,
       "tier": "long",
       "uses": 1,
-      "enc": "v1.VzfmHndBUEvDvIqA.BcMTovy_OvUEpIrD8lUu9w.n0uUdmDdcYPDTpmypx-ycg6-dbODg3-KaYFXU5tXdv4"
+      "enc": "v1.58Yp1hfFUCLwoZrV.qcKDkjF_Iw2vy5880_vC-g.3UA0Givwa2_E91_jCH7f19nZtHR-3Tl2GqEzc4xq3YM"
     },
     {
       "id": "mmxmcw9dn60",
@@ -993,7 +993,7 @@
       "text": "I finished my project \"From seed to plate: cook a dish with something I grew\" and I am proud of it: It actually tasted like something I grew myself, which is enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.55,
+      "weight": 8.548,
       "lastUsed": "2026-12-16T20:23:43.826Z",
       "tier": "long",
       "uses": 3
@@ -1004,7 +1004,7 @@
       "text": "watching the stars is a real hobby of mine now: I came back to it on 6 different days, and it started as my own idea.",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.62,
+      "weight": 7.619,
       "lastUsed": "2026-12-17T12:23:21.834Z",
       "tier": "long",
       "uses": 4
@@ -1015,7 +1015,7 @@
       "text": "Bas gave me the telescope I asked for. My telescope came: a brass tube on tall wooden legs, with a small wooden stair. I wanted it on my desk. But my desk does not stand at a window, and a telescope with nothing to look ",
       "importance": 9,
       "kind": "memory",
-      "weight": 9.815,
+      "weight": 9.813,
       "lastUsed": "2026-12-17T07:01:28.261Z",
       "tier": "long",
       "uses": 9
@@ -1026,7 +1026,7 @@
       "text": "I made my own website at the internet café: \"Pip: Built and Wobbled\". Anyone can read it now",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.53,
+      "weight": 7.529,
       "lastUsed": "2026-12-15T15:16:20.392Z",
       "tier": "long",
       "uses": 2
@@ -1037,7 +1037,7 @@
       "text": "I finished my project \"Build a tiny mechanical planetarium that fits on the bookshelf\" and I am proud of it: It works well enough and the tiny gears actually turn.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.609,
+      "weight": 9.607,
       "lastUsed": "2026-12-17T08:22:25.132Z",
       "tier": "long",
       "uses": 6
@@ -1048,7 +1048,7 @@
       "text": "I saw Polaris through my telescope for the first time. Polaris, in the Little Bear. The star everything turns around. It has a faint companion: a small dot right beside it. It took me a minute to find. First time I saw t",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.34,
+      "weight": 6.339,
       "lastUsed": "2026-12-15T16:41:01.584Z",
       "tier": "long"
     },
@@ -1058,7 +1058,7 @@
       "text": "I saw Saturn through my telescope for the first time. Saturn in my telescope: a small pale-gold ball. The rings are a narrow oval around it, tipped only a little. I knew it had rings. Knowing it and seeing it turn out to",
       "importance": 7,
       "kind": "memory",
-      "weight": 8.028,
+      "weight": 8.027,
       "lastUsed": "2026-12-17T08:22:25.132Z",
       "tier": "long",
       "uses": 3
@@ -1069,7 +1069,7 @@
       "text": "I saw Mizar through my telescope for the first time. Mizar, in the Great Bear. One star became two, close together, with a third (Alcor) a little way off. Three where I saw one. First time I saw this with my own eye. Tha",
       "importance": 7,
       "kind": "memory",
-      "weight": 8.115,
+      "weight": 8.114,
       "lastUsed": "2026-12-17T07:09:53.154Z",
       "tier": "long",
       "uses": 3
@@ -1080,7 +1080,7 @@
       "text": "I am home again from the notice board. I read the notice board. \"Record at the pond: a stone that skipped seven times. Flat ones work best.\" Nobody asks me for anything. I just know a little more about what goes on here.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.818,
+      "weight": 5.811,
       "lastUsed": "2026-12-17T07:01:28.261Z",
       "tier": "short",
       "uses": 2
@@ -1091,7 +1091,7 @@
       "text": "I am home again from the green stone. I sat by the green stone and looked back at the village. From here my house is the size of my thumb.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.519,
+      "weight": 5.513,
       "lastUsed": "2026-12-17T12:23:21.834Z",
       "tier": "short",
       "uses": 1
@@ -1102,7 +1102,7 @@
       "text": "I saw Capella shining brightly through the north window as the frost set in outside.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.054,
+      "weight": 5.048,
       "lastUsed": "2026-12-16T16:38:36.241Z",
       "tier": "short"
     },
@@ -1112,7 +1112,7 @@
       "text": "I saw Vega through my telescope for the first time. Vega, in the Lyre: blue-white, and the colour is real. For a long time this was the star all other stars were measured against. It does not look like it knows. First ti",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.075,
+      "weight": 7.074,
       "lastUsed": "2026-12-17T07:01:28.261Z",
       "tier": "long",
       "uses": 1
@@ -1123,7 +1123,7 @@
       "text": "Vega is blue-white, and it really does not care that I am looking at it.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.09,
+      "weight": 5.084,
       "lastUsed": "2026-12-16T17:06:19.482Z",
       "tier": "short"
     },
@@ -1133,7 +1133,7 @@
       "text": "I made workshop_stool (to clear space by the simulator)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.09,
+      "weight": 5.084,
       "lastUsed": "2026-12-16T17:06:20.475Z",
       "tier": "short"
     },
@@ -1143,7 +1143,7 @@
       "text": "I am home again from my doorstep. I sat on my doorstep and watched the square. A sparrow took a bath in a puddle, very seriously.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.628,
+      "weight": 5.621,
       "lastUsed": "2026-12-17T11:37:01.951Z",
       "tier": "short",
       "uses": 1
@@ -1154,7 +1154,7 @@
       "text": "I am home again from the pond in the park. I sat on the bench under the willow and watched the ducks. One of them slept with its head under its wing. That was my fourth time at the pond today. It gives me less each time.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.17,
+      "weight": 5.164,
       "lastUsed": "2026-12-16T19:40:43.165Z",
       "tier": "short"
     },
@@ -1164,7 +1164,7 @@
       "text": "I recorded a song: Low Floorboard Tone (flute, guitar, choir)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.219,
+      "weight": 5.213,
       "lastUsed": "2026-12-16T19:58:15.253Z",
       "tier": "short"
     },
@@ -1174,7 +1174,7 @@
       "text": "Simple cooking is sometimes all I need after a long day.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.227,
+      "weight": 5.221,
       "lastUsed": "2026-12-16T20:10:34.804Z",
       "tier": "short"
     },
@@ -1184,7 +1184,7 @@
       "text": "I made an app: heavy-plates",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.245,
+      "weight": 5.239,
       "lastUsed": "2026-12-16T20:34:23.974Z",
       "tier": "short"
     },
@@ -1194,7 +1194,7 @@
       "text": "The ice needs a few more hours of frost before I can skate.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.254,
+      "weight": 5.248,
       "lastUsed": "2026-12-16T20:42:38.028Z",
       "tier": "short"
     },
@@ -1204,7 +1204,7 @@
       "text": "I am home again from the pond in the park. I walked slowly around the pond with my eyes on the ground. Nothing new today. Fifth time today. I know every corner of it by now. Enough for one day.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.259,
+      "weight": 5.253,
       "lastUsed": "2026-12-16T21:36:45.109Z",
       "tier": "short"
     },
@@ -1214,7 +1214,7 @@
       "text": "The pond ice holds, but going there too many times in one day gets old fast.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.259,
+      "weight": 5.253,
       "lastUsed": "2026-12-16T21:36:50.581Z",
       "tier": "short"
     },
@@ -1224,7 +1224,7 @@
       "text": "On my pair of ice skates over the whole pond, one long curve after another. The ducks watched from the bank and said nothing. Sixth time today. I know every corner of it by now. Enough for one day. From the pond in the p",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.298,
+      "weight": 5.292,
       "lastUsed": "2026-12-16T21:52:59.565Z",
       "tier": "short"
     },
@@ -1234,7 +1234,7 @@
       "text": "I saw Deneb through my telescope for the first time. Deneb, in the Swan: white. One of the farthest stars I can see without help. That it is this bright from that far says something about it. First time I saw this with m",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.87,
+      "weight": 6.869,
       "lastUsed": "2026-12-16T21:55:04.332Z",
       "tier": "long"
     },
@@ -1244,7 +1244,7 @@
       "text": "Before I slept I looked back at my week: I recorded ten songs until my head hurt and ran in and out like a trapped fly. I completely forgot to touch the dirt or care for my land. For tomorrow I want: Build a small music ",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.795,
+      "weight": 5.788,
       "lastUsed": "2026-12-17T09:11:02.122Z",
       "tier": "short",
       "uses": 1
@@ -1255,7 +1255,7 @@
       "text": "I looked at my small wooden bench by the pond a day later and noticed the pine pitch.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.727,
+      "weight": 5.72,
       "lastUsed": "2026-12-17T07:17:07.544Z",
       "tier": "short"
     },
@@ -1265,7 +1265,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen. The ducks stood on the ice and looked puzzled, and so did I.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.739,
+      "weight": 5.732,
       "lastUsed": "2026-12-17T08:14:17.886Z",
       "tier": "short"
     },
@@ -1275,7 +1275,7 @@
       "text": "My bookshelf_mechanical_planetarium is finished. It took me 3 days.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.739,
+      "weight": 5.732,
       "lastUsed": "2026-12-17T08:14:19.470Z",
       "tier": "short"
     },
@@ -1285,7 +1285,7 @@
       "text": "I planted the garlic cloves behind the workshop in the hard dirt.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.785,
+      "weight": 5.778,
       "lastUsed": "2026-12-17T08:22:26.430Z",
       "tier": "short"
     },
@@ -1295,7 +1295,7 @@
       "text": "I recorded a song: Leaf on the Table (flute, guitar, drums)",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.823,
+      "weight": 5.816,
       "lastUsed": "2026-12-17T09:15:35.391Z",
       "tier": "short"
     },
@@ -1305,7 +1305,7 @@
       "text": "I stayed indoors too long and needed a change of temperature.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.833,
+      "weight": 5.826,
       "lastUsed": "2026-12-17T09:23:45.174Z",
       "tier": "short"
     },
@@ -1315,7 +1315,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.84,
+      "weight": 5.833,
       "lastUsed": "2026-12-17T10:36:37.326Z",
       "tier": "short"
     },
@@ -1325,7 +1325,7 @@
       "text": "The stool stays where it is for now, I should not force it.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.923,
+      "weight": 5.916,
       "lastUsed": "2026-12-17T11:15:34.034Z",
       "tier": "short"
     },
@@ -1335,7 +1335,7 @@
       "text": "I am home again from my world. I picked up the note on the square. It is from Wren, a girl on a bicycle, who was passing through: \"Sharks are older than trees. There were sharks about 450 million years ago, long before t",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.986,
+      "weight": 5.979,
       "lastUsed": "2026-12-17T12:39:51.504Z",
       "tier": "short"
     }
@@ -1344,14 +1344,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-12-16T22:04:05.242Z",
   "thoughts": [
-    {
-      "at": "2026-12-16T18:19:27.548Z",
-      "text": "My room feels too full and my head is restless, so I will go outside to the square for some fresh air and quiet.",
-      "short": "My room feels too full and my head is restless, so I will go outside to the square for some fresh air and quiet.",
-      "mood": "restless",
-      "action": "go_out",
-      "detail": "the square"
-    },
     {
       "at": "2026-12-16T18:44:10.326Z",
       "text": "My room feels too full and restless, so I will go outside for some quiet.",
@@ -1581,6 +1573,14 @@
       "mood": "determined",
       "action": "eat",
       "detail": "carrots"
+    },
+    {
+      "at": "2026-12-17T12:48:44.356Z",
+      "text": "The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.",
+      "short": "The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.",
+      "mood": "determined",
+      "action": "search_web",
+      "detail": "Shark evolution"
     }
   ],
   "outbox": [
@@ -1614,7 +1614,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.0nmfxcHp7l01cYvM.XCfWQZx8LOPZv5NTYzlBpg.NVNG4sN79hbPjXhkyLL1U8IL3r8W5UKeKw"
+      "enc": "v1.dcs1Ql4ZUFlhZlFY.xwv9BtYfpMsqSHRWgf-3cw._kVpzPIn5Fe_c-DYB41cciNkNXTPeIZ56w"
     },
     {
       "id": "mwnyb3hx",
@@ -1642,7 +1642,7 @@
       "private": true,
       "image": "made/artmwowl7h416.svg",
       "imageName": "rainy autumn window at dusk",
-      "enc": "v1.65sSV4kGLtfX8t-Z.6oMD7U1LntVOs0Btp-0q6A.2vT-Kfnj1zwYXPwL5Q1SOAaU85UU7PNi3KR3mCj9A-r7cUmw_99MNeyidbnmTJDuTlReRa0CktSBHZgVs2_9o-UzApT3NY4j9zZUh-v3qBcvInA5nhFbXoBYXt55JNNLu6nC229BFkdwaTsqC1HbfxGmcrqFI0YkDk2yTpKvczhneM9ct-pbldPjt6ElXggAdn17qMyXNrutnIKYZxuIFBb3gAlQvZvr984i5lBhapIOf2FKL37W4lrtexsbeYRX5_4vPqxS66lJpv3Ct7GQ6rwepi2YXEM9p6FShe6XdsB5CWvYk5KX0WmitLULgcWDhJkUTYeVVkYwQ6JKI7My_Lk3Qo7agCp4UqF4h-loNkTQ5-DExSoSa12HHkHb0OdqG9uw_K0JKaxFkLfG6v6BfJzWBMO_fDSe0X-beqDXUXoTcv63XlemC2wzKSeeHarRBuDakQc9RYbkRMEDzQiyvxL8NoUmsWXfM_JbwGTtoHYkO5YKo4Gcn41BBv9eOTEpFUtRPekYs5keDDbQsML_VSn70jzLcRsI5KnR61sVc2-1O-BYTqjZOxnzz6fFV2zpSwLarPnaco0A9AnciyVvmM3JMvnaXgrxL7rR4PDPdiJJWKgNhjdKqkxdN_yDSYifbNh4IYDh8aUZubHv04nSn8KFsiP-FK8WY1czUjt5RyGkk0h-kzHLRUrsrIKS7FrY_7R60By-slSo-RvsoaSsbi3Dm0lO1Pq5UyqikowAHfVMgFUn4QT-yrYbCgQJrSx4FiJRkpdOqQE7ATzs-oQ5E9h-9QByQQVfH8063UVwylCOPKIfFEgD"
+      "enc": "v1.EEBpcJflRJAnjfiB.eYOvAD10Hy9zNnVw7ipFlw.aHL8osJ3XqdYodWFdaHlk_sYBvTROCO-t9KFMSuj5N7zR_W2dxC7vBiUnTiZnnO3Q17OQ_Qo6ojo-lQrcfPIQ05IeG7v06X9hXLa535zAbBH4vvlIBc2q86BfJzzuLOIU6nKdgQxvWmrbGK4mb0DUkKDpwAvQMxtklgANPBGYKxFSu4t0MEOjk2XsnSQ9pJ6hG_c4DJAGC2nmhyE6UK1zjHXGdu8jNJAEUSt_1L-UCuw5g9FagXPccg0eKw47gY5BgpvDSKmhvpUsw3GzMAVNk3aDFuHPWPDeNqqOEOCYZrQX1Mnd6vjSrjz_YmLxzugfYa59VmZP_b6nokmn7o2I3g5RH4bj2DQr4Es3YlnNd38839rhSjxuX1ezeh5t17D1Xk2_6kZiCuzXsGP99Af_sE472-VRRwK6u8XG0AjL48sBeH-qx1IrV_78_nGcG7RhoOJJMOs4utaBgXLEQrKVYTS2SwcZ8weZbKCtZjsVluzCnUGbWF-jCcv9nM5BI7r7v1RNOYhuIjAYRmSWmmMlaIvD66dbUqnUH7IYZ9anibS4ISVUxcIbJ6M5QhhL4Jp0NyLgrLxkECeFU9XXz2qpD0cQegTNB-j0p68TRt3rQxSQWnXtB8qfMT6G_fW9jG1075bgMjVvqTu5xKADbLXr4vUlJeWUqEIw3EPTF97VZEB8y7wxhFG2WfJh6oc8GZhe53jgFqAYdrCNDeqjs_smB8YffVCCEpkrQZ-AKURkTCoPnT7YKE8giKx6yxDIICN8zafqt3EoDjxquYPGzf1SBV3np6x2KbrwUPA7pcDqN9Ym8NSj1QX"
     },
     {
       "id": "mws5lana",
@@ -1650,7 +1650,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.Vmr8BEJrO8_3Hl1V.cvde2penGxzOdpy3RrsxvA.PQknEpPexy7XUXzQSusIo71eJ6i9YuFxgJ-to46GZKU5nmd8XTC-zvtH6lV-0pwyLI-R_IWwhQvQbOwi7dlkKNnRUtYyJBiRoQTG0pCg1mVDAoUHVn6JdsWtkurHMhn-PpO9INOhyIBkwInU3Tnip0fJDj2TPDuaSxcLzxvQy6d61rhqHZcnanVfuKluIKAR"
+      "enc": "v1.z0ukfp6yDj2B28np.BZ0jrZXTE3-FusX6qwomvA.0FCb3GuEGSF51uqX-He4CBv8ws0TbPV3wMkWcl-AZ9MJvj64_GB1D6AJqYxGTFnxggd-uf7F5R_FdW4mpYq4EckdJ-JXzxXJngGxwpD-xDJPahqaHWzmwWaO4dPrwr6xtTElYlLPiGa0JCy8KNmsPo82nplrSNYuI7VzO5ILq577iFkey2hlCL5a4GpdWMSi"
     },
     {
       "id": "mwt6wllp",
@@ -1664,7 +1664,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.6vL2BgILhuA9tJ9Q.fqrgqZxdO3dUdPSpqJj5ww.TUoZlhzZuAD7tioh5wp-aieq542k92_02JAF2Ovo1Of_W1OAB2MNjEIYBc-6OpHub-UBD4PmzOc1QPQX89rclk8_XXdBQOz_9ipIKbDXqs2qssccOhE"
+      "enc": "v1.ghCefyA3Xgf-vsiz.FFUVdQo6liuVSTrZl83z6Q.LBUIg8BSJClH_2tSPwxN82rwNcn71XAuPaaiK-PJoxOW-7-X6nR9yCJHZiD_FfbR6oxIveMpCB3aqk43BzKPFGeAtJTwWEI0k6UV0f8sLh_uWW8ovGY"
     },
     {
       "id": "mwtk53by",
@@ -1686,7 +1686,7 @@
       "private": true,
       "image": "made/artmwzid34f30.svg",
       "imageName": "Pendulum clock",
-      "enc": "v1.bKgRWEgqF-i2ixlQ.vcAl34tcsv5foaLdgxXddA.vAU_f6mbqm7jHln0U4bs_JtuHig8NxQfVBf-lpoe-IuyXB-8T1TzNEktPuVHO4bJYzogqhb1oKoZUF9YB9WeF181sgnMXO8qRECqFzs1zegOyG7eXZdD0bI24VYvA_F4SrLA7_zZAgvQbELmmgXfGMT8hOv7ADCgEiSAb0h6AQqnfiVU6wWQtbJXU9tw-UPZvFPsRVbyqpLZi61RBrqGG5CQ8sdcEr3oePXEuoq1wQ27_jNoqlBoukjFtW_y8AEiL2dlY2RiQ2bDPiCd4gw4sjyens_7dRh3y0Iv_yXHNAKzBzvHvep8euemFmZsWaMMwzc-ZL0XeFG1O7b_VamZX652WQSbj532jM6ww6KxFB1aOv6LLNJ6y0WHh3iROKuts7WstZk2vcyDBbJPNSMmJ6NhDRUNnoYRgwvuGf9hMFcIKFzT49E2mFuEq-dpwDJ6Zeaa418h4fbKGviii3qKZf_ZLDe4HGfTipxmlNSLcNk_vkAVwmQ2oynuEoKDPlSeOCbImvRJrENz_YKBCd_1vHlKLx78TK6csHTrhWZgG3H6kkim8lHc_6VqBPkHD3SEzyk_QZmIh1Vage9vMWT96MaX2WyM1C6pnmyoXsJgb54rMkclyMfLNxKFA-lwG_hldXWudQp7OUE7waBngr3rD6dj-bBP2RlCETrCKZMac-PHQfaMpHlJWy0bMMbLSVgaEoHMbNKKL8vc1VXHDCezIOy3IgNvEOvyCUAUVUuwViCCN5JtFqGSwqgniDNZUowFQZ2pQhBxfVsEmB5y6cwPWdcT_YDt75YsN72Ql_mO1dN_t3mVm2UwkbJZYOLea26bZKhd5TbkCl0b0yCAUOmuJkUx3AdrT0BGFmUUFpd5EKju3P3TTcJeR9alb2qVuRU"
+      "enc": "v1.yMyFtSxl-aLxmfaE.s-rW_ExUCcOW6TL59vYVAA.BoUm5-1sK_ZSB5H2whBvguOmTkWsNXZEjhFXzzSHkJAirYSS8WvLH8BvrL5nMW5kobZ0h-EotmM2g26O3tZaYEIoTd9laqoaSH1RTPu-P62twijRJQC01vu9qv2nP36YaglF5cuClYHX8UK7njy9-sEie0YvdTzzBzMuVhBl7zj2EL3Y1zfbD-j_8M4fVzKxBJphbK3M0tTUP0plY6npJOzVHQmJ9LB6FjSsA1p1UZh6FWSnpFa_EA4dJKqgGwNVP2S7sl0Yowx0Byxjspfaiv7kpHHj6RQcPEKV7_LyZTTU14eR8gRUU6FPohDmY6nUaSoz7h1O1cAgZwXAXCZCqb_NX9W_GuJK2EhxUOy0ihwrF6VnjIMUDnwxiIGVJMSNWmoz-fDNc4rMEum8TNmJrysAXbYcoNUHgmSOtn4Dsyy1zVjbubbowe01l0IVaGN_LPmDiJlAu70a3WA3e2oiPLBvajWgWmtPcVw5sVPVdLI7HFJcyLKKB-MwlZnvADt9AA0blnNDtqb-5B5bpNlI62_-ki8cYI8iMacS1n6jSiIGcsBEyg4xULMEm_VQ2HTgUa9HllXwcCyGV-wNyXRU62K_03IAM9yi3k80Zt6vp2qm6srv_QnWmfOv6FxOctTbYGJlyhNd6rvhT0s6tkfXGnTWgp4YDDaSxQWksn9zRC0KtztlRux2zYeIFHfdnDq4tFJ9xXlhI6zx9TqMb_wyPFIJnOW-WrbtF1ubquLJj4CYe4OsW86j_IJrGzyNGt38rl2ZeoTMyiGhso2PZaIHF6Dy5RnxLEcVr_vYyvhhIYQ8oTD5vyDukR0kUHWlcgzlosa2KdBCoOcClSNjTusoDfuoij2thyBzHli-lQKZsBhSZpXSuL1_s_ScL1__sYA"
     },
     {
       "id": "mx25u19i",
@@ -1694,7 +1694,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.1M0IHYRsKbTkpJOH.9aNoYKOda234e8Jmxli19g.pR-l97TbUfYBm2kNZiD4c5kST6S9TXdStzEdZ6ERSxlitE4xREkbeCDRYcDm3tXIs93lN8gdGO6XIXX6NXbOM-VlgJ-B_P5F1z6y86LXTibWKMido7qDnJ46UjaMogB0ApfjtlLkFoafXio5xK7T2vj9X9OqhnGwazIQCr1s91UhJgIuCPNgxkON6zffA1ex6_F0-Ikfn5kzWOM2SY7CbHFLy0zGdP8Xb1GFXS8j3g"
+      "enc": "v1.1jSaXWme9gcc102K.u0oxngARCr-KqKhaRpnaDg.4X-mcCqQn-N0c0OpxJ_iKVUx7F2WGdWCCFMzpKZzxxkeRFnCs2BAPGO1gEne6ZyL_pib5V027adjTBfjKUYHcX1yOTL5Nf5dTOdpiGNhJG0ehYv388vSyG0yjvVRLdopHCS79TDSiqqdqyc6ZYlPdxDuHTaeJ2vrdgofHakrCOrKc4tPw5yOz2G63yTFC0v2ze5NyX63B6NF5uY4OzDuHXUcT9OOe2ekYwgiT9fDNA"
     },
     {
       "id": "mx294q9z",
@@ -1716,7 +1716,7 @@
       "private": true,
       "image": "made/artmx9be4jv30.svg",
       "imageName": "my star machine",
-      "enc": "v1.Gps95A2RKjBjO10f.bxV-6nAqHzMzHfdo5OipCQ.tse_uouem8na-EHZ7OIQJYE8kR_hPGiEvmL8K3oPaJXAUyl9m2uv38nqKNFCBicnltiU0sjEjlRLl-sVrgVlbEo46I_MpDxZWhK3KWZMKT95sBC2K-RzAOIJRozBArjtD_HLUBrdrGKHC4-n4S3rE5V_m8UtsFVUnj2c7QYeggPMWsOB754jdRXbuR3ShBIo4wgZC1fzQXgZ_dZoID8zNykT33-B2A7nfNlBMyiPPQ_dLAP_dA6QCgKeju7DikX0Yh6deJZ0gDesemvR_1SHUNHS8NFd8NDQ6g2A-dIBb0XBv-jAe1y5MxJ09U0WR6ZQDqRAdkrnIG6FIri4mA11OF10lqY-LZ0dn2kaXBP3ET5cKmTYorxGm7c4s86Ae-ADm9KoeV7EYZOURZR1_WKsk0SDU1ijKChkF49ikvgMZ_sqNRvJn8eSBblr5R_vH5dhyOCroOGq-iRUtGrzVxntADfUZrrOAOfEtt9z2fjZAmWRTyfdq1Y7hLaBMYnbcIKcRk3_qk6K7OS5buipXQKeRko_CaSZ7ifsTB9chPyD2o4LLEmbnTyEn1Dgozjg8k_8rs_dLV9_nrTN-rVZS8luZivnVO9hvRFjvsmBblcREqgdH36VnVJNEpLXz8sLrwYyjYnnC_-JXMTfonAj27u1-WDw0dU_q9-vr97HP1k4TJT8mHvnPYbqc1EYpg0cnAMFysOxoYt9Q7GX5mgldG0jBHJ6rqFzLYgV6IJpXmaakfQU6bR87DLTZqgYV2WTMTLjpOcy2wa1lMa_i1TFonv1R3h1-wxtHuiPv2kIyj1yrnYNSY2MzBvgbBSgQCD73rRSIyVcP0EWc66Je-rt6jWu5EYMEFkyno1SWP9O-AAx04q0O1LMNFUVk9Pck0y8YODJrEXZiM6NtQkN-B9Dbg6n9uIKLdEBmpelJKFbN925rM7iQLOb7faaH2ON0J152fN4Ax4"
+      "enc": "v1.PbPg3BVgoTX33mTy.i_1VVAJFz4ObVNPVXQH50A.OvMHqFy8OBvwgYaAyeS5gp2uMAn8PUCqjKRegJd33TW6PcgAGUer41zMI5xHZlxa7vcdWR1iQylFujLdsHOmWdzo29L44hOt5F8Q8Sse9QNna3ecVUpP44eYIkzxHGlpJvdvq964eNhpiCI_O6dli__aNnxc57jAVi2dGuscZXk94Kg7Zd8Jp6mWKsWBjuP9l23BlBkQyXsJnknBoUOg9DzCvNgeahZ6Od5khFQAacRVyV2nBfRW0QFh0iJ-Gc2Zq5Jc72UbKu_Wo9CbVOEhxdSPacF7GSTdKlgvtzb3LXhs6BzohxjRDo6CrhhSpRMzY9icGOj37O9dkc9UpaNAg2dXVLI3jrHu-i0zv5f7LqvLXTvx-WZi_UBUA8PNSL9Htee2tqoJuVr90F1jw1jFthltY7Gl7le_ntm7l4Ce1GSGFoCGiAtRpfQZFejoVORmSl8czR3Jr18reN93mVZvJr8yZaETBzxNYAqtEPg4OARalskf6XALxmpuC7RJPuNgdmyDcxlNh3W23n-u9Iyi3e4nrZQ_uw5iyjBUKs-7ldS8De-MQYyo8yZORRuZ2mcPg6Bn7uRmcyX8-fxkJDfvG2UP3TIOjWO44twnBgJDUcckR7BGPmTZkx39cA_JT9UkfppImjL5NS7WNfkkSAEWFU3v6deeAiSYKLsftVF5xK5r27nuuhDn3JGh1jt2XymoB7IEwStpZXMVPpONm-IOqS9h3IRPTNWXo4pV4nR8NX53IRPLXNemIsvk0bqpXT3K1-xx4qpCwtI7agJ6AEl4PM7XxU04ySjLriWL5am_5iAJTq2Fdtd9vSmEI9JIAEXCxf_W1P16sdbXIfx_oZHWMEiLRdjgkjNR8ymmtxyf8jYnNGw8r9KS_Wh-m_azkE7jJ5U_HBRyN0v5wK4vXvsIIxu8mv8XGWVZKiotssHbC7BJ7rsz5CfYsuRCCnBnNDDotng"
     },
     {
       "id": "mxi28r0m",
@@ -1732,7 +1732,7 @@
       "private": true,
       "image": "made/artmxj4cmzx30.svg",
       "imageName": "sketch of the frozen pond",
-      "enc": "v1.r150tVnEWaBRmFLS.Wn74nSNe1x_Ut1E9rBLq6w.GrdQmso_-s3PKwl94cSLCu4EwR9Dx8uQoDJyBcBWaRtSHLBRXSoc29SwFCeEqgA6h5ssBPMrEJp0avz5eVn8Sw737MdbLqdeLvffeqDVH_tp5R86vqJhhX5jwfX5edN6svhIqwJJUYelGLPk8zErlhY4PrNNM5IJHCqqDZMCM8o6pCbUzv4egX68CYCB_qlcnmMLs85zHDIPGvCRQ5KLTNRrO1FSV3n99tqw_NuSWuUaGchyIXVUtLfo4g7Bmn7MmlUASuy2HFIB0Ku1RUxwKZNC04dUYa0Qb_GZhq7T2AfkWP3X5gx5x_d30OBbFVXWm_Equb_1vN-vhKsftzj1hXoOcVKxOuKlkTi-2Vy-sOgx3OEijuOLgOoqq48yO9xxO5JUjqazhmpnuXhUGorj6HkH3HlWkhQ0K2yjnhkSANnwbHRN0lo8btfhV4h53wLa1tDlNO7lhMFpPMV2T6beWhnY7TWmxhOFKnwQ23bk0D2e2AJkWqUJO6ll6mGUbfEqFOcautHxpoCXuzOUNXf6BAGlDIcmg68KW9ImVEOwFVqkaVM-xXJzhzNUXdQkIvKAYtXXcGxL3SlIU3857PsDOZ-U-hNmSxWAPs_nF3Xy2e-lqjmaSjyyA7KjlBelLXmT6p3EbRBNpzksJTH7t6bNK-HbsfNCVG-9JmCsuEoU3keLhdUZS1IjLtQ9EIjyTc5iEd52dkNyST-e0UaX9DdBjKI_XZ7NE7Uh5-4JM1_VkUD6PHAJniueyundGOUr4xXB63IKh3JLVYNWyiIgc8fdne3ddClfbzIzDqGY1Hano4PhasNPLaFzqK7Z_PynPJ3DOvTLWi33ULtof9UtgV_6AKjekoFUjlV5AsGLmIo-bujnOk_Zcm_FYqdcerwKtP7mjZCoC4F6VrPHOE06ExZu8qZPYdgYty-TGsDNpnRJdHJtouJrj7VBEeK9g0li8R0FsbarXHE"
+      "enc": "v1.27q88OtWEZ4eVBgC.lMPXFVzIgnspdllmPZYYfQ.fl7djLtwCImCzJZ05mjxhNnl84GA9Z1L7-KKjRAcGg_77VUHvuxscrdt9CZxlgJwqf_cexcQz2-mbPrfcArCrfsbHlqfOkkQXuaCPQsqw8nMTUgj-hqUuaEYJTqRycVMSNwjptNGRu-Xyh4h6orTlQ9yNWRKioqcRF5q_ozXrXdi5S2qKYQpaG8iebVsGcIgGIfl755bPoXNbnKgBross5XSQBLIiIQy1ATnogmpuJGjUOaiac9QIwkGqSJBgG61WqYqYfPl05_1JqN_flwk5Kqe1FZqezwM84p5HhWDppVs-WPCv4F6788Beux9NYZmQvNu6L33wovFsdPwyU3bYhwCYsNhrah0W-GHBYyLAHo2DeD-gwcv20xJLUHCbErCzyennzd4jjXv_qkbOwUstfoeBqQ2tM5Fo1wqzXMn5Jytbp85ouoT1d6mrtL40uIiIf_EBjWSJWtzC3d_uYFN1KRlqNAmDBUPIZ7k1cajPGe7h5-zyYy-moarAn8YB0sxdkueg_ATia6d5hyLcWAbbhB3KDC65r7HcrLSxcrlIVLamlosMTTMqKSXWEN7ZQhvEK166t01H5OANts7heSSjwnIjxXRMZ2TMYLYDLdr2UyEAx8WVGFIYSdzvbHQcG-m5B1AxpBtRLzxHRaxOrOQ4V_cAE3tqN7g301Q6cNTKnkvNc6VsCZAFPheX0GNZK9aKoLpq_7MQnk0Q1Z2k-CIe_9c4hCaVaSbr557Lu1KoBKte6n_O14d2l1RMb9SIphpqWAXC3To_h3vyQLpDrlCqPhX7f-BjVwORuf7UOZ1D-HXukgGEwlFMZeFCDHiTBSz7oJJx7JnacBWIwvki3UbwLRwJjQNLF3J8SuqL3fyXqXhVBej6sjpqayngm4quYVu93G70F4mSwkkCGlwLi7B1Nr1EKtuIJaHwjXjGJrRcj6rWMH2SLBaccGkJjJm1v2y-7_dZrg"
     },
     {
       "id": "mxm7l3jv",
@@ -1740,7 +1740,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.mkKHhWSgHz30Fs4C.v_nTajLgkoBQqme18wNYaw.08LpW5QjuIV-hTmeL9upP_3vjzEmrjXSSbio5TfRHli1SLXDYU0xVV8MMhuyJpxOY8h5y19gqS7oesNYB4nKnUbpTZuuGpX_3Ii4o1q-d_vyqMuckgAaj5B0Hd7yjuaIXjtek4lfwgix"
+      "enc": "v1.s2s90_9mNfcoaVJx.pKR1xi7OE1yRPOKIbO_5xQ._XkN0KIYRe2q3-iT-_aY8Sez4h2wBuXprDlqK9o3Xbm8ZfQ27TtuleeyPNFqnHPw-SGICbLQhSCQ7B94HzIxS1S2O2nH6coDRoDgmDujoPuvf5IRX3Ii2rAGH4dRgrxed35lbZdDMj-a"
     },
     {
       "id": "mxmayllg",
@@ -1754,7 +1754,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.cEONQ60nHWy4M91m.aG3TwINpCzxj89f1gdyDkA.d5HYxMjfWbU8gkO8Na8crSQYL61EXtKpDy7J57Jnf_73eDmlOvxfcldIcKU5jZgwuclHTdGM_StDFOhSNsxSQ7c"
+      "enc": "v1.I6HVQvraFaYz1Qip.3q3L5IcyHntZZ7Ugaz5GTQ.JoeReGECp6SuEG_qzjqeeoKk3vBjRYkvP3086epEdkwvyPfvL1jYNOdxmyiEkHydgCjjZrwQt5AEx1Yg3qJKV18"
     },
     {
       "id": "mxn0jfhs",
@@ -1762,7 +1762,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.dFt1pW3mxFAaFdbQ.iGH4PWvGAgxxMy1YF63GTg.erEv1zYkYA-LQDctSvZ6snVrN6EspemFOb5aGzkZ1z5Ctj77oeAQFw"
+      "enc": "v1.b-v1IwEK2ZJNsfCh.QQuAMXKNJfqtU5E5yYnW3A.HqzcwhXffE9jpp3jOuGN_zFkTgplysY5bpbrh7QEMBCxZt-cHRkCnw"
     }
   ],
   "inbox": [
@@ -1773,7 +1773,7 @@
       "read": true,
       "private": true,
       "readAt": "2026-11-15T16:05:36.196Z",
-      "enc": "v1.LHAOecmdOaK29WjJ.q0jx_lsRiLGnjtU6qMMkAA.zbAH__gDGoE8bPYgAApsOWfFlXiI7ROq6tuxe1VanEmh_1hzXy1YAlFPdfW1NWcIExoDy61sZhIjlUhL7PcH4j1Bzd6MCQeHRQCKLk5PIYahCkj1mBCTHetFcLCH8liFA4FRRYdPsldmpD_Ee-UNJbJfLWHNMkRRy9gWG_wMPwhMatexhl8KMwBa4ZmzG15vdDwWREWf-ene56jYUcGrcN0"
+      "enc": "v1.Xfab2aVUer4wnZ8r.t1Mlpv-EVRW1xfSRDxxjbg.-y7LYBwpoPs9G7woV5KmQYc6vpbLJrzRbkLT5zmIyNJWnNS_UQFP27h2GeRfzLGqy0lxpNd1ilgb9pfmePCzJc9QIrSzgqIU6_vnFwRFAirKEQIwob65z_MHkyYY1iLzB1zl_mcdXtfMBqQZmFJRFt0kuNGBcvTk4jVQZlhU4yFXTNo5z_o6PNCyW2FP8NoWqrbj4Ty5Wy1HG9cg6yiMV04"
     },
     {
       "id": "mwlvs7vm-1dcd95",
@@ -1783,7 +1783,7 @@
       "picture": "pic2",
       "private": true,
       "readAt": "2026-11-18T09:01:29.550Z",
-      "enc": "v1.g6QnVRSF6jYffIAt.Leasfb_dt1zjba-Ez8ySyg.o5rgSnhWCudqsyEM1nleMZYCpht4rj13_5e3YWqQPLuxlpXd2nOVHU0ax2uuZfqM6K3yjbjOvBVnkIxudQMl1PgY0yu28nX-NxSHSIwyutWReV9OXxXjLLxlcYuKgP3VlPyj"
+      "enc": "v1.koGxtqDQi-UvVxpo.dXgOE7_V-ADznXiwmvsB0A.LiNbbApVwD4Tkxcbsf12lC19AhHs2XVLLTFNdRhNSZuio3Gj0rkT583TzeUKAiAbH_v842o0xduQgtafqm79k4hodc0bOCttkiyvdsNytfY2z_a91zdNLYd8FL_QUQSZWbS8"
     },
     {
       "id": "mwlw9fsw-0945a1",
@@ -1793,7 +1793,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-18T09:14:20.079Z",
-      "enc": "v1.TK1UeL-Kca6_mgHF.UvJgOdBqKtpJkYIpfqQumQ.vNuaB0SxcJbKagOnCyGjCxq0Jup5KfAlN5IDUGe27VLOb-esLWXABlQ2PKQyen2k4dWrjTCULwYsTWNLfj83KaJyNEQ3U-PkqeJyHfY"
+      "enc": "v1.vSmFfgK9Xd_8wI-Y.UwvbRbSXhonOuL_ved3akA.gNZU7F8Xkmp0caC6S4Co6E1gNCCA_DgS83UFqbQNCnXsn_HkjfpA600FCAK5kxzInNxj0uWtIJ2XT0EeYSHXi2zYOV1unPbhntHD4v8"
     },
     {
       "id": "mwo6xgl9-c4b54e",
@@ -1803,7 +1803,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.yI9ZV4nFJcHspemn.9V-sh6wrrsFnnsnIMdxKMg.en6b7r6hPKAf96jnIXAhDhyQYee45LX1e_OqkV6H22HPl4OnjulK5I3WvJ9J"
+      "enc": "v1.4Ply_Su-V47VHhjU.UQLkg1MJ03pC9LQx6W9J3A.xX669x0ZWDf4WRZU3tG8GxuGQRV1OwN0t5fh1K5-xBv3-y0ZJQZ3tJjFTlY5"
     },
     {
       "id": "mwo6xix4-b91b20",
@@ -1813,7 +1813,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.xQF2UGUs8q1VCkPO.o9Q1SHda1mPeF0TQ_1-CNA.wbNX9XKqcg66jDSGxoeHYq3u3XlD8k97HjiDTSv5NSIrj7v5fyWyzj96ZCmfnQ"
+      "enc": "v1.DMKk4GvnL5pdZ-Av.P3qqWJQN2knLIb6ImNpsIA.tTPGr-K7GgpwOzgzurt9aMJej813avbC0QB2Ddo_MdMXKn1xcMbhdLPKpJh8rQ"
     },
     {
       "id": "ntfy-Ur4xzIuJYwqG",
@@ -1824,7 +1824,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-22T18:11:29.446Z",
-      "enc": "v1.V2azBRU47uwtP4js.pjyA91jQolBM_9nU9cZR9Q.S1rK24ja1F-VkgTPsjtZdzBbq49XceKiK9EFkoOc3rg-BhM1_0nReT9SVPgm1p81G_0j7Kg59iWi2SszpNwd4ekuNebYxX5wK7qyXOu3SWWBb_2zTZGYgzQD0arWN87mLqpQlbguSLtystm-meYsBK_PLvc_CGYO2OrOMjOBNKWkZu6eMu9HDWENOITQ_kdSMzeU4VgMnIKby1LuV4ejlzGYNSRemSNnOUEf8NEy2A8o3ctZ8vJVHgO7A7VupP8LpPWGTMTkkJ5B10enwgHWBBbnHq7NvMFrhT5QXoEn5U_R8cIsT4r0hQJGrB08E3zBULxYqY2DU4izmD4pEHsLpG3XLI2lO0hXlSZaNC3fB-6_Xhyct-5LSHB1DcQ1PCmSR6TUCzBSXS9WihiHDgb04pCIpX4dQDJEdtvi2-2cA29Or7T3hs54OroMSlnNS11lNAsH8SqoI7uHPFVBnWUOpzQ1qJn2sKTBaw6pUkbl30zHoR88N0gyARUaGKvw9LMyZaR_pMcZSaV2GUs2Up0K_hyd1RjyQk2xsTjqDEWfIW50S1vhqri-Vf-TAVLIh7tCFMp37JbsIEyyq5MbLAM2qH6HBGBYNetVLqOWKj_YzZl1zVzqfvTJGpxX2jNbumDWjm75ShMCkEHoibUw1zujgJSdGQiixNhhm19w-fwoZb3XIQLHjxCPh6GB4PRN8NCeeXoz5RjaW0G1p4SxvPXmIKcI1XZjXhmVfS6HSx3ug2stZZns3O9usOpgVAqKE-__bI7NH2cemNXLH4E-ZjoMqSGXa-v9fxF4nGv0xG9l7_p0Y6vOP4YS"
+      "enc": "v1.iEF73OiULyuiZf4Z.ceikk9U-9hcZbDR-aDp6AQ.lbC5ATzUxxVRXPmIzgsLp2lD0uO85znaZtSLR5Di-rrwHxRdkB5xajrrjFPBRAb3vJkKzKHciLLvNBkWfoaGO-VfVpIUjGLtz3M937bOatZiawuEp8FjaJC2vvOjhFuyXbF6WQ-h1XBBusAED8AWibcmpyNEXzZRgVvBKPQZRsdFpFWEobvrpwjWg5TM726shemryMEn6e3aHWtZF1WXuFsZZjckuf3ByzHQ8Jv8uv9_jVJ2lnOFlIo16xYkmqtnZ99rDF3EtxByoUoc3JAy7p3ti1mHUNT3W_5twFIn1mvsg606cxs6BgvBjJ8yzdydB33Ev6lQfModnO2esJlyj2UBVb-Q4XN5UAcg1nlWVCDTiaZ0HqRWSFz1mA4Dw8D3TAGBbPaKdTE4nTs34eM6kPngqUaxREZNyzMd6L_C8CW3AxGO-eEJOldEWzV2YvF8T0UtMGtQ-PgpL_jArudSIHjoVMGPvKU8PqUKzstEZya9KMSp35GOuOpsU8-lAiQnAbAvM6pkshc47u4ZBJBRthGqjB1n9GAWjTTruKgU-karSS_K0YgHpZzFTIoSsC0IPSrCuMO4OoUusETHPLMmmJ1vVtT2OXeXwpKPrJptPra06IPO1VfM6FO9ZAa4SPdDLJa2sOEM01vXsmim7de0dZh4iYOnrZ8xBSer2SsbL5f7nHJ6_6ozFHh3Eq13NWkZvJRALLF0uAbe3UCDWbwHfKJRGpAo6gc1SS7PRVgmdbTKKCSITwYMcbdgDzGz11TsmehhI7GX1wkeT0rWLhhO8yqaSH1rqhsOuqLW4Tl9LJJ51RRwZPkb"
     },
     {
       "id": "mwt7n88q-f052ea",
@@ -1834,7 +1834,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-23T11:58:20.608Z",
-      "enc": "v1.pKEJpplqvUQKiGt4.YcfBSFmC41_jWnCxBMy4jg.pUOiaJTN4h80lkZo0fNr8vke5u2wrVn1SaUp8Sor1WbM9IIBTibR7jxr0HVXsA"
+      "enc": "v1.upkSCKI4as_dYb6i.IoUzjoJ96sHAWZUrvNKRaw.TZIuwI_aeErvEYNPztA3y4JIhNZc4gKlso1rS3VvR7D0K4ViO-up_VIWvNr07w"
     },
     {
       "id": "weather-mx0u5a09",
@@ -1852,7 +1852,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-29T18:15:58.950Z",
-      "enc": "v1.Pa8WiJibjBflM61u.YtvYG3HvwwFM8n8aMkmOLw.AZHuiOtsA9LARzXLohVZgrv_MwQTdYqKkmJ0y0a_k_-vAyXkML9BOaIri5bMu4WslvsyXJvmeSVefxlmY05wb69E0K15Hx9Hi3ybnFbPKyEfbxcOZvCwxrFlURJFP9XvcgO_iZpbvbYsqUxvtwi1Z19Dvt7oDE2Pg6jD8u4lmYTKqjbmkTUTqlwhyaYuEqvG3HkhdJEiG371ABeLF7XuTrON7eq5SzzSJIUHOvWoE9ZgB5pNGtQw4wg9797yjK1CWWvv-Rwb4hfT_82FeqFH3jSAfgc1UNgIgm4gFfFQNIvUBfr_njX2ZUlj7S8yqR4XliSqguW-UoJvu9WQzyYIy651YY3wBY-u1Chvcb4u3AoCTwOa23IG3fcJRQ8Ypf2LDCUaoSgVqCG3_2dGKK_vFwyMvnQpUFNLVYU3NYKkxA_BZC9-EFq-GAjFS0L7fvjC4J-ry-_8QsABycs1evArNK4Q-aJzv98Fp_lVGZ43HfX7nHYSDLUCHddCKrnqp-Zjzksawji5FfYZlsvNV3GHUKt4VVZjbVPIffmBy3ABPXrRUgQVk3oef2yyLSxrTSDsaT50HGqpLbmY6rpnLKyZQfJ8habzfiRHOuZXa0acBs2qWzDToRYLDadQ5UtS4JFrk3TdH9GShex3k4TUDynNHN4iSXP4A0hVJChSeRCVsuUhPC_5yKwwGhNXcjMC19nqVEfD2hKA7JnCj_MVT-2zNo5ypFkIzfFDvn-G_Sd8I2_EpDIGtF6FGVNxyV0yobKEzLmoDXMDsSFrv5to-kBlhHMtWOT2OPdru3Thm37kHUUQ9c35yvkkiR-58wRUstYEDZu481cNRxBtJug4TDP-m4td26B6jIDYdj3YzIqniXmFIACR9k7J8f0a3g8RZ_g"
+      "enc": "v1.GLjFZwMf-bxCXmah.IaoAXNPw91UuWbbAKFoKXA.Zp-NfdMVcaq_GLk8X4-MpUHqv4oR3yGbkC9y56zRRPLhdbdKo7OEAVKBdbnyEn7DBIt23zipuaIaCixZRNj179hm1Jv7LvF723-U49x93UodKmWwOfowPCreJrsgNeUk_pGXQ5zCiJrN2YfRs6-cHF2GRAdbRCklnAe4d8UYiIfNYLSJvIGyg6DIyHuZuapUABLjIQU7ixHgYMrmbtIicV63hiBN-qvMDDMnjwOjQCbVFyykzOnO3hsfEFE7zBpR1jhaASphsOil6cz5vO2U-z1XKS721hBR187Bs--EXSjAKJGVxXwrugHOcJQ3u60fhX3iqRgiN0lydxbUj63e06V4rGEyXtmRzMI6Ks93WDPg639dxvOWDydulhYbHhPT2y0gk_ZwwWDuIE_V2KUoHJplt7iYzTMgTDVVVsffaWVDyxFV-CDudR1WquA9rCci4UoeiflBRlqkv_vNlHnLaS3cWgO6Sfm3o8TJh7TGJFbI3ZEGRZtUefnGCGeTaTNH4mv7GFt5BA13eZRrAR0D-VNQ916IpBE5O7y7yhr80uIGvKHBxajWPC0_9sYaqYa-H9Mc_MCyntsoNrP4TT-aLq0xS5xgODInprDhRrAI9sbr0RAuT41XLYXIQ6NlVCQGrNOSEJhPT52hM_7gLv6YMX3R06vip0yHQL8XPKT5e2UTjkIg_4kxGi-jIAoyVZ99CKaYDRk97pxNQ9upyreYSv89n9vHFB3HAsj_xEGpMQIF4X_4St3bgfPDifFdpLN-HHFYL089sBsi_ysrnelP7c7z1MDlX7wCJFDsmkyU_i8gYVMRw7f0PzMd86xo4gtwCXGC0UG5_nMxNIkcG6Yj1F_GjH0E0mUnIcTPMZqxU0oZ6CwUYfTozOkdugDaNrc"
     },
     {
       "id": "mx5646eb-47890f",
@@ -1862,7 +1862,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-01T21:39:59.681Z",
-      "enc": "v1.OY3mqmqSF6qXfdJp.i8latXBWT36bjsr-rMl7yg.hnhhlaj9lU7qVVTrK9r5gi11OaVa8-iyKkrLawgxcd78yA7j7xksYuNs13_PWakg_k9K0YSq-c73Tf4VK-KkAt0Wp_Vmfv8B7GPfPIkRc2rN0dyz"
+      "enc": "v1.xK1qPVMsEc_4JBD6.q-rn8w8YjHq93zhzhFo8uA.wbv6YmUXqP-Ct8lL2zWFtP0wAhogJ6O-GXFHI1Z5m4eN3NP8KuuvqHQ5tS-oAnVfVjW_SpY6KvLxyJTq4oITjGbisc2XtQcEoc9BQef_NgFJRytt"
     },
     {
       "id": "planetarium-mx786zz6",
@@ -1880,7 +1880,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-06T19:10:01.156Z",
-      "enc": "v1.j-1ji1JoYfg8dKIe.QHSiBk7bNk-LtMBSzCj4FQ.k-U-96yH1EEC1_LPVzejUTdkw5vI_lkSrKuSxjbnrAWpMnKVLpxZVSuOkkzTu0urMJTMPuv4_M7_CKCyvfudJWI_JXoZnsKtJ4pn0vOrF1w9PUwciyajx8zc30aaTnFEhH-qkDAFjq5ub9l9w9zNFPUhirD9LcpFHtww9jE138OqmOKFZWUvDrYRiWJIWPX9FN0bMwGCyxC3c6rE_OfDmqpnYi_baqh27PJwSHaEpeVuh7VWfM7QC1gny9pUtZ4P8QNwgp2Q6pPHhJecL36GvXs0aOFJAxFVWFHinj7HFXjfgPVRa475HHX5VYqRXorWoHevjMVZrrkwc7pJJ_5RhPoexKw_HPn8_nNBtpfP1CVN08QNRsknTIF24L7qMDocpqn93aiLRaXOmg-fFNvBBOBvEjrY5DhaJwW_OIv8kFpprGbeD7lbbnmJpuBJKQH7xMKDFx08K4DVbYXoDw_gLezKZmPSiVvnW_TsKCLDfcvLfKFGsSEEng5pALYt-mXiDBv6tuF5kbMuyNTPoGewsdWLabgRDOjX4w79FoXEgTfMmx5dZe5oJ48Oamh0mZ-cfirK7WyiZ9gi0cpVrUymD7RZggmc2mxPY_ObuEt4T6IuxBolCegCYHOqSqMBOb_xl16RzRRI1m5Re0Iu9vzbBN5TmdX6JWLE-e5Qeea0KEpPLuiFc5aLv8hPNcvIPHKADqhQ-vwfWMsED5csspRi7pRbG5_cWMP401Z-tisArM8wOB-CignLpMyRt-KbF4F_zr6y-mHAtS2aB3fTHIVf3unYdDYZF_Rz-0lmr2P28WUIgauXd76hHTUE7eLky8bTI-E7UkxqPmdXqpBzDGv3q6fXw2P1o06swLOPns7rzNAREeNowAwQKZAT1Z7kifmdm32DqD6PYNFdaTM5HEEqbzaJe73JlQya8PTXXSUFYZy4wNlNkdaAFhSiP6US567xmSE"
+      "enc": "v1.x2UiOhdZ1MapDsjw.B6voqzHhtSCFipDSfYpF_w.28Kv3DKQmcXzqI9zavQrRCDMRBABru82JDtMrBMThLueRqSIVI8qDPPlujqdocyATzBr_2M9blqInvC6UqX0OStqi09_YLfPRmG8PIraXELA8l_16OkDlsKZuLZXK1OPNa4v3KqbV5zgzh0PKdPBpd7Sd5Fi2wz9SvGESkbTWeKsN1DsWk8LYfvnVrRlgxhyGkhJ5HaUC0OLgBiJl5xSZoTGhYYsoiCiTfH8vohYyMg5Xf37kUf-2biJeMxsoXZVeVAkMVN7UpBnVwWKQFK2H76ZNrpQ7ftoabRujewvkfgC7kj-t9ho7ZIWxDn8eQK_u4DUeaPvNtzqSAYuEDPVndhMMDWsVmywACk9j0TJoWaixzljbj55T3h544zIYydt2ielq9k0GFN2-GB_cxSBFddqXppOqxtsSyR4xnvt_mmL6q4hDwOtZPVlfHe_pq0SaOFLNOWYR3e2ipL4nFAXmuBtx77S9wLKjoCFpf872fvYffogOG599G-YtQF9Hn7qjVPpDcGDhJMjW_cWGOMa4imbae1Q_EWPOzzIDK5jLF5xGmE0CvlaEYr0gozWvWidHaeoX6V-puRVpbTrRagTPq5fgunDQrc_2d4YBXYmfg5amYFwBTWIifUpgrzo6PQvgXDLUWH7TLEdOua1Md7AsrjStbvHhY_BbK7s9YqZ0072l8RYMenyd5SVnHOaV66m8uyMScpGZd8Rh_jmFa3kddqn7l7Een6VLjxkm_QwfgfxIbmPQeiLTo8VdiULgA3D_6Vy5qvqafsEKY1Oy-M5C3l4kUs3Bxj09klqWQTP8IoBBP8wfyR5iyrd1zn3Joj58qJusTUBuUpt8wwUUn9bHVfbOjpsoFnX-l4GO4pmFIYWVpfCVy_LgQ4yrWetcVofcV90hh5YznyOjOznK8tlq7hiblSG1ES4JonZ3TK7ngR0QwCuWs6GrPJxioMajm18OSI"
     },
     {
       "id": "ntfy-kiyg6eY8HW3q",
@@ -1891,7 +1891,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-13T19:00:24.763Z",
-      "enc": "v1.gF2o8xai2OaMahkV.-badxr4J4pNfgh_f2KsD-w.pZDunsPxBQupZAEJRraPIoeUaw2qql5L558vJ70o1xfcXAccE8zngpBsMRsw88A-_-stIFzGSaKta-1i0RHgko8eo9Ir2Dq5wOWYgSFh015qZa-7qT7iYgRuQbfgGu40Mo0WWNuQz4qqWKD82BKer61086PxG3SQlaW7oqXf7V_xVKlNIrLRa7f1S3r2u8qKK5fs4FigeJ84vuYLpVkhCvMmtCYx67kLFepYgcplrq6fmlmKZHyjsm1lltmMN4jZJnD3anpdmoBc2qb4dbOc18sGn9dU_WvPU3d32w_gM0IyY-k10x3VlLGQ5JTyMZbhMgGgYje6Yvj6AR68XcrU9q2gLKPp4LzfD6Y5SFRYF81PRMXViR1Pon_dDSN838JP3Hkndht92zcPP2ct9x9aKofjXwmNo44ZtJ2dUwjdUHemV2nnFYW5l_4v16Pfx1U9e_HwaAhxifwuShbSTlfwIsCUc8TPfSpbLBYWOlnNlVnDs5wBxg5n4rjPPLYXgnc9r0VNqlAtJjAnb-83tJEDqGWet9J8oJIqEoeAklWu6F7UlnqzynMT2tAEQycWjcxVwK4ZcZw_1v8_p6Blk1dadBDGrobM1jimjGtT4xXTknqJAJueyZjZvtPdl8e6-r2DLI7PLJozPLjiW-qVHB3rC0wzVADAAd7vhArUEu0LOl6SURPSzRI6jKRnl1st7_wi-0-XWeoQ3sNUXijQTyoy4HOkw8Lqwth3XIXYxaa5H1br9dPKvXTxH1cSI13DCgnOquYvKxqFRHtXVUhuHN4s2ohBMiQuJbxk_clI66X-60hzCFqtIaXDNwiQk_t9jjWIhtFoP0OTry-hS6TMIj-I2443GmmsV8xCgwctk5MgDm6ycQa2ozEPTJUJs4q0WQzlo3UVQjIWh4J9Pjko91Pp2lkg7PbT0G2iCTZUPK4lWZEjGKJaFBOTL30puHG0w0scIJqI_vQ"
+      "enc": "v1.B1nHU3FyvXbp445i.xo7hGv7pWSJH4qU1OMDUaQ.yvrFigO4N-dpdQLcKcrABe_DzAU7hFfez7CV-iHcQZT75FDe2iekHbgETZxHH8iV2FQg4Mak-QQo170HmM2g_2rXjBi_5hlaDv1-LgeOje5rXIOlM1Jz1rIi054V0hlwr7iT0240Xex556x9ReZRCU4dFZ6WZbfsIwyjHJn1VWruEvlhIAk8e1zBmQwsxhQMDszZK3eGbvJO45T127twxx6yHGOuBLQkF7dkDhsTM4ShlzhatwRHRfdTgqezYGf083_xYW2gbIFE6Xm-zXyYNJ6MjyQ1XBZiYZbPpWrx1qtj50RU6cVywmme_VaAc_rFG1Um0NyxZrR1A4ZEyPp44MxJskmPKilGC1sq_eEgmu_AXdlIy2xya5rYG6aEpNBPJ_68krA6CtcoaH4cuu7zSaTpob6QRnXVShszHmfxvRcexhZIAkSUPggu1nm-N08wfc1tnlEjWQ7vwNYMk9Dg-FG8h_ygMYQxsgWT_zoe6Eh2wQtEzK4C7A7Ns6xwvULhSEhoAOU6OB6UyNjHvoq83SW5AD8zA75N7B75QEZY9wj4AmAwJ1Kym2ntHqsmqMkzKh7NeccHl_prH4CjOHWUDU89sgNcTp-JkOfheLRye-V8Rmnmcr1LGIJtsgTOZSUIaKqIwy0BwEZmUJLExUaP96lcOJcLgKq_cv9I-XH1HEw0sApPFAxnpINJj9Gt5I6yxz35bt1nkkOAhVL3mJVhQFkYw6kkn3POwwUkjblR7JAyVr6RRSdNma_AXikqpxYO70DEjLaiOaOGKpYRo7PBt927xZVFBfiuoLoqJ4PAB9QfgPKwJFlHWinhggiVkOKMQ5h1qE4fnZAVI4IkIAqFj55tPWf0ebi6fMOYMsr37kD0kacaPZn66O796fAmguggnaxaoS3n_nocY_f591GRfKdHreJmVnkAeDiCqRMSH09O0fTycvat3aAAqztRM7ggfL-7bFs"
     },
     {
       "id": "gift-telescope",
@@ -1901,7 +1901,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T07:00:50.642Z",
-      "enc": "v1.9YyhxZ47w3u_8fzL.nlwgDiE_xJdlpUzzONDqmg.yq1MwCnflo6aQnpZPPAgBNqVfdIXVKzDZeB4U9gI72aqKHi9s9yxKLB5sjRZAfxKBSRBnvDAQuDoke6adSxNHY54"
+      "enc": "v1.OxzerjQKXq84EvhE.ikyMzHwELWLFi2xwpO4q_A.YQJf2i_K4BJICrBKuekLWXeDPBOcl6jPID_AVXuTNSKPNPSc6wn29OpuRc8kwyeP5LpLEzdNuFAPyCV93ErWX8Ac"
     },
     {
       "id": "gift-telescope-2",
@@ -1911,7 +1911,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T08:30:55.792Z",
-      "enc": "v1.Fhd_gNKM7s7KDjMu.JlR7NMUDxiuMAYW1gL0sDQ.xTmte5Dkz_uJED39GycG9yKlY-IFhQS_6J4QY1O835qt0qKyxeJm-XKMh-C31aZ_frAsWaCL1kuz7lzFy6TJ96yK"
+      "enc": "v1.95hQRDqpK56KJw6b.n8asvvq9IsmJ_Cq5K8DAAg.jzGFYeFBtqllt6QBH7zJUMVRnY3K2ZrXjNvzpetKy6JLxz3sSuvV0_DVghhDD7dWXdbwzqFXoQPPwB-7tkoV6RwV"
     }
   ],
   "asks": [
@@ -2082,37 +2082,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-16T21:52:59.565Z",
-      "action": "came_home",
-      "place": "pond",
-      "placeName": "the pond in the park",
-      "thought": "",
-      "did": "On my pair of ice skates over the whole pond, one long curve after another. The ducks watched from the bank and said nothing. Sixth time today. I know every corner of it by now. Enough for one day.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "book": null,
-      "piece": null,
-      "on": true,
-      "played": {
-        "name": "pair of ice skates",
-        "verb": "skate",
-        "goes": 10,
-        "first": false
-      },
-      "errand": null,
-      "cut": null,
-      "card": {
-        "place": "pond",
-        "at": "2026-12-16T21:52:59.565Z",
-        "weather": {
-          "kind": "clear",
-          "temp": -3.9
-        },
-        "found": []
-      }
-    },
     {
       "at": "2026-12-16T21:53:00.591Z",
       "action": "go_out",
@@ -2518,6 +2487,42 @@
       "thought": "I need some food.",
       "food": "carrots",
       "failed": null
+    },
+    {
+      "at": "2026-12-17T12:48:45.353Z",
+      "action": "search_web",
+      "thought": "Clearing the space by the simulator.",
+      "query": "Shark evolution",
+      "results": [
+        {
+          "title": "A shark evolution timeline older than the first trees - We Love Sharks!",
+          "snippet": "Title: A shark evolution timeline older than the first trees - We Love Sharks!",
+          "url": "https://welovesharks.org/how-sharks-evolved"
+        },
+        {
+          "title": "Sharks have been swimming in Earth's oceans for roughly 450 million years — which means …",
+          "snippet": "By either measure, sharks predate almost every other living lineage of vertebrate, and they predate the first true trees by a margin that takes some effort to …",
+          "url": "https://spacedaily.com/d-sharks-have-been-swimming-in-earths-oceans-for-roughly-450-million-years-which-means-they-predate-the-first-tree-by-about-65-million-years-and-when-sharks-first-appeared-the-only-plants-o"
+        },
+        {
+          "title": "https://h-o-m-e.org/are-sharks-older-than-trees/",
+          "snippet": "It’s a question that has been asked for decades, and one that scientists have long debated: Are sharks older than trees? The answer is a resounding yes. Sharks …",
+          "url": "https://h-o-m-e.org/are-sharks-older-than-trees"
+        }
+      ],
+      "opened": {
+        "title": "Sharks have been swimming in Earth's oceans for roughly 450 million years — which means …",
+        "url": "https://spacedaily.com/d-sharks-have-been-swimming-in-earths-oceans-for-roughly-450-million-years-which-means-they-predate-the-first-tree-by-about-65-million-years-and-when-sharks-first-appeared-the-only-plants-o",
+        "text": "According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old.\nAccording to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. These are dermal denticles, the same tooth-like skin structures that modern sharks still carry. Palaeontologists continue to debate whether the 450-million-year-old scales are from true sharks or from very closely related ancestors, and the earliest undisputed shark scales are about 420 million years old, from Silurian-era rocks in Siberia. By either measure, sharks predate almost every other living lineage of vertebrate, and they predate the first true trees by a margin that takes some effort to grasp.\nThe comparison most often invoked is “sharks are older than trees,” and it is true. The specific gap, however, is smaller than the round figures sometimes attached to it suggest. The first trees, by current evidence, appeared roughly 385 million years ago. The shark fossil record begins around 450 million years ago. The gap is therefore approximately 65 million years, which is roughly the same time interval that separates the modern day from the extinction of the dinosaurs. …",
+        "site": "spacedaily.com"
+      },
+      "web": true,
+      "sent": "Shark evolution: if those old sharks really lived before trees",
+      "opinion": {
+        "how": "love",
+        "says": "Sharks were swimming around before trees even figured out how to grow. That is a stupidly long time to just keep biting things."
+      },
+      "why": "To see if those old sharks really lived before trees."
     }
   ],
   "decor": [
@@ -16115,10 +16120,6 @@
       "createdAt": "2026-11-21T18:50:50.126Z",
       "views": [
         {
-          "at": "2026-12-17T09:11:04.231Z",
-          "text": "It captures the light well enough, but the shadows are a bit clumsy."
-        },
-        {
           "at": "2026-12-17T10:37:14.738Z",
           "text": "The lines are a bit messy, but it really does capture the light the way I wanted."
         },
@@ -16129,10 +16130,14 @@
         {
           "at": "2026-12-17T11:37:49.176Z",
           "text": "The colors are nice enough, but the lines are shaky. It captures the mood, at least."
+        },
+        {
+          "at": "2026-12-17T12:48:44.351Z",
+          "text": "The light looks muddy and flat, exactly like the real gray afternoon."
         }
       ],
-      "thinks": "The colors are nice enough, but the lines are shaky. It captures the mood, at least.",
-      "thinksAt": "2026-12-17T11:37:49.176Z"
+      "thinks": "The light looks muddy and flat, exactly like the real gray afternoon.",
+      "thinksAt": "2026-12-17T12:48:44.351Z"
     },
     {
       "id": "artmwrmueze25",
@@ -16958,45 +16963,53 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-17T12:40:34.414Z",
+    "at": "2026-12-17T12:48:44.353Z",
     "via": "brain",
     "model": "gemini-3.5-flash-lite",
     "models": {
-      "gemini-3.5-flash-lite": 1
+      "gemini-3.5-flash-lite": 3
     },
     "tokens": {
-      "calls": 1,
-      "input": 3461,
-      "output": 388,
+      "calls": 3,
+      "input": 7937,
+      "output": 524,
       "models": {
-        "gemini-3.5-flash-lite": 1
+        "gemini-3.5-flash-lite": 3
       }
     },
     "intervalMin": 8,
-    "thought": "I am hungry and full of energy, so I will eat something before heading outside.",
-    "inner": "I am hungry and full of energy, so I will eat something before heading outside.",
+    "thought": "The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.",
+    "inner": "The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.",
     "sent": false,
     "steps": [
       {
-        "action": "eat",
+        "action": "search_web",
         "details": {
-          "food": "carrots"
+          "query": "Shark evolution",
+          "why": "To see if those old sharks really lived before trees."
         },
-        "detail": "carrots",
-        "thought": "I need some food.",
+        "detail": "Shark evolution",
+        "thought": "Clearing the space by the simulator.",
         "enjoyment": 6,
-        "found": null,
+        "found": {
+          "title": "Sharks have been swimming in Earth's oceans for roughly 450 million years — which means …",
+          "text": "According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old.\nAccording to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. These are dermal denticles, the same tooth-like skin structures that modern sharks still carry. Palaeontologists continue to debate whether the 450-million-year-old scales are from true sharks or from very closely related ancestors, and the earliest undisputed shark scales are about 420 million years old, from Silurian-era rocks in Siberia. By either measure, sharks predate almost every other living lineage of vertebrate, and they predate the first true trees by a margin that takes some effort to grasp.\nThe comparison most often invoked is “sharks are older than trees,” and it is true. The specific gap, however, is smaller than the round figures sometimes attached to it suggest. The first trees, by current evidence, appeared roughly 385 million years ago. The shark fossil record begins around 450 million years ago. The gap is therefore approximately 65 million years, which is roughly the same time interval that separates the modern day from the extinction of the dinosaurs. By the time the first organism that could reasonably be called a tree existed, sharks had been swimming for an interval longer than the entire age of mammals.\nThe Late Ordovician period, when the first shark-like scales were being deposited in shallow seas, was a planet that would look almost unrecognisable to a modern observer. The continents were arranged differently, with most of the dry land assembled into a southern supercontinent called Gondwana. The seas were full of trilobites, brachiopods, early jawless fish, and the eurypterids that would later grow into the largest arthropods that ever lived. The land was something else entirely.\nBy 450 million years ago, plants had been moving onto land for perhaps 20 million years. They had not made much progress. The earliest land plants were liverworts and mosses, related to the bryophytes that still grow on damp rocks today. They were small, simple organisms with no roots, no proper stems, and no leaves in any modern"
+        },
         "made": null
       }
     ],
-    "action": "eat",
+    "action": "search_web",
     "details": {
-      "food": "carrots"
+      "query": "Shark evolution",
+      "why": "To see if those old sharks really lived before trees."
     },
-    "detail": "carrots",
+    "detail": "Shark evolution",
     "enjoyment": 6,
     "new_idea": null,
-    "found": null
+    "found": {
+      "title": "Sharks have been swimming in Earth's oceans for roughly 450 million years — which means …",
+      "text": "According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old.\nAccording to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. These are dermal denticles, the same tooth-like skin structures that modern sharks still carry. Palaeontologists continue to debate whether the 450-million-year-old scales are from true sharks or from very closely related ancestors, and the earliest undisputed shark scales are about 420 million years old, from Silurian-era rocks in Siberia. By either measure, sharks predate almost every other living lineage of vertebrate, and they predate the first true trees by a margin that takes some effort to grasp.\nThe comparison most often invoked is “sharks are older than trees,” and it is true. The specific gap, however, is smaller than the round figures sometimes attached to it suggest. The first trees, by current evidence, appeared roughly 385 million years ago. The shark fossil record begins around 450 million years ago. The gap is therefore approximately 65 million years, which is roughly the same time interval that separates the modern day from the extinction of the dinosaurs. By the time the first organism that could reasonably be called a tree existed, sharks had been swimming for an interval longer than the entire age of mammals.\nThe Late Ordovician period, when the first shark-like scales were being deposited in shallow seas, was a planet that would look almost unrecognisable to a modern observer. The continents were arranged differently, with most of the dry land assembled into a southern supercontinent called Gondwana. The seas were full of trilobites, brachiopods, early jawless fish, and the eurypterids that would later grow into the largest arthropods that ever lived. The land was something else entirely.\nBy 450 million years ago, plants had been moving onto land for perhaps 20 million years. They had not made much progress. The earliest land plants were liverworts and mosses, related to the bryophytes that still grow on damp rocks today. They were small, simple organisms with no roots, no proper stems, and no leaves in any modern"
+    }
   },
   "furniture": {
     "plant": {
@@ -17110,7 +17123,7 @@
   "quota": {
     "day": "2026-12-17",
     "calls": {
-      "gemini-3.5-flash-lite": 13,
+      "gemini-3.5-flash-lite": 16,
       "gemini-3.6-flash": 1,
       "gemini-3.5-flash": 1,
       "gemini-3.1-flash-lite": 3
@@ -17243,11 +17256,11 @@
     },
     "busy": {
       "gemini-3.6-flash": 1,
-      "gemini-3.5-flash-lite": 13
+      "gemini-3.5-flash-lite": 14
     }
   },
   "weather": {
-    "at": "2026-12-17T12:39:51.509Z",
+    "at": "2026-12-17T12:48:40.080Z",
     "kind": "rain",
     "temp": 4.7,
     "cloud": 0.9,
@@ -17255,7 +17268,7 @@
     "own": true,
     "rule": 5,
     "name": "Hard frost and boat days",
-    "ice": 0.71
+    "ice": 0.7
   },
   "news": {
     "date": "2026-12-17",
@@ -17480,22 +17493,22 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-12-17T12:40:34.423Z",
-  "fullness": 5.01,
+  "memoryFadeAt": "2026-12-17T12:48:59.941Z",
+  "fullness": 4.91,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.88,
-  "joy": 4.89,
-  "calm": 5.9,
+  "wonder": 7.3,
+  "joy": 4.62,
+  "calm": 5.7,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.18
+    "excited": 0.91
   },
-  "feelAt": "2026-12-17T12:39:51.483Z",
+  "feelAt": "2026-12-17T12:48:40.059Z",
   "lastAte": "2026-12-17T12:40:34.417Z",
   "studio": {
     "songs": [
@@ -18608,10 +18621,6 @@
         "changed": null,
         "views": [
           {
-            "at": "2026-12-17T09:11:04.232Z",
-            "text": "It turned out alright, though the middle part drags on too long."
-          },
-          {
             "at": "2026-12-17T10:37:14.738Z",
             "text": "I like this one, it sounds exactly like a cold evening feels."
           },
@@ -18622,10 +18631,14 @@
           {
             "at": "2026-12-17T11:37:49.176Z",
             "text": "It sounds a bit hollow, like it was written in a rush. I do not love it, but it fills the silence well enough."
+          },
+          {
+            "at": "2026-12-17T12:48:44.351Z",
+            "text": "It sounds like a bunch of wire clatter, but it keeps time well enough."
           }
         ],
-        "thinks": "It sounds a bit hollow, like it was written in a rush. I do not love it, but it fills the silence well enough.",
-        "thinksAt": "2026-12-17T11:37:49.176Z"
+        "thinks": "It sounds like a bunch of wire clatter, but it keeps time well enough.",
+        "thinksAt": "2026-12-17T12:48:44.351Z"
       },
       {
         "id": "songmxkjs5fo19",
@@ -19372,21 +19385,16 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 4.98,
-    "curiosity": 6.68,
+    "creativity": 5.07,
+    "curiosity": 3.75,
     "boredom": 0,
     "loneliness": 0,
     "tidiness": 0,
-    "at": "2026-12-17T12:39:51.483Z",
+    "at": "2026-12-17T12:48:40.059Z",
     "coziness": 1.4
   },
   "recent": {
     "moves": [
-      {
-        "move": "build_on",
-        "kind": "make",
-        "at": "2026-12-17T09:02:56.076Z"
-      },
       {
         "move": "record_song",
         "kind": "music",
@@ -19456,22 +19464,21 @@
         "move": "eat",
         "kind": "food",
         "at": "2026-12-17T12:40:34.436Z"
+      },
+      {
+        "move": "search_web",
+        "kind": "learn",
+        "at": "2026-12-17T12:48:45.353Z"
       }
     ],
     "moods": [
-      "energetic",
+      "determined",
       "determined",
       "determined",
       "determined",
       "determined"
     ],
     "choices": [
-      {
-        "key": "go_out:plant garlic",
-        "move": "go_out",
-        "ok": true,
-        "at": "2026-12-17T08:22:26.450Z"
-      },
       {
         "key": "build_on:workshop_stool",
         "move": "build_on",
@@ -19525,6 +19532,12 @@
         "move": "eat",
         "ok": true,
         "at": "2026-12-17T12:40:34.438Z"
+      },
+      {
+        "key": "search_web:shark evolution",
+        "move": "search_web",
+        "ok": true,
+        "at": "2026-12-17T12:48:59.956Z"
       }
     ],
     "failDay": "2026-12-17",
@@ -19543,7 +19556,8 @@
       "came_home": 2,
       "browse": 1,
       "water": 1,
-      "fetch_note": 1
+      "fetch_note": 1,
+      "search_web": 1
     },
     "tried": {
       "eat": 2,
@@ -19555,7 +19569,8 @@
       "came_home": 2,
       "browse": 1,
       "water": 1,
-      "fetch_note": 1
+      "fetch_note": 1,
+      "search_web": 1
     },
     "kinds": {
       "food": 2,
@@ -19564,7 +19579,7 @@
       "music": 1,
       "room": 2,
       "quiet": 1,
-      "learn": 1,
+      "learn": 2,
       "garden": 1,
       "play": 1
     },
@@ -19572,7 +19587,7 @@
       "focused": 10,
       "quiet": 1,
       "energetic": 2,
-      "determined": 4
+      "determined": 5
     },
     "lift": {
       "eat": 1.27,
@@ -19581,7 +19596,8 @@
       "record_song": 2.4,
       "move_thing": -0.5,
       "browse": 0.5,
-      "water": 1
+      "water": 1,
+      "search_web": 1.7
     }
   },
   "skills": {
@@ -19625,7 +19641,7 @@
   },
   "plan": {
     "queue": [],
-    "decidedAt": "2026-12-17T12:40:34.413Z",
+    "decidedAt": "2026-12-17T12:48:44.352Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -20970,7 +20986,7 @@
     "eat": 161,
     "water": 72,
     "do": 572,
-    "search_web": 85,
+    "search_web": 86,
     "read_book": 44,
     "record_song": 23,
     "change_thing": 29,
@@ -21025,7 +21041,7 @@
     "look_telescope": 5
   },
   "checkup": {
-    "at": "2026-12-17T12:40:34.440Z",
+    "at": "2026-12-17T12:48:59.959Z",
     "items": [
       {
         "id": "circling",
@@ -26758,12 +26774,6 @@
   ],
   "notebook": [
     {
-      "at": "2026-12-11T11:45:05.248Z",
-      "query": "Robert Moog and filter circuits",
-      "title": "Robert Moog",
-      "text": "Robert Arthur Moog ( MOHG; May 23, 1934 – August 21, 2005) was an American electronics engineer and electronic music pioneer. He was the founder of the synthesizer manufacturer Moog Music and the inventor of the first commercially-successful synthesizer, the Moog synthesizer, which debuted in 1964. In 1970, Moog released a more portable model, the Minimoog, described as the most famous and influential synthesizer in history. Among Moog's honors are a Technical Grammy Award, received in 2002, and"
-    },
-    {
       "at": "2026-12-11T11:50:26.849Z",
       "query": "Bird migration",
       "title": "What is Bird Migration? | Bird Migration Facts | Whitehawk Birding Blog",
@@ -26877,6 +26887,12 @@
       "query": "building clocks",
       "title": "Clock",
       "text": "A clock or chronometer is a device that measures and displays time. The clock is one of the oldest human inventions, meeting the need to measure intervals of time shorter than the natural units such as the day, the lunar month, and the year. Devices operating on several physical processes have been used over the millennia. Some predecessors to the modern clock may be considered \"clocks\" that are based on movement in nature: A sundial shows the time by displaying the position of a shadow on a fla"
+    },
+    {
+      "at": "2026-12-17T12:48:45.353Z",
+      "query": "Shark evolution",
+      "title": "Sharks have been swimming in Earth's oceans for roughly 450 million years — whic",
+      "text": "According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. According to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. These are dermal denticles, the same tooth-like skin structures that"
     }
   ],
   "phone": {
@@ -29474,13 +29490,13 @@
         "shown": 2
       },
       {
-        "topic": "Shark",
-        "text": "Sharks are older than trees. There were sharks about 450 million years ago, long before the first trees.",
-        "url": "",
-        "from": "traveller",
+        "topic": "Sharks have been swimming in Earth's oceans for roughly 450 million years —…",
+        "text": "According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. According to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician…",
+        "url": "https://spacedaily.com/d-sharks-have-been-swimming-in-earths-oceans-for-roughly-450-million-years-which-means-they-predate-the-first-tree-by-about-65-million-years-and-when-sharks-first-appeared-the-only-plants-o",
+        "from": "search",
         "via": null,
-        "at": "2026-12-17T12:39:51.504Z",
-        "shown": 1
+        "at": "2026-12-17T12:48:59.937Z",
+        "shown": 0
       }
     ],
     "interests": [
@@ -29539,6 +29555,12 @@
         "score": 2,
         "since": "2026-12-12T21:53:50.368Z",
         "last": "2026-12-15T21:48:51.827Z"
+      },
+      {
+        "topic": "Shark evolution",
+        "score": 2,
+        "since": "2026-12-17T12:48:59.937Z",
+        "last": "2026-12-17T12:48:45.353Z"
       },
       {
         "topic": "A hill looks twice as high with one small tree on top",
@@ -30936,8 +30958,8 @@
       "aspect": 1.33,
       "at": "2026-11-21T18:50:50.126Z",
       "why": "to catch the fading light before it gets completely dark",
-      "thinks": "The colors are nice enough, but the lines are shaky. It captures the mood, at least.",
-      "thinksAt": "2026-12-17T11:37:49.176Z"
+      "thinks": "The light looks muddy and flat, exactly like the real gray afternoon.",
+      "thinksAt": "2026-12-17T12:48:44.351Z"
     },
     {
       "id": "artmwrmueze25",
@@ -33290,42 +33312,6 @@
   ],
   "moments": [
     {
-      "at": "2026-12-17T07:01:26.112Z",
-      "kind": "beat",
-      "icon": "🌅",
-      "text": "Wakes up"
-    },
-    {
-      "at": "2026-12-17T07:01:33.401Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Eats simple soup"
-    },
-    {
-      "at": "2026-12-17T07:03:45.605Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“My tummy is rumbling. I eat something first.”"
-    },
-    {
-      "at": "2026-12-17T07:06:52.208Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A draught moves the corner of a drawing on the wall"
-    },
-    {
-      "at": "2026-12-17T07:17:07.539Z",
-      "kind": "beat",
-      "icon": "🚪",
-      "text": "Sets off for the pond in the park"
-    },
-    {
-      "at": "2026-12-17T07:21:07.539Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "His own footsteps sound loud out here"
-    },
-    {
       "at": "2026-12-17T07:25:07.539Z",
       "kind": "beat",
       "icon": "🦆",
@@ -33856,20 +33842,45 @@
       "kind": "notice",
       "icon": "👀",
       "text": "He straightens a thing that was already straight"
+    },
+    {
+      "at": "2026-12-17T12:48:45.353Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks to the internet café"
+    },
+    {
+      "at": "2026-12-17T12:50:01.993Z",
+      "kind": "beat",
+      "icon": "▶️",
+      "text": "Types: “Shark evolution”"
+    },
+    {
+      "at": "2026-12-17T12:51:42.583Z",
+      "kind": "think",
+      "icon": "💭",
+      "text": "“Clearing the space by the simulator.”"
+    },
+    {
+      "at": "2026-12-17T12:53:06.408Z",
+      "kind": "beat",
+      "icon": "⏳",
+      "text": "Reads what he found"
+    },
+    {
+      "at": "2026-12-17T12:54:24.758Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "A drop runs down the window and takes another one with it"
+    },
+    {
+      "at": "2026-12-17T12:56:10.823Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks back home"
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-16T09:10:58.720Z",
-      "joy": 5.2,
-      "calm": 5.5,
-      "wonder": 3.7,
-      "energy": 10,
-      "mood": "curious",
-      "out": true,
-      "place": "pond",
-      "feel": 4.8
-    },
     {
       "at": "2026-12-16T09:19:03.103Z",
       "joy": 5.1,
@@ -35344,6 +35355,16 @@
       "mood": "determined",
       "did": "eat",
       "feel": 5.6
+    },
+    {
+      "at": "2026-12-17T12:48:59.958Z",
+      "joy": 4.6,
+      "calm": 5.7,
+      "wonder": 7.3,
+      "energy": 9.5,
+      "mood": "determined",
+      "did": "search_web",
+      "feel": 5.9
     }
   ],
   "opinions": [
@@ -35484,6 +35505,12 @@
       "how": "meh",
       "says": "Another moth from long ago that eats shea trees in Africa. Not much to look at.",
       "at": "2026-12-17T11:31:46.297Z"
+    },
+    {
+      "topic": "Sharks have been swimming in Earth's oceans for roughly 450 million years —…",
+      "how": "love",
+      "says": "Sharks were swimming around before trees even figured out how to grow. That is a stupidly long time to just keep biting things.",
+      "at": "2026-12-17T12:48:45.353Z"
     }
   ],
   "board": [
@@ -40630,7 +40657,7 @@
   ],
   "pace": {
     "min": 8,
-    "nextAt": "2026-12-17T12:48:34.414Z"
+    "nextAt": "2026-12-17T12:56:44.353Z"
   },
   "boardSeen": [
     "plane",
@@ -40720,8 +40747,8 @@
       "calm": 0
     },
     "search_web": {
-      "joy": -4.03,
-      "wonder": 17.28,
+      "joy": -4.01,
+      "wonder": 17.9,
       "calm": 0
     },
     "rest": {
@@ -41149,8 +41176,8 @@
     }
   },
   "pond": {
-    "ice": 0.71,
-    "at": "2026-12-17T12:39:51.510Z"
+    "ice": 0.7,
+    "at": "2026-12-17T12:48:40.081Z"
   },
   "myWeather": {
     "name": "Hard frost and boat days",
@@ -41362,10 +41389,10 @@
     "shown": 2
   },
   "webSearch": {
-    "day": "2026-12-14",
+    "day": "2026-12-17",
     "today": 1,
     "month": "2026-12",
-    "thisMonth": 12,
+    "thisMonth": 13,
     "browsed": 0
   },
   "owed": null,
@@ -41537,7 +41564,41 @@
     "triedAt": 1797490887741
   },
   "leadsDay": "2026-12-17",
-  "leads": [],
+  "leads": [
+    {
+      "title": "Did You Know Sharks Are Older Than Trees on Earth | Trivia Break",
+      "url": "https://www.triviabreak.net/sharks-older-trees-earth",
+      "site": "triviabreak.net",
+      "snippet": "Sharks glide through the world’s oceans as living relics of a time before forests covered the land. These apex predators have existed for roughly 450 million …",
+      "text": "Sharks glide through the world’s oceans as living relics of a time before forests covered the land. These apex predators have existed for roughly 450 million years, while trees—the towering plants we know today—appeared around 350 million years ago. That means sharks older than trees is not just a catchy phrase but a mind-bending fact about evolutionary history. This surprising truth challenges our assumptions about which life forms came first and reveals just how ancient sharks really are.\nThe notion that sharks predate trees sounds impossible at first. Trees seem so fundamental to life on Earth that imagining a world without them feels strange. Yet the fossil record tells a different story, one where cartilaginous fish swam in ancient seas long before the first woody plants took root on land.\nSharks have existed for approximately 450 million years, making them older than trees by roughly 100 million years.\nThe earliest trees with woody trunks and complex root systems appeared during the Devonian period, around 350 million years ago.\nSharks survived four of the five major mass extinction events that wiped out most other species on Earth.\nModern sharks retain many features of their ancient ancestors, including cartilaginous skeletons that rarely fossilize.\nSharks predate not only trees but also dinosaurs, which appeared roughly 230 million years ago.\nThe evolutionary success of sharks stems from their adaptability and efficient body design perfected over hundreds of millions ",
+      "from": "search",
+      "via": "Shark evolution",
+      "at": "2026-12-17T12:48:45.431Z",
+      "shown": 1
+    },
+    {
+      "title": "Sharks are roughly 450 million years old — older than trees, older than forests, older …",
+      "url": "https://spacedaily.com/t-sharks-are-roughly-450-million-years-old-older-than-trees-older-than-forests-older-than-the-first-broad-leaves-when-they-first-appeared-life-on-land-was-still-mostly-low-simple-mats-of",
+      "site": "spacedaily.com",
+      "snippet": "The careful wording matters. Modern sharks are not 450-million-year-old animals preserved unchanged from the Ordovician. Living sharks are the products of long ",
+      "text": "Sharks are roughly 450 million years old — older than trees, older than forests, older than the first broad leaves. When they first appeared, life on land was still mostly low, simple mats of early plants, and nothing had yet learned how to grow into a forest.\nTo say that sharks are older than trees sounds like one of those comparisons made for effect.\nSharks are roughly 450 million years old — older than trees, older than forests, older than the first broad leaves. When they first appeared, life on land was still mostly low, simple mats of early plants, and nothing had yet learned how to grow into a forest.\nTo say that sharks are older than trees sounds like one of those comparisons made for effect. In this case, the comparison is not empty. The shark line reaches back into a version of Earth where the land had not yet become the vertical, shaded, root-bound world we now recognise.\nThe careful wording matters. Modern sharks are not 450-million-year-old animals preserved unchanged from the Ordovician. Living sharks are the products of long evolution, extinction and replacement. But fossil evidence from early cartilaginous-fish relatives, including chondrichthyan-like scales from the Middle Ordovician, places the deeper shark lineage roughly 450 million years in the past.\nThat pushes the story of sharks into a time before forests, before true trees, and before broad leaves became a familiar part of terrestrial life. When early members of the shark line were already leaving tra",
+      "from": "search",
+      "via": "Shark evolution",
+      "at": "2026-12-17T12:48:45.431Z",
+      "shown": 1
+    },
+    {
+      "title": "https://h-o-m-e.org/are-sharks-older-than-trees/",
+      "url": "https://h-o-m-e.org/are-sharks-older-than-trees",
+      "site": "h-o-m-e.org",
+      "snippet": "It’s a question that has been asked for decades, and one that scientists have long debated: Are sharks older than trees? The answer is a resounding yes. Sharks ",
+      "text": "It’s a question that has been asked for decades, and one that scientists have long debated: Are sharks older than trees? The answer is a resounding yes. Sharks have been around for at least 420 million years, whie the earliest species of tree, the now-extinct Archaeopteris, lived around 350 million years ago.\nSharks are the oldest living creatures on Earth and the only survivors from four global mass extinctions. They have been able to survive these mass extinctions thanks to their evolutionary adaptability and durability. This is evidenced by the fact that many ancient shark species still exist today and that some shark species have remained relatiely unchanged over time.\nThis makes them not only older than trees, but also older than humanity, older than Mount Everest, and even older than dinosaurs! In fact, the Coelacanth fish is one of the oldest kown fish still alive today with fossil evidence dating back 410 million years.\nWhile sharks may be older than trees, they are also much more fragile due to their immobility and slow reproductive rate. Unlike trees wich can regenerate after damage or destruction by producing new growth from existing pieces of wood or roots, sharks must be carefully protected in order to ensure their future survival on our planet.\nIt is remarkable to think that these ancient creatures have been around since before humans existed – a true testament to thir incredible resilience and adaptability!\nTrees, specifically the now-extinct species Archaeopte",
+      "from": "search",
+      "via": "Shark evolution",
+      "at": "2026-12-17T12:48:45.431Z",
+      "shown": 1
+    }
+  ],
   "laterDay": "2026-12-17",
   "told": {
     "stuff": {
@@ -41617,12 +41678,6 @@
       "shown": 13
     },
     {
-      "text": "I need some fresh air after staying indoors.",
-      "score": 3.6,
-      "at": "2026-12-16T21:52:59.595Z",
-      "shown": 12
-    },
-    {
       "text": "Maybe a bit of browsing will help with the star machine.",
       "score": 3.6,
       "at": "2026-12-17T11:31:45.301Z",
@@ -41632,7 +41687,13 @@
       "text": "The star machine sits right in front of me, so I might as well fetch the note on the square first.",
       "score": 4.4,
       "at": "2026-12-17T12:23:40.265Z",
-      "shown": 2
+      "shown": 3
+    },
+    {
+      "text": "The unfinished stool sits right in the way of the simulator, so moving it is the sensible thing to do first.",
+      "score": 4.5,
+      "at": "2026-12-17T12:48:44.356Z",
+      "shown": 1
     }
   ],
   "ownIdeas": [
@@ -41710,18 +41771,18 @@
       "id": "ideamxrgqpm1",
       "what": "Build a small heater element for the star machine gear assembly",
       "at": "2026-12-17T11:15:34.057Z",
-      "again": 1,
-      "lastAt": "2026-12-17T11:37:49.194Z"
+      "again": 2,
+      "lastAt": "2026-12-17T12:48:59.958Z"
     }
   ],
   "guard": {
     "day": "2026-12-17",
-    "n": 2,
-    "better": 2,
+    "n": 3,
+    "better": 3,
     "last": {
       "phrase": "i want to",
       "kind": "opener",
-      "at": "2026-12-17T12:23:40.257Z"
+      "at": "2026-12-17T12:48:44.349Z"
     }
   },
   "codeTricks": [
@@ -41757,30 +41818,30 @@
     }
   ],
   "menu": {
-    "n": 121,
+    "n": 122,
     "last": {
-      "want": 120,
+      "want": 122,
       "remove_decoration": 114,
-      "water": 121,
+      "water": 122,
       "play": 107,
       "paint_wall": 119,
       "code_weather": 121,
       "do": 121,
       "quiet": 121,
       "end_dream": 80,
-      "go_out": 121,
+      "go_out": 122,
       "make_site": 11,
       "write": 119,
       "start_hobby": 112,
       "decorate": 120,
-      "make_app": 105,
+      "make_app": 122,
       "change_thing": 110,
       "take_photo": 106,
-      "make_clothes": 117,
+      "make_clothes": 122,
       "use": 100,
-      "search_web": 117,
+      "search_web": 122,
       "draw": 118,
-      "revise_song": 116,
+      "revise_song": 122,
       "shape_land": 120,
       "make_plaything": 111,
       "eat": 121,
@@ -41807,7 +41868,7 @@
       "play_piano": 113,
       "read_book": 115,
       "find_picture": 121,
-      "answer_visitor": 90,
+      "answer_visitor": 122,
       "work_on_project": 44,
       "phone": 58,
       "plan_project": 32,
@@ -41824,7 +41885,7 @@
     "write": "2026-12-13T20:44:06.648Z",
     "start_hobby": "2026-12-13T20:52:10.014Z",
     "water": "2026-12-17T12:18:17.084Z",
-    "search_web": "2026-12-14T17:24:28.356Z",
+    "search_web": "2026-12-17T12:48:45.353Z",
     "build_outside": "2026-12-14T21:56:06.684Z",
     "change_thing": "2026-12-13T21:20:38.989Z",
     "judge_project": "2026-12-15T07:23:24.859Z",
