@@ -13076,3 +13076,9 @@ The basil is looking dry.
 - water (basil): The basil is looking dry.
 - mood: determined
 
+## 17/12/2026, 12:23:40
+The star machine sits right in front of me, so I might as well fetch the note on the square first.
+> The star machine sits right in front of me, so I might as well fetch the note on the square first.
+- go_out: Walking over to the square to see what was left.
+- mood: determined
+
