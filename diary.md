@@ -13335,3 +13335,9 @@ Going out to the square for a change of scenery.
 - go_out (the square): Going out to the square for a change of scenery.
 - mood: restless
 
+## 18/12/2026, 13:36:52
+My legs are restless and I want to see that chalk dinosaur on the square for myself before it fades.
+> My legs are restless and I want to see that chalk dinosaur on the square for myself before it fades.
+- go_out (the square): Go check out the seven-legged dinosaur on the square.
+- mood: restless
+
