@@ -13266,3 +13266,9 @@ I am full of energy and want to go outside for a skate since the pond holds.
 - go_out: Go skating on the pond.
 - mood: energetic
 
+## 18/12/2026, 09:20:19
+I am full of energy and hungry, and I want to get outside and do something practical like harvesting my homegrown food.
+> I am full of energy and hungry, and I want to get outside and do something practical like harvesting my homegrown food.
+- harvest (basil): Harvest some basil from my plants.
+- mood: energetic
+
