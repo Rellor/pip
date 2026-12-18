@@ -13347,3 +13347,9 @@ I want to dig up the frozen crust behind the workshop and push the garlic cloves
 - decorate (heavy_oak_dibber_with_foot_pedal): I need to plant the garlic now.
 - mood: restless
 
+## 18/12/2026, 14:14:31
+I just finished making my heavy oak dibber, so I want to water my thirsty basil plant.
+> I just finished making my heavy oak dibber, so I want to water my thirsty basil plant.
+- water (basil): Water the basil.
+- mood: restless
+
