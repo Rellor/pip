@@ -13470,3 +13470,9 @@ I want to go outside to dig up the frozen crust and push the garlic cloves deep 
 - go_out (my field): I need to get out and finish my garlic planting.
 - mood: calm
 
+## 18/12/2026, 21:36:28
+My mint is ready and the sun is down, so I will go out to harvest it and then stay out to look at the stars.
+> My mint is ready and the sun is down, so I will go out to harvest it and then stay out to look at the stars.
+- harvest (mint): Harvest the mint.
+- mood: calm
+
