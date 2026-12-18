@@ -13371,3 +13371,9 @@ I have been outside long enough and my head wants something different, so I will
 - water (mint): The mint needs a drink.
 - mood: calm
 
+## 18/12/2026, 14:58:49
+I finished a lot today and my energy is high, so I want to build a simple sundial outside to mark the frosty hours.
+> I finished a lot today and my energy is high, so I want to build a simple sundial outside to mark the frosty hours.
+- decorate (stone_sundial): build a sundial on the field
+- mood: calm
+
