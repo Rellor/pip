@@ -13243,3 +13243,8 @@ My room is feeling too crowded and I need to water my dry basil before going bac
 - water (basil): Water the dry basil plant
 - mood: restless
 
+## 18/12/2026, 07:21:43
+Finish the workshop stool
+- do (go on building workshop_stool): Finish the workshop stool
+- mood: restless
+
