@@ -13296,3 +13296,9 @@ The room feels a bit too full right now, so I want to move my workshop stool out
 - do (sit on the rug and watch the light move across the floor): That did not work out. I shake it off and sit on the rug and watch the light move across the floor.
 - mood: grumpy
 
+## 18/12/2026, 10:00:02
+I want to move my workshop stool because it blocks the simulator, and then I want to quietly sit by the window.
+> I want to move my workshop stool because it blocks the simulator, and then I want to quietly sit by the window.
+- do (by my window): Move the workshop stool next to the wall so it is out of the way.
+- mood: grumpy
+
