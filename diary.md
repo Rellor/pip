@@ -13464,3 +13464,9 @@ I have been outside enough today and my room is cold, so I want to stay in and l
 - do (look through my telescope at Andromeda Galaxy): Let's look at the Andromeda Galaxy through the west window.
 - mood: calm
 
+## 18/12/2026, 20:56:07
+I want to go outside to dig up the frozen crust and push the garlic cloves deep into the earth, since I left that goal unfinished today.
+> I want to go outside to dig up the frozen crust and push the garlic cloves deep into the earth, since I left that goal unfinished today.
+- go_out (my field): I need to get out and finish my garlic planting.
+- mood: calm
+
