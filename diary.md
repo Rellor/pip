@@ -13289,3 +13289,10 @@ I want to move my workshop stool out of the way of the night sky rule simulator 
 - move_thing (workshop_stool): Moving the stool next to the wall.
 - mood: focused
 
+## 18/12/2026, 09:57:43
+The room feels a bit too full right now, so I want to move my workshop stool out of the way.
+> The room feels a bit too full right now, so I want to move my workshop stool out of the way.
+- change_thing (workshop_stool): Move the workshop stool next to the wall so it stops getting in the way.
+- do (sit on the rug and watch the light move across the floor): That did not work out. I shake it off and sit on the rug and watch the light move across the floor.
+- mood: grumpy
+
