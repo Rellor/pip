@@ -13308,3 +13308,9 @@ The room feels a bit full and I need some fresh air, so I am heading out to the 
 - go_out (the pond): Going out to the pond.
 - mood: grumpy
 
+## 18/12/2026, 11:13:57
+The house feels too empty and quiet, so I will start the garlic planting I neglected and then clear my head with a walk to the library.
+> The house feels too empty and quiet, so I will start the garlic planting I neglected and then clear my head with a walk to the library.
+- go_out (the workshop garden): I need to get those cloves in the ground before the soil hardens further.
+- mood: energetic
+
