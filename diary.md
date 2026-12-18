@@ -13458,3 +13458,9 @@ Sitting outside for a moment.
 - go_out (my doorstep): Sitting outside for a moment.
 - mood: calm
 
+## 18/12/2026, 20:47:51
+I have been outside enough today and my room is cold, so I want to stay in and look through my telescope at the Andromeda Galaxy.
+> I have been outside enough today and my room is cold, so I want to stay in and look through my telescope at the Andromeda Galaxy.
+- do (look through my telescope at Andromeda Galaxy): Let's look at the Andromeda Galaxy through the west window.
+- mood: calm
+
