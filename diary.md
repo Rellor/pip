@@ -13341,3 +13341,9 @@ My legs are restless and I want to see that chalk dinosaur on the square for mys
 - go_out (the square): Go check out the seven-legged dinosaur on the square.
 - mood: restless
 
+## 18/12/2026, 14:05:46
+I want to dig up the frozen crust behind the workshop and push the garlic cloves deep into the earth because it is time.
+> I want to dig up the frozen crust behind the workshop and push the garlic cloves deep into the earth because it is time.
+- decorate (heavy_oak_dibber_with_foot_pedal): I need to plant the garlic now.
+- mood: restless
+
