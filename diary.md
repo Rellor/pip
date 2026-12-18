@@ -13319,3 +13319,8 @@ A change of scenery is needed since I'm feeling restless inside.
 - go_out (the library): A change of scenery is needed since I'm feeling restless inside.
 - mood: energetic
 
+## 18/12/2026, 12:23:47
+My room feels bare, I'll print something small to give it a bit of shape.
+- decorate (gear paperweight): My room feels bare, I'll print something small to give it a bit of shape.
+- mood: energetic
+
