@@ -16,8 +16,11 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
 {
   const base = { soul: 'I am Pip.', now: 'now', feelings: [], doing: [], events: [], messages: [], memories: [], projects: [], moves: [{ name: 'rest', line: 'rest: {}' }] };
   const p = brainPrompt({ ...base, tasks: [`[xmas] ${ASK}`], tasksYes: [] });
-  assert.match(p, /Things Bas asked me to do \(I say yes or no in tasks_answer\):[\s\S]*\[xmas\]/);
+  assert.match(p, /BAS ASKED ME SOMETHING[\s\S]*No is a fine answer[\s\S]*\[xmas\]/);
   assert.doesNotMatch(p, /said yes to, not done yet/);
+  assert.match(p, /I answer now, whatever else I do/);
+  assert.match(p.slice(-400), /"tasks_answer": \[\{"id"/, 'and the answer has its place in what he writes back');
+  assert.doesNotMatch(brainPrompt(base).slice(-400), /tasks_answer/);
   const q = brainPrompt({ ...base, tasks: [], tasksYes: [`[xmas] ${ASK}`] });
   assert.match(q, /I said yes to, not done yet[\s\S]*ticked off by itself[\s\S]*\[xmas\]/);
   assert.doesNotMatch(brainPrompt(base), /Bas asked/);
