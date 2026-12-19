@@ -68,18 +68,23 @@ export function takeApart(s, name, why, now = Date.now()) {
   const n = bare(name);
   if (n.length < 2) return { failed: 'I did not say what I take apart' };
   if (reason.length < 8) return { failed: `I do not take ${clip(name, 40)} apart without a reason: I say why` };
-  const places = [['room', 'decor'], ['chest', 'stored'], ['museum', 'museum'], ['playthings', 'playthings']];
-  for (const [where, key] of places) {
+  const places = [['room', 'decor'], ['chest', 'stored'], ['museum', 'museum'], ['playthings', 'playthings'], ['computer', 'apps']]; // (a program he does not like goes the same way: Bas, "if he doesn't like something it should just go")
+  const plain = (x) => bare(x).replace(/[_-]+/g, ' ').replace(/^program\s+|\s+program$/g, '').trim();
+  const hits = [(x) => plain(x.name) === plain(n), (x) => n.length > 3 && (bare(x.name).includes(n) || n.includes(bare(x.name)))]; // the exact name first, everywhere: a program and a thing may be named nearly alike
+  for (const hit of hits) for (const [where, key] of places) {
     const list = s[key] ?? [];
-    const d = list.find((x) => !x.image && !x.art && bare(x.name) === n) ?? list.find((x) => !x.image && !x.art && n.length > 3 && (bare(x.name).includes(n) || n.includes(bare(x.name))));
+    const d = list.find((x) => !x.image && !x.art && hit(x));
     if (!d) continue;
     if (key === 'decor') for (const x of s.decor) if (String(x.base ?? '').split('#')[0] === d.id) delete x.base; // what stood on it stays
     s[key] = list.filter((x) => x.id !== d.id);
-    const gone = { id: d.id, name: d.name, ...(d.about ? { about: d.about } : {}), why: clip(d.why, 200), thinks: d.thinks ?? null, parts: d.parts ?? [], createdAt: d.createdAt ?? d.at ?? null, goneAt: new Date(now).toISOString(), said: reason, from: where };
+    const gone = { id: d.id, name: d.name, ...(d.about ? { about: d.about } : {}), why: clip(d.why, 200), thinks: d.thinks ?? null, parts: d.parts ?? [], createdAt: d.createdAt ?? d.at ?? null, goneAt: new Date(now).toISOString(), said: reason, from: where, ...(key === 'apps' ? { program: true, file: d.file ?? null } : {}) };
     s.gone = [...(s.gone ?? []), gone].slice(-GONE_KEPT);
     return { gone };
   }
   return { failed: `I have no thing called "${clip(name, 60)}" to take apart` };
 }
 // What he could take apart (for the move): the things in his room, chest, museum and what he plays with.
-export const takeable = (s) => [...(s.decor ?? []).filter((d) => !d.image && !d.art && d.kind !== 'outside'), ...(s.stored ?? []).filter((d) => !d.image), ...(s.museum ?? []), ...(s.playthings ?? [])];
+export const takeable = (s) => [...(s.decor ?? []).filter((d) => !d.image && !d.art && d.kind !== 'outside'), ...(s.stored ?? []).filter((d) => !d.image), ...(s.museum ?? []), ...(s.playthings ?? []), ...(s.apps ?? [])];
+// His programs, the ones he sounded least happy about first (then the ones he has not touched for longest): what the move names.
+const SOUR = /\b(too plain|plain and dry|dull|boring|clumsy|messier|messy|not right|does not work|half the time|do not like|dislike|ugly|useless|annoy\w*|unpleasant|let me down|disappoint\w*|pointless|loops too fast)\b/i;
+export const unlikedFirst = (apps) => [...(apps ?? [])].sort((a, b) => (SOUR.test(String(b.thinks?.text ?? b.thinks ?? '')) ? 1 : 0) - (SOUR.test(String(a.thinks?.text ?? a.thinks ?? '')) ? 1 : 0) || Date.parse(a.updatedAt ?? a.createdAt ?? 0) - Date.parse(b.updatedAt ?? b.createdAt ?? 0));

@@ -70,7 +70,7 @@ import { ensureBlueprints, makeBlueprint, markBuilt, capabilityGuide, blueprintG
 import { villageFit, fitVillage, VILLAGE_NOTE } from './style.js';
 import { settleRoom, twinOutside, placeOfOutside, oneOfEach, isOutside, purposeProblem, purposeHint, setFronts, rehangPictures, enoughOf, fullKinds, kindsWord, wantsOneMore, roomThings, roomHasPlenty, roomIsFull, ROOM_FULL, makeDecor, updateDecor, storeAway, MAX_STORED, takeOut, squareUp, cleanParts, placeTool, takeTool, composeSong, extendThing, sizeOf, placePicture, printPhoto, removePicture, moveThing, setChest, setFurniture, accessProblem, ART_MAX, MAX_PER_DAY } from './decor.js';
 import { cleanSvg, sketchStyle, MAX_ART_PER_DAY } from './art.js';
-import { cleanApp, applyEdits, MAX_APPS, MAX_APPS_PER_DAY } from './apps.js';
+import { cleanApp, applyEdits, MAX_APPS_PER_DAY } from './apps.js';
 import { lessonsFrom, themeFatigue } from './mirror.js';
 import { ensureMoves, makeMove, findMove, movesGuide } from './dances.js';
 import { measureThing, sizesGuide, capacityText } from './sizes.js';
@@ -624,7 +624,6 @@ function realStep(s, st, real, now, busy) {
   const changes = ['update_app', 'change_thing'].includes(real.move);
   let can = false;
   try { can = !(maker && busy) && Boolean(byName(real.move)?.when(s, now)); } catch { can = false; }
-  if (!can && real.move === 'make_app' && (s.apps ?? []).length >= MAX_APPS) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was made. My computer is full: it holds ${MAX_APPS} programs. I make one of them grow instead (update_app)` };
   if (!can) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was ${changes ? 'changed' : maker ? 'made' : 'done'}. I really ${changes ? 'change' : maker ? 'make' : 'do'} ${changes ? 'it' : maker ? 'a thing' : 'that'} with its own move (${real.move}), when it is on my list` };
   console.log(`   🔨 "${clip(st.details.what, 60)}" in a free step: he really ${maker ? 'makes' : 'does'} it (${real.move})`);
   return { ...st, action: real.move, details: { ...real.details, why: text(st.details.why, 160) || st.thought || '' }, needs: '', ...(maker ? { make: true } : {}) };
@@ -1441,6 +1440,7 @@ function applyInnerLife(s, r, detail, replying = false) {
   if (r.action === 'do' && r.as === 'take_apart') { // he takes one of his own things apart: it is gone, a record stays (views.js)
     const g = takeApart(s, r.details?.name, r.details?.why);
     if (g.failed) { ensurePlan(s); s.plan.lastFail = { at, why: `take_apart: ${g.failed}` }; console.log(`   ✋ not taken apart: ${g.failed}`); }
+    else if (g.gone.program) { if (g.gone.file && /^made\/[\w.-]+$/.test(g.gone.file)) unlink(`web/${g.gone.file}`).catch(() => {}); addMemory(s, `I threw away my program ${g.gone.name}. ${g.gone.said}`, 6, 'memory', at); console.log(`   🗑️  threw away his program: ${g.gone.name} (${g.gone.said})`); } // gone from his computer and from the page; a line about it stays with him
     else { addMemory(s, `I took my ${g.gone.name} apart. ${g.gone.said}`, 6, 'memory', at); console.log(`   🧨 took apart: ${g.gone.name} (${g.gone.said})`); }
   }
   if (r.action === 'do' && r.as === 'quiet') { nudge(s, 'calm', 0.8); s.energy = Math.min(10, (s.energy ?? 5) + 1); } // quiet time settles him and gives a little energy back
@@ -2449,7 +2449,6 @@ async function wakeUp() {
           const trick = noteLearned(state, d.learned, { name: twin.name }); if (trick) console.log(`      🧩 a trick he wrote down: ${trick.text}`);
         }
       }
-      else if (state.apps.length >= MAX_APPS) st.made = { failed: `my computer is full: it holds ${MAX_APPS} programs. I make one of them grow instead (update_app), or I write one of them again under its own name`, hinted: true };
       else if (today >= MAX_APPS_PER_DAY) st.made = { failed: 'he has already written enough apps for today' };
       else if (!html) st.made = { failed: 'the app did not work out (too big, or not a web page)' };
       else {

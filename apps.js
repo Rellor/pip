@@ -3,7 +3,7 @@
 // This file only checks the size and removes tags that try to change the page around them.
 
 export const MAX_APP_BYTES = 120_000; // room for a game that grows ticket by ticket (with small edits it never has to be written in one go)
-export const MAX_APPS = 12;
+// (No limit on how many programs he keeps: Bas wants him to write all he can. One he does not like he throws away himself, views.js.)
 export const MAX_APPS_PER_DAY = 6;
 
 // Returns the cleaned html or null.
