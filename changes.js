@@ -5,7 +5,7 @@ import { nameDream } from './dream.js';
 import { TOWN_X, PLOT, PAINT_WALLS } from './web/town.js';
 import { HELD } from './instruments.js';
 import { giveForAsk } from './gifts.js';
-import { makeDecor, holdsThings, sizeOf, reseat, levelCountOf, settleRoom, coverKind, coverTarget } from './decor.js';
+import { makeDecor, holdsThings, sizeOf, reseat, levelCountOf, settleRoom, coverKind, coverTarget, accessProblem, moveThing, MAX_STORED } from './decor.js';
 import { settle } from './build.js';
 import { finishDone } from './projects.js';
 import { roomFactors, scaleParts, nameMax, ROOM_SCALE } from './scale.js';
@@ -685,6 +685,31 @@ export const CHANGES = [
       for (const ask of asks) Object.assign(ask, { status: 'done', doneAt: at, given: ['a flute'] });
       if (!asks.length && !given.length) return null;
       return given.length ? 'Bas gave me the flute I asked for. It is with my things, so I can play it right away (play_piano with instrument "flute"), or put it in a song I record.' : 'I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument "flute"), or put it in a song I record. From now on I can see what I carry with me.';
+    },
+  },
+  {
+    id: '2026-12-19 the floor by the simulator is free',
+    run(s, at) { // Bas: "Please help pip". He asked: "Clear the space by the simulator (The workshop stool is blocking the floor.)". He had moved the stool twice that day, and both times the game put it back on the spot where he stands to use the simulator (fixed in decor.js). He has two stools called workshop_stool, and the old one stood in the way
+      const ask = (s.asks ?? []).find((x) => x.status === 'open' && /clear the space by the simulator/i.test(x.item ?? ''));
+      if (!ask) return null;
+      const decor = s.decor ?? [];
+      s.stored = Array.isArray(s.stored) ? s.stored : [];
+      const inWay = decor.filter((d) => d.kind === 'floor' && !d.image && /stool/i.test(d.name ?? '') && /simulator/i.test(accessProblem(decor, d) ?? ''));
+      if (!inWay.length) return null; // he cleared it himself in the meantime: the ask is his to close
+      const said = [];
+      for (const e of inWay) {
+        const twin = decor.some((d) => d !== e && d.kind === 'floor' && d.name === e.name);
+        const moved = twin ? null : moveThing(decor, s.chest, { name: e.name, x: -4.5, z: e.pos[2] }, Date.parse(at), Date.parse(at));
+        if (moved && !moved.failed && !accessProblem(decor, e)) { said.push(`my ${e.name} stands against the wall now (${e.label})`); continue; }
+        if (s.stored.length >= MAX_STORED) continue;
+        decor.splice(decor.indexOf(e), 1);
+        s.stored.push({ ...e, storedAt: at });
+        said.push(twin ? `the old ${e.name} that stood in the way is in my chest (I have two with that name: the newer one still stands in my room)` : `my ${e.name} is in my chest`);
+      }
+      if (!said.length) return null;
+      Object.assign(ask, { status: 'done', doneAt: at, given: ['the floor by the simulator is free'] });
+      console.log(`🧹 the floor by the simulator is free: ${said.join('; ')}`);
+      return `Bas read my ask and cleared the space by my simulator: ${said.join('; ')}. I can stand at the simulator again. He also told me why my own moves did not work: the game put the stool back on the same spot each time. That is fixed: when the place I name is taken, a thing now goes to a free place that is in nobody's way.`;
     },
   },
   {

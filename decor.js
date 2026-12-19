@@ -251,13 +251,18 @@ const sameName = (n) => String(n ?? '').toLowerCase().replace(/[_\-]+/g, ' ').re
 export const twinOutside = (decor, name) => (sameName(name) ? (decor ?? []).find((x) => x.kind === 'outside' && !x.image && sameName(x.name) === sameName(name)) ?? null : null);
 // Where a thing outside stands, as a place its new version can take: { x, z, label, rotY, spot }.
 export const placeOfOutside = (o) => (o?.pos ? { x: r3(o.pos[0] - TOWN_X), z: o.pos[2], label: o.label, rotY: o.rotY ?? 0, spot: o.spot } : null);
-// Puts right what already stands double: of things outside with the same name, the one he worked on last stays and the
-// others go into his chest. Returns what was done, in his words (nearly always nothing).
-export function oneOfEachOutside(decor, stored, now = Date.now()) {
+// Puts right what already stands double: of things with the same name (outside, or in his room), the one he made or
+// changed last stays and the others go into his chest. Two things with one name cannot be told apart: move_thing and
+// change_thing always took the old one, so he could never reach the new one. Returns what was done, in his words.
+export function oneOfEach(decor, stored, now = Date.now()) {
   const done = [];
   const touched = (o) => Date.parse(o.changedAt ?? o.at ?? o.createdAt ?? 0) || 0;
   const groups = new Map();
-  for (const o of decor) if (o.kind === 'outside' && !o.image && sameName(o.name)) groups.set(sameName(o.name), [...(groups.get(sameName(o.name)) ?? []), o]);
+  for (const o of decor) {
+    if (o.image || o.cover || !sameName(o.name)) continue;
+    const key = `${o.kind === 'outside' ? 'out' : 'in'}:${sameName(o.name)}`;
+    groups.set(key, [...(groups.get(key) ?? []), o]);
+  }
   for (const list of groups.values()) {
     if (list.length < 2) continue;
     const keep = [...list].sort((a, b) => touched(b) - touched(a))[0];
@@ -265,11 +270,12 @@ export function oneOfEachOutside(decor, stored, now = Date.now()) {
       if (o === keep || stored.length >= MAX_STORED) continue;
       decor.splice(decor.indexOf(o), 1);
       stored.push({ ...o, storedAt: new Date(now).toISOString() });
-      done.push(`I had two things called ${o.name} standing outside, so the older one is in my chest now and the one I worked on last stands`);
+      done.push(o.kind === 'outside' ? `I had two things called ${o.name} standing outside, so the older one is in my chest now and the one I worked on last stands` : `I had two things called ${o.name} in my room, so the older one is in my chest now and the one I made last stands (${keep.label ?? 'in my room'})`);
     }
   }
   return done;
 }
+export const oneOfEachOutside = oneOfEach;
 
 // ---- The chest: things he does not want in the room right now are kept, not deleted.
 export const MAX_STORED = 20;
@@ -890,6 +896,9 @@ function moveThingRaw(decor, chest, details, atMs, now = Date.now()) {
     const parts = e.parts.map((p) => ({ ...p, size: [...p.size], pos: [...p.pos], rot: [...p.rot] }));
     const r = placeFloor(decor.filter((o) => o !== e), { ...e, parts, name: e.name, turn: turnGiven ? d.turn : e.turn }, parts, target, anchor, atMs, now, true);
     if (r.failed) return r;
+    if (target && r.moved && Math.hypot(r.entry.pos[0] - e.pos[0], r.entry.pos[2] - e.pos[2]) < 0.05 && Math.hypot(e.pos[0] - target.x, e.pos[2] - target.z) > 0.5) { // "moved" to where it already stands: that is no move, and he should know
+      return { failed: `${e.name} did not move: there is no room at x ${r3(target.x)}, z ${r3(target.z)}, and the nearest free place is where it already stands (x ${e.pos[0]}, z ${e.pos[2]}). I pick a free place farther away (my map shows where there is room), or I put it in my chest (remove_decoration)`, hinted: true, name: e.name };
+    }
     const was = { pos: [...e.pos], rotY: e.rotY || 0 };
     Object.assign(e, { ...r.entry, id: e.id, createdAt: e.createdAt, at: e.at, uses: e.uses, song: e.song, tool: e.tool, project: e.project, why: e.why });
     carryRiders(decor, e, was, at); // what stands on it (its top, every board, the cloth over it) goes along, also when it turns
@@ -1202,13 +1211,21 @@ function placeFloor(decor, spec, parts, want, anchor, atMs, now, moving = false)
     const grid = [];
     for (let gx = -4.9; gx <= 4.91; gx += 0.25) for (let gz = -4.9; gz <= 4.91; gz += 0.25) grid.push([gx, gz, Math.hypot(gx - tx, gz - tz)]);
     grid.sort((a, b) => a[2] - b[2]);
-    for (const [gx, gz, dist] of grid) {
-      if (want && dist > 1.5) break;
-      found = tryAt(gx, gz);
-      if (found) {
+    // First a place that is really better: not on the spot where he stands to use something else, and (for a thing he
+    // moves) not the place where it already stands. Only when there is none of those, any free place.
+    const stands = rug ? [] : decor.filter((o) => !o.image && Array.isArray(o.stand)).map((o) => o.stand);
+    const inWay = (f) => { const r = rectAt([hw, hd], f.x, f.z, f.rotY); return stands.some(([px, pz]) => px > r.x0 - 0.2 && px < r.x1 + 0.2 && pz > r.z0 - 0.2 && pz < r.z1 + 0.2); };
+    const same = (f) => moving && Array.isArray(spec.pos) && Math.hypot(f.x - spec.pos[0], f.z - spec.pos[2]) < 0.05;
+    for (const strict of [true, false]) {
+      for (const [gx, gz, dist] of grid) {
+        if (want && dist > 1.5) break;
+        const f = tryAt(gx, gz);
+        if (!f || (strict && (inWay(f) || same(f)))) continue;
+        found = f;
         moved = true;
         break;
       }
+      if (found) break;
     }
   }
   if (!found && want) {

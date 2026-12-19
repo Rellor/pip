@@ -68,7 +68,7 @@ import { ensureBehaviors, behaviorProblem } from './behaviors.js';
 import { preflight, MAX_SONGS_PER_DAY } from './limits.js';
 import { ensureBlueprints, makeBlueprint, markBuilt, capabilityGuide, blueprintGaps, requestAbility } from './blueprints.js';
 import { villageFit, fitVillage, VILLAGE_NOTE } from './style.js';
-import { settleRoom, twinOutside, placeOfOutside, oneOfEachOutside, isOutside, purposeProblem, purposeHint, setFronts, rehangPictures, enoughOf, fullKinds, kindsWord, wantsOneMore, roomThings, roomHasPlenty, roomIsFull, ROOM_FULL, makeDecor, updateDecor, storeAway, MAX_STORED, takeOut, squareUp, cleanParts, placeTool, takeTool, composeSong, extendThing, sizeOf, placePicture, printPhoto, removePicture, moveThing, setChest, setFurniture, accessProblem, ART_MAX, MAX_PER_DAY } from './decor.js';
+import { settleRoom, twinOutside, placeOfOutside, oneOfEach, isOutside, purposeProblem, purposeHint, setFronts, rehangPictures, enoughOf, fullKinds, kindsWord, wantsOneMore, roomThings, roomHasPlenty, roomIsFull, ROOM_FULL, makeDecor, updateDecor, storeAway, MAX_STORED, takeOut, squareUp, cleanParts, placeTool, takeTool, composeSong, extendThing, sizeOf, placePicture, printPhoto, removePicture, moveThing, setChest, setFurniture, accessProblem, ART_MAX, MAX_PER_DAY } from './decor.js';
 import { cleanSvg, sketchStyle, MAX_ART_PER_DAY } from './art.js';
 import { cleanApp, applyEdits, MAX_APPS, MAX_APPS_PER_DAY } from './apps.js';
 import { lessonsFrom, themeFatigue } from './mirror.js';
@@ -310,10 +310,10 @@ async function loadState() {
   setLand(state.land); // the ground as he shaped it (what he builds outside stands on it)
   moveMusicBack(state); // once: the piano and studio things come back from the old studio (no memory of it: Bas wants it forgotten)
   keepWindowsClear(state);
+  state.stored = Array.isArray(state.stored) ? state.stored : [];
+  for (const line of oneOfEach(state.decor, state.stored)) happened(state, `${line}.`); // one of each name, so he can tell his things apart
   const tidied = settleRoom(state.decor); // nothing floats: what stands on something really stands on it (decor.js)
   if (tidied.length) happened(state, `Things of mine were put right: ${tidied.slice(0, 4).join('; ')}.`);
-  state.stored = Array.isArray(state.stored) ? state.stored : [];
-  for (const line of oneOfEachOutside(state.decor, state.stored)) happened(state, `${line}.`);
   const fitted = fitVillage(state.decor); // what stands outside fits his village: a size he can use, the village's materials (style.js)
   if (fitted.length) happened(state, `Things I built outside were made to fit: ${fitted.slice(0, 3).join('; ')}.`);
   state.studio ??= { songs: [] };
@@ -624,6 +624,7 @@ function realStep(s, st, real, now, busy) {
   const changes = ['update_app', 'change_thing'].includes(real.move);
   let can = false;
   try { can = !(maker && busy) && Boolean(byName(real.move)?.when(s, now)); } catch { can = false; }
+  if (!can && real.move === 'make_app' && (s.apps ?? []).length >= MAX_APPS) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was made. My computer is full: it holds ${MAX_APPS} programs. I make one of them grow instead (update_app)` };
   if (!can) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was ${changes ? 'changed' : maker ? 'made' : 'done'}. I really ${changes ? 'change' : maker ? 'make' : 'do'} ${changes ? 'it' : maker ? 'a thing' : 'that'} with its own move (${real.move}), when it is on my list` };
   console.log(`   🔨 "${clip(st.details.what, 60)}" in a free step: he really ${maker ? 'makes' : 'does'} it (${real.move})`);
   return { ...st, action: real.move, details: { ...real.details, why: text(st.details.why, 160) || st.thought || '' }, needs: '', ...(maker ? { make: true } : {}) };
@@ -756,6 +757,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     unsaid: unsaidReads(s).map(unsaidLine), // what he read and never said anything about (curiosity.js)
     unviewed: ownWork ? [] : unviewed(s, 3).map((u) => ({ name: u.item.name ?? u.item.title, what: u.kind, why: text(u.item.why, 120) })), // things he made and never said anything about: he catches up, three at a time (views.js)
     tasks: s.tasks.filter((t) => t.status === 'open').map((t) => `[${t.id}] ${text(t.text, 200)}`),
+    tasksYes: s.tasks.filter((t) => t.status === 'accepted').map((t) => `[${t.id}] ${text(t.text, 200)}`), // he said yes and has not done it yet: it stays in front of him (it was shown once, and then he forgot it)
     visitors: (s.visitors ?? []).filter((v) => !v.answer && !v.npc).slice(-2).map(visitorLine),
     notes: noteLines(s),
     gifts: unread.length > 0,
@@ -1394,8 +1396,9 @@ function applyInnerLife(s, r, detail, replying = false) {
     if (s.asks.some((a) => a.status === 'done' && Date.now() - Date.parse(a.doneAt || 0) < 3 * 86_400_000 && sameItem(a.item, t))) addIngredient(s, t);
   }
   for (const a of Array.isArray(r.tasks_answer) ? r.tasks_answer : []) {
-    const hit = s.tasks.find((t) => t.status === 'open' && t.id === String(a?.id));
+    const hit = s.tasks.find((t) => ['open', 'accepted'].includes(t.status) && t.id === String(a?.id));
     if (!hit || !['yes', 'no'].includes(String(a?.answer).toLowerCase())) continue;
+    if (hit.status === 'accepted' && String(a.answer).toLowerCase() === 'yes') continue; // he said yes already (he may still change his mind and say no)
     Object.assign(hit, { status: String(a.answer).toLowerCase() === 'yes' ? 'accepted' : 'declined', note: text(a?.note, 240), answeredAt: at });
     addMemory(s, `I said ${hit.status === 'accepted' ? 'yes' : 'no'} to something I was asked: ${hit.text}`, 6, 'memory', at);
   }
@@ -2446,7 +2449,7 @@ async function wakeUp() {
           const trick = noteLearned(state, d.learned, { name: twin.name }); if (trick) console.log(`      🧩 a trick he wrote down: ${trick.text}`);
         }
       }
-      else if (state.apps.length >= MAX_APPS) st.made = { failed: 'his computer is full of apps' };
+      else if (state.apps.length >= MAX_APPS) st.made = { failed: `my computer is full: it holds ${MAX_APPS} programs. I make one of them grow instead (update_app), or I write one of them again under its own name`, hinted: true };
       else if (today >= MAX_APPS_PER_DAY) st.made = { failed: 'he has already written enough apps for today' };
       else if (!html) st.made = { failed: 'the app did not work out (too big, or not a web page)' };
       else {
@@ -2563,12 +2566,15 @@ async function wakeUp() {
   if (!worked(TASK_WORK)) answer.tasks_done = [];
   else {
     // A task counts as done only when a step that worked is about what the task names (the thing, or what it goes on / next to).
-    const wordsOf = (t) => (String(t).toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !['please', 'could', 'would', 'make', 'put', 'your', 'that', 'this', 'with', 'from', 'room', 'next', 'move', 'have', 'right', 'left', 'wall'].includes(w));
-    answer.tasks_done = (Array.isArray(answer.tasks_done) ? answer.tasks_done : []).filter((id) => {
+    // The game sees that itself: he does not have to report it (nothing in his answer could, so a "yes" stayed open for ever).
+    const wordsOf = (t) => (String(t).toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !['please', 'could', 'would', 'make', 'put', 'your', 'that', 'this', 'with', 'from', 'room', 'next', 'move', 'have', 'right', 'left', 'wall', 'like', 'want', 'only', 'almost', 'about', 'some', 'something', 'thing', 'things', 'little', 'small', 'also', 'just', 'when', 'what', 'will', 'does', 'very', 'much', 'more', 'them', 'they', 'there', 'here', 'into', 'then', 'than'].includes(w));
+    const saidYes = new Set((Array.isArray(answer.tasks_answer) ? answer.tasks_answer : []).filter((a) => String(a?.answer).toLowerCase() === 'yes').map((a) => String(a?.id)));
+    const mine = state.tasks.filter((t) => t.status === 'accepted' || (t.status === 'open' && saidYes.has(t.id))).map((t) => t.id);
+    answer.tasks_done = [...new Set([...(Array.isArray(answer.tasks_done) ? answer.tasks_done : []), ...mine])].filter((id) => {
       const t = state.tasks.find((x) => x.id === id);
       if (!t) return false;
       const want = new Set(wordsOf(t.text));
-      return steps.some((st) => TASK_WORK.includes(st.action) && !st.made?.failed && wordsOf(`${st.details?.name ?? ''} ${st.details?.on ?? ''} ${st.details?.next_to ?? ''}`).some((w) => want.has(w)));
+      return steps.some((st) => TASK_WORK.includes(st.action) && !st.made?.failed && wordsOf(`${st.details?.name ?? ''} ${st.details?.what ?? ''} ${st.details?.on ?? ''} ${st.details?.next_to ?? ''}`).some((w) => want.has(w)));
     });
   }
   answer._progress = worked(PROJECT_WORK); // project steps and finishing a project only count after a step that really worked

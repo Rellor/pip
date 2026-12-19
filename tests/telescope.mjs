@@ -154,7 +154,7 @@ const owner = (extra = {}) => { const s = { weather: clear, ...extra }; giveTele
   if (st.plan) st.plan.queue = [];
   delete st.tired; delete st.resting; delete st.telescope; delete st.menu; if (st.recent) st.recent.moves = [];
   const item = 'A small brass telescope to mount on my desk.';
-  st.asks = [{ id: 'ask-scope', item, why: 'It is about time I look closer at those lights outside instead of just guessing.', since: new Date(Date.now() - 3_600_000).toISOString(), status: 'open' }, ...(st.asks ?? []).filter((a) => !isTelescope(a.item))];
+  st.asks = [...(st.asks ?? []).filter((a) => !isTelescope(a.item) && a.status !== 'open'), { id: 'ask-scope', item, why: 'It is about time I look closer at those lights outside instead of just guessing.', since: new Date(Date.now() - 3_600_000).toISOString(), status: 'open' }]; // (last, and the only open one: only his 15 newest answered asks are kept)
   st.inbox = [...(st.inbox ?? []).map((m) => ({ ...m, read: true })), { id: 'gift-scope', at: new Date().toISOString(), text: `I did this for you: "${item}"`, read: false }];
   fs.writeFileSync(file, JSON.stringify(st));
   for (const f of fs.readdirSync(path.join(work, 'inbox'))) if (f.endsWith('.json')) fs.rmSync(path.join(work, 'inbox', f)); // (no real post waits in this copy)
@@ -189,7 +189,7 @@ const owner = (extra = {}) => { const s = { weather: clear, ...extra }; giveTele
   if (st.plan) st.plan.queue = [];
   delete st.tired; delete st.resting; delete st.telescope; if (st.recent) st.recent.moves = [];
   const item = 'A small brass telescope to mount on my desk.';
-  st.asks = [{ id: 'ask-scope', item, why: 'To look closer.', since: new Date(Date.now() - 3_600_000).toISOString(), status: 'open' }, ...(st.asks ?? []).filter((a) => !isTelescope(a.item))];
+  st.asks = [...(st.asks ?? []).filter((a) => !isTelescope(a.item) && a.status !== 'open'), { id: 'ask-scope', item, why: 'To look closer.', since: new Date(Date.now() - 3_600_000).toISOString(), status: 'open' }];
   st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
   fs.writeFileSync(file, JSON.stringify(st));
   for (const f of fs.readdirSync(path.join(work, 'inbox'))) if (f.endsWith('.json')) fs.rmSync(path.join(work, 'inbox', f));
