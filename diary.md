@@ -13583,3 +13583,9 @@ The stool is blocking the simulator, so I am clearing the path.
 - move_thing (workshop_stool): the workshop stool stands right where I use the simulator, so I will put it against the wall.
 - mood: curious
 
+## 19/12/2026, 11:56:17
+The stool is sitting right where I need to stand, so I am moving it out of the way.
+> The stool is sitting right where I need to stand, so I am moving it out of the way.
+- ask_for (Clear the space by the simulator: The workshop stool is blocking the floor.): Move the stool away from the simulator.
+- mood: curious
+
