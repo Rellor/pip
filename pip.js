@@ -1395,7 +1395,8 @@ function applyInnerLife(s, r, detail, replying = false) {
     if (s.asks.some((a) => a.status === 'done' && Date.now() - Date.parse(a.doneAt || 0) < 3 * 86_400_000 && sameItem(a.item, t))) addIngredient(s, t);
   }
   for (const a of Array.isArray(r.tasks_answer) ? r.tasks_answer : []) {
-    const hit = s.tasks.find((t) => ['open', 'accepted'].includes(t.status) && t.id === String(a?.id));
+    const said = String(a?.id ?? '').replace(/^[\s\["']+|[\s\]"']+$/g, ''); // ("[id]" as it is shown to him is his id too)
+    const hit = s.tasks.find((t) => ['open', 'accepted'].includes(t.status) && t.id === said);
     if (!hit || !['yes', 'no'].includes(String(a?.answer).toLowerCase())) continue;
     if (hit.status === 'accepted' && String(a.answer).toLowerCase() === 'yes') continue; // he said yes already (he may still change his mind and say no)
     Object.assign(hit, { status: String(a.answer).toLowerCase() === 'yes' ? 'accepted' : 'declined', note: text(a?.note, 240), answeredAt: at });
@@ -1838,13 +1839,13 @@ async function wakeUp() {
       const prompt = brainPrompt(ctx);
       if (state.street) state.street.happened = []; // told once
       if (process.env.PIP_DUMP) await writeFile(process.env.PIP_DUMP, prompt);
-      let reply = process.env.PIP_FAKE ? fakeReply(offered) : await askGemini(system, prompt, 2, images, { schema: brainSchema(offered.map((m) => m.name)), maxTokens: THINK_ROOM + 800, think: 'low', ...(unread.length ? { group: 'big', reply: true } : ownWork?.later && !headRests(state.quota) ? { group: 'big' } : {}) }); // answering Bas: the big model (and the second look at his own work: that is worth a smart call)
+      let reply = process.env.PIP_FAKE ? fakeReply(offered) : await askGemini(system, prompt, 2, images, { schema: brainSchema(offered.map((m) => m.name), state.tasks.filter((t) => t.status === 'open').map((t) => t.id)), maxTokens: THINK_ROOM + 800, think: 'low', ...(unread.length ? { group: 'big', reply: true } : ownWork?.later && !headRests(state.quota) ? { group: 'big' } : {}) }); // answering Bas: the big model (and the second look at his own work: that is worth a smart call)
       { // the word guard (voice.js): a thought that leans on one of his stock phrases is asked once more, in other words
         const best = shownBest(state);
         const lean = leansOn(reply?.reason, state.thoughts, best);
         if (lean && guardLeft(state) > 0 && !unread.length && (!process.env.PIP_FAKE || process.env.PIP_FAKE_REASON2)) {
           let second = null;
-          try { second = process.env.PIP_FAKE ? { ...reply, reason: process.env.PIP_FAKE_REASON2 } : await askGemini(system, prompt + guardNote(lean), 1, images, { schema: brainSchema(offered.map((m) => m.name)), maxTokens: THINK_ROOM + 800, think: 'low' }); } catch (e) { console.error('⚠️  word guard:', e.message); }
+          try { second = process.env.PIP_FAKE ? { ...reply, reason: process.env.PIP_FAKE_REASON2 } : await askGemini(system, prompt + guardNote(lean), 1, images, { schema: brainSchema(offered.map((m) => m.name), state.tasks.filter((t) => t.status === 'open').map((t) => t.id)), maxTokens: THINK_ROOM + 800, think: 'low' }); } catch (e) { console.error('⚠️  word guard:', e.message); }
           const better = Boolean(second?.reason && Array.isArray(second.moves) && second.moves.length && !leansOn(second.reason, state.thoughts, best));
           noteGuard(state, lean, { better });
           console.log(`   🗣️ "${lean.phrase}" again (${lean.kind === 'line' ? 'a line he said before' : `in ${lean.n} of his last thoughts`}): asked once more in other words${better ? ` → "${String(second.reason).slice(0, 110)}"` : ' (no better answer came: the first one stays)'}`);
@@ -2567,7 +2568,7 @@ async function wakeUp() {
     // A task counts as done only when a step that worked is about what the task names (the thing, or what it goes on / next to).
     // The game sees that itself: he does not have to report it (nothing in his answer could, so a "yes" stayed open for ever).
     const wordsOf = (t) => (String(t).toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !['please', 'could', 'would', 'make', 'put', 'your', 'that', 'this', 'with', 'from', 'room', 'next', 'move', 'have', 'right', 'left', 'wall', 'like', 'want', 'only', 'almost', 'about', 'some', 'something', 'thing', 'things', 'little', 'small', 'also', 'just', 'when', 'what', 'will', 'does', 'very', 'much', 'more', 'them', 'they', 'there', 'here', 'into', 'then', 'than'].includes(w));
-    const saidYes = new Set((Array.isArray(answer.tasks_answer) ? answer.tasks_answer : []).filter((a) => String(a?.answer).toLowerCase() === 'yes').map((a) => String(a?.id)));
+    const saidYes = new Set((Array.isArray(answer.tasks_answer) ? answer.tasks_answer : []).filter((a) => String(a?.answer).toLowerCase() === 'yes').map((a) => String(a?.id ?? '').replace(/^[\s\["']+|[\s\]"']+$/g, '')));
     const mine = state.tasks.filter((t) => t.status === 'accepted' || (t.status === 'open' && saidYes.has(t.id))).map((t) => t.id);
     answer.tasks_done = [...new Set([...(Array.isArray(answer.tasks_done) ? answer.tasks_done : []), ...mine])].filter((id) => {
       const t = state.tasks.find((x) => x.id === id);
