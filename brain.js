@@ -28,7 +28,9 @@ const S = { type: 'STRING' };
 const SA = { type: 'ARRAY', items: S };
 // One flat set of detail fields for all moves; each move uses the ones its line names.
 const DETAILS = { type: 'OBJECT', properties: Object.fromEntries(['what', 'why', 'name', 'label', 'query', 'topic', 'text', 'notes', 'instrument', 'food', 'dish', 'plant', 'seed', 'target', 'caption', 'id', 'wall', 'next_to', 'item', 'title', 'change', 'add', 'project', 'proud', 'section', 'camera', 'id', 'lamp', 'switch', 'level', 'mode', 'color', 'app', 'on', 'where', 'x', 'z', 'along', 'height', 'side', 'turn', 'place', 'form'].map((k) => [k, S]) /* where things go: without these he could not say "on the shelf" or "ceiling" */.concat([['ingredients', SA], ['steps', SA], ['needs', SA], ['timer', { type: 'OBJECT', properties: { at: S, do: S, color: S, level: S } }]])) };
-export const brainSchema = (names = MOVE_NAMES) => ({
+// asked: the ids of what Bas asked him and he has not answered. Then an answer is part of every reply (the free model
+// left an optional field out, thought after thought), right after his reason, and its id can only be one of those.
+export const brainSchema = (names = MOVE_NAMES, asked = []) => ({
   type: 'OBJECT',
   properties: {
     reason: S,
@@ -40,13 +42,13 @@ export const brainSchema = (names = MOVE_NAMES) => ({
     read_views: { type: 'ARRAY', nullable: true, items: { type: 'OBJECT', properties: { topic: S, says: S, how: { type: 'STRING', enum: ['love', 'like', 'meh', 'dislike', 'doubt'] } } } },
     step_done: { type: 'OBJECT', nullable: true, properties: { project: S, step: { type: 'INTEGER' } } },
     picture_notes: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: S, about: S } } },
-    tasks_answer: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: S, answer: { type: 'STRING', enum: ['yes', 'no'] }, note: S } } },
+    tasks_answer: { type: 'ARRAY', items: { type: 'OBJECT', properties: { id: asked.length ? { type: 'STRING', enum: asked } : S, answer: { type: 'STRING', enum: ['yes', 'no'] }, note: S }, ...(asked.length ? { required: ['id', 'answer'] } : {}) } },
     received: { type: 'OBJECT', properties: { tools: SA, seeds: SA, ingredients: SA } },
     spark: { type: 'OBJECT', nullable: true, properties: { topic: S, how: { type: 'STRING', enum: ['love', 'like', 'meh', 'dislike', 'doubt'] }, says: S } },
     idea: { type: 'STRING', nullable: true },
   },
-  required: ['reason', 'moves', 'mood'],
-  propertyOrdering: ['reason', 'own_view', 'own_views', 'read_views', 'moves', 'mood', 'remember', 'spark', 'idea', 'step_done', 'picture_notes', 'tasks_answer', 'received'], // the reason is written first, then the choice (reasoning before the answer helps small models most)
+  required: ['reason', ...(asked.length ? ['tasks_answer'] : []), 'moves', 'mood'],
+  propertyOrdering: asked.length ? ['reason', 'tasks_answer', 'own_view', 'own_views', 'read_views', 'moves', 'mood', 'remember', 'spark', 'idea', 'step_done', 'picture_notes', 'received'] : ['reason', 'own_view', 'own_views', 'read_views', 'moves', 'mood', 'remember', 'spark', 'idea', 'step_done', 'picture_notes', 'tasks_answer', 'received'], // the reason is written first, then the choice (reasoning before the answer helps small models most)
 });
 
 // ctx: { soul, now: "Saturday 10:12, a grey autumn morning", feelings: [..], doing: [..], events: [..], messages: [..],

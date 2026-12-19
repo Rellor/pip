@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { brainPrompt } from '../brain.js';
+import { brainPrompt, brainSchema } from '../brain.js';
 
 const ok = (name) => console.log(`ok  ${name}`);
 const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? Only if you want to: you can say no.';
@@ -24,6 +24,14 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   const q = brainPrompt({ ...base, tasks: [], tasksYes: [`[xmas] ${ASK}`] });
   assert.match(q, /I said yes to, not done yet[\s\S]*ticked off by itself[\s\S]*\[xmas\]/);
   assert.doesNotMatch(brainPrompt(base), /Bas asked/);
+  // an open question makes an answer part of his reply: right after his reason, and only for an id that exists
+  const plain = brainSchema(['rest']);
+  assert.ok(!plain.required.includes('tasks_answer') && plain.propertyOrdering.at(-2) === 'tasks_answer');
+  const sc = brainSchema(['rest'], ['xmas']);
+  assert.deepEqual(sc.required, ['reason', 'tasks_answer', 'moves', 'mood']);
+  assert.deepEqual(sc.propertyOrdering.slice(0, 2), ['reason', 'tasks_answer']);
+  assert.deepEqual(sc.properties.tasks_answer.items.properties.id.enum, ['xmas']);
+  assert.deepEqual([...sc.propertyOrdering].sort(), [...plain.propertyOrdering].sort(), 'nothing else changes');
   ok('an open ask and a "yes" that is not done yet are both in front of him');
 }
 
@@ -52,7 +60,7 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   const task = () => read().tasks.find((t) => t.id === 'xmas');
 
   fs.writeFileSync(path.join(work, 'tasks/xmas.json'), JSON.stringify({ id: 'xmas', at: new Date().toISOString(), text: ASK }));
-  run({ PIP_FAKE_MOVE: 'write_diary', PIP_FAKE_TASKS: 'xmas:yes' });
+  run({ PIP_FAKE_MOVE: 'write_diary', PIP_FAKE_TASKS: '[xmas]:yes' });
   assert.equal(task()?.status, 'accepted', JSON.stringify(read().tasks));
   assert.ok(!fs.existsSync(path.join(work, 'tasks/xmas.json')), 'the little file is taken in');
   ok('he reads what Bas asks and says yes');
