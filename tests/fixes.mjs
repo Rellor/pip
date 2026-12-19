@@ -78,7 +78,7 @@ const now = Date.parse('2026-12-08T11:00:00Z');
   const { availableMoves } = await import('../moves.js');
   const live = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
   Object.assign(live, { where: null, energy: 8, fullness: 8, untried: undefined, last: { ...(live.last ?? {}), sleeping: false }, today: { ...(live.today ?? {}), done: {} } }); // (a fresh day: after a few quiet moments quiet is no longer pushed onto his list)
-  const t0 = Date.parse('2026-12-09T10:00:00Z'), DAY = 86_400_000;
+  const DAY = 86_400_000, t0 = Date.parse(`${new Date(Date.now() + DAY).toISOString().slice(0, 10)}T10:00:00Z`); // tomorrow morning: never before what his real state holds (a clock behind his data took go_out off his list)
   const names = (at) => availableMoves(live, { now: at, random: () => 0.5 }).map((m) => m.name);
   const first = names(t0);
   const picked = live.untried.moves;

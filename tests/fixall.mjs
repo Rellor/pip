@@ -179,13 +179,13 @@ const live = () => JSON.parse(fs.readFileSync(new URL('../web/state.json', impor
   }
   // ...and a small moment stays a small moment, the first time and the third
   {
-    let before = 0;
+    let before = new Set();
     const said = 'juggle three imaginary berries';
-    const { work, file } = setUp((st) => { before = st.decor.length; st.today.said = [said, said]; });
+    const { work, file } = setUp((st) => { before = new Set(st.decor.map((d) => d.id)); st.today.said = [said, said]; });
     const out = run(work, { PIP_FAKE_WHAT: said });
     assert.ok(/it means moment/.test(out) && !out.includes('he really makes it'), out.slice(0, 800));
     const s = JSON.parse(fs.readFileSync(file, 'utf8'));
-    assert.equal(s.decor.length, before);
+    assert.deepEqual(s.decor.filter((d) => !before.has(d.id)).map((d) => d.name), [], 'nothing new was made'); // (by id: the wake-up itself may tidy one of his real things away)
     assert.ok(s.log.some((e) => e.action === 'do' && !e.failed), 'the free step happened as it was');
     assert.equal(s.today.said.length, 3);
     fs.rmSync(work, { recursive: true, force: true });
@@ -284,6 +284,7 @@ console.log('fixall: live finds ok');
   const L = live();
   Object.assign(L, { where: null, outings: [], energy: 8, fullness: 9, today: { ...(L.today ?? {}), done: {} } });
   delete L.tired; if (L.recent) L.recent.moves = []; // (not on a day when he has made so much that making rests for an hour, loops.js)
+  L.apps = (L.apps ?? []).slice(0, 6); // (room on his computer: a full one offers no new program, tests/asked.mjs)
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   let n = 0; let line = '';
   for (let i = 0; i < 100; i++) { const mv = availableMoves(L, { now: Date.parse('2026-12-12T12:00:00Z'), random: rnd }); const c = mv.find((x) => ['make_app', 'update_app'].includes(x.name)); if (c) n++; const a = mv.find((x) => x.name === 'make_app'); if (a) line = typeof a.line === 'function' ? a.line(L) : String(a.text ?? a.line ?? ''); for (const x of mv) { const l = typeof x.line === 'function' ? x.line(L, Date.parse('2026-12-12T12:00:00Z')) : ''; assert.ok(l.length < 240, `${x.name}: ${l.length}`); } }
@@ -313,6 +314,7 @@ console.log('fixall: live finds ok');
   Object.assign(st, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(st.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
   st.inbox = (st.inbox ?? []).map((m) => ({ ...m, read: true }));
   if (st.plan) st.plan.queue = [];
+  st.apps = (st.apps ?? []).slice(0, 6); // (room on his computer)
   const before = (st.apps ?? []).length;
   fs.writeFileSync(file, JSON.stringify(st));
   const out = execFileSync('node', ['pip.js'], { cwd: work, encoding: 'utf8', env: { ...process.env, PIP_FAKE: '1', PIP_AWAKE: '1', PIP_NO_PHOTO: '1', PIP_NO_STORY: '1', PIP_NO_OUT: '1', PIP_FAKE_MOVE: 'do', PIP_FAKE_WHAT: 'code a small zq program that rings like a phone' }, timeout: 120_000 });

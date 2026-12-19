@@ -77,6 +77,34 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   assert.equal(t.find((x) => x.id === 'other').status, 'declined', 'he may change his mind');
   assert.equal(t.find((x) => x.id === 'xmas').status, 'done', 'what is done stays done');
   ok('a yes can still become a no');
+
+  // a full computer: "code a small program" in a free step says why nothing was made
+  const full = read();
+  while (full.apps.length < 12) full.apps.push({ id: `zq${full.apps.length}`, name: `zq program ${full.apps.length}`, file: 'made/none.html', v: 1, createdAt: '2026-12-01T10:00:00.000Z' });
+  home(full);
+  const out = run({ PIP_FAKE_MOVE: 'do', PIP_FAKE_WHAT: 'code a small zq program that rings like a phone' });
+  const after = read();
+  assert.equal(after.apps.length, 12, 'no thirteenth program');
+  assert.match(JSON.stringify(after.log.slice(-3)), /My computer is full: it holds 12 programs/, out.slice(-1200));
+  ok('a full computer: he hears why, and what he can do instead');
   fs.rmSync(work, { recursive: true, force: true });
+}
+// ---- a move that could only fail is not on his list: a full computer starts no new program
+{
+  const { availableMoves } = await import('../moves.js');
+  const { MAX_APPS } = await import('../apps.js');
+  const live = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
+  Object.assign(live, { where: null, energy: 8, fullness: 8, last: { ...(live.last ?? {}), sleeping: false }, today: { ...(live.today ?? {}), done: {} } });
+  delete live.tired; delete live.resting;
+  const app = (i) => ({ id: `a${i}`, name: `zq program ${i}`, file: `made/a${i}.html`, v: 1, createdAt: '2026-12-01T10:00:00.000Z' });
+  const at = Date.parse(`${new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)}T10:00:00Z`);
+  const seen = (n) => { const c = { make_app: 0, update_app: 0, line: '' }; for (let i = 0; i < 40; i++) for (const m of availableMoves({ ...structuredClone(live), apps: Array.from({ length: n }, (_, k) => app(k)) }, { now: at + i * 1000, random: Math.random })) if (m.name in c) { c[m.name]++; if (m.name === 'update_app') c.line = m.line; } return c; };
+  const full = seen(MAX_APPS);
+  assert.equal(full.make_app, 0, 'a full computer: a new program is not offered');
+  assert.ok(full.update_app > 0 && /My computer is full \(12 programs\)/.test(full.line), full.line);
+  const room = seen(MAX_APPS - 1);
+  assert.ok(room.make_app > 0, 'one place left: he can write a new one');
+  assert.doesNotMatch(room.line, /computer is full/);
+  ok('a full computer offers growing a program, not a new one that could only fail');
 }
 console.log('asked: all good');

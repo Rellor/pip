@@ -624,6 +624,7 @@ function realStep(s, st, real, now, busy) {
   const changes = ['update_app', 'change_thing'].includes(real.move);
   let can = false;
   try { can = !(maker && busy) && Boolean(byName(real.move)?.when(s, now)); } catch { can = false; }
+  if (!can && real.move === 'make_app' && (s.apps ?? []).length >= MAX_APPS) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was made. My computer is full: it holds ${MAX_APPS} programs. I make one of them grow instead (update_app)` };
   if (!can) return { ...st, onlySaid: `I only said it ("${clip(st.details.what, 60)}"): nothing was ${changes ? 'changed' : maker ? 'made' : 'done'}. I really ${changes ? 'change' : maker ? 'make' : 'do'} ${changes ? 'it' : maker ? 'a thing' : 'that'} with its own move (${real.move}), when it is on my list` };
   console.log(`   🔨 "${clip(st.details.what, 60)}" in a free step: he really ${maker ? 'makes' : 'does'} it (${real.move})`);
   return { ...st, action: real.move, details: { ...real.details, why: text(st.details.why, 160) || st.thought || '' }, needs: '', ...(maker ? { make: true } : {}) };
@@ -2448,7 +2449,7 @@ async function wakeUp() {
           const trick = noteLearned(state, d.learned, { name: twin.name }); if (trick) console.log(`      🧩 a trick he wrote down: ${trick.text}`);
         }
       }
-      else if (state.apps.length >= MAX_APPS) st.made = { failed: 'his computer is full of apps' };
+      else if (state.apps.length >= MAX_APPS) st.made = { failed: `my computer is full: it holds ${MAX_APPS} programs. I make one of them grow instead (update_app), or I write one of them again under its own name`, hinted: true };
       else if (today >= MAX_APPS_PER_DAY) st.made = { failed: 'he has already written enough apps for today' };
       else if (!html) st.made = { failed: 'the app did not work out (too big, or not a web page)' };
       else {
