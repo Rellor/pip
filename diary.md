@@ -13577,3 +13577,9 @@ I am hungry and my pantry is full, so I will go out to the square to pick up the
 - go_out (the square): Walking to the square to see the note.
 - mood: curious
 
+## 19/12/2026, 11:48:10
+The stool is blocking the simulator, so I am clearing the path.
+> The stool is blocking the simulator, so I am clearing the path.
+- move_thing (workshop_stool): the workshop stool stands right where I use the simulator, so I will put it against the wall.
+- mood: curious
+
