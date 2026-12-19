@@ -13725,3 +13725,9 @@ I want to have a quiet moment by the window because my room feels a bit full and
 - do (by the north window): Sit by the window and listen to the house.
 - mood: calm
 
+## 19/12/2026, 20:40:25
+The night sky is clear and I want to look through my telescope at the stars.
+> The night sky is clear and I want to look through my telescope at the stars.
+- do (look through my telescope at Double Double): I will look at the Double Double through the north window.
+- mood: calm
+
