@@ -78,7 +78,6 @@ import { bridgeScript, remember, sayable, ringing, MEMORY_KEYS, MEMORY_CHARS, SA
   const s = JSON.parse(fs.readFileSync(file, 'utf8'));
   Object.assign(s, { energy: 8, fullness: 9, where: null, outings: [], today: { ...(s.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
   s.inbox = (s.inbox ?? []).map((m) => ({ ...m, read: true }));
-  s.apps = (s.apps ?? []).slice(0, 6); // (room on his computer: a full one starts no new program)
   if (s.plan) s.plan.queue = [];
   fs.writeFileSync(file, JSON.stringify(s));
   const html = '<!doctype html><title>Ring</title><button id="b">Call</button><p id="n"></p><script>const n = pip.load("n", 0); document.getElementById("n").textContent = "calls: " + n; document.getElementById("b").onclick = () => { pip.save("n", n + 1); pip.say("Hello? Is your fridge running?"); }; if (pip.picked) pip.say("You picked up.");</script>';

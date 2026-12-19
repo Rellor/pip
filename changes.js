@@ -713,6 +713,12 @@ export const CHANGES = [
     },
   },
   {
+    id: '2026-12-19 no limit on programs',
+    run() { // Bas: "I want him to make all the programs he can so no limit. but if he doesnt like something it should just go". His computer was full at 12 programs
+      return 'A word from Bas: "Make all the programs you can. There is no limit." My computer was full at twelve, and now it is not. And when I do not like something I made, a thing or a program, it can just go: I throw it away myself (take_apart) and say why.';
+    },
+  },
+  {
     id: '2026-12-11 interests with plain names',
     run(s) { // a page he read was noted as an interest under the title of the page: "Moog synthesizer — Grokipedia", "Mechanical Clock | Hackaday.io"
       const out = cleanInterests(s);

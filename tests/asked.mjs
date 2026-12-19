@@ -78,33 +78,57 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   assert.equal(t.find((x) => x.id === 'xmas').status, 'done', 'what is done stays done');
   ok('a yes can still become a no');
 
-  // a full computer: "code a small program" in a free step says why nothing was made
-  const full = read();
-  while (full.apps.length < 12) full.apps.push({ id: `zq${full.apps.length}`, name: `zq program ${full.apps.length}`, file: 'made/none.html', v: 1, createdAt: '2026-12-01T10:00:00.000Z' });
-  home(full);
+  // no limit on his programs: with twelve already, "code a small program" in a free step writes the thirteenth
+  const many = read();
+  while (many.apps.length < 12) many.apps.push({ id: `zq${many.apps.length}`, name: `zq filler ${many.apps.length}`, file: 'made/none.html', v: 1, createdAt: '2026-12-01T10:00:00.000Z' });
+  const had = many.apps.length;
+  home(many);
   const out = run({ PIP_FAKE_MOVE: 'do', PIP_FAKE_WHAT: 'code a small zq program that rings like a phone' });
-  const after = read();
-  assert.equal(after.apps.length, 12, 'no thirteenth program');
-  assert.match(JSON.stringify(after.log.slice(-3)), /My computer is full: it holds 12 programs/, out.slice(-1200));
-  ok('a full computer: he hears why, and what he can do instead');
+  let after = read();
+  assert.equal(after.apps.length, had + 1, out.slice(-1200));
+  const made = after.apps.at(-1);
+  assert.ok(fs.existsSync(path.join(work, 'web', made.file)), 'its file is there');
+  ok(`no limit: program number ${had + 1} is written`);
+
+  // and one he does not like just goes: off his computer, its file too, with a line of his about it
+  home(after);
+  const out2 = run({ PIP_FAKE_MOVE: 'take_apart', PIP_FAKE_NAME: made.name, PIP_FAKE_WHY: 'It rings and rings and I do not like the sound of it.' });
+  after = read();
+  assert.ok(!after.apps.some((a) => a.id === made.id), `it is gone from his computer\n${out2.slice(-1500)}`);
+  assert.equal(after.apps.length, had);
+  assert.ok(!fs.existsSync(path.join(work, 'web', made.file)), 'its file is gone too');
+  const rec = (after.gone ?? []).find((g) => g.id === made.id);
+  assert.ok(rec?.program && /do not like the sound/.test(rec.said) && rec.parts.length === 0, JSON.stringify(rec));
+  assert.ok(out2.includes(`threw away his program: ${made.name}`), 'and it is said plainly');
+  ok('a program he does not like is thrown away for good');
   fs.rmSync(work, { recursive: true, force: true });
 }
-// ---- a move that could only fail is not on his list: a full computer starts no new program
+// ---- his list: no limit on programs, and throwing one away is his to choose
 {
-  const { availableMoves } = await import('../moves.js');
-  const { MAX_APPS } = await import('../apps.js');
+  const { availableMoves, byName } = await import('../moves.js');
+  const { takeApart, takeable, unlikedFirst } = await import('../views.js');
   const live = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
   Object.assign(live, { where: null, energy: 8, fullness: 8, last: { ...(live.last ?? {}), sleeping: false }, today: { ...(live.today ?? {}), done: {} } });
-  delete live.tired; delete live.resting;
-  const app = (i) => ({ id: `a${i}`, name: `zq program ${i}`, file: `made/a${i}.html`, v: 1, createdAt: '2026-12-01T10:00:00.000Z' });
+  delete live.tired; delete live.resting; if (live.recent) live.recent.moves = [];
+  const app = (i, more = {}) => ({ id: `a${i}`, name: `zq program ${i}`, file: `made/a${i}.html`, v: 1, createdAt: `2026-11-${String(10 + (i % 18)).padStart(2, '0')}T10:00:00.000Z`, ...more });
   const at = Date.parse(`${new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)}T10:00:00Z`);
-  const seen = (n) => { const c = { make_app: 0, update_app: 0, line: '' }; for (let i = 0; i < 40; i++) for (const m of availableMoves({ ...structuredClone(live), apps: Array.from({ length: n }, (_, k) => app(k)) }, { now: at + i * 1000, random: Math.random })) if (m.name in c) { c[m.name]++; if (m.name === 'update_app') c.line = m.line; } return c; };
-  const full = seen(MAX_APPS);
-  assert.equal(full.make_app, 0, 'a full computer: a new program is not offered');
-  assert.ok(full.update_app > 0 && /My computer is full \(12 programs\)/.test(full.line), full.line);
-  const room = seen(MAX_APPS - 1);
-  assert.ok(room.make_app > 0, 'one place left: he can write a new one');
-  assert.doesNotMatch(room.line, /computer is full/);
-  ok('a full computer offers growing a program, not a new one that could only fail');
+  const s = { ...structuredClone(live), apps: Array.from({ length: 40 }, (_, k) => app(k)) };
+  let n = 0;
+  for (let i = 0; i < 40; i++) if (availableMoves(structuredClone(s), { now: at + i * 1000, random: Math.random }).some((m) => m.name === 'make_app')) n++;
+  assert.ok(n >= 20, `forty programs: a new one is still on his list (${n} of 40 thoughts)`);
+  // the move names the programs he sounded least happy about
+  s.apps[7].thinks = 'It works, but it is too plain and dry.';
+  s.apps[21].thinks = { text: 'Honestly a bit pointless.' };
+  assert.deepEqual(unlikedFirst(s.apps).slice(0, 2).map((a) => a.id).sort(), ['a21', 'a7']);
+  const line = byName('take_apart').line(s);
+  assert.ok(/throw away a program/.test(line) && line.includes('zq program 7') && line.includes('zq program 21') && line.length < 240, `${line.length}: ${line}`);
+  assert.ok(takeable(s).some((d) => d.id === 'a7'));
+  // by its exact name, also when a thing in his room is named nearly alike
+  s.decor = [...s.decor, { id: 'thing1', name: 'zq program 7 box', kind: 'floor', parts: [{ shape: 'box', size: [1, 1, 1], pos: [0, 0.5, 0], rot: [0, 0, 0], color: '#777777' }] }];
+  assert.match(takeApart(s, 'zq program 7', '', at).failed, /without a reason/);
+  const g = takeApart(s, 'zq_program_7', 'Too plain, and I will not miss it.', at).gone;
+  assert.ok(g.program && g.file === 'made/a7.html' && g.from === 'computer', JSON.stringify(g));
+  assert.ok(!s.apps.some((a) => a.id === 'a7') && s.apps.length === 39 && s.decor.some((d) => d.id === 'thing1'), 'the program went, the thing stayed');
+  ok('no limit on programs; one he does not like is his to throw away');
 }
 console.log('asked: all good');

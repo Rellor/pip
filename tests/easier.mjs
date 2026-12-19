@@ -113,7 +113,6 @@ const now = Date.parse('2026-12-13T12:00:00Z');
     const s = JSON.parse(fs.readFileSync(file, 'utf8'));
     Object.assign(s, { energy: 8, fullness: 9, where: null, outings: [], ownIdeas: [], today: { ...(s.today ?? {}), day: new Date().toISOString().slice(0, 10), done: {} } });
     s.inbox = (s.inbox ?? []).map((m) => ({ ...m, read: true }));
-    s.apps = (s.apps ?? []).slice(0, 6); // (room on his computer: a full one starts no new program)
     if (s.plan) s.plan.queue = [];
     fs.writeFileSync(file, JSON.stringify(s));
     return { dir, file, s };
