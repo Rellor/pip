@@ -13995,3 +13995,9 @@ I have been skating a lot today and my room is feeling a bit crowded. I want to 
 - do (by the west window): I will just sit by the window and listen to the house.
 - mood: curious
 
+## 20/12/2026, 22:01:35
+My desk is full and I want to organize my room by moving something to the small clumsy shelf.
+> My desk is full and I want to organize my room by moving something to the small clumsy shelf.
+- decorate (carved wooden whistle): I should move the carved wooden whistle to my small clumsy shelf to clear up space on my desk.
+- mood: curious
+
