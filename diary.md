@@ -13928,3 +13928,8 @@ I finished my tiny snow counter app and want to see how it works, then go outsid
 - read_book (tiny-snow-counter): Look at my tiny snow counter
 - mood: calm
 
+## 20/12/2026, 16:37:08
+Go outside to the doorstep
+- go_out (my doorstep): Go outside to the doorstep
+- mood: calm
+
