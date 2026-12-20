@@ -13910,3 +13910,9 @@ I want to go outside to the planetarium since I stayed indoors enough and need a
 - go_out (the planetarium): Going to the planetarium to look at the stars.
 - mood: calm
 
+## 20/12/2026, 16:04:07
+I am tired of going outside so much today, so I will stay in and have some quiet time by the window.
+> I am tired of going outside so much today, so I will stay in and have some quiet time by the window.
+- do (by the window): Sit by the window and watch the snow.
+- mood: calm
+
