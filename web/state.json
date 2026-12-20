@@ -2,7 +2,7 @@
   "mood": "calm",
   "energy": 9.5,
   "boredom": 0,
-  "loneliness": 0.1,
+  "loneliness": 0.13,
   "interests": [
     "autumn dusk colors",
     "Night sky",
@@ -12,12 +12,6 @@
   ],
   "ideas": [],
   "activities": [
-    {
-      "at": "2026-12-19T11:56:17.689Z",
-      "action": "ask_for",
-      "detail": "Clear the space by the simulator: The workshop stool is blocking the floor.",
-      "enjoyment": 6
-    },
     {
       "at": "2026-12-19T12:06:16.248Z",
       "action": "draw",
@@ -309,11 +303,15 @@
       "action": "eat",
       "detail": "bread",
       "enjoyment": 6
+    },
+    {
+      "at": "2026-12-20T14:02:58.898Z",
+      "action": "search_web",
+      "detail": "touch typing",
+      "enjoyment": 6
     }
   ],
   "notes": [
-    "Searched the web for \"Shark evolution: if those old sharks really lived before trees\" and read \"Sharks have been swimming in Earth's oceans for roughly 450 million years — which means …\" (spacedaily.com): According to the Natural History Museum's timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old.\nAccording to the Natural History Museum’s timeline of shark evolution, the earliest evidence of sharks in the fossil record consists of a few tiny scales found in Late Ordovician rocks roughly 450 million years old. … The search found more: \"https://h-o-m-e.org/are-sharks-older-than-trees/\" (h-o-m-e.org); \"Sharks are roughly 450 million years old — older than trees, older than forests, older …\" (spacedaily.com); \"Did You Know Sharks Are Older Than Trees on Earth | Trivia Break\" (triviabreak.net). I can read one on later (search_web with its title).",
-    "What I thought of \"Sharks have been swimming in Earth's oceans for roughly 450  …\": Sharks were swimming around before trees even figured out how to grow. That is a stupidly long time to just keep biting things.",
     "Searched the web for \"to learn to watch the stars properly\" and read \"How to Identify the Stars & Use Star Maps for Stargazing | The Night Sky Blog\" (thenightsky.com): The stars offer a glimpse into the vast universe beyond our Earth. Stargazing is not only a mesmerizing experience but also a journey through time and space, where each star and constellation has its own story to tell.\nWhether you're a budding astronomer or simply someone who marvels at the beauty of the cosmos, learning how to identify the stars above can produce feelings of awe and wonder. They can offer inspiration for creativity and guide us to lead our very best lives.\n … The search found more: \"A beginner’s guide to stargazing | The Planetary Society\" (planetary.org); \"How to Recognize Planets in the Night Sky - TelescopeGuides\" (telescopeguides.com); \"The First Timer’s Guide to Stargazing\" (medium.com). I can read one on later (search_web with its title).",
     "What I thought of \"How to Identify the Stars & Use Star Maps for Stargazing | T …\": It talks a lot about wonder instead of just telling me how to read a map.",
     "Searched the web for \"to watch the stars properly: a first version\" and read \"See the Stars by Ken Croswell\" (web.archive.org): Actual size of book: over 9\" x 12\"; all photographs in full color.\nA Society of School Librarians International Honor Book A Young Hoosier Book Award Nominee Now in its Eighth Printing Description Good Reviews: 27 Bad Reviews: 1 Read an Excerpt from SEE THE STARS! Description--SEE THE STARSWhat's the best way to find the stars and constellations? Astronomers tell us to go out on a clear night with two things: a pair of binoculars and an expert as your guide. … The search found more: \"https://rspec-astro.com/download/Getting-Started-in-Astronomical-Spectroscopy-using-RSpec-\" (rspec-astro.com); \"To look at a star by glances.. | In the Dark\" (telescoper.blog); \"The Star Pocket-book, or How to Find your Way at Night by the Stars | Nature\" (nature.com). I can read one on later (search_web with its title).",
@@ -341,7 +339,9 @@
     "I watered basil. The soil stays damp for about 10 hours.",
     "I watered mint. The soil stays damp for about 10 hours.",
     "My mint is fully grown and ready to harvest!",
-    "I harvested mint from place 3. It goes in my pantry, and the plant grows back."
+    "I harvested mint from place 3. It goes in my pantry, and the plant grows back.",
+    "Searched the web for \"touch typing: if typing without looking is actually useful or just fuss\" and read \"Why do people find typing without looking so hard?\" (readandspell.com): There are two common ways to use a keyboard. You can use your pointers to hit one key at a time and spell out words. This approach is known as the \"Hunt and Peck\" method and means you have to stare down at the keyboard and your fingers instead of looking up at the screen. … The search found more: \"Touch Typing Without Looking at the Keyboard: Why It's Hard — Typeblind\" (typeblind.com); \"Why learn touch typing? Practical benefits | AgileFingers\" (agilefingers.com); \"What Is Touch Typing? How It Works, How Long It Takes, and a Faster Alternative\" (usevoicy.com). I can read one on later (search_web with its title).",
+    "What I thought of \"Why do people find typing without looking so hard?\": Staring at my hands just to press letters seems like a lot of fuss for no reason."
   ],
   "requests": [],
   "story": "Pip lives in a drafty workshop at the edge of the village. He spends half his days outdoors poking around in ditches and mud. When he stays inside too long, he gets sour and walks out. He records strange clanking noises just to hear what they sound like. If an idea turns out badly, he takes it apart without complaining. In the evenings he sits quietly at the window and watches the sky go black. He writes a few blunt lines in his diary before turning out the lamp. Then he curls up on the floorboards and sleeps.",
@@ -706,7 +706,7 @@
       "text": "Lesson: when I move thing, it often fails (he did not say where to move it. amber reading light is a surface thing. A surface thing stands on something: the desk, the piano,). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 9.925,
+      "weight": 9.922,
       "lastUsed": "2026-12-20T08:12:38.039Z",
       "tier": "long",
       "uses": 25
@@ -717,7 +717,7 @@
       "text": "Bas brought me food: bread, apples, eggs, cheese, carrots, potatoes, milk, butter and three bowls of vegetable soup. My pantry is full again. I am so hungry, I eat something now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.957,
+      "weight": 9.954,
       "lastUsed": "2026-12-20T11:42:24.661Z",
       "tier": "long",
       "uses": 26
@@ -728,7 +728,7 @@
       "text": "I should work on step 2 of my clay bird project next.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.923,
+      "weight": 9.92,
       "lastUsed": "2026-12-20T07:58:42.030Z",
       "tier": "long",
       "uses": 22
@@ -739,7 +739,7 @@
       "text": "Lesson: when I decorate, it often fails (the desk is full: 2 things stand on it already, and nothing else has room. I build something to keep my things on (a shelf within ). I check that first.",
       "importance": 7,
       "kind": "lesson",
-      "weight": 6.39,
+      "weight": 6.388,
       "lastUsed": "2026-12-10T11:10:35.104Z",
       "tier": "long",
       "uses": 12
@@ -750,7 +750,7 @@
       "text": "I finished my project \"Draw quiet music three ways: a series\" and I am proud of it: I finished all three ways and it feels complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.998,
+      "weight": 9.995,
       "lastUsed": "2026-12-20T13:50:37.724Z",
       "tier": "long",
       "uses": 39
@@ -761,7 +761,7 @@
       "text": "I finished my project \"Build a little simulation of night sky\" and I am proud of it: It works well and looks neat.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.999,
+      "weight": 6.997,
       "lastUsed": "2026-12-09T08:43:14.461Z",
       "tier": "long",
       "uses": 24
@@ -772,7 +772,7 @@
       "text": "I kept trying to make one more of something I have enough of: \"Build a plain wooden shelf\" (I have 3 shelves). That can never work, so I let it go. Three of a kind is the rule. I make something else, or I change one I ha",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.924,
+      "weight": 9.921,
       "lastUsed": "2026-12-20T08:04:31.025Z",
       "tier": "long",
       "uses": 29
@@ -783,7 +783,7 @@
       "text": "Money is gone from my world. Nothing costs anything: when I need food, seeds or something to make with, I walk to the grocery store and take it home. Nobody pays me for anything either, and that suits me. My house is my ",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.306,
+      "weight": 8.304,
       "lastUsed": "2026-12-16T11:29:51.456Z",
       "tier": "long",
       "uses": 18
@@ -794,7 +794,7 @@
       "text": "What I said about build a mechanical room that mirrors the real night sky was meant as my one big dream, and now it is. It stays in front of me. It is also still on my list of wishes for Bas.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.407,
+      "weight": 9.405,
       "lastUsed": "2026-12-18T14:22:36.352Z",
       "tier": "long",
       "uses": 24
@@ -805,7 +805,7 @@
       "text": "I finished my project \"Build a little simulation of building clocks: something that moves by itself\" and I am proud of it: It works and the button changes how it moves, good enough for now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.612,
+      "weight": 7.61,
       "lastUsed": "2026-12-11T15:36:14.800Z",
       "tier": "long",
       "uses": 21
@@ -816,7 +816,7 @@
       "text": "Quiet moments and stars help settle the mind.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.161,
+      "weight": 7.159,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 20
@@ -827,7 +827,7 @@
       "text": "Quiet moments in the library help focus on big projects.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.161,
+      "weight": 7.159,
       "lastUsed": "2026-12-09T16:07:31.917Z",
       "tier": "long",
       "uses": 19
@@ -838,7 +838,7 @@
       "text": "Bas built a planetarium for me, past the internet café, north-west of the pond: a round room with a dome. The dome shows the real stars above my world as they stand at that moment, day and night. I can sit under it and w",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.001,
+      "weight": 6.999,
       "lastUsed": "2026-12-09T07:04:10.685Z",
       "tier": "long",
       "uses": 12
@@ -849,7 +849,7 @@
       "text": "Quiet time settles me better than rushing into another project.",
       "importance": 6,
       "kind": "memory",
-      "weight": 9.991,
+      "weight": 9.988,
       "lastUsed": "2026-12-20T13:13:57.651Z",
       "tier": "long",
       "uses": 39
@@ -860,7 +860,7 @@
       "text": "Bas gave my search more reach: it finds pages on the whole web now, not only the encyclopedia.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.744,
+      "weight": 9.741,
       "lastUsed": "2026-12-19T17:54:55.282Z",
       "tier": "long",
       "uses": 17
@@ -871,7 +871,7 @@
       "text": "I asked Bas for a flute, and the answer made me laugh: I have had one since November. It is with my things, not standing in my room, so I forgot. I can play it any time (play_piano with instrument \"flute\"), or put it in ",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.727,
+      "weight": 9.724,
       "lastUsed": "2026-12-19T17:23:19.202Z",
       "tier": "long",
       "uses": 16
@@ -882,7 +882,7 @@
       "text": "I finished my project \"Draw night sky three ways: a series\" and I am proud of it: I finished all three drawings and they look complete.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.673,
+      "weight": 9.67,
       "lastUsed": "2026-12-19T12:14:22.480Z",
       "tier": "long",
       "uses": 17
@@ -893,7 +893,7 @@
       "text": "I finished my project \"Build a little simulation of moog synthesizer: something that moves by itself\" and I am proud of it: It works well enough as a first step and the filter sounds decent.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.263,
+      "weight": 6.261,
       "lastUsed": "2026-12-12T09:21:43.286Z",
       "tier": "long",
       "uses": 1
@@ -904,7 +904,7 @@
       "text": "I need to cook something from what I grew.",
       "importance": 6,
       "kind": "memory",
-      "weight": 8.451,
+      "weight": 8.449,
       "lastUsed": "2026-12-19T17:46:34.224Z",
       "tier": "long",
       "uses": 11
@@ -915,7 +915,7 @@
       "text": "I need to cook a dish from my harvest soon to close that project loop.",
       "importance": 6,
       "kind": "memory",
-      "weight": 7.231,
+      "weight": 7.229,
       "lastUsed": "2026-12-20T07:58:42.030Z",
       "tier": "long",
       "uses": 6
@@ -926,7 +926,7 @@
       "text": "I finished my project \"From seed to plate: cook a dish with something I grew\" and I am proud of it: It actually tasted like something I grew myself, which is enough.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.188,
+      "weight": 9.186,
       "lastUsed": "2026-12-19T17:46:34.224Z",
       "tier": "long",
       "uses": 6
@@ -937,7 +937,7 @@
       "text": "watching the stars is a real hobby of mine now: I came back to it on 6 different days, and it started as my own idea.",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.95,
+      "weight": 6.948,
       "lastUsed": "2026-12-17T12:23:21.834Z",
       "tier": "long",
       "uses": 4
@@ -948,7 +948,7 @@
       "text": "Bas gave me the telescope I asked for. My telescope came: a brass tube on tall wooden legs, with a small wooden stair. I wanted it on my desk. But my desk does not stand at a window, and a telescope with nothing to look ",
       "importance": 9,
       "kind": "memory",
-      "weight": 9.799,
+      "weight": 9.796,
       "lastUsed": "2026-12-20T07:01:25.835Z",
       "tier": "long",
       "uses": 17
@@ -959,7 +959,7 @@
       "text": "I made my own website at the internet café: \"Pip: Built and Wobbled\". Anyone can read it now",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.873,
+      "weight": 6.871,
       "lastUsed": "2026-12-15T15:16:20.392Z",
       "tier": "long",
       "uses": 2
@@ -970,7 +970,7 @@
       "text": "I finished my project \"Build a tiny mechanical planetarium that fits on the bookshelf\" and I am proud of it: It works well enough and the tiny gears actually turn.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.497,
+      "weight": 9.495,
       "lastUsed": "2026-12-19T07:04:02.432Z",
       "tier": "long",
       "uses": 10
@@ -981,7 +981,7 @@
       "text": "I saw Saturn through my telescope for the first time. Saturn in my telescope: a small pale-gold ball. The rings are a narrow oval around it, tipped only a little. I knew it had rings. Knowing it and seeing it turn out to",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.324,
+      "weight": 7.322,
       "lastUsed": "2026-12-17T08:22:25.132Z",
       "tier": "long",
       "uses": 3
@@ -992,7 +992,7 @@
       "text": "I saw Mizar through my telescope for the first time. Mizar, in the Great Bear. One star became two, close together, with a third (Alcor) a little way off. Three where I saw one. First time I saw this with my own eye. Tha",
       "importance": 7,
       "kind": "memory",
-      "weight": 7.406,
+      "weight": 7.404,
       "lastUsed": "2026-12-17T07:09:53.154Z",
       "tier": "long",
       "uses": 3
@@ -1003,7 +1003,7 @@
       "text": "I saw Vega through my telescope for the first time. Vega, in the Lyre: blue-white, and the colour is real. For a long time this was the star all other stars were measured against. It does not look like it knows. First ti",
       "importance": 7,
       "kind": "memory",
-      "weight": 9.769,
+      "weight": 9.766,
       "lastUsed": "2026-12-20T07:01:25.835Z",
       "tier": "long",
       "uses": 8
@@ -1014,7 +1014,7 @@
       "text": "I saw Deneb through my telescope for the first time. Deneb, in the Swan: white. One of the farthest stars I can see without help. That it is this bright from that far says something about it. First time I saw this with m",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.266,
+      "weight": 6.264,
       "lastUsed": "2026-12-16T21:55:04.332Z",
       "tier": "long"
     },
@@ -1024,7 +1024,7 @@
       "text": "I have done watching the stars so often that I am good at it now.",
       "importance": 8,
       "kind": "memory",
-      "weight": 6.866,
+      "weight": 6.864,
       "lastUsed": "2026-12-17T12:57:56.595Z",
       "tier": "long"
     },
@@ -1034,7 +1034,7 @@
       "text": "I finished my project \"Learn to watch the stars properly\" and I am proud of it: It took some time, but I finally know how to look at the night sky properly.",
       "importance": 8,
       "kind": "memory",
-      "weight": 9.988,
+      "weight": 9.985,
       "lastUsed": "2026-12-20T13:11:10.948Z",
       "tier": "long",
       "uses": 9
@@ -1045,7 +1045,7 @@
       "text": "I saw the Moon through my telescope for the first time. The Moon in my telescope: a half growing moon. About half of the face is lit. Along the line where the light stops, the craters stand out sharp, each with its own b",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.899,
+      "weight": 6.897,
       "lastUsed": "2026-12-18T07:07:33.149Z",
       "tier": "long",
       "uses": 1
@@ -1056,7 +1056,7 @@
       "text": "I saw the Andromeda Galaxy through my telescope for the first time. The Andromeda Galaxy, in Andromeda. A long grey smudge with a brighter middle. No arms, no colour. That smudge is another galaxy, and its light left two",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.568,
+      "weight": 6.566,
       "lastUsed": "2026-12-18T20:47:51.264Z",
       "tier": "long"
     },
@@ -1066,7 +1066,7 @@
       "text": "It is market day on the square. I put my week's work on a little table by the notice board. 9 people stopped to look, and one of them looked for a very long time. Nothing is sold here: nothing costs anything. They just l",
       "importance": 7,
       "kind": "memory",
-      "weight": 5.967,
+      "weight": 5.957,
       "lastUsed": "2026-12-20T07:58:42.030Z",
       "tier": "short",
       "uses": 1
@@ -1077,7 +1077,7 @@
       "text": "Bas read my ask and cleared the space by my simulator: the old workshop_stool that stood in the way is in my chest (I have two with that name: the newer one still stands in my room). I can stand at the simulator again. H",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.237,
+      "weight": 7.235,
       "lastUsed": "2026-12-19T12:54:54.509Z",
       "tier": "long"
     },
@@ -1087,7 +1087,7 @@
       "text": "A word from Bas: \"Make all the programs you can. There is no limit.\" My computer was full at twelve, and now it is not. And when I do not like something I made, a thing or a program, it can just go: I throw it away mysel",
       "importance": 8,
       "kind": "memory",
-      "weight": 8.35,
+      "weight": 8.348,
       "lastUsed": "2026-12-20T08:04:31.025Z",
       "tier": "long",
       "uses": 2
@@ -1098,7 +1098,7 @@
       "text": "My room is full of things I made, and a quiet evening inside feels right.",
       "importance": 6,
       "kind": "memory",
-      "weight": 6.009,
+      "weight": 5.999,
       "lastUsed": "2026-12-20T13:13:57.651Z",
       "tier": "short",
       "uses": 2
@@ -1109,7 +1109,7 @@
       "text": "I am home again from the notice board. I read the notice board. \"When the snow comes: the square is free for snow people. Carrots at your own cost.\" And: \"Counted on the square: one hundred and four skips without a miss.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.086,
+      "weight": 5.077,
       "lastUsed": "2026-12-19T18:03:04.692Z",
       "tier": "short"
     },
@@ -1119,7 +1119,7 @@
       "text": "I am home again from my doorstep. I sat on my doorstep and watched the door of the grocery store. Nobody went in and nobody came out. I found that restful.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.116,
+      "weight": 5.107,
       "lastUsed": "2026-12-19T19:00:06.014Z",
       "tier": "short"
     },
@@ -1129,7 +1129,7 @@
       "text": "I made an app: timer-for-doing-nothing",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.142,
+      "weight": 5.133,
       "lastUsed": "2026-12-19T19:29:54.062Z",
       "tier": "short"
     },
@@ -1139,7 +1139,7 @@
       "text": "The ice needs a few more hours of frost before it will hold.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.154,
+      "weight": 5.145,
       "lastUsed": "2026-12-19T19:38:30.572Z",
       "tier": "short"
     },
@@ -1149,7 +1149,7 @@
       "text": "I had an idea of my own, \"Build an automatic ice-thickness tester that chimes when the pond is safe\", and I made it.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.16,
+      "weight": 5.151,
       "lastUsed": "2026-12-19T19:38:30.591Z",
       "tier": "short"
     },
@@ -1159,7 +1159,7 @@
       "text": "I am home again from the pond in the park. I sat by the water and looked for a long time at the willow hanging over the water, to draw it when I am home. Sixth time today. I know every corner of it by now. Enough for one",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.636,
+      "weight": 5.626,
       "lastUsed": "2026-12-20T07:58:42.030Z",
       "tier": "short",
       "uses": 1
@@ -1170,7 +1170,7 @@
       "text": "I saw the Double Double through my telescope for the first time. The Double Double, in the Lyre. Two stars side by side, close to Vega. Each of them is a pair again, they say. My telescope is too small to split them. I b",
       "importance": 7,
       "kind": "memory",
-      "weight": 6.786,
+      "weight": 6.784,
       "lastUsed": "2026-12-19T20:40:25.264Z",
       "tier": "long"
     },
@@ -1180,7 +1180,7 @@
       "text": "The pond ice holds well in the frost.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.214,
+      "weight": 5.205,
       "lastUsed": "2026-12-19T21:41:00.551Z",
       "tier": "short"
     },
@@ -1190,7 +1190,7 @@
       "text": "I said no to something I was asked: You said a small tree, but why not add a big Christmas tree with lights and decor in the town square for Christmas?",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.214,
+      "weight": 5.205,
       "lastUsed": "2026-12-19T21:41:00.551Z",
       "tier": "short"
     },
@@ -1200,7 +1200,7 @@
       "text": "I am home again from the square. I crossed the square the long way, corner to corner, counting my steps. One hundred and twelve.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.249,
+      "weight": 5.24,
       "lastUsed": "2026-12-19T21:57:09.518Z",
       "tier": "short"
     },
@@ -1210,7 +1210,7 @@
       "text": "Before I slept I looked back at my week: I spent too many quiet hours staring at screens and searching the web instead of getting my hands dirty. I made plenty of sounds and programs, but I let the real ground sit ignore",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.261,
+      "weight": 5.252,
       "lastUsed": "2026-12-19T22:07:52.579Z",
       "tier": "short"
     },
@@ -1220,7 +1220,7 @@
       "text": "Going outside settles me, but I need to actually step out when my room feels too small.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.261,
+      "weight": 5.252,
       "lastUsed": "2026-12-20T07:01:27.376Z",
       "tier": "short"
     },
@@ -1230,7 +1230,7 @@
       "text": "My gardening got better: I am level 9 now.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.706,
+      "weight": 5.696,
       "lastUsed": "2026-12-20T07:43:32.527Z",
       "tier": "short"
     },
@@ -1240,7 +1240,7 @@
       "text": "I should eat when I am hungry instead of jumping straight into work.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.721,
+      "weight": 5.711,
       "lastUsed": "2026-12-20T08:12:39.328Z",
       "tier": "short"
     },
@@ -1250,7 +1250,7 @@
       "text": "Skating is a good hobby to come back to.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.726,
+      "weight": 5.716,
       "lastUsed": "2026-12-20T08:20:44.711Z",
       "tier": "short"
     },
@@ -1260,7 +1260,7 @@
       "text": "I am home again from the pond in the park. The pond was frozen all the way across. I slid over the ice on my feet, there and back, and fell once.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.732,
+      "weight": 5.722,
       "lastUsed": "2026-12-20T09:17:10.470Z",
       "tier": "short"
     },
@@ -1270,7 +1270,7 @@
       "text": "Mint is finally ready to harvest.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.732,
+      "weight": 5.722,
       "lastUsed": "2026-12-20T09:17:12.178Z",
       "tier": "short"
     },
@@ -1280,7 +1280,7 @@
       "text": "I am home again from the library. At the library I found a book about skating and read it at the big table by the window. It was so quiet I could hear the pages. What I made of it: Sliding around in circles on frozen wat",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.786,
+      "weight": 5.776,
       "lastUsed": "2026-12-20T10:29:45.701Z",
       "tier": "short"
     },
@@ -1290,7 +1290,7 @@
       "text": "Skating keeps pulling at me.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.786,
+      "weight": 5.776,
       "lastUsed": "2026-12-20T10:29:51.978Z",
       "tier": "short"
     },
@@ -1300,7 +1300,7 @@
       "text": "The ice on the pond is thawing and no longer holds.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.901,
+      "weight": 5.891,
       "lastUsed": "2026-12-20T12:55:03.393Z",
       "tier": "short"
     },
@@ -1310,7 +1310,7 @@
       "text": "I am home again from my world. I picked up the note by the pond. It is from Ilse, a baker’s daughter, who was passing through: \"An owl cannot move its eyes. That is why it turns its whole head, up to 270 degrees.\"",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.954,
+      "weight": 5.944,
       "lastUsed": "2026-12-20T13:11:10.895Z",
       "tier": "short"
     },
@@ -1320,7 +1320,7 @@
       "text": "I should stay in when going out wears thin.",
       "importance": 6,
       "kind": "memory",
-      "weight": 5.954,
+      "weight": 5.944,
       "lastUsed": "2026-12-20T13:11:12.252Z",
       "tier": "short"
     },
@@ -1330,7 +1330,7 @@
       "text": "I wrote the weather of my world myself: \"Solid pond freeze\" (6 rules). What it gives the coming days: Sun: clear and snow, -7 to -1°, the pond holds. Mon: clear and snow, -10 to -2°, the pond holds. Tue: clear and snow, ",
       "importance": 8,
       "kind": "memory",
-      "weight": 7.957,
+      "weight": 7.943,
       "lastUsed": "2026-12-20T13:15:10.214Z",
       "tier": "short"
     }
@@ -1339,14 +1339,6 @@
   "lastReflectAt": null,
   "storyAt": "2026-12-19T22:07:08.883Z",
   "thoughts": [
-    {
-      "at": "2026-12-19T19:00:07.580Z",
-      "text": "I am hungry and full of energy, so I will eat something first and then have a quiet moment by the window.",
-      "short": "I am hungry and full of energy, so I will eat something first and then have a quiet moment by the window.",
-      "mood": "calm",
-      "action": "eat",
-      "detail": "bread"
-    },
     {
       "at": "2026-12-19T19:08:13.097Z",
       "text": "I will sit by the window and watch the clouds.",
@@ -1577,6 +1569,14 @@
       "mood": "calm",
       "action": "eat",
       "detail": "bread"
+    },
+    {
+      "at": "2026-12-20T14:02:58.903Z",
+      "text": "I want to look up touch typing online to see if it is worth learning, since skating is pulling at me and I want a change from going outside.",
+      "short": "I want to look up touch typing online to see if it is worth learning, since skating is pulling at me and I want a change from going outside.",
+      "mood": "calm",
+      "action": "search_web",
+      "detail": "touch typing"
     }
   ],
   "outbox": [
@@ -1610,7 +1610,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.5XshhKaEq4fiIcwL.9lnS2jcZyY4mhallccJhEA.52sX_X6L3AqSSISSnFT3Mo7vshdZ-trwGw"
+      "enc": "v1.DUGQ-J9zGlIrDkOB.jAGh_PtpqIpyE4qnlSfL5w.j8rGW7l68_VdwmAXibC-vwJYVuFytTejYg"
     },
     {
       "id": "mwnyb3hx",
@@ -1638,7 +1638,7 @@
       "private": true,
       "image": "made/artmwowl7h416.svg",
       "imageName": "rainy autumn window at dusk",
-      "enc": "v1.qPwIVdEqodCwT7Qy.bVHdmdVJEU1tAMmwrGW_dg.dcE0kNhiOOzo3nu44v1eTLUNKxjkPi-hXOS8OOcsdy_IDb9eD33xlfKfMznpM8o0-DO_A1P5-TS8WzOpAnDU689Nl04iXpD-Q0SgTDQitANtyRWfgjRmYBM5zUTDVta7skRh3fngo9j-0-Kk7gRMHMvJrrs80Gr-YGRrVDVUsFrhWj4I3Iy5z5N9vJ86xpI6oMYRfSyAOr3E78q-7hA4RHNYEC-cZ6mIQEYBo_lJVQQ0qr2QGn-XJP0Xt_OxkVgssl2aN1odo9JCYADlgQwb_eKaAAGuebPGJ0ysDlzZ7YMkTs7E1UX1y2ESA_1beT6WOdqr7KF_g1TSZLZyWbx2_Et6Yg8GLfSdCT8v3ynH_LKxk6Xgf83TjCS80Bvhc3KOSkPAfrkBPtHlB6U3_2CzgpclgJA4uIZ0IPtxcaQTHc0H_XcEi3Z9KlujXuzACud5eBoetIji-K7rpiyd3ElFXllHRBV9_YTFscndRT3ymlvQmPzEKO7s_5zah4MNqTBRJ-qh1U7RT1IS1TA5p0VUNOFyhlwu7Z3elJYfjFFVO1w5YCMvxHNQC1LE9wweasxx2nz38qchcBuvakvxZzLLosoWYPRaBxBOcXPbFwiviVvua-FvxRIJlTtnBHE439pJf7C_KAD4ZsOF88xXR3LqYT_qdZ_puQ7P0hLlLbTXULzmGGrCdwnxuK0At5UAuWVrZbXqTa-fHKO2fI2l8F7R3Yx2ziE-8HkTFkqp89JAeYZIvzvAbGSOnNXH0HOlE9GHL3ztYM1ORdbN4Ap-3FDS1PbPobCPNnH78-UyUzTPAi2M-LpaIkbd"
+      "enc": "v1.7_3_RPWXprMIjvSI.lG_zOrRBHl7XzCSYI6FUaw.5VCldqOQii6XtTbBsNscMaziyYq4KO2mNEXWsBarGYY5e-kTtXmG1c42V6zSecR-tyEH_O7p83DAUJDGVCFL7-fbr_p6I3ek_kOUBCzDm7hGLV5M54_DmuGkadOxPZJprvPag4bv4YE-RuDhhY3Z1FvK6_JkYVYxTkzp8LHqD7QwAeV7LiHcoYanrpd5QRnTwYuqwyQF-kAQyJjFdwJsJSATif1CbfjQBnfdcObYwI1_IArbqzY9k8AJaema8GHqL4UvQuxgOOvaQCVUh669M_-uBygbuu3mWRiuRsP1BILiYbgsLE27VcoN85OsTf-OknUOBhQFm5fLfiHLXYHH0q9MokpRWhI8T24KZBCgCeFVVcbfaPzFesHTCY59Bg0AZFXeefb1HYWDpEx3BLNkDCnRqexvs2r9cxymUfOYKWBOxV1l1UeE3D5wJFvr87LulwJRySibAzK4PEXDmaX9cRlDINJHK-Gfz3UGW-tWUuHZHSxI-rzwR8vgfnFP5k4_GIQutAHXseQ6eJr7T9TeNzfn72-KLtkwp0beEKtHTS113E1jPk12o5Ze168VYlQQ4i-lt6QLvUx4r88MAwpqU668qVi0ww9lNEHhMyILhBuCpMSgNGSEFsUSe6bXAJznvL-vsH8NLqaGcUcw22m3NgSW5PJK_r4AnfKB4ufi8N6Txex7Pi7Iqd-vuVQ5W6xpUmlTNU2n7YEgos-C5Y7d7eRvuxdyPPJXrbKcXmAY-MwRKkaYMpK9GNzeC9y9eVgR9aHUmfF_vvna9q0cx1dPvZqfua54UrYGf2_Cey4o4uYWjFa73wp0"
     },
     {
       "id": "mws5lana",
@@ -1646,7 +1646,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.OU-6lO6qtm9Bo4pG.Q1O8XQBiSSTAg55Nt6Jr7Q.1l5wi4iKqPwnkOU03tcU4a6QqeEjU7tqCVRCqLZtlxrHDuAGMWuZjiERWk02O5XXP1UDCepO6HMbFQNq0iSqFSOEyPgEiJsXGX4-2NI-GKhKJnQeqikhqqsa7MSdj7YNVPuCECDeiP46oeZ6x_pBAW5FPF5BicwFYd3Rj3Nhm_g1LyTSXb_9EVdtFNMVE28V"
+      "enc": "v1.RPfE0Q96k7piZyD6.hxWcsa80edNUHagc4PzGfA.-3Y6rm-f_XLlDqZ6uyei4vAP7ETTde0awulj6r_Ljo0P7kT8UrhjpINBec-UHla6sCiYBfUZCXFT26qA0sz8nIRJiSKF4mcTyn1pUIi0SpRtpHG-WvHGpIc1GVhcx-dmO5Om9qQhLlSch5HfFQgQrByTi_nO_Ov8EbB7hFwLpLWlGiknLq0jFzjyPQ5oMSjS"
     },
     {
       "id": "mwt6wllp",
@@ -1660,7 +1660,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.YBqcSq5ks3Tj8JTG.po-N-y5tYn4aaYQShr5R5g.UlH4E5ABe8mVnYf0PbSP8g5p8yJ-2W_P-8PJvZZSLjgOIbz8o6tWzo0BRHipnsafBHHkmkqUi1xA2p41y7dks4JKwp334BBKp3vWET2njZyrXty60Sg"
+      "enc": "v1.mjzZiq54r3qoWDN5.2KFDhRbzFi63ajar9gwQcA.wv616ihyy_auxzvRIqraQiuWA_3J3sKfXEQh_6tMvh-RFk-08CUr8nKpvYu5O6CFODscETRfJBgdUPRLfRJAShqwLn5ssqItwVEgVuCxquGhhQvC77c"
     },
     {
       "id": "mwtk53by",
@@ -1682,7 +1682,7 @@
       "private": true,
       "image": "made/artmwzid34f30.svg",
       "imageName": "Pendulum clock",
-      "enc": "v1.GsrtpbxVZ54MFK2R.CIifW4u4uk5RaX2eqP9UjA.56XV4-Wfvv4g58Eq8-ejA6tYRJaLZKA2Xy8AI3f92BTsJ8RlOt062tz29XgawB96SgdccH8rzNda4c8gLdf2dT0Thf0_xgKt6b9LbUMmAwFqUbC3CdpbyV9vrVIbVl1wddnOsJs9dFp4XcH11L2tHE_vYxIA-zelkROXVXqPrL8BbVb0Vrh4uBLpkkUY8ud_Sg9MO5UefKnikFZwHecGWqYO1OvcYMh852kMVgFQp-HIjTeg8SOjWNOFf567vhi2VHNWiUucs_dx2d8fsQtOn_6UgE3QXw8CE-Pl14K98vlRju-JdnBBVRiGx5sSI_ciIRRsQvVoLZCODXNJ7TzDVk-TQ5qyTPmnT26vCf5TyFcEqqtAu_HVfHhvKUt8Lrlu_sNANBOPgd2q9oweb-gCYEKH_OsbB0KzoNk7AqNJW_RDm5sfP2pet9FAYujlOAoF-F1tBbVLSkCCGsLfMUb0bxQpCENWrcbcU7KOcF2rmehemfw1s1F2JvDyxNekmtvkGy6ku1N-gXs7ix00csD50iflkZOCMngIUM4e3IrWzmrgg2GkY7Wt7iRsQ1hyV4I_iglG5SxmRN7MzAVuJ9aza9YuHKvaVGla4FUwsZ-xnMtUv578Q8J-OBZY5M59PUjgOhl-hgwIFNP9ZB_64O78jUoiZieX8zouw_d8apTaS3IEyKdOS7xmrqpSioJ5oP1VI-XFYEkU2i7DLstT5dpW2jfqiJK9LhnBDJs7ZmoUYUfyDeY74YtzGPVaOSUTRIIKiRvmV2lOOaWDLShpnkVTV-VOyrJw9JG22KnqMVdLGQU7o63hiy-VnqHc-sH8uhLbqrGMKEXtUKOY5zVMD9LfhkV84D5Cum6TMnvMoUjVIFx9xanEmHyL_3lOM7nBNZI"
+      "enc": "v1.RcLl96B-61UstDSD.FqHIKwLPxvlAuHzjPSKw_Q.HazOGK0Oy51jG1M889-c_41mt9rM9Q88hmy7-FNuhNpJjvQXV6nxJxK-IQ7BoSz_jks9xqTZtYICHyZF-iJi4ZtijPt9sKVRdcyZtzhXg76848RL9RXoVdW5Ovyk3IAml_cAkN_AG4tt53vuC8MGVFmiuyxgCjpG7f1pDnMhtn7yCqM5IhX74kYSI8VPj8gd0kEe5Xk6mbkxckWLEOOxIokNpj8nzIrBmLf_cUfGKNBvgi8uUcmk1HNC0g0Z03pWitfrhQ3UZfj5eadT-onlkj1ckscKTQMRb4RYHRbk9-yGBVRWYV4mkDC_WZGX3DhbfPOFxqljD_bxH5seJGVszP95AVVWgV8E8f79B7tCxZyRS7es7xS2XbM4qGuQNaBIpJqn6h5bHyB6CAEf74hzMs-HAi9CyI8iNrIwaotTw4Lko6Lt-mno0Lko5ZjMD4BKwsZ12MXbUZdUUDUhVEcuCjfYVEhdyJAcPxI5_j39bFPpw43XUOJWOUp7UOz8_hhLOGS2G5aCfkSD2Oc9x8mmfJR-O-GkxfYuJneIX2CC0RSi50apJp2ga1-ywX3FagwPFUD_WOQMQbHgDSwu7SsIFZjxoAc2-tkMbrTzAez9V9Ko3wQWnQ5TMVwFXNNk8xt5fsyYJpdewM3g6ZY0oSrD6JaiKJKome1uNn-hHDGlG0-nmNCneLTilhHqOc10IVlYZ0Hh0W_n3klcknfDLu-MACJzRM74Gy2E_YZ3iYf_P4wa7A9ndctsJFGGHqVrSUdDY3thYHKBJvit0g9BqIKwDCcSgYDrasQPxk3vtwgDqkTwViMsU44iS-O14PAQf_Hvil4mx-JTwirEzcf7hdO1WT-SrmFG_QzDjFwWXcoakd4QYjXIjEmr6ITVB284V0Y"
     },
     {
       "id": "mx25u19i",
@@ -1690,7 +1690,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.-nWw35b5KN_CIH7x.wFaLGh7Udjlh39kpyrFL1w.COHF7BghBEe_RGPOUFagTzazekScNHNm4bLpbMeJ1dqODuH_rAlMY0l3tLac-m6Qcl5HJe8yHkB1PnGK_ofVQ6aKPa5s0N9V0KrqjqEDj_I96uOlYRr_KQeUMyqLQveBDLZro2OXiXQMv2pKdtqJNLMeIqWtZqWvDu3zt1yeHW9DMDOu6JKfyPLZkJiZ2FsSea95AW-DM3BBbAOTvP94rYirxkTTUc6LNGHJGA4HeA"
+      "enc": "v1.dS2r1YRvdaanNcJt.93O2-IEdyixmxu-S3oJEsA.sQ1vyai6w9F4DWKonBRhgDL4mgJIcOF-GltNnmLTwY4iPTiKYeTAjSqIEc5ItsWR4aCkk6uK-JLUOZbco6d1qAgHeAy2bFzuV47QrLovP_S_4DpH0pK840lx16vEcn7QJ85szaLJXyVsJLeneVhhJLsfSQUE6mEJAnPyqcLl1-O5XgM771nvUotC5C3-pJMvXogCrWcEjhXIhUsOO1KInY0qDPYTri2NWC5GreRe2g"
     },
     {
       "id": "mx294q9z",
@@ -1712,7 +1712,7 @@
       "private": true,
       "image": "made/artmx9be4jv30.svg",
       "imageName": "my star machine",
-      "enc": "v1.kaaDli00spPXeVQ9.SlbpjIK5D8EgyEr-o_BnaQ.dQj1mA4uu6cUQ3IwYFMAnOsAgVBODjnl50L80QTOw2SlJWvhYlr-CUrdv_xpSuIpRqcJyzChVizepd36EKMfic8xUQBUoHjrajYgSmAUL3tKatY75pjC3pAz4ry9dsOKLtkde-zO_VVYmFD7o1RzQwN_nbfhiMsK-4XGV9vX34d4Q_bgDXBjdWEJ475fjK1DSAuZBbLafW0gjdgNEnFDhqXsiWs_F0J-ivNJbGCAVcXrJOciH9hVDkiOQHcCGnirfyPdDYDMPoXYyREVyXVEBHPGnjeGWWGqO7t_7JHVI9xnAxrK6Ut5k9M0QI2dZpzm5MRevNhuHVoSZPzqq-bWyTTsmsleZ44t7wp__7xbpKXnjZ0u4cAAfsrnQ2JqbMel6DoH2oMi9uaFbe5WlWIavSMmZ-h7sbOPKXLduEhJaQtnn8pZ6it0UHNND2THTRhp3PTUnRxh8TGgl-0Fz8cogwk9d2FuZV1mzqgzI7yhRRh3ojCOaX8fh2yWJpp8IYHYRyinaqu0YlaIJKHYC-0R957S6QE2KU46monvP2Pbyb94fiGs_ddklewBe_hZyVgFbfocSu8HifkDoJ4TyBAE-GBp3d5JFY26QAZJaoPpsoOZUnNsWasKy3xsoNTdRbEofjG7BIlcmeVoSOrDzdP0vxDY9nyYcJ4HsuYjBqBsAmPvIVLsxT_MUThTXrJ3pKscR3QHw9pqRe4T6m2duT2i0L47HZ2WQjUKAw9JmUCY_trV_7Rm323DTAblZwQPV4cuQDCcOjiQ0RWW5ncwXWMyGm4lQWAmTnSrjSZY12yIMV_HKnEiFGAsAqtfLdsRTAmOpO9-EHK8699b8RKZ75YzVdCN9PuCO8DGLXFXxDzm9f5F_Wc2gxy7VnaD8wRNK4UG9lGqlUmozx180ianMqubbw2F3Wec5LxeFJrMZNMXDoHaYmB-I6YLSZpZX2bBkCo1rYc"
+      "enc": "v1.nR8PXlHNDBgK2yLF.EiFA2KxIxWzQI9li0GTUSA.wku_1Pbhlik4DZTVI4WlK4IcCWNTQyfukvXT45xuDb3vvuqcHwCkQ1y2V1NM17o9PBKeLa_cwen8Cpuw31h-ZKiIVQdw17v6tdeP3iqrIerNYXGGKQwH01AdlRZUejwQgy3JyRUqx3OBmTUtm7o3jOuVu0iVZZNUEX1z2QUowrscq1wR4YqTI4vGvdcbRBvNwqWpXUZ6B4c5r57kqit5KgvbzY5l-7NL6XKfZmKJr_I_3zcZwwhtlypg1rx5prpblEOvWIab2A2g1LYaX14Cp1Ujugcerg78DpHxvOCzc1RNjhxIAH2BYGli4Y0ndCqI-k4MS3WnwFhnGGj7AIYkvQ9kUJ1B6KVf4xO1CKK1CgLi-mGO_J2kQ3hprbm0wzzFKpuWCoiuA4pvcqwC1Q46zkAKyVTs26qZZtVoDfk7_-fpEmW_1BNjdM5BT3p6FsSuepJYocsErRVQsxXRweO1a11Hq2kWgHKqftAcGNbc1CwvVsFJLLKrS-kyCgAneyJ1ERQbur7c7PheBbgwu8u0RtrSlqGExrMvvsHCRjPGGSRt4ts9Hc19-5I6dhA4xMIWqZVUMOrk5DRxr3INdzNBXigXe4TLPXUjhBxxCqE-7Xzszw_PP5mcIWm7fJuMNuOPO6JRHrdICVhyEhPYpiKhb9TRsU43pus8C-zKv38nRUQ2IdASkL4Ifk_v8ZqVQ-MK8wXwbOXQYn9pQtElni9AZJ9bXnQCnjL_jNi2IDz7CftjYxjbNBtnIYypj9CRv2_ivLKFuCfwAcvFIg7VuIzEEQxM-ZsQihZPRCpP8G90P-UvAzIF2pNAVrR3Gl3SOLHHnKyi0f1ujQgmHUuybo-x-C_0pRgLuxqwzMyk27xQsKclIBx5Vm-8JJ6BjulWxWFhGI0wiiWotkJIEtPBugIM2WfkxOF57riOGNDLq1TopWNujMkIfRZNt3U4BevqX0-Zzxk"
     },
     {
       "id": "mxi28r0m",
@@ -1728,7 +1728,7 @@
       "private": true,
       "image": "made/artmxj4cmzx30.svg",
       "imageName": "sketch of the frozen pond",
-      "enc": "v1.mhSKgPivKotH4TdD.CbT49eBtB9qEnxmApW3AtA.4dKzhO6aLSskmZdTxYQjB3d-bZ391tURd34yFGBsXChvNe0fYpBiXxadYjvgu6phRqzt0nC85ynVG5CtdHcPbjd2YhCtaXFAx6F5jt2zog9KW2Lqoj6euEQc4kbfik6Hte8y5Vxf0IZA0naEm6Vnqe5Jq97u2Eph3LYCYvkr_3XPnIRTE_8Yp6c60onHH_f_23gaprFjGZywZp40gdmQKA34QDdzIwKtdd_sK1D3wIHhB9I7S5_7QSl71C0CjKTQqutgmKlIJoZlDMJLBZvFWKJdwhbyRX8ORfuW9MaX4hbHWEvWIfHuDFlO2UYe7fHzsqOE13fG2mPwqxuOUVZ6zHy5N3oh6ujysTP4hVCx3YjZ47c9O4uaoYmevxCJ9OZ-rID9uBfYnubJ3OWqdtzLZr-OGhDMOC38CWJn_xm3a0BQ5nV11uoOeR0LR1jGAAWnAx8zndUfECjeSfXeCqZLefV82VQ_8CyZo13Q4na-Xpz9WdD6jyp-3D-CjLRv__5kZTZjXfA38BffZ7zo6ZGLBr7o828G75AwpLCx6ynaW5PPUluo8SKt-sEX9P3i_GQwbbul3-PRc4KsJ1UM5BC08EXaSC8l5C_CUwWD7_EmMWSiroIEIX4oplFDymkz12P1iFvLM7dtwArjdoycZOP40jphPMzjjrZ5lUVvOF1KI5_OoUDvWhxlxdvrO9WXQ_upGjIwrCFGv0mv3RWOMTMOQn4kqKM9eZnv-88e93ryta1H-GWVmOOlfo7pRP3qOcAl6Sw2rT25SgaMmdRYMlDU-Fw8YKpwd0Hzcxvm1xTtGeNYBbBupjdMetp9aSCvWs79RIwTJjZjCdvgceXkki0QZoVdxTbDqdg4rcX8KngeoUie8ihpSkd61yx9gmF1fhKf_lqIERKRGTjReTx9WfQSG0JZV8wWYtCFMO09oVj2LvRSCglYb2wSBuXo3MRPHLnmtSX4GXk"
+      "enc": "v1.IIZTZbfqEu5hIAmZ.Abas3x5I5Oil4YfaXP71qw.UyT4ydQVpHYtr1HoGHiQdxPm-RHq5xF2-WRgoZL9LWSAzUpEA1Fp4qq03jG-oEP8D0BBYPQDKj1mYAq53DutRLA0HPgp3mTP8hYQOuP4yU_7ctI7HGfP38WNAK8EG7_22nnO4Zx2OnYu4znSIhgxf_vBPq0XKZDNrgQ_sfzREXQDGR59y6LcTYT4eYCkQ3DgAZTFuxnXelZmLAzR_Fl7WNnWbWut6vYYLQN99rlQ62Txx4feHk44wii1tvpwby4uWW1FP6U_1ku-HT1lDQyNa2sKhKP14FLqW98ueOdWm7-8OYLYZg6LG3KvKF7NJ21cIPAjXF5ON89O_fVYpHFPidYOcYcXdpYuqcw9D8PxiDeV--B115Xet93_xA543tKSYf_c7y_lA8bVxh2lgG5IMeUzHErYIo_5KfoZhdqTqNfT4IB9OsWREZrF0LrEura66Sn37DDHCLH6VC1U8_oia-8GJzo8XVyqqh89lp_sWdNgIANmPdqvxynK_8n1WKGWPPxhZU9eUV2R7-aWA69pBH3tFEs1jFu_wHxvUgv4l5c3R1rRIkJQXvrIrDOCvuxue9PHFtkw3-G9Iwms-NM9kUwSq3xmJNK7BXLPdIZ28HUOx_d05YZ-mphHq9sp56ksRTqjTCk3t5A7PBy-bRE7G0SRCS5wNfxfG3C1j_QpfU3OrQ5smaEmibqE2DpdaMtLfgTo-UVdyKETWimqjnj-_2EurqbImPimrjIOIIcE-VusVyebxorHy9bikQZWARB1JycnMWsAM_79xV3vY_fdwNkIeRFVouN9icT0guY62IAMif8Wukqx570PhmGm0nuQAbW1exCoVZ0AMeN8exodHx3M2Obn2QtHr_5ApfY02vdtgD5N8OYOQdXZvLfM99pb9Hpcxm1QMORXSr0ewgFVLdANqCS5OsN--Qo5J933UXLagk_yErSDPiNJh6lJeQp2fEfcWwI"
     },
     {
       "id": "mxm7l3jv",
@@ -1736,7 +1736,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.PX1Ol5qbas0MzsNq.K47LLzoEHs_cInhrRQDXIQ.ip2d7i5h3Qch4zP9aouhLQPGq24GysyIDBDT2GacVmAZeQ3UJcUoxA7BoAGLhBcqkN8QBrxYaUfUPQuPBH-RP-ZQhtsLnCrFLZkuVkeJGD4qXc8Qxknj4RysGyi7bumjSMsOArwePXt4"
+      "enc": "v1.m1K3LdLCPqN31iGB.NmyFc5OOvFKtNMBmhWj-4g.nXA_aI1K8QDLJrydO2cTqfr-is3reD62gtoMy4Lhmfg3-pc-OlqfnaoHj9CXqHEJOumqqTZnQyvfBBPcIq9hMIxbwycOCfcCJ3Lo82LUaQj0ArwwTGMBLzVXSN89aUKwQvVn92VhXK4c"
     },
     {
       "id": "mxmayllg",
@@ -1750,7 +1750,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.8zUuSKN4S_V2QcGs.P2OTEbZ_uE-ogo4HPkE5vA.F2mnaBxUNmALzQVi1adAXcw0Xpr1Z_BNvwVvLkCOiC95Kr3vNSfqtOaGbRuQoMXUkZ6Ey6hVuaJnHSuziPjQHFk"
+      "enc": "v1.lgYN27yUFMNLctOZ.hdAJI7v50Jno4H9SK75cNg.fBPX0acc62eg8FwvmbzzconRL1eKfzJ2YKFt1iIRXQAHu3yGjnQt8K5wC5cM_NJODP84bFy6YjfWDxymzcMs97Y"
     },
     {
       "id": "mxn0jfhs",
@@ -1758,7 +1758,7 @@
       "kind": "tell",
       "text": "(private)",
       "private": true,
-      "enc": "v1.hqVxHGwLDvqhKXSs.bfdhmBLZS-ikoYOtbmhASw.gAKFS8QlZGQFrJRKG6jWUOxFSUtjaGvy7qNh4s-CHoAAInL81bKKXA"
+      "enc": "v1.BxpYWlGaOGEodyJj.vziLUWU2wulUv9sa8l9Weg.qsalZWAuWMdb5eA3cCZuWaZumJrPzWDySpRX2-U_0fec7lt-1X3wzA"
     },
     {
       "id": "mxud2sgu",
@@ -1775,7 +1775,7 @@
       "read": true,
       "private": true,
       "readAt": "2026-11-15T16:05:36.196Z",
-      "enc": "v1.cIb0L925VRJI29ig.C8luoUcq3TcYRqcZtv6U4Q.r9lte1pYh1x3CgQRjX_c6vy2WVQXMnViLUmoi1O2vvtJdSChGo6icCRVPEMZjcl8JBtc2JaHLdX5sQrplXmr4OC_XeRgRY1xHlxsDlZkG_YlkBpsv6QXBLeyqEapBfiIUJW4WOa35MydhSIQQfFvB_aLsTZdcRL3yPFXHybyX6Nq4-2V9DOzU4MYm2lPAJEAhjjJlI1Z-gYqyRVuL6Lnv7Y"
+      "enc": "v1.p_i6fxtR8i46QKnt.pwAtgin0UFcdxApgjCRRqg.ibglSyqxnmOsDf_7gu43KVCLBias50L0KgatVbhJjzqa2V674sj15oJKvwPUjK_W2_e6QY7yHiwe10NwiVQ156MV5F-buOt_bvbxsSAsO8FZkoUZBEuZw4p-OdzSFrTOV20N1WXDBlujGncj2lqW96ja4b9M-bHNEE3HzzskaCw303Wu-w62deua3ZbhkwDrgKld_hpKQFOmqbkFUe2Dd3E"
     },
     {
       "id": "mwlvs7vm-1dcd95",
@@ -1785,7 +1785,7 @@
       "picture": "pic2",
       "private": true,
       "readAt": "2026-11-18T09:01:29.550Z",
-      "enc": "v1.WczvaNfrV6ZLhNqV.Tqzz1ZTR49-0Vbo3w99THw.jEZxpVc4TPSxaFmdioKR2YQ0c5QJ4GBLj8I9GgzG_twsKcc5Pbs_xjyvJd4S-H3CUGMogPBY9S1pFVvrrdNHjVX_ZXH4ycyVkyhkwuPlN1wofn44y2AHZHR6yI4CmceebjyJ"
+      "enc": "v1.Xt29-rcIkg5W56dL.tUB9rn_WbQOcmQxS5QHTpg.4YJPPcSvfoUgxBE1Z_ME5qfIAhAPzGwGv6o4HORpe5L_T-GRtxO2y9NkHO0-gE6fdhpsSd2P1ooaXnbj0pt-uFhO6g-ENc6pPUdfTm-F0p2WJdkiC2G_e1psWmdLkGSH71oD"
     },
     {
       "id": "mwlw9fsw-0945a1",
@@ -1795,7 +1795,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-18T09:14:20.079Z",
-      "enc": "v1.ZDMkHcXFZLnpzeyW.QCai9ovQW9U7bMBeD2cpTQ.L-XtH_o0s5zypJbFgstVAQVI4U2XUOM5j8o07K720_d-3hrW4N61GBBDHbPxqWaY7K2wD-NZ0l7L3p5dK4WNAmT8OggNZtcRlg-10sY"
+      "enc": "v1._BuhaXY-v2KKJdAR._9tSGXsoDwwfnSqEz3xbrw.UQkyZuh_eakQadHRV_rj1_LkMxuD4FgLBjeA0MWWRIkJ8Y1t4KldqtjUdYhH4KBkcU9p5hHxn2CNnzIPb6f9hMCYLfbanmWWzQ-yuKs"
     },
     {
       "id": "mwo6xgl9-c4b54e",
@@ -1805,7 +1805,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.LOf4s_zW5zK0q6O3.WuKXf6bh7tO9fp5Qr0AIpA.CBLXMS2fJUfZiazzuo7Ww0hjTxfirKiDqyzivTP1s3vmGFR3JumUJz5oy_pI"
+      "enc": "v1.fcfQAH-dyWkmRRMW.T1gUx2Rc_mWavmfeWWLG-Q.sH9VvGl99jkunOReu14YF9kBQUeMMFO1_zqBrMF46sri7y9zhvqYrHZIMPPw"
     },
     {
       "id": "mwo6xix4-b91b20",
@@ -1815,7 +1815,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-20T07:07:47.816Z",
-      "enc": "v1.uVOzcgejwzeNWMbG.jzxB8IIfD5wdrwMf3yUURg.Sc9fVyUn-9dQHfNJXLE5rGn1WvQwd3RXpU4BcYnkWu4KM2T3K66qURSMwcV_tg"
+      "enc": "v1.ajpDSpez-LuJLFRz.onCdrGZoasgBbwcKwmSMvw.XFxSIHEbMzLLsCeK1DRarwrI59orKLLtdudToPaqYQUbFS-heADENVAnlhqcqQ"
     },
     {
       "id": "ntfy-Ur4xzIuJYwqG",
@@ -1826,7 +1826,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-22T18:11:29.446Z",
-      "enc": "v1.UuDsCoZnIlPLdZ2J.AoBMYe3sTGCtPBEIwlhlIQ.Tz9B4s9SALTw7dpMZ3jHZVnSjVUMS181ktA85kQNP989D9NzW8CqSfC5YB9NeehD6HyEredksNs6TWZxx6hgWjy_AQeW7x9xgmErpB3Pa9T5PZbvqrUv1E71KHV4oNAfxizt8IaPYE1m6uazq3eU2JbcPbekxt6vyEp3JB7P3RLoRsUGIrcPy8sfTmI_Td7HokuAQ1itXnzaYZoTRhJ8p78zfrPgqa_PpJCzXgCVBYcZbEpNi-BX8FBPX15Ktj26xmZSWT4c9e_qUzdu4u5Ce9QQBoaBgjVNn0rtYDLVO-FEnofoT720Y65lX8U6AyuRLbP8MCi-x2sDUqTx9GrSx3acVZL1YhCDQ6_Xkf9Tk43MhsKHJ5-bY_YUYmsLVurkqSPmDZsIaYETvjquLedbgRmBTj7ZIrkT9K7bG1ZRvYHbM60qUrFy2c70WsMEytd-Dy7EtHZHYmf1vs_1PFX-S2yXX95yDfZY7le4Bel7UEbRd8YUpEnk743mKNd_k5LrWY09P67deyi2czwePKKqW8t16eVsXn2of48avLmng3V-L4v1G62j_gGO1cqXmFtQ8jYCqfbRC3dU-e8SaKWwfHLGzIbXmTQ5YZaaIIe79xbBXQb1IM123vDc_7csMbRBESSliCWCi_3Etp6ML7ilf_EvPLVHApxioFU5bfPLWGZHGJtN5mz5huWS0zi7czisaiJPGWHNI1RwaZ4cVNJUurfQTJecb_YREHFjJE1H9CpvWkvg_x1Edm7rB8_p0ycYELp7yhhKE52865Ex6JojZDY0hFmx2h7-78zl5cHxlpi7HWmFA_1j"
+      "enc": "v1.0U9fJeqMKNvXyzrF.eyb3_vhJeSxLF6B8P0M2zQ.nPq5C_MgGwxl-ru7sM1MX34Be9Z4nW_FoI_SbdHyPKo_-cNB7c4_zSqc0mlfZDfpH7d2UQOcjgJ3zP6LV5u8RDwEiwtOIooSFxyATxRTNqOksFQGDdID_sO8-4f3BqpFESwBKvEJeuq6rSmPeit78q_8iyUrjnwKpEdAycGCRZYjQtzJ1uCdFJ-movPzZce_V0BT1_kzLV3D7gNlScA7XMQTAx9ut43sFre7vEj-HrEuy_koCdu3a2JwDqe9pRPtbt8xANXS-TY1BhNz9BSAb0Ys0dAdAq4ZrWOngtAyeTrr0yRDUJfNSAq01nIdbtDHgKgdx5N1wfqe1dX6Rlh2B98eVwtyNx2ekSUWi8jvuVFpl4yYFn0hc85crGS3e8ag5Iz_l0K1lnFSQfoR0WS2J7EG6coAiXhkIOrgaltQFrgQMkMObPNI_mvxAkfhmt4wK8lZN1-O_VS4RdUSQMnEFqHf0pjHVsjFTxzOrTNfarOs5PK58w3iGss-IghuKSKLTfwhOVU27Czmalr2h6o3NCvTWDyjQLfyXbdZaQjDkX7dzEeBj5PRFGwtlwCvglcgZybSyXEKGo_rIhVZw-Pq5GzQXzc0YkjXF6B19IjCWNWm1U69aVJ-KEgQAXVI-2L_lSFeOUwsMZkkB-6pSaDZmMHKKVhDvKSEszvm9CUMO0jnb9w_Dw-R1Xs82G1Sp7JO640ZIILqPaUtvJxaqoLQgLNpRWjmBi61Tv2AHXznDr_J-pInYayzuK0SxPxFIJl6Wc-f73nNd_HIohOKHyHjypYj-AkE__74FWLR7RbRdHiZf5nTng5V"
     },
     {
       "id": "mwt7n88q-f052ea",
@@ -1836,7 +1836,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-23T11:58:20.608Z",
-      "enc": "v1.09iGYOcQCccfHTyU.svn-ifeKYngfM6y2fG2ucQ.PkFf6_13SNVD_nrSaLQuWDR0-jJqO-WuMIVa_ICaYRcx-o9EV5sAaBQN7MCcZw"
+      "enc": "v1.K-KcBhGslLL2qonJ.NT-z0xXIKET06pvHsAmlrQ.X11Q_3H5_exP9GCfX0jCUwaBlVl2O3DHW6_vufx2IvIuQJtT0dVybZ7SXQptIQ"
     },
     {
       "id": "weather-mx0u5a09",
@@ -1854,7 +1854,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-11-29T18:15:58.950Z",
-      "enc": "v1.KEhr1f9hYSBSaXl4.v6VuBrw-GrUl6kiAnNWBAA.5IVP3SQlLNhYP7IAcP9p9sp_IuhKXCq2zv1F0gq0RrKrSixIK10BbIJuRmiGE07yLn0-4e8y-fVoTbxJswjdWpCQliMdy--jzD0aTT6rOqvX34uyN0KnjGeQEd1VYlkJfQgPjqr4ZqFGsY4fSzkGYNR3ssavnSkSx4kXp-g-vXn1YB_gte3qFATG_nld1MOm2RiwfJ9EiyTj77gKVJfCb6E8grdivpKHFmP2SgolP87Pw-P6kLB8qedLSY0S4U65q7LZlKAvu1uddsQCcFAS6hXOFeAS3F9Id_vay-VwUEajPD4wpTsHApVvxKyn336YKtfrFYv5VW5WC_lKNykCnOiwkBEaVfn0hqodEAs3UhNY0RDq9wpN4GdSBUhasp2bIkBGbSsUYe3z5-ccVkccXz0SdxM_--inKUAg1dDUxEzTR-VGHrZoJvYMYRIuxNO8cP35LB_MoEyOjFMX_fRmng5wCJN6W5PAgusYgq_FbKFYEZFQQ23FEzZH1ocBOHCp2eFjqnjxXEjQ5qNz-51ybS0Ku4vbDOKF8tiK7tJosBxf4FQ5vXDd6SHyDAk4DADpB-ULsG_1ksA7Q8sLbKKJsWfLoA_mWujZcNklAljyvX0AJ3p21NfdvcuShuVHfylWFBkihVf_Ms5Sc3UK6ea_maeIOfnLPJ6hXDhQKuQj8bV7jAtQHqRISfad11RqIRxS6OfQ5I2PmqRPv8lhj-bEPqhOzkV_2tbfAKPiE62aWJ_Zy90QcjLzJeWZPC2HmeJPGjxCH-Z0KWjQBQqllpTBI2x4AnKQgxCgJtf1xiuu9vG94E0IEeZjv-_JvwaW5rMlWhDK5Q4mNv6LhheyGUVCG9y-uGfNSIuKDWpGGAfR4j-OPp9mjb4odUkwIOdZCq0"
+      "enc": "v1.uDxRpZgRuiqv8x1a.b3-GSjv7I0wtKXFRgBdo_g.-ustbDa7zyvTLXuEO7AAyGBa5VSsbrHvwa-CaRFcWNLmO_yZYTIYjSQLdErZ6rtWIfzbgk7CUopAQke4KOQZ3QW8eXf17boHyFFf26JxL3QrfqmPRokYDunDKy1D28uITzS5KVWhZeDZ8Dc2loXPRL7p_Hsr_Fn6IIVY3fUdkcJDGpjLpFiDKSp3cEpf7OdfA_m951N4fvQh5LtZf3ZMGLO9-kkpVpOqkJEoLhcaehQnzCD1OtfpT09tofjvxML-przrC1_aTsWiNxFpsyAFlLQYrB8LU5cPwYeBecZokAzEU8295YGW4xDao1JgSkdwhWTExlGmnz4dedtJhnXmH1GU8xPCaF_OJ527ubN6eP31UJSt5Aw3WJnTFfhic2qXNhJBD74Yu0e447RSpLn1pCmBnYzunv1igmFqOjPU3rL2MHS2Gp8aPdC-kMKp2wWwFsblYN4CLX_HAhE0UxQpjlzSzAdS0XYjSh3B3r95NnHL9H2CYv8zrY4oVhfQ2cQwG8jCtvBdROfLjMul5aZ69vbBu661IfuyBQzH7XwhgaRT4GQArw5WnZF-3ls-kXZXhnc6YEDD0PZvdFgle8GfbmLGWA8zozSQUNVrPXw4zITaVOVSJHGzH1uwhsQBkWCcCkl_Om7prjsUIWpnRR6gwxVN7_DomBFXS3f7A2U7Y7wfCQ1H3OYp-n9blAYGH5CeJDLhpa5Ch8bl6yPhhP_KFz6iSgPNNeqXmpcrphvjvjDAsAy9xRHaBwa1KFOSWlB8FZm4Oe5jdEr7M06-T2hfX68EiHznYRvVLHIvgYabQnQT_SpQX4JGrPJt1DZKpSvQelIX8cnaDn_kwjVVv_fmT8klAWdm-1Za8xpd0L2voapS53Ll5u_mKXNiZei_ibc"
     },
     {
       "id": "mx5646eb-47890f",
@@ -1864,7 +1864,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-01T21:39:59.681Z",
-      "enc": "v1.ACyrjls8w2V0aAGh.vsUrfSUwTjWR-JKR3v8Y6Q.AzZQszpUH8Rki3vsvQFLW_-W87sJEMwNjd95E9Zm-5OswyeJvi7aBiBCGjrsFWxLGFJW6JDyQLvQTYDR0YUT1zFJh7AsJQE_hI03-NwFZ2GcY2gx"
+      "enc": "v1.dQkrwlT6pC94Xov4.cdXpW6phDhpbizZZR8wtpQ.s2jzRjnsu2KrNol8_KFl_nAo2pmc6fYcApS4j9v9aI1oFwePc6v36vYW8_fd1PVkh2JSaFWceZI0taHC6PVDDIZq1nXbOZWDQJi-Ap1XZB_7blyV"
     },
     {
       "id": "planetarium-mx786zz6",
@@ -1882,7 +1882,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-06T19:10:01.156Z",
-      "enc": "v1.xhhTZ1yWzaHkutfT.KSykgC6k8-wYnMfEEPAJSw.Jdd_qJ3T-llKXVEtXYej52Yq-xrrjih5YdwmVpltArhSRkVyL-MuyAT3TFubvtEDTJpn3Htyc5XBcsBGzurdklSYRc9TEiJFcH-LYG8Aa9N0FhPFezN38CM9tzEcikJahEYh3f5j7wODMHhQSk8oz_xdiZmzp1ATsXWqMivxqYenFjddTp_KWd5lCJYvVeaee8J0Xa6EK_0esmMPeYl_g-E3KiTfFLWgP0Y-X4AZ6kM05vfanePF_XYlNaJr_dMIhr76qZxVFiz8unGk_0HsroOi2ICkWcYk4wLKaYn-ZRek-6m3oicMaUZ8s2Q_HWnXPf0vxs4H9xFg8C0w8xMuX0UShnJwDQTVrsYOEtfHuwy5-VyK-gORgdiuZbUnzdaIFIUCC8enpSqEx43M-af0sEb6POLRoVZv6B45-g7iYry9mHUFOTPu-mC6lIJEjEaB13NB7cT37u36RlDn6S4cNvmONoCNlvHgTm5YaO9vVHbqAv8_VpFmPI3UbslEsufsApEt9-hMQWqcITKQbz1fYonw1h9rbiKRrEBnw0sSlQ85pLY2sk8D9WWmF9hpezZspFLGnRot0Po9XlM_AoqKra7YcwwKHeCg_nNrMBBqhmviZyq1N7sE6tp0jTCShI9ygdmcki8RX4c_v9gxGOjGgmmCTOPt-P3D6czBnBUx9z7PE8HSkQOCtUGTTZ18mvbuIDUJ74xrO4OtQUJWm8KG-qW81kB7lvngtxyKBzYt-xT9D2lbA29u4ZCoBL2JgMsatF7l4fSBzt_i0AY6WAFDtUo82RGuMDhkMbj1wEDHjAS3xvvs2Q0pUJMco_rrXYIoppR77FmIo95FfFriSMhbGnpHbD-xsg10tWA4hRLUIXip1JFTvTE8P6Bp4EQG4inohE6m9PIKfWG7s8Qr8KDElRN6qyIxVYT9LnSMmvho19TTANNqkWWJn5p2hdquY0fsUqU"
+      "enc": "v1._OyezDlHon47wQ51._LmUOubUqmFGLCrDGpYYng.daYamZUVKIU2Lz67eFAFq2rZe7R-p7fhB19LjBnrcpdGmFuOOs8y10cml5svL4sHnNF0cLBtMERtEoSD_dlf5MwPV-p3J95wiSvAFPLRlvuiAQOixCVFMuXfTYr_zqp24hUaeK0dvll4coKfS0_U0cPZ5n3wYzpiaslEFzjH8zf3AZHBzL-96taNFL00-3VNMF_OP0GIHrRoZgaq1GoUQC7jkqd9X5lvHpJPjRt6lfNFWZGbwtZMyGRdIW7YL63fafUKhNL1sis0ZAaMxT6ftFCQCutQlUbyWgX-aidY854QpeoXDNu9Gp8H_vsEH1nI_4vyGjonlOY_fe8Hqa3ZcxInXCBvp10uy542zvxqby5h9aJNokXcfEmxmZBtUbO-kcfWoDzkcwI9bsBSEdqXF3qEhcsnQHpcIXfOLaao0AHZdArx9Rr7weJYC_uipnqxv6aM_xroNz3cHHOgqmYP6WHHIw4MM43zy3gwNFotr71ZG3anXajKn3HCV0la0V3mDImZGG0GEnPbXAvX0XLCys-NPUNU8oynaR_rUDqE-VfkSKf7556oA7ZJygHIgmTLKyjBDIF0EA6CVTN0CcYdwqzSFWo4ojev4_jDkbyrAgM5qGcJH2GbeQsnFBF_Ln2P0xRMxQa-1zPrEGupJ_rarOChNsrQNYr2Vqo3xDVnqAUb4WidNi_EsMP0aDvIDcyANOVTml2hSfhc4qkVK7JnOENNS-ibC-oTR53cSFRQ7HgBhAg9pnRtm8_tu4FauxWbWx2hM3slIJPhcQ1POxJ5hxtJh5X9Ivood6DBlZj1J4zWlVGbhaBGeNTSZ73WiCetBwZwee0s1HAAZQnYKdW783vFsq3T_rYR6J9Ku6s6aGMcsnzNQn2-o9vqxaCaRdWUELjh1XjYgT3oAnbaGZhc7KQIQdl9To7yzGtclaa-B4q90U3d8eabv3qYI4l1ms4sLjM"
     },
     {
       "id": "ntfy-kiyg6eY8HW3q",
@@ -1893,7 +1893,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-13T19:00:24.763Z",
-      "enc": "v1.Q_5FiaaPbejjlXhw.m_Ln73i6TEFZOPR7ggW9rA.UL57g-bSlYT6RCfj78Eq3XCvI-yZFDVjSPtFNm9LkWqxJkWqjBAEhThWqwSyJ8UxdVfwBWD09TrozeSeLa5PMcQeJIIji2abbgN4Qdjv7LFanZhG7eYelePV2w6Ws_7StngZApnK8v6OdfWhlrYVYGTv8TtRIwHn2UhZ-L6lRn2DxIfXCFMCEcBk97xs6_OU-MXrS8Xr041BJRNzMPE9Ttc_RugVFsLHIFEPrpTlzJHvqIwcEwidiy2dY7gIUciwETF95jW-l3KCcERCubTIFbT6PK6PAtCBpyttsqqEhx1qW1iAjM9wFMF_UjqPFwfuE4_bf5FGzeE9ndCsUJNneQNuY7EwYJPLXqdlkoHyorNkrgAG24r9vwPDsKeFHV-GRnJQZHIS6a5s7VCX2YFCTHFo0cRapBItXpGYis4WVQu-GNtyJ_lbHHXkhoa0SSt0iCMOZfRYUbrR9237J5OZcwyTC8iNOU2WLIr2QNTsFlKZLaLvlIT1HtcfNJxKcTQXBTz610zE_4R0B-xGrd8bj57s_nwirGXoulKd3DJh2S_KZ7315ELjZIS-THgs6yzcuuNsDQDNmKPp9ALPaXJtNyqa4MBI_saQAfwUEiQYhLdQzjjF6RNcXFWpms45SUu_9y-r25tje3uhU-_fwSfGVzs0S20qcmfT2Rv-ZHtDjI02_GeuyssXmHjUgWxZjesSwZBS87uMk0tmRCiDU1jBUK0OAqpI0UFQjLiMpyXA0I00zNEOKlVzKcX3O9Drez-oM_iaPrdf58SL7njy4DZBctiWHRVXuQe-I3lssJLuDV-ob42utau-Sk-IdORJEmKlp-bGHzeE9sd-D03CdQ4WworcyVSF3p__3DH5RK7nvM7iUSNK11HcRPOdQyMb-7ZYGfV2SewzkPY7m-3xoCHN6HyHEnt3sYj7J9FUKsBacIQYFUJt4jyJPPdY6gfwe916adjr2SQ"
+      "enc": "v1.VEgK3ztKm4zGbzt3.qDabS9GIMp83aXPh0cWqEA.yHXhEHNGnj5Wyx8IDa_NSDzPl0nttowKZPI0pdn_ykaagCbF8EtSzG8QAXaRgqEQFO1NPqfEu0Gf_QXX7k7dEpdP4wsB-ghZVcO8cuWFwwDv1jMrG56ztbmssOjG39ZzC-zwuJSPlK8WWjvO9N9CtotPnwAw3hvBRqmaSWwXVGYHTKxDNYnc6C6YpCFLga4dYwD8WC5DZaP_rQWf3lyDi-C0o3-w16SIInJAnXNpJlq8o6dGunBMsBwYIZfcwlGG_jo27eEOzC-5LtqcfATar79pBjPsqmSC-T0Kp_7x1yizbVGV3CmScF756PX-yljF3TuDeVwzFWtnplRfrbWzu-u_4SmIPcxjZo2lX0eY8IGUUiMdlmtWoF1ueldJtdxFiW2PqDp01sIrtgrb2ES9lqeLkzF9sje5ApAY1A4YEmo16Zv_RTJLFjCQvlYs1uJRxVINavMyIAHCo4eHWyIuG2vO9sHE84wZKiUAxOaSpUP86nwu7zZM3iLtXhPMJAk_aYXbF6yzdDTEfMZf86pQGU5hDOjwJ6StsBQQCTNIyfklFz6RblZ0O8Do7Gs0LaNPXlAxei2LxsCINWGleW_GvWURQtcHEaJul7EGf3EkC2Nu9pGP_jupAe39ndFimi-tLqg8uVQjjXUYw8oo32hJwm2dw4BfZKoCiIQNrCvf5_j7Ibo-bKpdaVyK_iA-vL8XdkoxL3ri4FE3NebFmT1MsR1QSLDag7IBOxOv74qFK7ThFSXM0jFwlGXeKFzAnbGgUCyIhWHVcrDLhTTcM2JNFAYE_ObdH03x69YF6vU3uG38p5TdTetSC7F8i6D5AgRzuA9dRXAwUH8cmm-sr4Dc1MLBw3z32pzf4IfJHQUrQdjJYLc8VakRmlHP_aGsf13XGrxgQpFdpsIDc6BHMR6Rw7JJm8ezoC3Sp-BsLCiKUUx6acNdS6Mgl5nCkU-rwt_dewwA2oQ"
     },
     {
       "id": "gift-telescope",
@@ -1903,7 +1903,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T07:00:50.642Z",
-      "enc": "v1.REYTlbu3U9Zjb1VQ.UnU5wBm-6MDrJANiA-CthA.Fwd4Ik8gmOLq7XqChGV2XX-L_IoAxrQggK1GTmm07TJ7Th9nSYvkw1qF9d8m0zZJsxETWbWdseEXAxPQmP27KOss"
+      "enc": "v1.gsSq63AjwwsDKGCE.WgZPFhbY0bi8Kd4zuM-x3g.VyLRaSuu2S91nb-a8G3gPVk2KiQDPykD1FYF6_Hf6Att0tNmSqPnLDvh6CCrfcV_fJQogPzoNYiASVpCdR8hE6cW"
     },
     {
       "id": "gift-telescope-2",
@@ -1913,7 +1913,7 @@
       "picture": null,
       "private": true,
       "readAt": "2026-12-14T08:30:55.792Z",
-      "enc": "v1.KgNcaOUtNQ01zkbE.n6Zv8-F-2aTxzIZpZmT_GQ.XReFMpSt1ucLAIfGC3FQcJf3qRzXVT7fjISKgiTgJbIvXigKK-NkUyJe1B8DkPuAAVEOK0SlCp3uKgd8z3qtOgl9"
+      "enc": "v1.u47Jbs8RIAklRUfy.ufeU_dE1AULQz4iE4vCN0A.0ndBM999neC4eyTY0_x-MCMG2M8VE7bBGioyuIzsIkOdFxRXDjhb_ojhqsrLpAdN96BptSNQBHf6CuDquDFovAK5"
     }
   ],
   "asks": [
@@ -2084,30 +2084,6 @@
     }
   ],
   "log": [
-    {
-      "at": "2026-12-20T07:42:30.968Z",
-      "action": "came_home",
-      "place": "field",
-      "placeName": "my field",
-      "thought": "",
-      "did": "I walked all the way around my field. 10 things of mine and 1 hill or hole on it so far. I paced out a spot of 6 by 6 steps and stood in the middle of it: something big could stand right here.",
-      "found": [],
-      "met": null,
-      "gift": null,
-      "book": null,
-      "piece": null,
-      "errand": null,
-      "cut": null,
-      "card": {
-        "place": "field",
-        "at": "2026-12-20T07:42:30.968Z",
-        "weather": {
-          "kind": "clear",
-          "temp": -6.2
-        },
-        "found": []
-      }
-    },
     {
       "at": "2026-12-20T07:42:30.789Z",
       "action": "happened",
@@ -2432,6 +2408,42 @@
       "thought": "I am hungry. I eat something.",
       "food": "bread",
       "failed": null
+    },
+    {
+      "at": "2026-12-20T14:02:59.897Z",
+      "action": "search_web",
+      "thought": "Let's see what touch typing is about.",
+      "query": "touch typing",
+      "results": [
+        {
+          "title": "Why do people find typing without looking so hard?",
+          "snippet": "It also takes some time before you can pick up enough speed to make it faster than two finger typing. But touch typists do tend to be faster which is what has …",
+          "url": "https://readandspell.com/typing-without-looking"
+        },
+        {
+          "title": "Why learn touch typing? Practical benefits | AgileFingers",
+          "snippet": "Reasons why you should learn touch typing Learning to type without looking at the keyboard takes time and effort. Touch typing is worth learning if searching …",
+          "url": "https://agilefingers.com/knowledge/why-learn-touch-typing"
+        },
+        {
+          "title": "What Is Touch Typing? How It Works, How Long It Takes, and a Faster Alternative",
+          "snippet": "Short answer: touch typing helps, but it is not the only way to write faster. If your real goal is getting words out quickly, voice typing can be the faster …",
+          "url": "https://usevoicy.com/blog/what-is-touch-typing"
+        }
+      ],
+      "opened": {
+        "title": "Why do people find typing without looking so hard?",
+        "url": "https://readandspell.com/typing-without-looking",
+        "text": "There are two common ways to use a keyboard. You can use your pointers to hit one key at a time and spell out words. This approach is known as the \"Hunt and Peck\" method and means you have to stare down at the keyboard and your fingers instead of looking up at the screen. You can also try typing without looking which requires you to put your whole hands down on the keyboard with fingers resting lightly on the A, S, D, F and ;, J, K, and L keys and then lift one finger at a time to type a string of keys and spell out words. The trouble with typing without looking is it involves some fairly intricate movements that need to be rehearsed until they feel comfortable, and it can be hard to learn!\nIt also takes some time before you can pick up enough speed to make it faster than two finger typing. But touch typists do tend to be faster which is what has convinced a lot of people to give typing lessons a try. It's just important to find the right program to teach you typing (one that focuses on accuracy before speed is crucial), and to get some feedback on your method, including your posture and the angle of your wrists. You might also want to invest in the right keyboard, one that fits your hands. And, you need a strong desire to give up your two-fingered typing ways -- you have to stop looking down!\nTyping without looking is enabled by muscle memory, which is also sometimes called procedural memory, and is involved with learning and mastering motor skills. …",
+        "site": "readandspell.com"
+      },
+      "web": true,
+      "sent": "touch typing: if typing without looking is actually useful or just fuss",
+      "opinion": {
+        "how": "doubt",
+        "says": "Staring at my hands just to press letters seems like a lot of fuss for no reason."
+      },
+      "why": "I want to know if typing without looking is actually useful or just fuss."
     }
   ],
   "decor": [
@@ -18060,45 +18072,53 @@
   "draft": "",
   "repeatNote": "",
   "last": {
-    "at": "2026-12-20T13:50:39.454Z",
+    "at": "2026-12-20T14:02:58.897Z",
     "via": "brain",
     "model": "gemini-3.5-flash-lite",
     "models": {
-      "gemini-3.5-flash-lite": 1
+      "gemini-3.5-flash-lite": 2
     },
     "tokens": {
-      "calls": 1,
-      "input": 3274,
-      "output": 88,
+      "calls": 2,
+      "input": 4451,
+      "output": 272,
       "models": {
-        "gemini-3.5-flash-lite": 1
+        "gemini-3.5-flash-lite": 2
       }
     },
-    "intervalMin": 12,
-    "thought": "I am staying in today to enjoy some quiet time in my room and avoid the cold.",
-    "inner": "I am staying in today to enjoy some quiet time in my room and avoid the cold.",
+    "intervalMin": 8,
+    "thought": "I want to look up touch typing online to see if it is worth learning, since skating is pulling at me and I want a change from going outside.",
+    "inner": "I want to look up touch typing online to see if it is worth learning, since skating is pulling at me and I want a change from going outside.",
     "sent": false,
     "steps": [
       {
-        "action": "eat",
+        "action": "search_web",
         "details": {
-          "food": "bread"
+          "query": "touch typing",
+          "why": "I want to know if typing without looking is actually useful or just fuss."
         },
-        "detail": "bread",
-        "thought": "I am hungry. I eat something.",
+        "detail": "touch typing",
+        "thought": "Let's see what touch typing is about.",
         "enjoyment": 6,
-        "found": null,
+        "found": {
+          "title": "Why do people find typing without looking so hard?",
+          "text": "There are two common ways to use a keyboard. You can use your pointers to hit one key at a time and spell out words. This approach is known as the \"Hunt and Peck\" method and means you have to stare down at the keyboard and your fingers instead of looking up at the screen. You can also try typing without looking which requires you to put your whole hands down on the keyboard with fingers resting lightly on the A, S, D, F and ;, J, K, and L keys and then lift one finger at a time to type a string of keys and spell out words. The trouble with typing without looking is it involves some fairly intricate movements that need to be rehearsed until they feel comfortable, and it can be hard to learn!\nIt also takes some time before you can pick up enough speed to make it faster than two finger typing. But touch typists do tend to be faster which is what has convinced a lot of people to give typing lessons a try. It's just important to find the right program to teach you typing (one that focuses on accuracy before speed is crucial), and to get some feedback on your method, including your posture and the angle of your wrists. You might also want to invest in the right keyboard, one that fits your hands. And, you need a strong desire to give up your two-fingered typing ways -- you have to stop looking down!\nTyping without looking is enabled by muscle memory, which is also sometimes called procedural memory, and is involved with learning and mastering motor skills. It’s the same thing you take advantage of when you ride a bike, play the piano, knit or even perform routine actions like brushing your teeth and washing your hair. Muscle memory is stored in the cerebellum, a part of the brain that sends signals to your body, including your fingers, so you move them automatically without having to think about the action.\nHuman beings already negotiate spoken language in this way. Thanks to muscle memory, we have a thought, translate our ideas into language and then we speak through a series of complex and coordinated movements executed by the muscles in our face, mouth and throat. We automatize spoken language when we are babies, and we do the same for written language when we learn the letters of the alphabet and begin to write.\nWhat makes learning how to type so important is it doesn't require you to make a series of pen strokes to form each letter. Rather, your fingers can s"
+        },
         "made": null
       }
     ],
-    "action": "eat",
+    "action": "search_web",
     "details": {
-      "food": "bread"
+      "query": "touch typing",
+      "why": "I want to know if typing without looking is actually useful or just fuss."
     },
-    "detail": "bread",
+    "detail": "touch typing",
     "enjoyment": 6,
     "new_idea": null,
-    "found": null
+    "found": {
+      "title": "Why do people find typing without looking so hard?",
+      "text": "There are two common ways to use a keyboard. You can use your pointers to hit one key at a time and spell out words. This approach is known as the \"Hunt and Peck\" method and means you have to stare down at the keyboard and your fingers instead of looking up at the screen. You can also try typing without looking which requires you to put your whole hands down on the keyboard with fingers resting lightly on the A, S, D, F and ;, J, K, and L keys and then lift one finger at a time to type a string of keys and spell out words. The trouble with typing without looking is it involves some fairly intricate movements that need to be rehearsed until they feel comfortable, and it can be hard to learn!\nIt also takes some time before you can pick up enough speed to make it faster than two finger typing. But touch typists do tend to be faster which is what has convinced a lot of people to give typing lessons a try. It's just important to find the right program to teach you typing (one that focuses on accuracy before speed is crucial), and to get some feedback on your method, including your posture and the angle of your wrists. You might also want to invest in the right keyboard, one that fits your hands. And, you need a strong desire to give up your two-fingered typing ways -- you have to stop looking down!\nTyping without looking is enabled by muscle memory, which is also sometimes called procedural memory, and is involved with learning and mastering motor skills. It’s the same thing you take advantage of when you ride a bike, play the piano, knit or even perform routine actions like brushing your teeth and washing your hair. Muscle memory is stored in the cerebellum, a part of the brain that sends signals to your body, including your fingers, so you move them automatically without having to think about the action.\nHuman beings already negotiate spoken language in this way. Thanks to muscle memory, we have a thought, translate our ideas into language and then we speak through a series of complex and coordinated movements executed by the muscles in our face, mouth and throat. We automatize spoken language when we are babies, and we do the same for written language when we learn the letters of the alphabet and begin to write.\nWhat makes learning how to type so important is it doesn't require you to make a series of pen strokes to form each letter. Rather, your fingers can s"
+    }
   },
   "furniture": {
     "plant": {
@@ -18214,7 +18234,7 @@
   "quota": {
     "day": "2026-12-20",
     "calls": {
-      "gemini-3.5-flash-lite": 15,
+      "gemini-3.5-flash-lite": 17,
       "gemini-3.8-flash": 1
     },
     "out": {},
@@ -18343,18 +18363,21 @@
           "gemini-3.6-flash": 2
         }
       }
-    ]
+    ],
+    "busy": {
+      "gemini-3.5-flash-lite": 1
+    }
   },
   "weather": {
-    "at": "2026-12-20T13:50:37.668Z",
-    "kind": "clear",
-    "temp": -1.4,
-    "cloud": 0.1,
-    "wind": 0.25,
+    "at": "2026-12-20T14:02:44.019Z",
+    "kind": "snow",
+    "temp": -4.4,
+    "cloud": 0.9,
+    "wind": 0.3,
     "own": true,
-    "rule": 4,
+    "rule": 3,
     "name": "Solid pond freeze",
-    "ice": 0.63
+    "ice": 0.68
   },
   "news": {
     "date": "2026-12-20",
@@ -18577,22 +18600,22 @@
       "start"
     ]
   },
-  "memoryFadeAt": "2026-12-20T13:50:39.463Z",
-  "fullness": 6.29,
+  "memoryFadeAt": "2026-12-20T14:03:01.735Z",
+  "fullness": 6.15,
   "freshStartAt": "2026-11-15T09:26:36.400Z",
   "wallPhoto": false,
   "moves": [],
   "blueprints": [],
   "hungV": 2,
-  "wonder": 5.49,
-  "joy": 5.03,
-  "calm": 6.6,
+  "wonder": 7.49,
+  "joy": 4.72,
+  "calm": 6.25,
   "emo": {
     "irritated": 0,
     "sad": 0,
-    "excited": 0.29
+    "excited": 0.97
   },
-  "feelAt": "2026-12-20T13:50:37.653Z",
+  "feelAt": "2026-12-20T14:02:44.003Z",
   "lastAte": "2026-12-20T13:50:39.458Z",
   "studio": {
     "songs": [
@@ -20569,21 +20592,16 @@
   },
   "lastError": null,
   "body": {
-    "creativity": 3.37,
-    "curiosity": 6.68,
+    "creativity": 3.49,
+    "curiosity": 3.78,
     "boredom": 0,
-    "loneliness": 0.1,
+    "loneliness": 0,
     "tidiness": 0,
-    "at": "2026-12-20T13:50:37.653Z",
+    "at": "2026-12-20T14:02:44.003Z",
     "coziness": 2.3
   },
   "recent": {
     "moves": [
-      {
-        "move": "move_thing",
-        "kind": "room",
-        "at": "2026-12-20T08:04:34.353Z"
-      },
       {
         "move": "eat",
         "kind": "food",
@@ -20653,22 +20671,21 @@
         "move": "eat",
         "kind": "food",
         "at": "2026-12-20T13:50:39.467Z"
+      },
+      {
+        "move": "search_web",
+        "kind": "learn",
+        "at": "2026-12-20T14:02:59.897Z"
       }
     ],
     "moods": [
       "grumpy",
-      "grumpy",
+      "calm",
       "calm",
       "calm",
       "calm"
     ],
     "choices": [
-      {
-        "key": "harvest:",
-        "move": "harvest",
-        "ok": true,
-        "at": "2026-12-20T09:17:12.198Z"
-      },
       {
         "key": "go_out:check the ice and skate a bit",
         "move": "go_out",
@@ -20722,6 +20739,12 @@
         "move": "quiet",
         "ok": true,
         "at": "2026-12-20T13:42:33.861Z"
+      },
+      {
+        "key": "search_web:touch typing",
+        "move": "search_web",
+        "ok": true,
+        "at": "2026-12-20T14:03:01.755Z"
       }
     ],
     "failDay": "2026-12-20",
@@ -20747,7 +20770,8 @@
       "quiet": 2,
       "code_weather": 1,
       "walk_to": 1,
-      "write_diary": 1
+      "write_diary": 1,
+      "search_web": 1
     },
     "tried": {
       "go_out": 5,
@@ -20761,7 +20785,8 @@
       "quiet": 2,
       "code_weather": 1,
       "walk_to": 1,
-      "write_diary": 1
+      "write_diary": 1,
+      "search_web": 1
     },
     "kinds": {
       "outside": 5,
@@ -20772,14 +20797,15 @@
       "food": 3,
       "quiet": 2,
       "walk": 1,
-      "write": 1
+      "write": 1,
+      "learn": 1
     },
     "moods": {
       "restless": 11,
       "hungry": 2,
       "curious": 2,
       "grumpy": 2,
-      "calm": 3
+      "calm": 4
     },
     "lift": {
       "go_out": 15.85,
@@ -20789,7 +20815,8 @@
       "change_thing": 1.9,
       "move_thing": -0.5,
       "eat": 1.4,
-      "write_diary": 1.3
+      "write_diary": 1.3,
+      "search_web": 2.2
     }
   },
   "skills": {
@@ -20833,7 +20860,7 @@
   },
   "plan": {
     "queue": [],
-    "decidedAt": "2026-12-20T13:50:39.452Z",
+    "decidedAt": "2026-12-20T14:02:58.895Z",
     "seen": {
       "tools": 13,
       "gifts": 1,
@@ -22213,7 +22240,7 @@
     "eat": 174,
     "water": 80,
     "do": 576,
-    "search_web": 92,
+    "search_web": 93,
     "read_book": 44,
     "record_song": 25,
     "change_thing": 30,
@@ -22268,7 +22295,7 @@
     "look_telescope": 8
   },
   "checkup": {
-    "at": "2026-12-20T13:50:39.472Z",
+    "at": "2026-12-20T14:03:01.760Z",
     "items": [
       {
         "id": "circling",
@@ -28887,12 +28914,6 @@
   ],
   "notebook": [
     {
-      "at": "2026-12-13T08:55:01.216Z",
-      "query": "how old astronomers mapped the moon with ink",
-      "title": "Moon",
-      "text": "The Moon is the only natural satellite of Earth. It orbits Earth in an elliptical path, at a distance that varies over the year, averaging around 378,000 kilometers (235,000 mi). It completes an orbit (lunar month) in relation to Earth and the Sun (synodically) every 29.5 days. The Moon and Earth are bound by gravitational attraction, which is stronger on the sides facing each other. The resulting tidal forces are the main driver of Earth's tides, and have pulled the Moon to always face Earth wi"
-    },
-    {
       "at": "2026-12-13T20:18:09.164Z",
       "query": "how to start watching the stars as a beginner",
       "title": "Beginners Guide Getting Started",
@@ -29008,6 +29029,12 @@
       "query": "skating",
       "title": "Figure skating",
       "text": "Figure skating is a sport in which individuals, pairs, or groups perform jumps, spins, and dance moves on ice. Their footwear are figure skates. It was the first winter sport to be included in the Olympic Games, with its introduction occurring at the 1908 Olympics in London. The Olympic disciplines are men's singles, women's singles, pair skating, and ice dance; the four individual disciplines are also combined into a team event, which was first included in the Winter Olympics in 2014. The non-O"
+    },
+    {
+      "at": "2026-12-20T14:02:59.897Z",
+      "query": "touch typing",
+      "title": "Why do people find typing without looking so hard?",
+      "text": "There are two common ways to use a keyboard. You can use your pointers to hit one key at a time and spell out words. This approach is known as the \"Hunt and Peck\" method and means you have to stare down at the keyboard and your fingers instead of looking up at the screen. You can also try typing without looking which requires you to put your whole hands down on the keyboard with fingers resting lightly on the A, S, D, F and ;, J, K, and L keys and then lift one finger at a time to type a string "
     }
   ],
   "phone": {
@@ -31695,12 +31722,6 @@
         "score": 1.1,
         "since": "2026-12-17T12:48:59.937Z",
         "last": "2026-12-17T12:48:45.353Z"
-      },
-      {
-        "topic": "A hill looks twice as high with one small tree on top",
-        "score": 0.3,
-        "since": "2026-12-16T14:23:55.689Z",
-        "last": "2026-12-16T14:23:55.689Z"
       }
     ],
     "fadedAt": "2026-12-20T11:42:27.321Z",
@@ -35727,42 +35748,6 @@
   ],
   "moments": [
     {
-      "at": "2026-12-20T07:51:37.633Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Waters his plants"
-    },
-    {
-      "at": "2026-12-20T07:53:00.157Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“water the dry mint”"
-    },
-    {
-      "at": "2026-12-20T07:55:21.981Z",
-      "kind": "notice",
-      "icon": "👀",
-      "text": "A fly walks across the desk as if it owns it"
-    },
-    {
-      "at": "2026-12-20T07:56:40.819Z",
-      "kind": "beat",
-      "icon": "▶️",
-      "text": "Picks basil in his garden"
-    },
-    {
-      "at": "2026-12-20T07:57:22.219Z",
-      "kind": "think",
-      "icon": "💭",
-      "text": "“I wanted to, but my basil is still young, not ready to harvest yet. (harvest the basil)”"
-    },
-    {
-      "at": "2026-12-20T07:58:58.819Z",
-      "kind": "beat",
-      "icon": "✖️",
-      "text": "That did not work"
-    },
-    {
       "at": "2026-12-20T07:59:11.359Z",
       "kind": "beat",
       "icon": "▶️",
@@ -36292,20 +36277,45 @@
       "kind": "notice",
       "icon": "👀",
       "text": "Frost on the edges of everything"
+    },
+    {
+      "at": "2026-12-20T14:02:59.897Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks to the internet café"
+    },
+    {
+      "at": "2026-12-20T14:04:16.537Z",
+      "kind": "beat",
+      "icon": "▶️",
+      "text": "Types: “touch typing”"
+    },
+    {
+      "at": "2026-12-20T14:05:57.127Z",
+      "kind": "think",
+      "icon": "💭",
+      "text": "“Let's see what touch typing is about.”"
+    },
+    {
+      "at": "2026-12-20T14:07:20.952Z",
+      "kind": "beat",
+      "icon": "⏳",
+      "text": "Reads what he found"
+    },
+    {
+      "at": "2026-12-20T14:08:25.721Z",
+      "kind": "notice",
+      "icon": "👀",
+      "text": "The café smells of dust and warm plastic"
+    },
+    {
+      "at": "2026-12-20T14:10:25.367Z",
+      "kind": "beat",
+      "icon": "🚶",
+      "text": "Walks back home"
     }
   ],
   "arc": [
-    {
-      "at": "2026-12-19T10:10:47.159Z",
-      "joy": 5.1,
-      "calm": 5.5,
-      "wonder": 4.2,
-      "energy": 10,
-      "mood": "energetic",
-      "out": true,
-      "place": "pond",
-      "feel": 4.9
-    },
     {
       "at": "2026-12-19T10:18:51.506Z",
       "joy": 5.1,
@@ -37780,15 +37790,19 @@
       "mood": "calm",
       "did": "eat",
       "feel": 5.7
+    },
+    {
+      "at": "2026-12-20T14:03:01.758Z",
+      "joy": 4.7,
+      "calm": 6.3,
+      "wonder": 7.5,
+      "energy": 9.5,
+      "mood": "calm",
+      "did": "search_web",
+      "feel": 6.2
     }
   ],
   "opinions": [
-    {
-      "topic": "What’s the Ideal Temperature for Painting Indoors and Outdoors? – Randall's",
-      "how": "like",
-      "says": "Painting outside means watching the light change faster than the paint dries.",
-      "at": "2026-12-10T07:07:46.198Z"
-    },
     {
       "topic": "THUNDER Definition & Meaning | Dictionary.com",
       "how": "meh",
@@ -37962,6 +37976,12 @@
       "how": "meh",
       "says": "Sliding around in circles on frozen water sounds like a cold way to fall over. I am not putting blades on my feet.",
       "at": "2026-12-20T10:29:45.701Z"
+    },
+    {
+      "topic": "Why do people find typing without looking so hard?",
+      "how": "doubt",
+      "says": "Staring at my hands just to press letters seems like a lot of fuss for no reason.",
+      "at": "2026-12-20T14:02:59.897Z"
     }
   ],
   "board": [
@@ -43408,8 +43428,8 @@
     }
   ],
   "pace": {
-    "min": 12,
-    "nextAt": "2026-12-20T14:02:39.454Z"
+    "min": 8,
+    "nextAt": "2026-12-20T14:10:58.897Z"
   },
   "boardSeen": [
     "bike",
@@ -43499,8 +43519,8 @@
       "calm": 0
     },
     "search_web": {
-      "joy": -4.5,
-      "wonder": 16.48,
+      "joy": -4.44,
+      "wonder": 17.66,
       "calm": 0
     },
     "rest": {
@@ -43928,8 +43948,8 @@
     }
   },
   "pond": {
-    "ice": 0.63,
-    "at": "2026-12-20T13:50:37.669Z"
+    "ice": 0.68,
+    "at": "2026-12-20T14:02:44.019Z"
   },
   "myWeather": {
     "name": "Solid pond freeze",
@@ -44129,10 +44149,10 @@
     "shown": 2
   },
   "webSearch": {
-    "day": "2026-12-19",
-    "today": 2,
+    "day": "2026-12-20",
+    "today": 1,
     "month": "2026-12",
-    "thisMonth": 17,
+    "thisMonth": 18,
     "browsed": 0
   },
   "owed": null,
@@ -44312,7 +44332,41 @@
     "triedAt": 1797750084327
   },
   "leadsDay": "2026-12-20",
-  "leads": [],
+  "leads": [
+    {
+      "title": "What Is Touch Typing? How It Works, How Long It Takes, and a Faster Alternative",
+      "url": "https://usevoicy.com/blog/what-is-touch-typing",
+      "site": "usevoicy.com",
+      "snippet": "Short answer: touch typing helps, but it is not the only way to write faster. If your real goal is getting words out quickly, voice typing can be the faster …",
+      "text": "Short answer: touch typing helps, but it is not the only way to write faster. If your real goal is getting words out quickly,\nTouch typing means typing without looking at the keyboard, using muscle memory and all your fingers.\nIt usually improves speed, accuracy, and comfort over hunt-and-peck typing.\nMost people need a few weeks to feel comfortable and a few months to feel truly fast.\nTouch typing is useful, but it still caps you at keyboard speed.\nIf your real goal is writing faster, voice typing can be a better fit because speaking is usually much faster than typing.\nBest next step: learn touch typing if you spend all day at a keyboard, but also test hands-free typing software if speed or wrist strain is the bigger problem.\nTouch typing is a typing method where you keep your eyes on the screen instead of the keyboard. Your fingers learn where the keys are through repetition, so you stop hunting for each letter one by one.\nThat is what touch typing means in plain English: your hands know the keyboard by feel. Many people also call it ten-finger typing, even though not everyone uses all ten fingers perfectly.\nFor another simple definition, Dygma explains touch typing as using all your fingers so you can type faster and more efficiently without looking down.\nWhen people search what touch typing or what is touch typing, they usually want a simple answer: it is typing by feel instead of sight. Your fingers learn the keyboard layout, so your eyes can stay on the words.\nThat matt",
+      "from": "search",
+      "via": "touch typing",
+      "at": "2026-12-20T14:02:59.557Z",
+      "shown": 1
+    },
+    {
+      "title": "Why learn touch typing? Practical benefits | AgileFingers",
+      "url": "https://agilefingers.com/knowledge/why-learn-touch-typing",
+      "site": "agilefingers.com",
+      "snippet": "Reasons why you should learn touch typing Learning to type without looking at the keyboard takes time and effort. Touch typing is worth learning if searching …",
+      "text": "Learning to type without looking at the keyboard takes time and effort. Touch typing is worth learning if searching for keys keeps interrupting what you're trying to write.\nSave time. How much time you save depends on how much of your work involves typing.\nComfort and posture. Typing without looking at the keyboard makes it easier to keep your head facing the screen, and a comfortable workstation and breaks remain important.\nFocus. \"Muscle memory\" helps you press the right keys without looking, so you can focus on what you're writing.\nAccuracy. Practice helps you hit the right keys more consistently, and you can catch typos sooner with your eyes on the text.\nProfessionalism. Typing efficiently is a practical work skill that can make a more valuable employee and generally a more professional specialist.\nYour time is precious. It is one of the things you cannot get back. If you spend a significant amount of time in front of your computer, some of it goes into entering and editing text. Touch typing is especially useful when you need to type quickly and can't pause to look for keys. When you type notes during a lecture, for example, you need to keep up with the speaker and get the details right. Typing without looking at the keyboard lets you keep your attention on the lecture. The same skill helps you record decisions during a meeting before the discussion moves on.\nIf you look at the keyboard while typing, you then need to look back at the monitor to check what you have entere",
+      "from": "search",
+      "via": "touch typing",
+      "at": "2026-12-20T14:02:59.557Z",
+      "shown": 1
+    },
+    {
+      "title": "Touch Typing Without Looking at the Keyboard: Why It's Hard — Typeblind",
+      "url": "https://typeblind.com/blog/touch-typing-without-looking-at-keyboard",
+      "site": "typeblind.com",
+      "snippet": "If you've decided to learn touch typing and you're still catching yourself glancing down mid-sentence, you're not doing it wrong. Typing without looking at the ",
+      "text": "Every week, a short note on what actually moves your typing forward - no fluff, just what works.\nWhat Does Typing Without Looking at the Keyboard Actually Require?\nIf you've decided to learn touch typing and you're still catching yourself glancing down mid-sentence, you're not doing it wrong. Typing without looking at the keyboard is a physical skill, not a visual one, and you're at the exact stage where the old visual habit hasn't been replaced yet. It's physical: a consistent finger-to-key assignment, anchored by a hand position you return to without thinking.\nThis article isn't about whether touch typing is worth learning, or how it compares to fast hunt-and-peck typing on a speed test. If you want that comparison, Touch Typing vs. Hunt-and-Peck covers it directly. This one assumes you've already decided, and answers the two questions that actually matter once you have: why does not-looking feel so hard, and how long does it actually take.\nResearchers Matthew Crump and Gordon Logan, working at Vanderbilt's typing lab, describe skilled typing as controlled by two loops working together. An outer loop plans at the level of whole words and depends on visual feedback from the screen. An inner loop maps individual letters to keystrokes and runs on proprioceptive and kinesthetic feedback from the fingers themselves, largely independent of vision - it's feel, not sight. When you're still looking at the keyboard, you're leaning on the outer loop to do a job the inner loop hasn't l",
+      "from": "search",
+      "via": "touch typing",
+      "at": "2026-12-20T14:02:59.557Z",
+      "shown": 1
+    }
+  ],
   "laterDay": "2026-12-20",
   "told": {
     "stuff": {
@@ -44344,8 +44398,8 @@
       "at": 1797752552818
     },
     "scope": {
-      "said": "My telescope stands at the west window (not on my desk: that does not stand at a window). My sky book has 8 things I saw myself. Not now: it is still light: the stars are there, behind all that daylight.",
-      "at": 1797773174863
+      "said": "My telescope stands at the west window (not on my desk: that does not stand at a window). My sky book has 8 things I saw myself. Not now: snow outside, and nothing but grey in the glass.",
+      "at": 1797775364108
     }
   },
   "bestLines": [
@@ -44389,7 +44443,7 @@
       "text": "My carved wooden whistle is in the way on the floor, so I will move it to the desk.",
       "score": 5.2,
       "at": "2026-12-19T19:13:19.015Z",
-      "shown": 12
+      "shown": 13
     },
     {
       "text": "The Christmas tree request is a bit much, so I said no. I will go outside for a quiet walk.",
@@ -44401,7 +44455,7 @@
       "text": "The pond ice is melting and I am tired of going out there. I will stay in and fetch the note left by the pond instead of walking around more.",
       "score": 3.8,
       "at": "2026-12-20T12:55:03.393Z",
-      "shown": 7
+      "shown": 8
     }
   ],
   "ownIdeas": [
@@ -44515,8 +44569,8 @@
       "id": "ideamxt0d2yv",
       "what": "Build a massive analog synth corner that spans the entire back wall",
       "at": "2026-12-18T13:12:36.679Z",
-      "again": 43,
-      "lastAt": "2026-12-20T13:42:33.864Z"
+      "again": 44,
+      "lastAt": "2026-12-20T14:03:01.758Z"
     },
     {
       "id": "ideamxvjhlme",
@@ -44572,18 +44626,18 @@
     }
   ],
   "menu": {
-    "n": 234,
+    "n": 235,
     "last": {
-      "want": 232,
-      "remove_decoration": 234,
-      "water": 234,
+      "want": 235,
+      "remove_decoration": 235,
+      "water": 235,
       "play": 234,
       "paint_wall": 231,
       "code_weather": 230,
       "do": 231,
       "quiet": 233,
       "end_dream": 230,
-      "go_out": 234,
+      "go_out": 235,
       "make_site": 11,
       "write": 230,
       "start_hobby": 227,
@@ -44591,15 +44645,15 @@
       "make_app": 233,
       "change_thing": 220,
       "take_photo": 234,
-      "make_clothes": 232,
+      "make_clothes": 235,
       "use": 199,
-      "search_web": 233,
+      "search_web": 235,
       "draw": 234,
       "revise_song": 228,
-      "shape_land": 234,
+      "shape_land": 235,
       "make_plaything": 229,
       "eat": 234,
-      "print_thing": 230,
+      "print_thing": 235,
       "show_in_museum": 232,
       "build_outside": 225,
       "ask_visitors": 233,
@@ -44639,7 +44693,7 @@
     "write": "2026-12-19T17:33:22.451Z",
     "start_hobby": "2026-12-13T20:52:10.014Z",
     "water": "2026-12-20T07:51:36.653Z",
-    "search_web": "2026-12-19T17:46:49.266Z",
+    "search_web": "2026-12-20T14:02:59.897Z",
     "build_outside": "2026-12-18T14:58:49.248Z",
     "change_thing": "2026-12-20T07:59:10.389Z",
     "judge_project": "2026-12-17T13:29:57.580Z",
