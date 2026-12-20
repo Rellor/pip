@@ -13916,3 +13916,9 @@ I am tired of going outside so much today, so I will stay in and have some quiet
 - do (by the window): Sit by the window and watch the snow.
 - mood: calm
 
+## 20/12/2026, 16:16:44
+I want to stay inside and code a new little app since my desk is full and it is snowing outside.
+> I want to stay inside and code a new little app since my desk is full and it is snowing outside.
+- make_app (tiny-snow-counter): Let's code a tiny snow counter.
+- mood: calm
+
