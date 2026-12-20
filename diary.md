@@ -13977,3 +13977,9 @@ I have been inside enough and want to look at the stars for a while.
 - do (look through my telescope at Albireo): Let's check Albireo through the west window.
 - mood: curious
 
+## 20/12/2026, 20:14:25
+My head is full from stargazing and the room feels cramped, so I want to dig that pit outside to clear my thoughts.
+> My head is full from stargazing and the room feels cramped, so I want to dig that pit outside to clear my thoughts.
+- go_out: I will go dig the steep pit near the back fence to see the frost layers.
+- mood: curious
+
