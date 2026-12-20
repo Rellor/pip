@@ -14001,3 +14001,10 @@ My desk is full and I want to organize my room by moving something to the small 
 - decorate (carved wooden whistle): I should move the carved wooden whistle to my small clumsy shelf to clear up space on my desk.
 - mood: curious
 
+## 20/12/2026, 22:15:00
+Before I slept I looked back at my week. I spent all week drifting between the cold yard and glowing screens, making far too much noise and broth. I hardly touched fresh paint or planted anything worth keeping.
+For tomorrow: Whittle a longer wooden shark body with a swept tail from scrap pine.; Haul flat slate rocks from the creek bed to line the rim of the new frost pit.; Paint a pale crooked crescent on the bare exterior boards of the shed..
+
+## 20/12/2026, 22:15:00
+Good night. Pip went to sleep.
+
