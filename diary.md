@@ -13762,3 +13762,9 @@ My legs want out after being inside for so long, and I want to check the frozen 
 - go_out (my field): Going outside to the field for a walk.
 - mood: restless
 
+## 20/12/2026, 07:43:32
+My plants need water and basil is ready to pick. Then I want to dig into that frost goal near the fence while I have energy.
+> My plants need water and basil is ready to pick. Then I want to dig into that frost goal near the fence while I have energy.
+- water (basil): water the dry basil
+- mood: restless
+
