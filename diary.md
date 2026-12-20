@@ -13779,3 +13779,9 @@ harvest the basil
 - do (stomp around the room once, then laugh at myself): That did not work out. I shake it off and stomp around the room once, then laugh at myself.
 - mood: restless
 
+## 20/12/2026, 07:59:10
+My room feels a bit too full and I want to clear some space by moving the workshop stool against the wall.
+> My room feels a bit too full and I want to clear some space by moving the workshop stool against the wall.
+- change_thing (workshop_stool): I will move the workshop stool against the wall so it is out of the way.
+- mood: restless
+
