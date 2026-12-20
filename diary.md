@@ -13862,3 +13862,9 @@ I am staying in because my room is cozy and quiet time settles me better than go
 - write_diary (The pond ice is thin and I am staying in today to enjoy the quiet room.): I will write a short entry in my diary about staying inside today.
 - mood: calm
 
+## 20/12/2026, 13:42:33
+I am staying in because my room is full of things to do and I have been outside enough today.
+> I am staying in because my room is full of things to do and I have been outside enough today.
+- do (by the window): I will sit quietly by the window and listen to the house.
+- mood: calm
+
