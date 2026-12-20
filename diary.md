@@ -13803,3 +13803,9 @@ I want to go skating since it keeps pulling at me, so I will head out to the pon
 - go_out (the pond): I want to go to the pond to skate.
 - mood: restless
 
+## 20/12/2026, 09:17:12
+My mint is fully grown, so I should harvest it. Then I want to go outside for a change.
+> My mint is fully grown, so I should harvest it. Then I want to go outside for a change.
+- harvest (mint): Harvest the mint since it is ready.
+- mood: restless
+
