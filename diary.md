@@ -13933,3 +13933,9 @@ Go outside to the doorstep
 - go_out (my doorstep): Go outside to the doorstep
 - mood: calm
 
+## 20/12/2026, 17:01:27
+I want to go to the green stone since I haven't been there today, and then head to my museum.
+> I want to go to the green stone since I haven't been there today, and then head to my museum.
+- go_out (the green stone): Going to the green stone for a change of place.
+- mood: calm
+
