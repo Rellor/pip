@@ -13886,3 +13886,9 @@ My room is full and I want to stay inside where it is quiet and warm.
 - do (sit by the desk and watch the snow fall past the window): I will just sit here and do nothing.
 - mood: calm
 
+## 20/12/2026, 14:19:13
+I am staying inside because it is snowing and I am tired of going out. I want a quiet moment by the window.
+> I am staying inside because it is snowing and I am tired of going out. I want a quiet moment by the window.
+- do (by the window): I will sit by the window and watch the snow.
+- mood: calm
+
