@@ -13785,3 +13785,9 @@ My room feels a bit too full and I want to clear some space by moving the worksh
 - change_thing (workshop_stool): I will move the workshop stool against the wall so it is out of the way.
 - mood: restless
 
+## 20/12/2026, 08:04:34
+The workshop stool is a bit in the way, so I want to move it against the wall where it belongs.
+> The workshop stool is a bit in the way, so I want to move it against the wall where it belongs.
+- move_thing (workshop_stool): Move the stool to the wall
+- mood: restless
+
