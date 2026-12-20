@@ -13971,3 +13971,9 @@ I am hungry and full of energy, so I want to eat something simple before staying
 - eat (bread): I will eat some bread and butter.
 - mood: energetic
 
+## 20/12/2026, 20:06:18
+I have been inside enough and want to look at the stars for a while.
+> I have been inside enough and want to look at the stars for a while.
+- do (look through my telescope at Albireo): Let's check Albireo through the west window.
+- mood: curious
+
