@@ -13850,3 +13850,9 @@ I am tired of going out to the pond and want some quiet time inside to work on m
 - do (write the weather of my world: Clear and cold with heavy frost so the pond finally freezes solid.): I will rewrite the weather program since the ice is not holding.
 - mood: grumpy
 
+## 20/12/2026, 13:26:20
+I want to answer the note about owls and stay inside for some quiet time.
+> I want to answer the note about owls and stay inside for some quiet time.
+- walk_to (computer): I'll answer Ilse's note about the owl.
+- mood: grumpy
+
