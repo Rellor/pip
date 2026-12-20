@@ -13773,3 +13773,9 @@ water the dry mint
 - water (mint): water the dry mint
 - mood: restless
 
+## 20/12/2026, 07:56:39
+harvest the basil
+- harvest (basil): harvest the basil
+- do (stomp around the room once, then laugh at myself): That did not work out. I shake it off and stomp around the room once, then laugh at myself.
+- mood: restless
+
