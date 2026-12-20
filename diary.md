@@ -13983,3 +13983,9 @@ My head is full from stargazing and the room feels cramped, so I want to dig tha
 - go_out: I will go dig the steep pit near the back fence to see the frost layers.
 - mood: curious
 
+## 20/12/2026, 21:03:02
+I have been inside enough for one day and the ice on the pond is holding. I want to go skating.
+> I have been inside enough for one day and the ice on the pond is holding. I want to go skating.
+- go_out: Going out to skate.
+- mood: curious
+
