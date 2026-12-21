@@ -14225,3 +14225,9 @@ I have been inside enough and need to look at something far away through the gla
 - do (look through my telescope at Hamal): Let's see what Hamal looks like tonight.
 - mood: focused
 
+## 21/12/2026, 21:21:41
+I want to have a quiet moment by the window because I have been outside for hours and my head needs a change.
+> I want to have a quiet moment by the window because I have been outside for hours and my head needs a change.
+- do (by the west window): Sit by the window and listen to the house.
+- mood: focused
+
