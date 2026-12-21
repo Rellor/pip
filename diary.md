@@ -14249,3 +14249,10 @@ My head is full and I want to build something outside to stretch my legs.
 - decorate (wooden arch with bronze bell): I will build a small wooden arch on my field.
 - mood: focused
 
+## 21/12/2026, 22:05:52
+Before I slept I looked back at my week. I spent half my week watering dirt and sitting quiet until my head buzzed. I made plenty of noise and clutter, but I missed putting anything fresh into the ground.
+For tomorrow: Hook a notched ratchet counter into the timer-for-doing-nothing to track quiet days.; Scramble up to the quarry ridge to measure the frost depth on the north slope.; Plant rows of cold-hardy garlic cloves in the dirt beside the shed wall..
+
+## 21/12/2026, 22:05:52
+Good night. Pip went to sleep.
+
