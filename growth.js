@@ -178,7 +178,7 @@ const YES_MOVES = [
   [/\b(cook|bake|soup|bread)\b/i, ['cook']],
   [/\b(clothes|hat|scarf|sweater|wear)\b/i, ['make_clothes']],
   [/\b(move|tidy|clean up|put away)\b/i, ['move_thing']],
-  [/\b(make|build|craft|carve|put up|set up|tree|decorate|decoration)\b/i, ['decorate']],
+  [/\b(make|build|craft|carve|put up|set up|tree|decorate|decoration)\b/i, ['decorate', 'build_outside']], // in his room, or out in his world (his room felt too full to him, three thoughts in a row, and the yes had only the room to offer)
 ];
 export const yesMoves = (s) => [...new Set((s.tasks ?? []).filter((t) => t.status === 'accepted').flatMap((t) => (YES_MOVES.find(([re]) => re.test(t.text ?? '')) ?? [null, []])[1]))];
 // The same, per thing he said yes to (for the line he reads): { id, moves }.
