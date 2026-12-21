@@ -14020,3 +14020,8 @@ I want to look at Jupiter through my west window and then continue carving my wo
 - do (look through my telescope at Jupiter): look at Jupiter
 - mood: curious
 
+## 21/12/2026, 07:15:14
+work on the whistle
+- do (go on building carved wooden whistle): work on the whistle
+- mood: curious
+
