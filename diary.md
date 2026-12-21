@@ -14219,3 +14219,9 @@ My head wants something different after being outside for hours, so I will write
 - do (write three proverbs that sound old but are mine: "Three Sayings for the Cold"): I will write three proverbs that sound old but are mine.
 - mood: focused
 
+## 21/12/2026, 21:13:29
+I have been inside enough and need to look at something far away through the glass.
+> I have been inside enough and need to look at something far away through the glass.
+- do (look through my telescope at Hamal): Let's see what Hamal looks like tonight.
+- mood: focused
+
