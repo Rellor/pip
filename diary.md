@@ -14014,3 +14014,9 @@ I am very hungry, so I will eat something first. Then I want to go skating since
 - eat (bread): I need to eat something first.
 - mood: hungry
 
+## 21/12/2026, 07:10:10
+I want to look at Jupiter through my west window and then continue carving my wooden whistle.
+> I want to look at Jupiter through my west window and then continue carving my wooden whistle.
+- do (look through my telescope at Jupiter): look at Jupiter
+- mood: curious
+
