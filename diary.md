@@ -14167,3 +14167,9 @@ I have been inside too long and my room feels a bit full, so I want to sit quiet
 - do (by the west window): Just sit and be quiet.
 - mood: focused
 
+## 21/12/2026, 17:15:07
+I have been inside too much and my room feels crowded, so I am heading out to the planetarium for some quiet space.
+> I have been inside too much and my room feels crowded, so I am heading out to the planetarium for some quiet space.
+- go_out (the planetarium): I need some air and space away from my desk.
+- mood: focused
+
