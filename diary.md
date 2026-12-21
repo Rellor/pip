@@ -14115,3 +14115,9 @@ I want some quiet time by the window to watch the snow.
 - do (by the west window): I want some quiet time by the window to watch the snow.
 - mood: hungry
 
+## 21/12/2026, 14:41:39
+My room is too crowded and I want to spend some quiet time inside rather than going out again.
+> My room is too crowded and I want to spend some quiet time inside rather than going out again.
+- write_diary (Quiet indoors is better than forcing another walk today.): I will write about staying in and sorting my thoughts.
+- mood: calm
+
