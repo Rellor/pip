@@ -14161,3 +14161,9 @@ The reading lamp turned out a bit lopsided and chunky, but it stands and gives l
 - go_out (the square): Go to the square.
 - mood: focused
 
+## 21/12/2026, 17:07:00
+I have been inside too long and my room feels a bit full, so I want to sit quietly by the window and listen to the house.
+> I have been inside too long and my room feels a bit full, so I want to sit quietly by the window and listen to the house.
+- do (by the west window): Just sit and be quiet.
+- mood: focused
+
