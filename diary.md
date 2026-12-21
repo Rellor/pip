@@ -14138,3 +14138,9 @@ I have been inside enough and want a quiet moment to sit and listen to the house
 - do (by the window): Sit by the window and listen.
 - mood: thoughtful
 
+## 21/12/2026, 15:22:58
+My room feels a bit too full, and I want a quiet change of place. I have not been to the library yet today, so I am heading out there.
+> My room feels a bit too full, and I want a quiet change of place. I have not been to the library yet today, so I am heading out there.
+- go_out (the library): Going to the library for a change of place.
+- mood: thoughtful
+
