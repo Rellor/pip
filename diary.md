@@ -14121,3 +14121,9 @@ My room is too crowded and I want to spend some quiet time inside rather than go
 - write_diary (Quiet indoors is better than forcing another walk today.): I will write about staying in and sorting my thoughts.
 - mood: calm
 
+## 21/12/2026, 14:57:11
+My hands itch to make something, and since I have finished my tasks for today, I want to work on my wooden whistle.
+> My hands itch to make something, and since I have finished my tasks for today, I want to work on my wooden whistle.
+- do (think about how to make the final details on the wooden whistle): I could not work it out yet.
+- mood: energetic
+
