@@ -14144,3 +14144,9 @@ My room feels a bit too full, and I want a quiet change of place. I have not bee
 - go_out (the library): Going to the library for a change of place.
 - mood: thoughtful
 
+## 21/12/2026, 16:29:10
+My room feels a bit too bare and the dark corners by the bed are bugging me. I want to build a lamp that actually gives some light there so I can read or just sit comfortably.
+> My room feels a bit too bare and the dark corners by the bed are bugging me. I want to build a lamp that actually gives some light there so I can read or just sit comfortably.
+- search_web (how to build a simple wooden reading lamp): I need to know how to construct a reliable lamp before I start hacking away at materials.
+- mood: focused
+
