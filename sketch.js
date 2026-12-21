@@ -42,7 +42,13 @@ function tryBox(state, details, [w, h, d], atMs) {
   const placed = designate({ ...state, decor: state.decor }, spec);
   const built = settle(sizeWords([{ shape: 'box', size: [w, h, d], pos: [0, h / 2, 0], rot: [0, 0, 0], color: '#888888' }], spec.name), { kind: undefined });
   const sized = out ? built.parts : roomScale(built.parts, spec);
-  const r = makeDecor(structuredClone(state.decor ?? []), { ...spec, ...placed, parts: sized, uses: [] }, atMs, atMs);
+  let r = makeDecor(structuredClone(state.decor ?? []), { ...spec, ...placed, parts: sized, uses: [] }, atMs, atMs);
+  // No top has room: the real thing is not refused for that either (it stands on the floor, or waits in his chest when
+  // it is tiny), so the plan must not stop him here. With every top full he could make no small thing at all.
+  if (!r.entry && /is full|no room left on/i.test(r.failed ?? '') && !/wall/i.test(r.failed ?? '')) {
+    const f = makeDecor(structuredClone(state.decor ?? []), { ...spec, on: undefined, wall: undefined, where: 'floor', x: undefined, z: undefined, next_to: undefined, parts: sized, uses: [] }, atMs, atMs);
+    if (f.entry) r = f;
+  }
   if (!r.entry) return { failed: r.failed ?? 'it does not fit' };
   const size = boxOf(r.entry.parts ?? sized)?.size ?? [w, h, d];
   return { entry: r.entry, fit: size.map((v) => v * (r.entry.scale ?? 1)), scale: Math.min(1, r.entry.scale ?? 1) }; // (the placing itself may have made it smaller to get it in)

@@ -66,7 +66,9 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   ok('he reads what Bas asks and says yes');
 
   home(read());
-  run({ PIP_FAKE_MOVE: 'decorate', PIP_FAKE_WHAT: 'a zq wooden bee' });
+  const dump = path.join(work, 'prompt.txt');
+  run({ PIP_FAKE_MOVE: 'decorate', PIP_FAKE_WHAT: 'a zq wooden bee', PIP_DUMP: dump });
+  assert.match(fs.readFileSync(dump, 'utf8'), /I said yes to, not done yet[\s\S]*\[xmas\][^\n]*\(I can do it now, with decorate\)/, 'his yes is in front of him, with the move that does it');
   assert.ok(read().decor.some((d) => d.name === 'a zq wooden bee'), read().log.at(-1)?.failed ?? 'no bee');
   assert.equal(task().status, 'accepted', 'making something else does not tick it off');
   ok('something else he makes does not count');
@@ -141,5 +143,29 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   assert.ok(g.program && g.file === 'made/a7.html' && g.from === 'computer', JSON.stringify(g));
   assert.ok(!s.apps.some((a) => a.id === 'a7') && s.apps.length === 39 && s.decor.some((d) => d.id === 'thing1'), 'the program went, the thing stayed');
   ok('no limit on programs; one he does not like is his to throw away');
+}
+// ---- what he said yes to can come true: the move that does it is on his list in every thought
+{
+  const { availableMoves } = await import('../moves.js');
+  const { yesMoves, yesMoveOf } = await import('../growth.js');
+  const live = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
+  Object.assign(live, { where: null, energy: 8, fullness: 8, last: { ...(live.last ?? {}), sleeping: false }, today: { ...(live.today ?? {}), done: {} } });
+  delete live.tired; delete live.resting; if (live.recent) live.recent.moves = [];
+  live.decor = live.decor.filter((d) => d.createdAt < '2026-12-01' || d.kind === 'outside'); // (not a day on which he made all he may)
+  const at = Date.parse(`${new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)}T10:00:00Z`);
+  const count = (s, name, short) => { let n = 0; for (let i = 0; i < 30; i++) if (availableMoves(structuredClone(s), { now: at + i * 1000, random: Math.random, short }).some((m) => m.name === name)) n++; return n; };
+  const task = (text, status = 'accepted') => ({ id: 't1', at: '2026-12-19T12:54:05Z', text, status, note: '' });
+  const yes = { ...live, tasks: [task(ASK)] };
+  assert.deepEqual(yesMoves(yes), ['decorate']);
+  assert.equal(count(yes, 'decorate', true), 30, 'his short list');
+  assert.equal(count(yes, 'decorate', false), 30, 'his long list');
+  assert.deepEqual(yesMoves({ tasks: [task(ASK, 'open')] }), [], 'only after he said yes');
+  assert.deepEqual(yesMoves({ tasks: [task(ASK, 'done')] }), []);
+  assert.deepEqual(yesMoveOf(task('Could you draw a picture of the pond?')), ['draw']);
+  assert.deepEqual(yesMoveOf(task('Can you write a small program that counts sheep?')), ['make_app']);
+  assert.deepEqual(yesMoveOf(task('Would you sing a song for me?')), ['record_song']);
+  assert.deepEqual(yesMoveOf(task('How are you today?')), []);
+  assert.equal(count({ ...live, tasks: [task('Could you draw a picture of the pond?')] }, 'draw', true), 30);
+  ok('a yes brings the move that does it onto his list, every thought');
 }
 console.log('asked: all good');

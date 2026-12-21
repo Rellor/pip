@@ -46,6 +46,22 @@ assert.ok(!stuffed.ok && /full/i.test(stuffed.why), JSON.stringify(stuffed));
 ok('a full room stops the plan with the reason, and no size is tried in vain');
 assert.deepEqual(SHRINK, [...SHRINK].sort((a, b) => b - a), 'the biggest size is tried first');
 
+// ---- every top is full: the plan does not stop him (the real thing would stand on the floor, or wait in his chest)
+{
+  const { makeDecor } = await import('../decor.js');
+  const desk = [];
+  for (const n of ['anvil', 'barrel', 'crate', 'drum', 'easel', 'fender', 'gong', 'harp', 'ingot', 'jug', 'kettle', 'ladle']) {
+    const r = makeDecor(desk, { name: n, on: 'desk', parts: [{ shape: 'box', size: [0.45, 0.3, 0.45], pos: [0, 0.15, 0], rot: [0, 0, 0], color: '#777777' }], uses: [{ label: 'x', text: 'x' }] }, t, t);
+    if (!r.entry) break;
+    desk.push({ ...r.entry, createdAt: old, at: old });
+  }
+  const refused = makeDecor(structuredClone(desk), { name: 'a wide tray', on: 'desk', parts: [{ shape: 'box', size: [0.45, 0.3, 0.45], pos: [0, 0.15, 0], rot: [0, 0, 0], color: '#777777' }], uses: [] }, t, t);
+  assert.match(refused.failed ?? '', /no room left on|is full/, 'the desk is full for a thing this size');
+  const plan = dryRun(state(desk), { what: 'a wide tray', on: 'desk' }, { wide: 0.3, high: 0.2, deep: 0.3 }, t);
+  assert.ok(plan.ok && /floor/.test(plan.label), JSON.stringify(plan));
+  ok('every top full: the plan still lets him make it (it stands on the floor)');
+}
+
 // ---- after the design: bigger than the budget is made smaller, its shape kept
 const big = [{ shape: 'box', size: [3, 2, 0.2], pos: [0, 1, 0], rot: [0, 0, 0], color: '#888' }, { shape: 'box', size: [0.4, 0.4, 0.4], pos: [0, 2.2, 0], rot: [0, 0, 0], color: '#888' }];
 const kept = keepWithin(big, [1.5, 1.2, 0.3]);
