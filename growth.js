@@ -168,6 +168,21 @@ export function untriedLines(s, offered = [], now = Date.now()) {
 // ---- A nudge from Bas: one line, one time. Bas points at something Pip can do ("your search reaches the whole web now").
 // It is put in front of him at his next thought, with the move on his list, and then it is gone. He still decides: he
 // does not have to. State: s.nudge = { move, line, left } (set by a one-time change, changes.js).
+// ---- What he said yes to: the move that does it is on his list. He said yes to "make a Christmas tree" and then, for
+// two days, decorate was on his list in 2 of 30 thoughts (his room has plenty), so the yes could not come true.
+const YES_MOVES = [
+  [/\b(draw|sketch|drawing|picture of)\b/i, ['draw']],
+  [/\b(code|program|app|game|website)\b/i, ['make_app']],
+  [/\b(song|music|tune|compose|sing)\b/i, ['record_song']],
+  [/\b(write|poem|story|fable|letter)\b/i, ['write']],
+  [/\b(cook|bake|soup|bread)\b/i, ['cook']],
+  [/\b(clothes|hat|scarf|sweater|wear)\b/i, ['make_clothes']],
+  [/\b(move|tidy|clean up|put away)\b/i, ['move_thing']],
+  [/\b(make|build|craft|carve|put up|set up|tree|decorate|decoration)\b/i, ['decorate']],
+];
+export const yesMoves = (s) => [...new Set((s.tasks ?? []).filter((t) => t.status === 'accepted').flatMap((t) => (YES_MOVES.find(([re]) => re.test(t.text ?? '')) ?? [null, []])[1]))];
+// The same, per thing he said yes to (for the line he reads): { id, moves }.
+export const yesMoveOf = (t) => (YES_MOVES.find(([re]) => re.test(t?.text ?? '')) ?? [null, []])[1];
 export const nudgeNow = (s) => (s.nudge?.move && (s.nudge.left ?? 0) > 0 ? [s.nudge.move] : []);
 export function nudgeLines(s, offered = []) {
   if (!s.nudge && s.nudgeNext) { s.nudge = s.nudgeNext; delete s.nudgeNext; } // one word at a time: the next one waited for its turn

@@ -49,7 +49,7 @@ import { postDrop, sweepDrops, dropLines, fetchJob, learnFrom, takeDeed, findDee
 import { placeOf } from './web/world.js';
 import { bestHits, searchPlan, thinHits, NO_USE } from './research.js';
 import { webKey, webLeft, countWeb, webSearch, webQuery, browseLeft } from './websearch.js';
-import { noteLesson, noteWorked, lessonsFor, lessonLines, saveRecipe, markProud, recipesFor, freshLines, untriedLines, nudgeLines, nudgeDone, darkLines, storageLines, placeLines, roomLines, noteResearch, notesFor, habitCap, habitLines } from './growth.js';
+import { noteLesson, noteWorked, lessonsFor, lessonLines, saveRecipe, markProud, recipesFor, freshLines, untriedLines, nudgeLines, nudgeDone, yesMoveOf, darkLines, storageLines, placeLines, roomLines, noteResearch, notesFor, habitCap, habitLines } from './growth.js';
 import { warn } from './warn.js';
 import { ensureSkills, practise, skillOf, level, skillLine, maxParts, maxBars } from './skills.js';
 import { ensureIntentions, markIntentions, letGoGoals } from './intent.js';
@@ -756,7 +756,7 @@ function brainContext(s, { soul, offered, reasons, unread, looking, grew, ownWor
     unsaid: unsaidReads(s).map(unsaidLine), // what he read and never said anything about (curiosity.js)
     unviewed: ownWork ? [] : unviewed(s, 3).map((u) => ({ name: u.item.name ?? u.item.title, what: u.kind, why: text(u.item.why, 120) })), // things he made and never said anything about: he catches up, three at a time (views.js)
     tasks: s.tasks.filter((t) => t.status === 'open').map((t) => `[${t.id}] ${text(t.text, 200)}`),
-    tasksYes: s.tasks.filter((t) => t.status === 'accepted').map((t) => `[${t.id}] ${text(t.text, 200)}`), // he said yes and has not done it yet: it stays in front of him (it was shown once, and then he forgot it)
+    tasksYes: s.tasks.filter((t) => t.status === 'accepted').map((t) => { const mv = yesMoveOf(t).filter((m) => offered.some((o) => o.name === m)); return `[${t.id}] ${text(t.text, 200)}${mv.length ? ` (I can do it now, with ${mv.join(' or ')})` : ''}`; }), // he said yes and has not done it yet: it stays in front of him (it was shown once, and then he forgot it)
     visitors: (s.visitors ?? []).filter((v) => !v.answer && !v.npc).slice(-2).map(visitorLine),
     notes: noteLines(s),
     gifts: unread.length > 0,

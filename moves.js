@@ -15,7 +15,7 @@ import { allMisplaced } from './placement.js';
 import { notHungry as notHungryReason } from './feelings.js';
 import { plantState, WATER_AGAIN_H, SLOTS_PER_GREENHOUSE, isGreenhouse } from './web/gardening.js';
 import { kindOf } from './body.js';
-import { noveltyBoost, untriedNow, nudgeNow, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
+import { noveltyBoost, untriedNow, nudgeNow, yesMoves, roomIsDark, needLampSpots, storageFull, darkLampOff } from './growth.js';
 import { restingMove, tiredOf } from './loops.js';
 import { canBrowse, interests, HOBBY_AT } from './curiosity.js';
 // The small free step ("do") was his way out: 7 to 22 times a day, more than any real move ("a quiet moment by the
@@ -296,7 +296,7 @@ function shortList(s, scored, now, random) {
   if (s.fullness <= 4) add(get('eat'));
   if (s.plan?.unread > 0 || get('tell')?.score >= 3) add(get('tell'));
   add(get('water'));
-  for (const n of [...nudgeNow(s), ...untriedNow(s, scored.map((x) => x.m.name), now)]) add(get(n));
+  for (const n of [...yesMoves(s), ...nudgeNow(s), ...untriedNow(s, scored.map((x) => x.m.name), now)]) add(get(n)); // (what he said yes to comes first: its move is there in every thought where it can work)
   if ((s.energy ?? 10) <= 3) add(get('rest'));
   add(get('go_out')); // going outside is always his own choice: it never drops off his list
   for (const i of (s.intent?.items ?? []).filter((x) => !x.done && !x.gone).slice(0, 3)) { // a goal he cannot do is no goal
@@ -359,7 +359,7 @@ export function availableMoves(s, { now = Date.now(), random = Math.random, shor
   const had = (m) => s.today?.done?.[m] ?? 0;
   const makeAtHome = scored.find((x) => HOME_MAKING.includes(x.m.name))?.m.name; // the one he would like most right now
   const codeNow = scored.find((x) => ['make_app', 'update_app'].includes(x.m.name))?.m.name; // writing code is always within reach, like a pencil (when his head is not resting)
-  const MUST = ['do', 'tell', 'want', 'go_out', ...(had('quiet') < QUIET_PUSHED ? ['quiet'] : []), ...(makeAtHome ? [makeAtHome] : []), ...(codeNow ? [codeNow] : []), ...(working(s).length ? [] : ['start_project']), 'build_on', 'dream_step', 'water', ...(s.fullness <= 4 ? ['eat'] : []), ...untriedNow(s, scored.map((x) => x.m.name), now), ...nudgeNow(s)]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry; a way to make something at home, to start a project when he has none, to go on with a big thing, to do something for his dream, and to water dry plants
+  const MUST = ['do', 'tell', 'want', 'go_out', ...(had('quiet') < QUIET_PUSHED ? ['quiet'] : []), ...(makeAtHome ? [makeAtHome] : []), ...(codeNow ? [codeNow] : []), ...(working(s).length ? [] : ['start_project']), 'build_on', 'dream_step', 'water', ...(s.fullness <= 4 ? ['eat'] : []), ...untriedNow(s, scored.map((x) => x.m.name), now), ...nudgeNow(s), ...yesMoves(s)]; // always a free move; when someone wrote or something is missing, a way to say so; and food when he is hungry; a way to make something at home, to start a project when he has none, to go on with a big thing, to do something for his dream, and to water dry plants
   for (const must of MUST) {
     const hit = scored.find((x) => x.m.name === must);
     if (!hit || pick.includes(hit)) continue;
