@@ -14056,3 +14056,9 @@ My room feels a bit too full and I want some quiet time to sit and look at the c
 - do (on the round rug): I will just sit and be quiet for a bit.
 - mood: restless
 
+## 21/12/2026, 09:45:48
+My room feels cluttered so I will clear off my desk, and I want to spend a moment on my star machine before I head out to the pond.
+> My room feels cluttered so I will clear off my desk, and I want to spend a moment on my star machine before I head out to the pond.
+- draw (The Frozen Pond): Get the desk surface clear.
+- mood: restless
+
