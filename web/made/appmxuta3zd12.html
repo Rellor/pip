@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss Timer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #121416;
+    color: #c4c9cc;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .card {
+    width: 100%;
+    max-width: 320px;
+    background: #1a1d20;
+    border: 1px solid #282d33;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #6d7580;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sound-btn {
+    background: transparent;
+    border: 1px solid #323842;
+    color: #8c95a3;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .sound-btn:hover { border-color: #555e6d; color: #d0d7e0; }
+  .timer-wrap {
+    text-align: center;
+    margin: 4px 0;
+  }
+  .timer {
+    font-size: 46px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #48505c;
+    letter-spacing: -0.02em;
+    transition: color 0.3s ease;
+  }
+  .timer.quiet { color: #8eb84b; text-shadow: 0 0 16px rgba(142, 184, 75, 0.25); }
+  .timer.moved { color: #b89154; }
+  .best-label {
+    font-size: 11px;
+    color: #5d6570;
+    margin-top: 2px;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    background: #131618;
+    border: 1px solid #242930;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    width: 240px;
+    height: 240px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    display: block;
+  }
+  .status {
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.4;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    color: #7b8491;
+  }
+  .status.quiet { color: #a4cd64; }
+  .status.moved { color: #d0aa6e; }
+  .coverage {
+    font-size: 10px;
+    color: #525a66;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="top-bar">
+    <span>Quiet Stone</span>
+    <button id="sound-btn" class="sound-btn" type="button">Sound: on</button>
+  </div>
+
+  <div class="timer-wrap">
+    <div id="timer" class="timer">00:00</div>
+    <div id="best" class="best-label">best stillness: 00:00</div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="rock" width="120" height="120"></canvas>
+  </div>
+
+  <div id="status" class="status">Rest your hands. Moss starts when you stop.</div>
+  <div id="coverage" class="coverage">0% covered</div>
+</div>
+
+<script>
+  const W = 120, H = 120;
+  const canvas = document.getElementById('rock');
+  const ctx = canvas.getContext('2d');
+  const imgData = ctx.createImageData(W, H);
+  const buf = new Uint32Array(imgData.data.buffer);
+
+  const timerEl = document.getElementById('timer');
+  const bestEl = document.getElementById('best');
+  const statusEl = document.getElementById('status');
+  const coverageEl = document.getElementById('coverage');
+  const soundBtn = document.getElementById('sound-btn');
+
+  // Colors: AABBGGRR
+  const palette = new Uint32Array([
+    0xff181613, // 0: EMPTY (canvas bg)
+    0xff545048, // 1: ROCK_BASE
+    0xff767066, // 2: ROCK_HI
+    0xff36332d, // 3: ROCK_SHADOW
+    0xff201e1a, // 4: ROCK_CRACK
+    0xff1e3d1a, // 5: MOSS_DEEP
+    0xff2d5926, // 6: MOSS_MID
+    0xff3d7a33, // 7: MOSS_LUSH
+    0xff5aa644, // 8: MOSS_BRIGHT
+    0xff7cd4ab  // 9: SPORE_FLORET
+  ]);
+
+  const grid = new Uint8Array(W * H);
+  const rockIndices = [];
+  const crackIndices = [];
+  const mossIndices = [];
+
+  let bestSec = 0;
+  if (typeof pip !== 'undefined') {
+    bestSec = parseInt(pip.load('moss_best', 0), 10) || 0;
+  }
+
+  let state = 'waiting'; // 'waiting', 'quiet', 'moved'
+  let lastDisturbTime = Date.now();
+  let quietStartTime = 0;
+  let lastChimeSec = 0;
+  let soundOn = true;
+  let audioCtx = null;
+
+  function formatTime(s) {
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
+  function formatWords(s) {
+    if (s < 60) return `${s}s`;
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return rem > 0 ? `${m}m ${rem}s` : `${m}m`;
+  }
+
+  bestEl.textContent = `best stillness: ${formatTime(bestSec)}`;
+
+  function initRock() {
+    grid.fill(0);
+    rockIndices.length = 0;
+    crackIndices.length = 0;
+    mossIndices.length = 0;
+
+    const cx = 60, cy = 64;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const dx = x - cx;
+        const dy = (y - cy) * 1.15;
+        const angle = Math.atan2(dy, dx);
+        const dist = Math.hypot(dx, dy);
+        const rMax = 44
+          + Math.sin(angle * 3 + 0.5) * 5
+          + Math.cos(angle * 5 - 0.7) * 3
+          + Math.sin(angle * 8) * 1.6;
+
+        if (dist <= rMax) {
+          const idx = y * W + x;
+          const lx = -0.65, ly = -0.75;
+          const nx = dx / rMax, ny = dy / rMax;
+          const dot = -(nx * lx + ny * ly);
+
+          let type = 1; // BASE
+          if (dot > 0.32 && dist > 7) type = 2; // HI
+          else if (dot < -0.22 || dist > rMax - 3.5) type = 3; // SHADOW
+
+          const c1 = Math.sin(x * 0.13 + Math.sin(y * 0.17) * 2.1);
+          const c2 = Math.cos(y * 0.15 - Math.cos(x * 0.11) * 1.7);
+          if (Math.abs(c1 + c2) < 0.21 && dist < rMax - 4) {
+            type = 4; // CRACK
+            crackIndices.push(idx);
+          }
+
+          grid[idx] = type;
+          rockIndices.push(idx);
+        }
+      }
+    }
+  }
+
+  function drawRock() {
+    for (let i = 0; i < W * H; i++) {
+      buf[i] = palette[grid[i]];
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function growMoss(sec) {
+    let chosen = -1;
+    if (mossIndices.length > 0 && Math.random() < 0.86) {
+      const p = mossIndices[Math.floor(Math.random() * mossIndices.length)];
+      const px = p % W;
+      const py = Math.floor(p / W);
+      const neighbors = [
+        (py - 1) * W + px,
+        (py + 1) * W + px,
+        py * W + (px - 1),
+        py * W + (px + 1)
+      ];
+      for (let i = neighbors.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [neighbors[i], neighbors[j]] = [neighbors[j], neighbors[i]];
+      }
+      for (const n of neighbors) {
+        if (n >= 0 && n < W * H) {
+          const val = grid[n];
+          if (val >= 1 && val <= 4) {
+            chosen = n;
+            break;
+          }
+        }
+      }
+    }
+
+    if (chosen === -1) {
+      if (crackIndices.length > 0 && Math.random() < 0.65) {
+        for (let tries = 0; tries < 10; tries++) {
+          const c = crackIndices[Math.floor(Math.random() * crackIndices.length)];
+          if (grid[c] >= 1 && grid[c] <= 4) { chosen = c; break; }
+        }
+      }
+      if (chosen === -1) {
+        for (let tries = 0; tries < 20; tries++) {
+          const r = rockIndices[Math.floor(Math.random() * rockIndices.length)];
+          if (grid[r] >= 1 && grid[r] <= 4) { chosen = r; break; }
+        }
+      }
+    }
+
+    if (chosen !== -1) {
+      let shade = 6;
+      const roll = Math.random();
+      if (sec > 45 && roll < 0.04) shade = 9;
+      else if (roll < 0.25) shade = 5;
+      else if (roll < 0.65) shade = 6;
+      else if (roll < 0.88) shade = 7;
+      else shade = 8;
+
+      grid[chosen] = shade;
+      mossIndices.push(chosen);
+    }
+  }
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playChime(freq) {
+    if (!soundOn) return;
+    initAudio();
+    if (!audioCtx) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.5);
+    } catch (e) {}
+  }
+
+  function playTap() {
+    if (!soundOn) return;
+    initAudio();
+    if (!audioCtx) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(95, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(32, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.13);
+    } catch (e) {}
+  }
+
+  function onDisturb(why) {
+    lastDisturbTime = Date.now();
+
+    if (state === 'quiet') {
+      const elapsedSec = Math.floor((Date.now() - quietStartTime) / 1000);
+      state = 'moved';
+      timerEl.className = 'timer moved';
+      playTap();
+
+      if (elapsedSec > bestSec) {
+        bestSec = elapsedSec;
+        bestEl.textContent = `best stillness: ${formatTime(bestSec)}`;
+        if (typeof pip !== 'undefined') pip.save('moss_best', bestSec);
+        statusEl.textContent = `New best: ${formatWords(elapsedSec)} of stillness.`;
+      } else if (elapsedSec >= 2) {
+        statusEl.textContent = `Moved after ${formatWords(elapsedSec)}. Rest hands to try again.`;
+      } else {
+        statusEl.textContent = 'Too quick to take root. Hands still, please.';
+      }
+      statusEl.className = 'status moved';
+    } else if (state !== 'moved') {
+      statusEl.textContent = 'Rest your hands to let moss grow.';
+      statusEl.className = 'status';
+    }
+  }
+
+  let lastX = null, lastY = null;
+  window.addEventListener('mousemove', (e) => {
+    if (lastX === null) { lastX = e.clientX; lastY = e.clientY; return; }
+    if (Math.hypot(e.clientX - lastX, e.clientY - lastY) > 3) {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      onDisturb('mouse');
+    }
+  });
+
+  window.addEventListener('mousedown', (e) => {
+    if (e.target.closest('#sound-btn')) return;
+    onDisturb('click');
+  });
+
+  window.addEventListener('touchstart', (e) => {
+    if (e.target.closest('#sound-btn')) return;
+    onDisturb('touch');
+  }, { passive: true });
+
+  window.addEventListener('touchmove', () => onDisturb('touch'), { passive: true });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === ' ') e.preventDefault();
+    if (e.key === 'm' || e.key === 'M') {
+      toggleSound();
+      return;
+    }
+    onDisturb('key');
+  });
+
+  window.addEventListener('blur', () => onDisturb('window blur'));
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? 'Sound: on' : 'Sound: muted';
+    if (soundOn) initAudio();
+  }
+  soundBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleSound();
+  });
+
+  initRock();
+  drawRock();
+
+  function frame() {
+    const now = Date.now();
+
+    if (state === 'waiting' || state === 'moved') {
+      if (now - lastDisturbTime >= 1200) {
+        state = 'quiet';
+        quietStartTime = now;
+        lastChimeSec = 0;
+        initRock();
+        drawRock();
+        timerEl.className = 'timer quiet';
+        statusEl.className = 'status quiet';
+        statusEl.textContent = 'Stillness found. Moss is spreading...';
+        playChime(294);
+      }
+    }
+
+    if (state === 'quiet') {
+      const elapsedSec = Math.floor((now - quietStartTime) / 1000);
+      timerEl.textContent = formatTime(elapsedSec);
+
+      const targetMoss = Math.min(
+        rockIndices.length - 12,
+        Math.floor(elapsedSec * 3 + Math.pow(elapsedSec, 1.28) * 0.7)
+      );
+      while (mossIndices.length < targetMoss) {
+        growMoss(elapsedSec);
+      }
+      drawRock();
+
+      const pct = Math.floor((mossIndices.length / rockIndices.length) * 100);
+      coverageEl.textContent = `${pct}% covered (${mossIndices.length} tufts)`;
+
+      if (elapsedSec > lastChimeSec) {
+        if (elapsedSec === 10) playChime(392);
+        else if (elapsedSec === 30) playChime(494);
+        else if (elapsedSec === 60) playChime(587);
+        else if (elapsedSec === 120) playChime(698);
+        else if (elapsedSec === 300) playChime(880);
+        lastChimeSec = elapsedSec;
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>
