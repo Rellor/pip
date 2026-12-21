@@ -14208,3 +14208,8 @@ Water the mint since it is dry.
 - water (mint): Water the mint since it is dry.
 - mood: focused
 
+## 21/12/2026, 20:59:21
+Harvest the ripe mint.
+- harvest (mint): Harvest the ripe mint.
+- mood: focused
+
