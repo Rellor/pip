@@ -68,7 +68,7 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   home(read());
   const dump = path.join(work, 'prompt.txt');
   run({ PIP_FAKE_MOVE: 'decorate', PIP_FAKE_WHAT: 'a zq wooden bee', PIP_DUMP: dump });
-  assert.match(fs.readFileSync(dump, 'utf8'), /I said yes to, not done yet[\s\S]*\[xmas\][^\n]*\(I can do it now, with decorate\)/, 'his yes is in front of him, with the move that does it');
+  assert.match(fs.readFileSync(dump, 'utf8'), /I said yes to, not done yet[\s\S]*\[xmas\][^\n]*\(I can do it now, with decorate( or build_outside)?\)/, 'his yes is in front of him, with the move that does it');
   assert.ok(read().decor.some((d) => d.name === 'a zq wooden bee'), read().log.at(-1)?.failed ?? 'no bee');
   assert.equal(task().status, 'accepted', 'making something else does not tick it off');
   ok('something else he makes does not count');
@@ -156,9 +156,10 @@ const ASK = 'It is almost Christmas. Would you like to make a Christmas tree? On
   const count = (s, name, short) => { let n = 0; for (let i = 0; i < 30; i++) if (availableMoves(structuredClone(s), { now: at + i * 1000, random: Math.random, short }).some((m) => m.name === name)) n++; return n; };
   const task = (text, status = 'accepted') => ({ id: 't1', at: '2026-12-19T12:54:05Z', text, status, note: '' });
   const yes = { ...live, tasks: [task(ASK)] };
-  assert.deepEqual(yesMoves(yes), ['decorate']);
+  assert.deepEqual(yesMoves(yes), ['decorate', 'build_outside']);
   assert.equal(count(yes, 'decorate', true), 30, 'his short list');
   assert.equal(count(yes, 'decorate', false), 30, 'his long list');
+  assert.ok(count(yes, 'build_outside', true) >= 25 && count(yes, 'build_outside', false) >= 25, 'and out in his world, when his room feels full to him');
   assert.deepEqual(yesMoves({ tasks: [task(ASK, 'open')] }), [], 'only after he said yes');
   assert.deepEqual(yesMoves({ tasks: [task(ASK, 'done')] }), []);
   assert.deepEqual(yesMoveOf(task('Could you draw a picture of the pond?')), ['draw']);
