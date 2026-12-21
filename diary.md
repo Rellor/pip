@@ -14098,3 +14098,9 @@ My room feels a bit full and I am hungry, but I want to step outside for a quiet
 - go_out (my doorstep): I will head to my doorstep for a moment.
 - mood: hungry
 
+## 21/12/2026, 13:31:38
+My room feels too full right now, so I want to go outside to the green stone for some quiet air.
+> My room feels too full right now, so I want to go outside to the green stone for some quiet air.
+- go_out (the green stone): Going out to the green stone.
+- mood: hungry
+
