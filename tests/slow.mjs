@@ -34,6 +34,7 @@ const prep = () => {
   state.plan = { ...(state.plan ?? {}), queue: [], decidedAt: null };
   state.intent = { day: new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Amsterdam' }), items: [] };
   state.lookBack = null;
+  state.tasks = (state.tasks ?? []).filter((t) => t.status !== 'accepted'); // (a yes of his that is still open comes first, with a making call: not what is counted here)
   fs.writeFileSync(path.join(work, 'web/state.json'), JSON.stringify(state));
 };
 const run = () => new Promise((resolve, reject) => execFile('node', ['pip.js'], { cwd: work, env, timeout: 120_000 }, (e, out, err) => (e ? reject(new Error(`${e.message}\n${out}\n${err}`)) : resolve(out))));

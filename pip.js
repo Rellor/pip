@@ -13,6 +13,7 @@ import { archiveOverflow } from './archive.js';
 import { loadSoul } from './soul.js';
 import { seal, unseal, sealSecret, sealState, unsealState, sealFields, PRIVATE } from './seal.js';
 import { applyChanges } from './changes.js';
+import { promiseFirst, taskWords } from './promise.js';
 import { noteIdea, ideaLines, ideaMade, fadeIdeas, sameIdea } from './ideas.js';
 import { cardsFor, cardText, noteLearned, learnedLines } from './howto.js';
 import { wantsTakes, pastWork, takesPrompt, takesSchema, pickTake, fakeTakes, laterLook } from './takes.js';
@@ -1856,6 +1857,13 @@ async function wakeUp() {
       answer.steps = realMaking(state, projectSteps(state, realProjectWork(state, answer.steps))); // pretending to do a project step ("do: sculpt the body") becomes the real step
       answer.steps = realDo(answer.steps, { has: instruments(state), canPlay: instruments(state).length > 0, canGo: (place) => !process.env.PIP_NO_OUT && !state.where && Boolean(canGo(state, place).ok) }); // (what he CAN do, not only what was on his list: when going out had dropped off the list he "walked to the pond" in a free step, six times, and never left his room) // and a "do" that is really playing his flute or going out is done for real (loops.js)
       answer.steps = await saidAgain(state, answer.steps); // the same free step a third time today: what does it really mean?
+      { // a yes is a promise: what he said yes to comes before his other steps, as soon as it can be done (promise.js)
+        const saidNo = (answer.tasks_answer ?? []).filter((a) => String(a?.answer).toLowerCase() === 'no').map((a) => String(a?.id ?? '').replace(/^[\s\["']+|[\s\]"']+$/g, ''));
+        // (the tests of other things run on his real data with a made-up answer: an open yes of his is not theirs to keep, so there it is on only when asked for)
+        const first = state.where || (process.env.PIP_FAKE && !process.env.PIP_PROMISE) ? { steps: answer.steps, kept: null } : promiseFirst(state, answer.steps, offered.map((m) => m.name), (move, details, thought) => toAnswer({ reason: '', mood: state.mood, moves: [{ move, details, thought }] }, offered.map((m) => m.name)).steps[0] ?? null, { saidNo });
+        answer.steps = first.steps;
+        if (first.kept) console.log(`   🤝 a yes is a promise: ${first.kept.own ? 'his own step for it goes first' : `the game puts it first (${first.kept.move}: ${first.kept.what})`} — "${text(first.kept.task.text, 70)}"`);
+      }
       answer.steps = hungerFirst(state, dropRestingDo(state, answer.steps), offered);
       choice = choiceOf(reply); // for the loop breaker
       via = 'brain';
@@ -2567,7 +2575,7 @@ async function wakeUp() {
   else {
     // A task counts as done only when a step that worked is about what the task names (the thing, or what it goes on / next to).
     // The game sees that itself: he does not have to report it (nothing in his answer could, so a "yes" stayed open for ever).
-    const wordsOf = (t) => (String(t).toLowerCase().match(/[a-z]{4,}/g) ?? []).filter((w) => !['please', 'could', 'would', 'make', 'put', 'your', 'that', 'this', 'with', 'from', 'room', 'next', 'move', 'have', 'right', 'left', 'wall', 'like', 'want', 'only', 'almost', 'about', 'some', 'something', 'thing', 'things', 'little', 'small', 'also', 'just', 'when', 'what', 'will', 'does', 'very', 'much', 'more', 'them', 'they', 'there', 'here', 'into', 'then', 'than'].includes(w));
+    const wordsOf = taskWords; // (promise.js: the same words decide what a yes is about)
     const saidYes = new Set((Array.isArray(answer.tasks_answer) ? answer.tasks_answer : []).filter((a) => String(a?.answer).toLowerCase() === 'yes').map((a) => String(a?.id ?? '').replace(/^[\s\["']+|[\s\]"']+$/g, '')));
     const mine = state.tasks.filter((t) => t.status === 'accepted' || (t.status === 'open' && saidYes.has(t.id))).map((t) => t.id);
     answer.tasks_done = [...new Set([...(Array.isArray(answer.tasks_done) ? answer.tasks_done : []), ...mine])].filter((id) => {
