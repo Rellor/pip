@@ -14321,3 +14321,10 @@ I want to go outside to the pond because the ice holds and skating is pulling at
 - go_out (the pond): I will go out to the pond for a skate.
 - mood: energetic
 
+## 22/12/2026, 11:35:13
+I want to harvest my basil since it is ripe, and then go to the library.
+> I want to harvest my basil since it is ripe, and then go to the library.
+- harvest (basil): Harvest the ripe basil.
+- do (look closely at something in my room I never really looked at): That did not work out. I shake it off and look closely at something in my room I never really looked at.
+- mood: curious
+
