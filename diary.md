@@ -14256,3 +14256,9 @@ For tomorrow: Hook a notched ratchet counter into the timer-for-doing-nothing to
 ## 21/12/2026, 22:05:52
 Good night. Pip went to sleep.
 
+## 22/12/2026, 07:00:26
+My room feels a bit too full and my legs want out, so I will go outside to the pond and then build something on my field.
+> My room feels a bit too full and my legs want out, so I will go outside to the pond and then build something on my field.
+- go_out (the pond): I want to walk out to the pond to check the ice.
+- mood: rested
+
