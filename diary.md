@@ -14340,3 +14340,9 @@ I am hungry and my stomach is rumbling, so I should eat something first before d
 - eat (butter): I need food.
 - mood: hungry
 
+## 22/12/2026, 12:42:43
+I have not planted the garlic yet, and I want to see what is on the board before I get stuck into a project.
+> I have not planted the garlic yet, and I want to see what is on the board before I get stuck into a project.
+- go_out (the shed wall): The garlic needs to go in the ground.
+- mood: energetic
+
