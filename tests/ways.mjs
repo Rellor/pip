@@ -110,6 +110,7 @@ const now = Date.parse('2026-12-14T10:00:00Z');
 // ---------- 2. the short list
 {
   const s = live();
+  s.tasks = (s.tasks ?? []).filter((t) => t.status !== 'accepted'); // (a yes of his that is still open keeps its moves on every list until it is done: counted in tests/asked.mjs, not here)
   let seed = 7;
   const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const long = availableMoves(s, { now, random });

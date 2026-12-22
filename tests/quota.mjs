@@ -39,6 +39,7 @@ state.inbox = (state.inbox ?? []).map((m) => ({ ...m, read: true })); // nobody 
 state.changes = [...new Set([...(state.changes ?? []), ...(await import('../changes.js')).CHANGES.map((c) => c.id)])]; // (a one-time change may bring a message from Bas: not in this test)
 state.changes = [...new Set([...(state.changes ?? []), '2026-11-15 greenhouse by the window, instruments by asking', '2026-11-15 old clothes put away', '2026-11-15 forget what was removed', '2026-11-15 fresh start'])]; // no one-time changes in this test
 state.plan = { ...(state.plan ?? {}), queue: [], decidedAt: null }; // the brain decides now
+state.tasks = (state.tasks ?? []).filter((t) => t.status !== 'accepted'); // (a yes of his that is still open comes first, with a making call: not what is counted here)
 state.intent = { day: new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Amsterdam' }), items: [] }; // goals already set today
 state.letterWeek = weekOf(); // (on a Sunday evening he would write his weekly letter with the big model: not what is counted here)
 fs.writeFileSync(path.join(work, 'web/state.json'), JSON.stringify(state));
