@@ -14651,3 +14651,9 @@ The desk is cluttered and the evening is cold, so staying in with some quiet wor
 - use (small clumsy shelf for the corner): I will move the fruit bowl to the small corner shelf to clear some desk space.
 - mood: focused
 
+## 23/12/2026, 21:37:45
+My hands itch to make something, but quiet time by the window suits me better than rushing out again.
+> My hands itch to make something, but quiet time by the window suits me better than rushing out again.
+- do (look through my telescope at Dubhe): I want to look at the stars through the north window.
+- mood: focused
+
