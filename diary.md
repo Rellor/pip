@@ -14539,3 +14539,9 @@ I have been to the frozen pond four times already and I am done with it. I will 
 - go_out (my doorstep): I will sit on my doorstep and watch the square.
 - mood: restless
 
+## 23/12/2026, 14:54:56
+I have been inside too long and my legs want out. I am going out to the square for a change.
+> I have been inside too long and my legs want out. I am going out to the square for a change.
+- go_out (the square): Going for a walk to the square
+- mood: restless
+
