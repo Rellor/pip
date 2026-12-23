@@ -14663,3 +14663,9 @@ I have been staring at the stars and my hands itch for quiet. I will sit by the 
 - do (north window): Sit by the window and listen to the cold night.
 - mood: focused
 
+## 23/12/2026, 21:54:02
+Skating has been pulling at me all day, so I might as well make it official.
+> Skating has been pulling at me all day, so I might as well make it official.
+- do (decide to try skating as a hobby): I will start skating as a proper hobby since I cannot stop thinking about it.
+- mood: focused
+
