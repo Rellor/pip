@@ -14574,3 +14574,9 @@ The night sky is clear and I want to check the stars before doing anything else.
 - do (look through my telescope at Alioth): Let's look at Alioth through the north window.
 - mood: restless
 
+## 23/12/2026, 16:53:58
+Stars are cold points in the black, but my mind is on that Moog synth again.
+> Stars are cold points in the black, but my mind is on that Moog synth again.
+- draw (Moog synthesizer schematic): I will sketch the layout for the synth circuits.
+- mood: focused
+
