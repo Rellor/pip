@@ -14568,3 +14568,9 @@ The kitchen has onions and mint, so a simple warm meal sounds right before the e
 - cook: Putting together a warm soup with what is in the pantry and a quick stop for bread.
 - mood: restless
 
+## 23/12/2026, 16:38:31
+The night sky is clear and I want to check the stars before doing anything else.
+> The night sky is clear and I want to check the stars before doing anything else.
+- do (look through my telescope at Alioth): Let's look at Alioth through the north window.
+- mood: restless
+
