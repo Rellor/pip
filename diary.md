@@ -14872,3 +14872,10 @@ I have been to the pond too many times today and need to stay in for some quiet 
 - do (by the window): I will sit by the window and listen to the house.
 - mood: quiet
 
+## 24/12/2026, 22:10:47
+Before I slept I looked back at my week. I spent far too much time pacing around outside and watering things without finishing a proper project. My room is crammed full of junk and I missed doing real work.
+For tomorrow: Shave down the left post of the wooden arch so both sides match.; Explore the dark gully behind the creek to see where the frozen mud ends.; Take a sharp photo of the frost pattern on the north rock face before noon..
+
+## 24/12/2026, 22:10:47
+Good night. Pip went to sleep.
+
