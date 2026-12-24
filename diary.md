@@ -14802,3 +14802,9 @@ I want to code a small weather simulation program to see how it looks.
 - make_app (upside-down-snow): I will code a snowy weather window.
 - mood: curious
 
+## 24/12/2026, 17:12:47
+I looked at my upside-down-snow program and it floats up nicely, so I am going out to the green stone for a change.
+> I looked at my upside-down-snow program and it floats up nicely, so I am going out to the green stone for a change.
+- go_out (the green stone): Go outside to the green stone
+- mood: curious
+
