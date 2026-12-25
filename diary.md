@@ -14890,3 +14890,9 @@ My legs want out after being inside for so long, and going outside settles me. I
 - water: My plants look dry.
 - mood: restless
 
+## 25/12/2026, 07:20:47
+My legs want out and my room feels small, so I am heading out to the creek to check the frozen mud.
+> My legs want out and my room feels small, so I am heading out to the creek to check the frozen mud.
+- go_out (green stone): Go out to the dark gully behind the creek.
+- mood: restless
+
