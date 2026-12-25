@@ -15134,3 +15134,10 @@ The carved wooden whistle is still stuck where it was, so I am going to move it 
 - eat (carrots): I need to put the carved wooden whistle on a shelf with space.
 - mood: grumpy
 
+## 25/12/2026, 22:09:30
+Before I slept I looked back at my week. I spent all week pacing around outside and staring at screens. I missed getting my hands dirty with real projects instead of just wandering.
+For tomorrow: Record the wind rattling against the copper drone tree using my sound collector.; Follow the frozen creek past the dark gully to see where the water disappears.; Whittle a wooden spinner out of pine to launch across the frozen duck pond..
+
+## 25/12/2026, 22:09:30
+Good night. Pip went to sleep.
+
