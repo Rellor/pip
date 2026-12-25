@@ -15103,3 +15103,9 @@ I am full of energy and want to stay in my room to build a clock that runs for a
 - do (do a silly little dance to shake it off): That did not work out. I shake it off and do a silly little dance to shake it off.
 - mood: restless
 
+## 25/12/2026, 21:32:55
+The sulfur reading lamp is still annoying me. I will go fix it properly instead of messing around.
+> The sulfur reading lamp is still annoying me. I will go fix it properly instead of messing around.
+- decorate (soldered brass reading lamp): Fix the lamp right.
+- mood: grumpy
+
