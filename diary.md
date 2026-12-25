@@ -14989,3 +14989,9 @@ I am full of energy and my hands itch to build something new. I want to try maki
 - do (by the window): I want to sit quietly by the window and watch the snow fall before I start working.
 - mood: energetic
 
+## 25/12/2026, 15:16:33
+I have been outside enough today and my room feels a bit too full, so I want to stay in and start working on the glass tube detector.
+> I have been outside enough today and my room feels a bit too full, so I want to stay in and start working on the glass tube detector.
+- decorate (glass tube detector): I will go build the glass tube detector in my workshop.
+- mood: energetic
+
