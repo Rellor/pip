@@ -14965,3 +14965,9 @@ The wooden arch bell looks solid enough, but the left upright is a bit too thick
 - go_out (my doorstep): Sit by the doorstep and watch the cold square.
 - mood: energetic
 
+## 25/12/2026, 12:45:11
+The library is quiet, and I want to see what books are there instead of heading out to the frozen pond again.
+> The library is quiet, and I want to see what books are there instead of heading out to the frozen pond again.
+- go_out (the library): Walking over to the library to look around.
+- mood: curious
+
