@@ -15065,3 +15065,9 @@ I want to look through the telescope at Eltanin since the sky is clear and cold.
 - do (look through my telescope at Eltanin): Checking the north sky.
 - mood: thoughtful
 
+## 25/12/2026, 20:09:38
+My hands itch to make something, so I am going to draw a still life of the things on my desk.
+> My hands itch to make something, so I am going to draw a still life of the things on my desk.
+- draw (desk mess still life): I want to draw the clutter on my desk.
+- mood: restless
+
