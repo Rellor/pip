@@ -14995,3 +14995,9 @@ I have been outside enough today and my room feels a bit too full, so I want to 
 - decorate (glass tube detector): I will go build the glass tube detector in my workshop.
 - mood: energetic
 
+## 25/12/2026, 15:59:29
+The glass tube detector came out a bit wobbly on one side, so I want to tweak it to sit right.
+> The glass tube detector came out a bit wobbly on one side, so I want to tweak it to sit right.
+- water: My plants look dry.
+- mood: energetic
+
