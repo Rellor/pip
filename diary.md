@@ -15071,3 +15071,9 @@ My hands itch to make something, so I am going to draw a still life of the thing
 - draw (desk mess still life): I want to draw the clutter on my desk.
 - mood: restless
 
+## 25/12/2026, 20:11:36
+I want to look at the drawing I just made of my desk mess and see if it actually captures the clutter.
+> I want to look at the drawing I just made of my desk mess and see if it actually captures the clutter.
+- go_out: check board
+- mood: restless
+
