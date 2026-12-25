@@ -15077,3 +15077,10 @@ I want to look at the drawing I just made of my desk mess and see if it actually
 - go_out: check board
 - mood: restless
 
+## 25/12/2026, 20:20:00
+The desk is too cluttered with things, so moving something to the shelf will clear up space.
+> The desk is too cluttered with things, so moving something to the shelf will clear up space.
+- phone: Clearing space on the desk by putting the fruit bowl on the small shelf.
+- do (stomp around the room once, then laugh at myself): That did not work out. I shake it off and stomp around the room once, then laugh at myself.
+- mood: restless
+
