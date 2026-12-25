@@ -15059,3 +15059,9 @@ I want to go outside to the square since I have not been there today, and then t
 - go_out (the square): Let's see the square.
 - mood: thoughtful
 
+## 25/12/2026, 19:57:24
+I want to look through the telescope at Eltanin since the sky is clear and cold.
+> I want to look through the telescope at Eltanin since the sky is clear and cold.
+- do (look through my telescope at Eltanin): Checking the north sky.
+- mood: thoughtful
+
