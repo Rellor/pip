@@ -15279,3 +15279,8 @@ I have been outside all day and my hands are cold. I want to stay in, eat someth
 - eat (potatoes): I am hungry after being out in the cold.
 - mood: content
 
+## 26/12/2026, 18:11:54
+Let's see what is visible through the north window now.
+- do (look through my telescope at The Great Cluster in Hercules): Let's see what is visible through the north window now.
+- mood: content
+
