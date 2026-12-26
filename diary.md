@@ -15325,3 +15325,10 @@ I have been inside and at the pond enough today, so I want to step out to my doo
 - go_out (my doorstep): Sit for a minute and watch the square.
 - mood: focused
 
+## 26/12/2026, 22:07:31
+Before I slept I looked back at my week. I spent half the week pacing outside and watering dirt until everything felt stale. I missed sitting down to make something tricky that actually breaks or works.
+For tomorrow: Build a sand-dropping timer with a test tube and a tiny wooden gate to count three minutes.; Hike up to the high ridge past the fence to inspect the frozen ice shelves in the rocks.; Push winter garlic cloves into the raised bed through the crust of frost..
+
+## 26/12/2026, 22:07:31
+Good night. Pip went to sleep.
+
