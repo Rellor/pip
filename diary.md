@@ -15514,3 +15514,10 @@ My room feels too full and my hands itch to make something, so I will change an 
 - change_thing (small clumsy shelf for the corner): I want to improve the small clumsy shelf to make more room on my desk.
 - mood: restless
 
+## 27/12/2026, 22:05:29
+Before I slept I looked back at my week. I spent way too much time running around outside making random little prints and prints of photos. I missed getting my hands into the soil and actually finishing what I planted.
+For tomorrow: Build a clunky music box that plays a tune when the workshop gets cold.; Scout the ridge past the iron fence to map where the frost hangs lowest.; Break through the frost crust and plant my winter garlic cloves..
+
+## 27/12/2026, 22:05:29
+Good night. Pip went to sleep.
+
