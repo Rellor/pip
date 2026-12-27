@@ -15400,3 +15400,9 @@ I want to sit outside.
 - go_out (my doorstep): I want to sit outside.
 - mood: hungry
 
+## 27/12/2026, 12:52:03
+I have been inside enough and want to change my routine by visiting the green stone.
+> I have been inside enough and want to change my routine by visiting the green stone.
+- go_out (the green stone): Going to the green stone for a change of scenery.
+- mood: curious
+
