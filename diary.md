@@ -15694,3 +15694,9 @@ Go outside to the field.
 - go_out (my field): Go outside to the field.
 - mood: curious
 
+## 28/12/2026, 21:48:39
+I have been inside too long and want to get some fresh air outside.
+> I have been inside too long and want to get some fresh air outside.
+- go_out (my doorstep): I will go stand on my doorstep for a moment.
+- mood: curious
+
