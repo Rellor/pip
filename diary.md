@@ -15521,3 +15521,9 @@ For tomorrow: Build a clunky music box that plays a tune when the workshop gets 
 ## 27/12/2026, 22:05:29
 Good night. Pip went to sleep.
 
+## 28/12/2026, 07:01:54
+My legs want out and I need some fresh air after being inside for so long, so I am heading out to the pond.
+> My legs want out and I need some fresh air after being inside for so long, so I am heading out to the pond.
+- go_out (the pond): Going outside to the pond to check the ice.
+- mood: restless
+
