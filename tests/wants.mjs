@@ -37,7 +37,7 @@ ok('drop_want: he crosses a want off his list himself');
 const build = byName('build_outside');
 assert.ok(MAKER_MOVES.includes('build_outside'));
 const empty = build.line(fresh());
-assert.ok(empty.length < 240 && /nothing of mine stands there yet/.test(empty) && /on my field/.test(empty) && /metres/.test(empty), empty);
+assert.ok(empty.length < 240 && /nothing of mine stands there yet/.test(empty) && /my land, north side/.test(empty) && /metres/.test(empty), empty);
 assert.doesNotMatch(build.line(fresh({ decor: [{ kind: 'outside', name: 'tower' }] })), /nothing of mine/);
 assert.ok(build.when(fresh(), now) && build.score(fresh()) > build.score(fresh({ decor: [{ kind: 'outside', name: 'tower' }] })), 'an empty world invites more');
 const b = toAnswer({ moves: [{ move: 'build_outside', details: { what: 'a giant wooden clock', why: 'I dreamed of it', where: 'by the pond', metres: 6 }, thought: 'x' }], reason: 'r', mood: 'calm' }, ['build_outside']).steps[0];

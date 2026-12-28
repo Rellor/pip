@@ -3,7 +3,7 @@
 // wall. When Pip does not say where a new thing goes, it goes to its right place. He may put it somewhere else (it is his
 // room), but then he notices it would be better elsewhere, and putting it right is offered to him.
 import { placeFor } from './web/lighting.js';
-import { supportsInfo, sizeOf, fitsOnATop, accessProblem, coverKind, coverTarget, freeSpaceOn, MIN_SHRINK, isOutside, saysOutside, outsideThings, outsidePlaces, outsideChoice, outsideIn, MAX_OUTSIDE, wallRoom } from './decor.js';
+import { supportsInfo, sizeOf, fitsOnATop, accessProblem, coverKind, coverTarget, freeSpaceOn, MIN_SHRINK, isOutside, saysOutside, outsideThings, outsidePlaces, outsideChoice, outsideIn, MAX_OUTSIDE, wallRoom, landNote } from './decor.js';
 import { BUILD_MAX } from './web/town.js';
 import { unlockedKeys, knownKeys } from './world.js';
 import { box, ROOM_SCALE } from './scale.js';
@@ -158,7 +158,8 @@ export function spotNote(s, details = {}) {
     const n = outsideThings(decor).length;
     const places = outsidePlaces([...new Set([...unlockedKeys(s), ...knownKeys(s)])]).filter((x) => x !== 'on my land');
     const chosen = outsideChoice(details.where ?? outsideIn(said), null);
-    return `WHERE IT WILL GO: outside, at a place I pick myself. I name it in "where". "outside" alone is my own land beside the square (46 x 34 m). Or "outside" and a place of my world, like "outside by the pond". The places: ${places.join(', ')}. I can add a side: "outside left of the pond", "outside behind the library". If it fits there, it stands there; if it does not, I hear why and pick again.${chosen && chosen !== 'outside' ? ` I said: "${chosen}".` : ''}
+    const out = outsideThings(decor).slice(-6).map((d) => d.name);
+    return `WHERE IT WILL GO: outside, at a place I pick myself. I name it in "where". "outside" alone is my own land beside the square: the game finds it a free place with air around it (small things near the square, big ones further back). ${landNote(decor)} Or "outside" and a place of my world, like "outside by the pond". The places: ${places.join(', ')}. I can add a side or a part: "outside left of the pond", "outside behind the library", "outside in the east part of the north field".${out.length ? ` Or next to a thing of mine out there: "outside next to my ${out.at(-1)}" (out there stand: ${out.join(', ')}).` : ''} A thing stands best where it is used, and with what it belongs to: a bench where there is something to look at, a shelter by what it shelters. If it fits there, it stands there; if it does not, I hear why and pick again.${chosen && chosen !== 'outside' ? ` I said: "${chosen}".` : ''}
 HOW BIG: out there a thing can be bigger than a house (up to ${BUILD_MAX.w} m wide and ${BUILD_MAX.h} m high). I design it from shapes as always, and say its real size with "metres": its longest side in metres (a bench 2, a shed 4, a house 9, a tower 16). Without "metres" it is built like a thing for my room.
 Everyone who walks by sees it from all sides, so I give it a back too. It stands on the ground: it needs feet or a base. ${n ? `${n} of my things stand${n === 1 ? 's' : ''} outside` : 'Nothing of mine stands outside yet'} (room for ${MAX_OUTSIDE}).`;
   }
