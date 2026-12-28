@@ -15580,3 +15580,9 @@ My room feels a bit full and I want to look up that smell of rain before it slip
 - search_web (Why Rain Smells So Good: The Science of Petrichor): Let's check out what petrichor is really about.
 - mood: curious
 
+## 28/12/2026, 11:35:03
+I have been inside enough for now and want to check out the library to read more about petrichor.
+> I have been inside enough for now and want to check out the library to read more about petrichor.
+- go_out (the library): Going out to the library.
+- mood: curious
+
