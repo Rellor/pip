@@ -256,7 +256,7 @@ export const BUILD_PLACES = [
   { key: 'south', name: 'in the south field', words: /\bsouth(ern)? field\b/i, at: [6, 55], half: [0, 0] },
   { key: 'park', name: 'in the meadow by the pond', words: /\b(park|meadow)\b/i, at: [-46, 40], half: [0, 0], wide: true },
   { key: 'square', name: 'beside the square', words: /\b(village )?square\b|\bnotice board\b/i, at: [(SQUARE.x0 + SQUARE.x1) / 2, (SQUARE.z0 + SQUARE.z1) / 2], half: [18.6, 12.6], side: [1, 0], wide: true },
-  { key: 'street', name: 'in front of my house', words: /\b(street|my (front )?door|my house|my home|doorstep)\b/i, at: [-3.2, 4.2], half: [0, 0], wide: true }, // (the grass in front of his own house, beside his garden path)
+  { key: 'street', name: 'in front of my house', words: /\b(street|my (front )?door|my house|my home|doorstep)\b/i, at: [-1, 4.2], half: [0, 0], wide: true }, // (the grass in front of his own house, beside his garden path)
 ];
 // "outside by the pond", "in the meadow", "beside the square" -> the place he means (null for a plain "outside").
 export function buildPlace(text) {

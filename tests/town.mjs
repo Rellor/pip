@@ -76,7 +76,7 @@ const onPlot = (e) => { const [w, , d] = sizeOf(e); const x = e.pos[0] - TOWN_X;
 const mill = add({ name: 'tall windmill', where: 'outside', parts: cube(2.5, 3.2, 2.5) }).entry;
 assert.ok(onPlot(mill) && mill.scale === 1, `a big thing keeps its size out there: ${mill.label}`);
 assert.match(mill.label, /outside on my land/);
-assert.ok(mill.pos[0] - TOWN_X > PLOT.x0 + 4 && Math.abs(mill.pos[2] - (PLOT.z0 + PLOT.z1) / 2) < 10, `a middle-sized thing stands on his land with air around it, not at its edge (${mill.pos[0] - TOWN_X}, ${mill.pos[2]}; tests/placing.mjs)`);
+assert.ok(mill.pos[0] - TOWN_X > PLOT.x0 + 4 && Math.abs(mill.pos[2] - (PLOT.z0 + PLOT.z1) / 2) < 10, `a middle-sized thing stands on his land with air around it, not at its edge (${mill.pos[0] - TOWN_X}, ${mill.pos[2]}; tests/goodplaces.mjs)`);
 const bench = add({ name: 'garden bench', where: 'on my plot', parts: cube(2, 1, 0.8) }).entry;
 assert.ok(onPlot(bench));
 const gap = Math.max(Math.abs(bench.pos[0] - mill.pos[0]) - (2.5 + 2) / 2, Math.abs(bench.pos[2] - mill.pos[2]) - (2.5 + 0.8) / 2);
