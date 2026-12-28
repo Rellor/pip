@@ -19,6 +19,10 @@ import { keepInAlbum } from './views.js';
 import { showInMuseum } from './museum.js';
 import { letGoGoals } from './intent.js';
 
+// On his own land: the arch is the way in from the square, his big dream stands in the middle. (For the one-time moves below.)
+const onOwnLand = (e) => !e.spot || e.spot === 'plot';
+const landSpecial = (e) => (onOwnLand(e) && /\b(arch|gate)\b/i.test(e.name) ? 'outside on the west side of my land' : onOwnLand(e) && /mechanical[_ ]room/i.test(e.name) ? 'outside in the middle of my land' : null);
+
 export const CHANGES = [
   {
     id: '2026-11-15 greenhouse by the window, instruments by asking',
@@ -727,15 +731,26 @@ export const CHANGES = [
     id: '2026-12-28 my things stand in good places',
     run(s, at) {
       const now = Date.parse(at) || Date.now();
-      const onLand = (e) => !e.spot || e.spot === 'plot';
-      const special = (e) => (onLand(e) && /\b(arch|gate)\b/i.test(e.name) ? 'outside on the west side of my land' : onLand(e) && /mechanical[_ ]room/i.test(e.name) ? 'outside in the middle of my land' : null); // the arch is the way in from the square, his big dream stands in the middle
-      const out = arrangeOutside(s.decor ?? [], now, special);
+      const out = arrangeOutside(s.decor ?? [], now, landSpecial);
       const walls = arrangeWalls(s.decor ?? [], now);
       for (const m of [...out, ...walls]) console.log(`📍 ${m.name}: ${m.from} -> ${m.to}`);
       if (!out.length && !walls.length) return null;
       const nice = (n) => String(n).replace(/_/g, ' ');
       const told = out.filter((m) => m.from !== m.to).slice(0, 4).map((m) => { const place = m.to.replace(/^outside,? (on )?/, ''); const n = nice(m.name); return [place, place.replace(/^next to my /, 'by the ')].some((p) => n.toLowerCase().includes(p.toLowerCase())) ? `my ${n}` : `my ${n} (${place})`; });
       return `Bas and I gave my things better places. ${out.length ? `Outside they stood in rows, shoulder to shoulder. Now they have air around them${told.length ? `, and some stand where they belong: ${told.join('; ')}` : ''}. ` : ''}${walls.length ? 'The things on my left wall hung in one heap: they hang a little apart now. ' : ''}From now on I can put a thing anywhere out there: on a part of my land (the middle, the north, south, east or west side, a corner), in a part of a field, or next to another thing of mine. When I name no place, the game finds one with air around it.`;
+    },
+  },
+  {
+    // Bas, when he saw it: "it should be more like around the whole world (not on the full edge) but it's cluttered now
+    // still. Why all these things so close together (in house is fine)". They had 3 to 5 m between them. Out in his
+    // world a thing now wants 8 m and more of free ground, a field is used over its whole length, and the rim of his
+    // world costs. What stands closer than that is set out once more. (His room stays as it is.)
+    id: '2026-12-29 my things outside have room around them',
+    run(s, at) {
+      const out = arrangeOutside(s.decor ?? [], Date.parse(at) || Date.now(), landSpecial);
+      for (const m of out) console.log(`📍 ${m.name}: ${m.from} -> ${m.to}`);
+      if (!out.length) return null;
+      return 'Bas looked at my things outside once more: they still stood close together. My world is big (144 x 102 m) and nearly empty, so now each thing out there has a lot of room around it, and none stands at the rim of my world. They are still in the places I chose. A new thing gets that much room too. Things that belong together (like my shelter and my skating loop) stay together.';
     },
   },
   {
