@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upside Snow</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0f12;
+    color: #c0c5ce;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    user-select: none;
+    padding: 16px;
+  }
+  #box {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  canvas {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: #030406;
+    border: 2px solid #1e242e;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+  }
+  .label {
+    font-size: 13px;
+    color: #65737e;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div id="box">
+  <canvas id="window" width="360" height="480"></canvas>
+  <div class="label">Click screen or press Space to flip gravity</div>
+</div>
+<script>
+  const canvas = document.getElementById('window');
+  const ctx = canvas.getContext('2d');
+
+  let dir = -1;
+  const count = 80;
+  const flakes = [];
+
+  for (let i = 0; i < count; i++) {
+    flakes.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 1,
+      speed: Math.random() * 35 + 15,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: Math.random() * 2 + 1
+    });
+  }
+
+  function flip() {
+    dir *= -1;
+  }
+
+  canvas.addEventListener('click', flip);
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'ArrowDown') {
+      e.preventDefault();
+      flip();
+    }
+  });
+
+  let last = performance.now();
+  function step(now) {
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+
+    ctx.fillStyle = 'rgba(3, 4, 6, 0.25)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = 'rgba(220, 230, 245, 0.9)';
+    for (let f of flakes) {
+      f.wobble += f.wobbleSpeed * dt;
+      f.y += dir * f.speed * dt;
+      f.x += Math.sin(f.wobble) * 12 * dt;
+
+      if (f.y < -10) f.y = canvas.height + 10;
+      if (f.y > canvas.height + 10) f.y = -10;
+      if (f.x < -10) f.x = canvas.width + 10;
+      if (f.x > canvas.width + 10) f.x = -10;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.font = '12px monospace';
+    ctx.fillText(dir === -1 ? 'snowing upward' : 'snowing downward', 12, 24);
+
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+</script>
+</body>
+</html>
