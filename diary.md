@@ -15706,3 +15706,10 @@ I want to get the garlic in the ground before the freeze gets worse, and I shoul
 - water: My plants look dry.
 - mood: curious
 
+## 28/12/2026, 22:09:08
+Before I slept I looked back at my week. I spent the whole week running outside and watering dirt that did not need it. I barely took the time to sit down and finish a proper piece of work.
+For tomorrow: Assemble a clumsy mechanical bird that only flaps backwards.; Flatten the steep roof pitch on the wooden shelter down by the skating loop.; Paint a crooked white moth on the stone wall behind the woodpile..
+
+## 28/12/2026, 22:09:08
+Good night. Pip went to sleep.
+
