@@ -5,7 +5,7 @@ import { nameDream } from './dream.js';
 import { TOWN_X, PLOT, PAINT_WALLS } from './web/town.js';
 import { HELD } from './instruments.js';
 import { giveForAsk } from './gifts.js';
-import { makeDecor, holdsThings, sizeOf, reseat, levelCountOf, settleRoom, coverKind, coverTarget, accessProblem, moveThing, MAX_STORED } from './decor.js';
+import { makeDecor, holdsThings, sizeOf, reseat, levelCountOf, settleRoom, coverKind, coverTarget, accessProblem, moveThing, MAX_STORED, arrangeOutside, arrangeWalls } from './decor.js';
 import { settle } from './build.js';
 import { finishDone } from './projects.js';
 import { roomFactors, scaleParts, nameMax, ROOM_SCALE } from './scale.js';
@@ -716,6 +716,26 @@ export const CHANGES = [
     id: '2026-12-19 no limit on programs',
     run() { // Bas: "I want him to make all the programs he can so no limit. but if he doesnt like something it should just go". His computer was full at 12 programs
       return 'A word from Bas: "Make all the programs you can. There is no limit." My computer was full at twelve, and now it is not. And when I do not like something I made, a thing or a program, it can just go: I throw it away myself (take_apart) and say why.';
+    },
+  },
+  {
+    // Bas: "he just places his stuff in a line in one spot. ... Also move the items to a good location for him."
+    // Outside the game always took the nearest free place to ONE point of a place, so his things stood shoulder to
+    // shoulder in a row at the edge of his land (and a "bench by the pond" stood on his land, a "shelter by the skating
+    // loop" far from the loop). On his left wall nine things hung in one tight heap. Everything gets a good place once;
+    // from now on the game places with air around things, and he can name any part of a place (decor.js placeOutside).
+    id: '2026-12-28 my things stand in good places',
+    run(s, at) {
+      const now = Date.parse(at) || Date.now();
+      const onLand = (e) => !e.spot || e.spot === 'plot';
+      const special = (e) => (onLand(e) && /\b(arch|gate)\b/i.test(e.name) ? 'outside on the west side of my land' : onLand(e) && /mechanical[_ ]room/i.test(e.name) ? 'outside in the middle of my land' : null); // the arch is the way in from the square, his big dream stands in the middle
+      const out = arrangeOutside(s.decor ?? [], now, special);
+      const walls = arrangeWalls(s.decor ?? [], now);
+      for (const m of [...out, ...walls]) console.log(`📍 ${m.name}: ${m.from} -> ${m.to}`);
+      if (!out.length && !walls.length) return null;
+      const nice = (n) => String(n).replace(/_/g, ' ');
+      const told = out.filter((m) => m.from !== m.to).slice(0, 4).map((m) => { const place = m.to.replace(/^outside,? (on )?/, ''); const n = nice(m.name); return [place, place.replace(/^next to my /, 'by the ')].some((p) => n.toLowerCase().includes(p.toLowerCase())) ? `my ${n}` : `my ${n} (${place})`; });
+      return `Bas and I gave my things better places. ${out.length ? `Outside they stood in rows, shoulder to shoulder. Now they have air around them${told.length ? `, and some stand where they belong: ${told.join('; ')}` : ''}. ` : ''}${walls.length ? 'The things on my left wall hung in one heap: they hang a little apart now. ' : ''}From now on I can put a thing anywhere out there: on a part of my land (the middle, the north, south, east or west side, a corner), in a part of a field, or next to another thing of mine. When I name no place, the game finds one with air around it.`;
     },
   },
   {

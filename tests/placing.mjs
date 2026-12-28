@@ -1,137 +1,187 @@
-// Where new things go when he does not say (or only says "on the floor"): near where they are used, by a wall,
-// never just in the middle of the room. Something he puts in the middle himself, he notices.
-import './_many.mjs';
+// Where Pip's things go. Bas: "he just places his stuff in a line in one spot. Make sure he can place it everywhere and
+// make it logical for him to place it in better spots. Also move the items to a good location for him."
+// (Before: outside every thing went to the nearest free spot to ONE point of a place, so they stood shoulder to shoulder
+// in a row at the edge of his land; on his wall his clocks hung in one heap.)
+// Run: node tests/placing.mjs
 import assert from 'node:assert/strict';
-import { designate, misplaced } from '../placement.js';
-import { makeDecor } from '../decor.js';
-const s = { decor: [], furniture: {} };
-const box = (w, h, d) => [{ shape: 'box', size: [w, h, d], pos: [0, h / 2, 0], rot: [0, 0, 0] }];
-const middle = (e) => Math.abs(e.pos[0]) < 2 && Math.abs(e.pos[2] - 0.8) < 2;
-for (const spec of [{ name: 'small side table', where: 'floor' }, { name: 'strange sculpture', where: 'on the floor' }, { name: 'wooden rocking horse' }]) {
-  const m = makeDecor(s.decor, { ...spec, ...designate(s, spec), parts: box(0.6, 0.6, 0.5) }, Date.now());
-  assert.ok(m.entry, m.failed);
-  assert.ok(!middle(m.entry), `${spec.name} stands in the middle: ${m.entry.label}`);
-  s.decor.push(m.entry);
-}
-console.log('ok  "on the floor" or no place: a good spot by a wall, not the middle');
-const rug = makeDecor([], { name: 'round rug', ...designate(s, { name: 'round rug' }), parts: box(1.2, 0.02, 1.2) }, Date.now());
-assert.ok(rug.entry, rug.failed);
-const onBigRug = rug.entry.pos[0] - 0.6 < 1.9 && rug.entry.pos[0] + 0.6 > -1.9 && rug.entry.pos[2] - 0.6 < 2.7 && rug.entry.pos[2] + 0.6 > -1.1;
-assert.ok(!onBigRug, `a rug he makes does not lie on the big rug in the middle: ${rug.entry.label}`);
-assert.ok(Math.hypot(rug.entry.pos[0] - 3.4, rug.entry.pos[2] - 3) < 3, `it lies by the bed: ${rug.entry.label}`);
-assert.equal(misplaced(s, rug.entry), null);
-console.log('ok  a rug he makes lies beside the bed, not on top of the big rug');
-const put = makeDecor([], { name: 'odd stool', where: 'floor_middle', parts: box(0.4, 0.4, 0.4) }, Date.now());
-assert.ok(middle(put.entry));
-assert.match(misplaced(s, put.entry)?.why ?? '', /middle of the room/);
-console.log('ok  he may put it in the middle himself, and then he notices it is in the way');
+import fs from 'node:fs';
+import { makeDecor, moveThing, partOf, partName, plotPartAt, landNote, ownOutsideNamed, arrangeOutside, arrangeWalls } from '../decor.js';
+import { TOWN_X, PLOT, BUILD_PLACES, buildProblem } from '../web/town.js';
+import { spotNote } from '../placement.js';
+import { MOVES } from '../moves.js';
+import { CHANGES, applyChanges } from '../changes.js';
+
+const ok = (name) => console.log(`ok  ${name}`);
+const now = Date.parse('2026-12-29T10:00:00Z');
+const block = (w, h = 1, d = w) => [{ shape: 'box', size: [w, h, d], pos: [0, h / 2, 0], rot: [0, 0, 0], color: '#8a5a2b' }];
+const add = (decor, details) => { const r = makeDecor(decor, { why: 'test', ...details }, now, now + decor.length * 1000); assert.ok(r.entry, `${details.name}: ${r.failed}`); r.entry.createdAt = '2026-12-01T10:00:00.000Z'; delete r.entry.readyAt; decor.push(r.entry); return r.entry; }; // (made on an earlier day: the limit per day is not what is tested here)
+const X = (e) => e.pos[0] - TOWN_X;
+const half = (e) => { const p = e.parts[0]; return [(p.size[0] * e.scale) / 2, (p.size[2] * e.scale) / 2]; };
+const gap = (a, b) => { const [aw, ad] = half(a), [bw, bd] = half(b); return Math.hypot(Math.max(Math.abs(X(a) - X(b)) - aw - bw, 0), Math.max(Math.abs(a.pos[2] - b.pos[2]) - ad - bd, 0)); };
+const minGap = (list) => Math.min(...list.flatMap((a, i) => list.slice(i + 1).map((b) => gap(a, b))));
+// three or more things with their middles on one line (within a metre), close together: a row
+const rows = (list) => list.filter((a) => list.filter((b) => b !== a && gap(a, b) < 12 && (Math.abs(X(a) - X(b)) < 1 || Math.abs(a.pos[2] - b.pos[2]) < 1)).length >= 2).length;
+const free = (e) => { const [w, d] = half(e); return buildProblem(X(e) - w, X(e) + w, e.pos[2] - d, e.pos[2] + d); };
+
+// ---- the words for a part of a place
 {
-  const t = { decor: [], furniture: {} };
-  const bird = { name: 'tiny clay bird', where: 'floor', parts: [{ shape: 'sphere', size: [0.08], pos: [0, 0.08, 0], rot: [0, 0, 0] }] };
-  const p = designate(t, bird);
-  assert.ok(p.on, `a small thing goes on something: ${JSON.stringify(p)}`);
-  const m = makeDecor(t.decor, { ...bird, ...p }, Date.now());
-  assert.equal(m.entry.kind, 'surface');
-  console.log('ok  a small thing (a figure) goes on a shelf, table or desk, not the floor');
-  const lost = makeDecor([], { name: 'little clay owl', where: 'floor', x: 3, z: -3, parts: bird.parts }, Date.now()).entry;
-  assert.match(misplaced(t, lost)?.why ?? '', /small/);
-  console.log('ok  a small thing he put on the floor himself: he notices');
-}
-{
-  const d = [];
-  const cup = (n) => ({ name: n, on: 'desk', parts: [{ shape: 'cylinder', size: [0.04, 0.04, 0.08], pos: [0, 0.04, 0] }] });
-  const yesterday = Date.now() - 86_400_000 - 1000; // made on another day (3 new things a day)
-  for (const n of ['cup one', 'cup two']) d.push(makeDecor(d, cup(n), yesterday, yesterday).entry);
-  const t = makeDecor(d, { name: 'little side table', where: 'floor', x: 2, z: -2, parts: [{ shape: 'box', size: [0.8, 0.05, 0.6], pos: [0, 0.6, 0] }, { shape: 'box', size: [0.05, 0.6, 0.05], pos: [0, 0.3, 0] }], why: 'to put things on' }, yesterday, yesterday);
-  d.push(t.entry);
-  const m = makeDecor(d, cup('cup three'), Date.now());
-  assert.ok(m.entry, m.failed);
-  assert.match(m.warn, /desk was full .* so it stands on little side table/);
-  console.log('ok  a full desk: it goes on the nearest top with room, and he is told');
-}
-{
-  const { moveThing } = await import('../decor.js');
-  const d = [];
-  const bird = makeDecor(d, { name: 'clay owl', where: 'floor', x: 2, z: 2, parts: [{ shape: 'sphere', size: [0.08], pos: [0, 0.08, 0] }] }, Date.now()).entry;
-  d.push(bird);
-  const r = moveThing(d, null, { name: 'clay owl', on: 'desk' }, Date.now());
-  assert.ok(!r.failed, r.failed);
-  assert.equal(bird.kind, 'surface');
-  console.log('ok  a small thing on the floor can be put on the desk');
-}
-{
-  const { moveThing } = await import('../decor.js');
-  const d = [];
-  const base = makeDecor(d, { name: 'ceramic desk lamp base', where: 'floor', x: -3, z: 4, parts: [{ shape: 'cylinder', size: [0.15, 0.15, 0.1], pos: [0, 0.05, 0] }] }, Date.now()).entry;
-  d.push(base);
-  const owl = makeDecor(d, { name: 'clay owl', where: 'floor', x: 2, z: 2, parts: [{ shape: 'sphere', size: [0.06], pos: [0, 0.06, 0] }] }, Date.now()).entry;
-  d.push(owl);
-  const r = moveThing(d, null, { name: 'clay owl', on: 'desk' }, Date.now());
-  assert.equal(owl.base, 'desk', `"desk" is the desk, not his lamp base: ${r.failed ?? r.label}`);
-  console.log('ok  "on the desk" means the desk, not a thing with "desk" in its name');
-  const bench = makeDecor(d, { name: 'long bench', where: 'floor', x: 1, z: 1, parts: [{ shape: 'box', size: [1.2, 0.45, 0.4], pos: [0, 0.22, 0] }] }, Date.now()).entry;
-  d.push(bench);
-  const w = moveThing(d, null, { name: 'long bench', next_to: 'the wall' }, Date.now());
-  assert.ok(!w.failed, w.failed);
-  assert.match(w.label, /by the/);
-  console.log('ok  "next to the wall" puts it against the nearest wall');
-}
-{
-  const { useSpots } = await import('../decor.js');
-  const desk = useSpots().find((u) => /desk/.test(u.n));
-  const [dx, dz] = [(desk.x0 + desk.x1) / 2, (desk.z0 + desk.z1) / 2];
-  const tb = makeDecor([], { name: 'side table', where: 'floor', x: dx, z: dz, parts: [{ shape: 'box', size: [0.9, 0.05, 0.8], pos: [0, 0.9, 0] }, { shape: 'box', size: [0.05, 0.88, 0.05], pos: [0, 0.44, 0] }] }, Date.now());
-  assert.ok(tb.entry, tb.failed);
-  const r = { x0: tb.entry.pos[0] - 0.45, x1: tb.entry.pos[0] + 0.45, z0: tb.entry.pos[2] - 0.4, z1: tb.entry.pos[2] + 0.4 };
-  assert.ok(!(r.x0 < desk.x1 && r.x1 > desk.x0 && r.z0 < desk.z1 && r.z1 > desk.z0), `a table never stands where he stands to use the desk: ${tb.entry.label}`);
-  console.log('ok  nothing new stands where he stands to use the desk');
-  const { sizeWords, box } = await import('../scale.js');
-  assert.ok(Math.max(...box(sizeWords([{ shape: 'box', size: [0.44, 0.05, 0.44], pos: [0, 0.1, 0] }], 'tiny wooden stand')).size) <= 0.25 + 1e-9);
-  console.log('ok  a "tiny" thing is tiny');
-}
-{
-  const { moveThing } = await import('../decor.js');
-  const d = [];
-  const shelf = makeDecor(d, { name: 'wall shelf', wall: 'left', along: -3, height: 1.6, parts: [{ shape: 'box', size: [0.6, 0.03, 0.2], pos: [0, 0, 0.1] }, { shape: 'box', size: [0.6, 0.03, 0.2], pos: [0, 0.3, 0.1] }], why: 'to put things on' }, Date.now()).entry;
-  d.push(shelf);
-  const r = moveThing(d, null, { name: 'wall shelf', wall: 'near desk' }, Date.now());
-  assert.ok(!r.failed, r.failed);
-  assert.ok(Math.abs(shelf.pos[2] - 1.2) < 1.5 || Math.abs(shelf.pos[0] + 4.3) < 1.5, `near the desk: ${r.label}`);
-  console.log('ok  a wall shelf moved "near the desk" hangs on the wall close to the desk');
-}
-{
-  const { kindWord, MAX_SAME } = await import('../decor.js');
-  assert.equal(kindWord('tiny wooden stand for my tiny clay bird'), 'stand');
-  assert.equal(kindWord('amber reading light'), 'lamp');
-  const d = [];
-  const day = (i) => Date.now() - (i + 1) * 86_400_000;
-  for (let i = 0; i < MAX_SAME; i++) d.push(makeDecor(d, { name: `wooden stand ${'abc'[i]}`.replace(/ .$/, ''), where: 'floor', x: -3 + i * 1.5, z: -2, parts: [{ shape: 'box', size: [0.3, 0.3, 0.3], pos: [0, 0.15, 0] }] }, day(i), day(i)).entry);
-  const more = makeDecor(d, { name: 'little oak stand', where: 'floor', x: 2, z: 2, parts: [{ shape: 'box', size: [0.3, 0.3, 0.3], pos: [0, 0.15, 0] }] }, Date.now());
-  assert.match(more.failed ?? '', /already have 3 things that are a stand/);
-  console.log('ok  at most 3 of one kind of thing: then he improves one or puts one away');
+  assert.deepEqual(partOf('on the north side of my land', true), [0, -1]);
+  assert.deepEqual(partOf('the south-east corner of my land', true), [1, 1]);
+  assert.deepEqual(partOf('in the middle of my land', true), [0, 0]);
+  assert.deepEqual(partOf('at the front of my land', true), [-1, 0], 'on his land the front is the side by the square');
+  assert.deepEqual(partOf('at the back', true), [1, 0]);
+  assert.deepEqual(partOf('the east part'), [1, 0]);
+  assert.equal(partOf('outside on my land', true), null);
+  assert.deepEqual([[0, 0], [-1, 0], [0, -1], [1, 1]].map(partName), ['the middle', 'the west side', 'the north side', 'the south-east corner']);
+  assert.deepEqual(plotPartAt(PLOT.x0 + 1, (PLOT.z0 + PLOT.z1) / 2), [-1, 0]);
+  ok('a part of a place in his words: a side, a corner, the middle');
 }
 
-// A big thing for a wall (his constellation map failed six times in a row): when there is no room where he said, it
-// hangs further along that wall, or on the other wall, or a bit smaller; it only fails when the walls are really full.
+// ---- no place said: his land fills with air between things, no row at the edge
 {
-  const { sizeOf, wallRoom } = await import('../decor.js');
-  const flat = (w, h) => [{ shape: 'box', size: [w, h, 0.05], pos: [0, 0, 0.03], rot: [0, 0, 0], color: '#223355' }];
-  const walls = [];
-  let n = 0;
-  const hang = (name, d, w, h) => { const t = Date.now() + (n++) * 2 * 86_400_000; const r = makeDecor(walls, { name, why: 'x', parts: flat(w, h), ...d }, t, t); if (r.entry) walls.push({ ...r.entry, createdAt: new Date(0).toISOString() }); return r; };
-  const first = hang('star map', { wall: 'back', along: -3, height: 2.6 }, 1.9, 1.5);
-  assert.ok(first.entry && first.entry.kind === 'wall', first.failed);
-  const second = hang('moon chart', { wall: 'back', along: -3, height: 2.6 }, 1.9, 1.5); // the same spot: taken
-  assert.ok(second.entry && second.entry.kind === 'wall', second.failed); // the same spot is taken: it hangs somewhere else
-  for (const o of walls) for (const q of walls) if (o !== q && o.side === q.side) { const a = o.side === 'back' ? 0 : 2; assert.ok(Math.abs(o.pos[a] - q.pos[a]) >= 1.9 || Math.abs(o.pos[1] - q.pos[1]) >= 1.5, `${o.name} and ${q.name} overlap`); }
-  // fill the walls, and it still finds a way for a while: smaller, with a word about it
-  const names = ['tide table', 'bird poster', 'leaf chart', 'cloud atlas', 'route plan', 'seed calendar', 'rain diagram', 'wind rose', 'shell board', 'knot board', 'paper kite frame', 'fern print', 'moth case', 'tram map', 'coin tray', 'stamp sheet', 'ink study', 'night plan', 'day plan', 'colour wheel'];
-  const got = names.map((nm) => hang(nm, { wall: 'back', along: 0, height: 2.6 }, 1.9, 1.5));
-  assert.ok(got.some((r) => r.entry && /smaller than I designed it/.test(r.hint ?? '')), 'when no big place is left it hangs smaller');
-  for (const r of got.filter((x) => x.entry && /smaller/.test(x.hint ?? ''))) assert.ok(sizeOf(r.entry)[0] >= 1.9 * 0.59, 'never below 60%');
-  const last = got.findLast((r) => r.failed);
-  assert.ok(last && /biggest free place on my walls|My walls are full/.test(last.failed) && /paint_wall/.test(last.failed), last?.failed ?? 'the walls never got full');
-  const room = wallRoom(walls);
-  assert.ok((room.back?.w ?? 0) < 1.2 && (room.left?.w ?? 0) < 1.2, JSON.stringify(room));
-  console.log('ok  a big wall thing hangs further along, on the other wall or a bit smaller; full walls say how much room is left');
+  const decor = [];
+  const sizes = [['stone sundial', 1.1], ['small hut', 4], ['garden lantern', 0.8], ['wooden gate', 3], ['bird table', 1.4], ['look-out tower', 5], ['flag pole', 0.6], ['stone well', 2]];
+  for (const [name, m] of sizes) add(decor, { name, where: 'outside on my field', metres: m, parts: block(1, 1.2) });
+  assert.ok(decor.every((e) => e.spot === 'plot' && X(e) > PLOT.x0 && X(e) < PLOT.x1 && e.pos[2] > PLOT.z0 && e.pos[2] < PLOT.z1 && !free(e)), 'all on his land');
+  assert.ok(minGap(decor) >= 1.5, `air between them (the closest two: ${minGap(decor).toFixed(2)} m)`);
+  assert.equal(rows(decor), 0, `no three in a row: ${decor.map((e) => `${X(e)},${e.pos[2]}`).join(' ')}`);
+  const xs = decor.map(X), zs = decor.map((e) => e.pos[2]);
+  assert.ok(Math.max(...xs) - Math.min(...xs) > 10 && Math.max(...zs) - Math.min(...zs) > 10, `they use the land, not one edge of it (${xs.join(' ')} / ${zs.join(' ')})`);
+  const small = decor.filter((e) => e.metres < 1.6), big = decor.filter((e) => e.metres >= 3.5);
+  assert.ok(Math.max(...small.map(X)) < Math.min(...big.map(X)), 'small things near the square, big ones further back: they do not hide each other');
+  assert.match(decor[0].label, /^outside on my land/);
+  ok('with no place said his land fills up with air between things: no row at one edge');
+
+  // a part he names
+  for (const [where, part] of [['outside on the north-east corner of my land', [1, -1]], ['outside, the south side of my land', [0, 1]], ['on my land, west side', [-1, 0]], ['outside in the middle of my land', [0, 0]]]) {
+    const e = add(decor, { name: ['corner beacon', 'southern trough', 'western signpost', 'middle totem'][[[1, -1], [0, 1], [-1, 0], [0, 0]].findIndex((q) => q[0] === part[0] && q[1] === part[1])], where, metres: 1, parts: block(1, 1.5) });
+    assert.deepEqual(plotPartAt(X(e), e.pos[2]), part, `${where}: stands at ${X(e)}, ${e.pos[2]}`);
+    assert.equal(e.label, `outside on my land, ${partName(part)}`);
+  }
+  assert.ok(minGap(decor) >= 1, `and still not against each other (${minGap(decor).toFixed(2)})`);
+  ok('he can name a part of his land: a side, a corner, the middle');
+
+  const note = landNote(decor);
+  assert.match(note, /My land is 32 x 30 m\. I can name a part of it/);
+  assert.match(note, /Now 12 things of mine stand on it \(/);
+  assert.match(landNote([]), /Nothing stands on it yet\./);
+  const maker = spotNote({ decor }, { what: 'a windmill', where: 'outside' });
+  assert.match(maker, /My land is 32 x 30 m/);
+  assert.match(maker, /Or next to a thing of mine out there: "outside next to my /);
+  assert.match(maker, /"outside in the east part of the north field"/);
+  assert.doesNotMatch(maker, /46 x 34/);
+  ok('before he designs it he hears what stands where on his land, and which parts are empty');
 }
+
+// ---- next to a thing of his own, and what a name says
+{
+  const decor = [];
+  const loop = add(decor, { name: 'skating loop', where: 'outside in the north field', metres: 4, parts: block(1, 0.2) });
+  const obs = add(decor, { name: 'small wooden observatory', where: 'outside in the north field', metres: 4, parts: block(1, 1) });
+  assert.equal(ownOutsideNamed(decor, 'outside next to my skating loop'), loop);
+  assert.equal(ownOutsideNamed(decor, 'by the observatory'), obs, 'the last word of its name is enough');
+  assert.equal(ownOutsideNamed(decor, 'outside by the pond'), null);
+  const hut = add(decor, { name: 'warming hut', where: 'outside next to my skating loop', metres: 2, parts: block(1, 1) });
+  assert.ok(gap(hut, loop) >= 0.6 && gap(hut, loop) <= 3, `next to it, not against it: ${gap(hut, loop).toFixed(2)} m`);
+  assert.equal(hut.label, 'outside, next to my skating loop');
+  assert.equal(hut.spot, 'north');
+  const left = add(decor, { name: 'lamp post', where: 'outside left of my small wooden observatory', metres: 1, parts: block(0.3, 3) });
+  assert.ok(X(left) < X(obs) && gap(left, obs) <= 3, 'on the side he said');
+  // the name says where it belongs, and he named no real place
+  const shelter = add(decor, { name: 'small wooden shelter by the skating loop', where: 'on my field', metres: 3, parts: block(1, 1) });
+  assert.ok(shelter.spot === 'north' && gap(shelter, loop) <= 3.5, `a shelter by the skating loop stands by the skating loop: ${shelter.label}`);
+  const bench = add(decor, { name: 'small wooden bench by the pond', where: 'on my field', metres: 2.2, parts: [{ shape: 'box', size: [1, 0.25, 0.3], pos: [0, 0.3, 0], rot: [0, 0, 0], color: '#8a5a2b' }] });
+  const pond = BUILD_PLACES.find((p) => p.key === 'pond');
+  assert.equal(bench.spot, 'pond', bench.label);
+  { const [dx, dz] = [pond.at[0] - X(bench), pond.at[1] - bench.pos[2]]; assert.ok(Math.sin(bench.rotY) * dx + Math.cos(bench.rotY) * dz > 0.7 * Math.hypot(dx, dz), `and it is turned to look at the water (turned ${bench.rotY})`); }
+  // but a place he really names wins over the name
+  const b2 = add(decor, { name: 'reading bench by the pond', where: 'outside on the north side of my land', metres: 2, parts: block(1, 0.5, 0.4) });
+  assert.equal(b2.spot, 'plot');
+  ok('next to a thing of his own; and "a bench by the pond" goes to the pond, facing it');
+
+  // moving a thing that stands out there
+  const m1 = moveThing(decor, [], { name: 'lamp post', next_to: 'skating loop' }, now, now + 60_000);
+  assert.ok(!m1.failed && /next to my skating loop/.test(left.label), m1.failed ?? left.label);
+  const m2 = moveThing(decor, [], { name: 'lamp post', where: 'the south side of my land' }, now, now + 120_000);
+  assert.ok(!m2.failed && left.spot === 'plot' && left.label === 'outside on my land, the south side', m2.failed ?? left.label);
+  ok('a thing out there can be moved next to another, or to a part of his land');
+}
+
+// ---- a field, and the grass in front of his house
+{
+  const decor = [];
+  for (let i = 0; i < 6; i++) add(decor, { name: ['wind harp', 'scarecrow', 'hay barn', 'rain gauge', 'dovecote', 'milestone'][i], where: 'outside in the north field', metres: [4, 1, 4, 2, 4, 1.5][i], parts: block(1, 1) });
+  assert.ok(minGap(decor) >= 1.5 && rows(decor) === 0, `in a field: air, and no row (${decor.map((e) => `${X(e)},${e.pos[2]}`).join(' ')})`);
+  assert.ok(decor.every((e) => e.pos[2] < -12 && !free(e)));
+  const east = add(decor, { name: 'weather vane', where: 'outside in the east part of the north field', metres: 1, parts: block(0.3, 2) });
+  assert.ok(X(east) > 12, `a part of a field: ${X(east)}`);
+  const home = [];
+  for (const n of ['front bench', 'little fir tree']) add(home, { name: n, where: 'outside in front of my house', metres: 2, parts: block(1, 1, 0.5) });
+  assert.ok(home.every((e) => Math.abs(X(e)) <= 9 && e.pos[2] <= 6.5 && e.pos[2] > 2), `in front of his own house: ${home.map((e) => `${X(e)},${e.pos[2]}`).join(' ')}`);
+  ok('in a field things stand loose around its middle; "in front of my house" is his own front door');
+}
+
+// ---- what stood in a row gets a good place, once
+{
+  const decor = [];
+  const names = [['night_sky_mechanical_room', 4], ['small wooden bench by the pond', 2.2], ['stone_sundial', 1.1], ['wooden arch with bronze bell', 4], ['small wooden shelter by the skating loop', 4]];
+  for (const [name, m] of names) add(decor, { name, where: 'outside', metres: m, parts: block(1, 1, 0.6) });
+  decor.forEach((e, i) => { e.pos = [TOWN_X + PLOT.x0 + 2, 0, 9 + i * 3.2]; e.label = 'outside on my land, beside the square'; e.spot = 'plot'; e.rotY = Math.PI; }); // as it was: a row at the edge
+  const loop = add(decor, { name: 'skating loop', where: 'outside in the north field', metres: 4, parts: block(1, 0.2) });
+  const kite = add(decor, { name: 'a simple paper kite with a tail', where: 'outside in the south field', metres: 1.3, parts: block(0.5, 1) });
+  const kiteAt = [...kite.pos];
+  const moved = arrangeOutside(decor, now, (e) => (/arch/.test(e.name) ? 'outside on the west side of my land' : /mechanical/.test(e.name) ? 'outside in the middle of my land' : null));
+  const by = (re) => decor.find((e) => re.test(e.name));
+  assert.equal(by(/bench by the pond/).spot, 'pond');
+  assert.ok(by(/shelter/).spot === 'north' && gap(by(/shelter/), loop) <= 3.5, by(/shelter/).label);
+  assert.deepEqual(plotPartAt(X(by(/mechanical/)), by(/mechanical/).pos[2]), [0, 0], 'his big dream stands in the middle of his land');
+  assert.deepEqual(plotPartAt(X(by(/arch/)), by(/arch/).pos[2]), [-1, 0], 'the arch is the way in, by the square');
+  assert.deepEqual(kite.pos, kiteAt, 'a thing that stood well stays where it is');
+  assert.ok(moved.length >= 5 && !moved.some((m) => /kite|^skating loop/.test(m.name)), JSON.stringify(moved.map((m) => m.name)));
+  assert.ok(minGap(decor) >= 1 && rows(decor) === 0, `${minGap(decor).toFixed(2)} m, ${rows(decor)} in a row: ${decor.map((e) => `${e.name} ${X(e)},${e.pos[2]}`).join(" | ")}`);
+  assert.ok(decor.every((e) => !free(e)), 'nothing stands where nothing may stand');
+  assert.deepEqual(arrangeOutside(decor, now + 1000), [], 'and a second time nothing moves');
+  ok('what stood in a row has a good place now; what stood well stayed');
+}
+
+// ---- walls: air around a hanging thing
+{
+  const flat = (w, h) => [{ shape: 'box', size: [w, h, 0.05], pos: [0, 0, 0.025], rot: [0, 0, 0], color: '#553311' }];
+  const decor = [];
+  const a = add(decor, { name: 'first clock', wall: 'left', along: -3, height: 2.6, parts: flat(0.3, 0.3) });
+  const b = add(decor, { name: 'second clock', wall: 'left', along: -3, height: 2.6, parts: flat(0.3, 0.3) }); // the same spot: taken
+  const wgap = (p, q) => { const r = (e) => { const s = e.parts[0].size; return [e.pos[2] - (s[0] * e.scale) / 2, e.pos[2] + (s[0] * e.scale) / 2, e.pos[1] - (s[1] * e.scale) / 2, e.pos[1] + (s[1] * e.scale) / 2]; }; const [a0, a1, y0, y1] = r(p), [b0, b1, v0, v1] = r(q); return Math.hypot(Math.max(b0 - a1, a0 - b1, 0), Math.max(v0 - y1, y0 - v1, 0)); };
+  assert.deepEqual([a.pos[2], a.pos[1]], [-3, 2.6], 'a free spot he names is his');
+  assert.ok(wgap(a, b) >= 0.3 && wgap(a, b) < 1.2, `the next one hangs near it with air between, not pressed against it: ${wgap(a, b).toFixed(2)} m`);
+  // a heap gets air, once
+  const heap = [];
+  for (let i = 0; i < 6; i++) { const e = add(heap, { name: ['brass dial', 'tin barometer', 'cuckoo face', 'tide plate', 'moon wheel', 'star chart'][i], wall: 'left', along: -3.9 + (i % 3) * 0.45, height: 2.3 + Math.floor(i / 3) * 0.45, parts: flat(0.22, 0.22) }); const w = e.parts[0].size[0] * e.scale + 0.05; e.pos = [-4.97, 2.3 + Math.floor(i / 3) * w, -3.9 + (i % 3) * w]; } // (as his clocks hung: 5 cm apart)
+  const minW = (list) => Math.min(...list.flatMap((p, i) => list.slice(i + 1).map((q) => wgap(p, q))));
+  assert.ok(minW(heap) < 0.2);
+  const moved = arrangeWalls(heap, now);
+  assert.ok(moved.length >= 3 && minW(heap) >= 0.25, `the heap hangs apart now: ${minW(heap).toFixed(2)} m (${moved.length} moved)`);
+  assert.ok(heap.every((e) => e.kind === 'wall' && e.pos[1] > 0.3 && e.pos[1] < 4.8));
+  assert.deepEqual(arrangeWalls(heap, now + 1000), [], 'and a second time nothing moves');
+  ok('on a wall a new thing hangs with air around it, and a heap is spread once');
+}
+
+// ---- the move he picks, and the one-time change
+{
+  const s = JSON.parse(fs.readFileSync(new URL('../web/state.json', import.meta.url), 'utf8'));
+  const line = MOVES.find((m) => m.name === 'build_outside').line(s, now);
+  assert.match(line, /where: "my land, north side", "by the pond" or "next to my <thing>"/);
+  assert.ok(line.length < 240, `${line.length}: ${line}`);
+  const c = CHANGES.find((x) => x.id === '2026-12-28 my things stand in good places');
+  assert.ok(c);
+  const st = { changes: CHANGES.filter((x) => x !== c).map((x) => x.id), decor: [] };
+  for (let i = 0; i < 4; i++) { const e = add(st.decor, { name: ['garden arch', 'stone bird bath', 'tool shed', 'sun bench'][i], where: 'outside', metres: [3, 1, 4, 2][i], parts: block(1, 1, 0.6) }); e.pos = [TOWN_X + PLOT.x0 + 2, 0, 10 + i * 3]; }
+  const notes = applyChanges(st, now);
+  assert.equal(notes.length, 1);
+  assert.match(notes[0], /Bas and I gave my things better places\. Outside they stood in rows[\s\S]*From now on I can put a thing anywhere out there/);
+  assert.ok(rows(st.decor) === 0 && minGap(st.decor) >= 1.5);
+  assert.deepEqual(applyChanges(st, now), [], 'once');
+  const quiet = { changes: CHANGES.filter((x) => x !== c).map((x) => x.id), decor: [] };
+  assert.deepEqual(applyChanges(quiet, now), [], 'nothing to move: nothing is said');
+  ok('his move names the new ways to say a place; the one-time change moves his things and tells him');
+}
+console.log('placing: all good');

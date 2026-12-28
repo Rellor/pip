@@ -837,6 +837,11 @@ function moveThingRaw(decor, chest, details, atMs, now = Date.now()) {
     }
     return out;
   }
+  if (!d.on && (e.kind === 'outside' || isOutside(d.where))) { // a thing out there: next to another thing of his out there, or to a part of his land
+    const buddy = d.next_to ? ownOutsideNamed(outsideThings(decor).filter((o) => o !== e), `next to ${d.next_to}`) : null;
+    if (buddy) { const side = /\b(left|right|behind|in front)\b/i.exec(String(d.side ?? ''))?.[0]; d = { ...d, where: `outside next to my ${buddy.name}${side ? `, ${side} of it` : ''}` }; }
+    else if (e.kind === 'outside' && d.where && !isOutside(d.where) && /\b(land|field|plot|yard)\b/i.test(String(d.where))) d = { ...d, where: `outside ${d.where}` };
+  }
   if (isOutside(d.where) && !d.on) { // out to his plot across the street
     if (e.kind === 'wall' || e.cover) return { failed: `${e.name} belongs inside. Only things that stand by themselves can go out to the plot` };
     if (decor.some((o) => o.base === e.id || String(o.base ?? '').startsWith(`${e.id}#`))) return { failed: 'things stand on it. He takes them off first' };
@@ -1392,6 +1397,7 @@ const WALL_FIXED = {
   left: [{ n: 'the photo wall above the desk', a0: 1.3, a1: 3.3, y0: 2.1, y1: 3.1 }, { n: 'the window in the left wall (with its curtains)', a0: -1.35, a1: 1.35, y0: 1.6, y1: 4.3 }], // where his prints go, and the side window
 };
 const WALL_TOP = 4.8;
+const WALL_AIR = 0.35; // the free wall a hanging thing likes around it
 const FURN_CLEAR = 0.5; // room above a shelf, a desk, a piano: things stand on it
 // Hung so close above something that things stand on that they would be in the way: the name of it, or null.
 const tightAbove = (r, obs) => obs.find((o) => o.clear && r.a0 < o.a1 + 0.1 && r.a1 + 0.1 > o.a0 && r.y0 < o.y1 + o.clear && r.y1 > o.y0)?.n ?? null;
@@ -1467,25 +1473,26 @@ function hangOnWall(decor, spec, parts, side, want, atMs, now) {
   return { failed: `${first.failed.replace(/\. He can use the other wall, make it smaller, or take something down$/, '')}, and not on the other wall either. ${best ? `The biggest free place on my walls is about ${best.w} x ${best.h} m` : 'My walls are full'}. I make it much smaller, take something down first (remove_decoration), or paint it big on a wall outside instead (paint_wall)`, hinted: true };
 }
 function placeWall(decor, spec, parts, side, want, atMs, now, moving = false) {
-  const scale = fit(parts, 'wall', {});
+  const scale = spec.keepScale && Number(spec.scale) > 0 ? spec.scale : fit(parts, 'wall', {});
   if (scale < 0.55) return { failed: `${spec.name} is too big and deep for a wall: it would have to shrink to ${Math.round(scale * 100)}% to hang there. Walls hold flat things. He makes it flatter or smaller, or puts it on the floor` };
   const [hw, hh] = halfWall(parts, scale);
   const obs = wallObstacles(decor, side);
   const [ta, th] = want ?? [side === 'back' ? 0 : 0, 2.6];
   const ok = (a, y) => !wallBlocker({ a0: a - hw, a1: a + hw, y0: y - hh, y1: y + hh }, obs);
-  let found = ok(ta, th) ? [ta, th] : null;
+  const airFirst = Boolean(spec.air); // (tidying: a place that is free but pressed against its neighbours is not good enough)
+  let found = ok(ta, th) && !airFirst ? [ta, th] : null;
   let moved = false;
   if (!found) {
-    const grid = [];
-    for (let a = -4.9; a <= 4.91; a += 0.25) for (let y = 0.3; y <= WALL_TOP; y += 0.25) grid.push([a, y, Math.hypot(a - ta, y - th)]);
-    grid.sort((p, q) => p[2] - q[2]);
-    for (const [a, y, dist] of grid) {
-      if (want && dist > 1.5) break;
-      if (ok(a, y)) {
-        found = [a, y];
-        moved = true;
-        break;
-      }
+    // The nearest free place, with some air around it: not pressed against what hangs there already. (Before: the
+    // nearest free place and nothing else, so his clocks hung in one tight heap in a corner.) When the game picks the
+    // place itself, eye height counts more than the middle of the wall, so his things spread along it.
+    const crowd = (a, y) => { let c = 0; for (const o of obs) { const g = Math.hypot(Math.max(o.a0 - (a + hw), a - hw - o.a1, 0), Math.max(o.y0 - (y + hh), y - hh - o.y1, 0)); if (g < WALL_AIR) c += (WALL_AIR - g) * 3; } return c; };
+    let bestCost = Infinity;
+    for (let a = -4.9; a <= 4.91; a += 0.25) for (let y = 0.3; y <= WALL_TOP; y += 0.25) {
+      const dist = Math.hypot(a - ta, y - th);
+      if ((want && dist > (airFirst ? 3.2 : 1.5)) || !ok(a, y)) continue;
+      const cost = (want ? dist * (airFirst ? 0.5 : 1) : Math.abs(a - ta) * 0.25 + Math.abs(y - th) * 0.8) + crowd(a, y);
+      if (cost < bestCost - 1e-9) { bestCost = cost; found = [a, y]; moved = true; }
     }
   }
   if (!found) return { failed: `there is no free place on the ${side} wall for something about ${r3(hw * 2)} x ${r3(hh * 2)} m. He can use the other wall, make it smaller, or take something down` };
@@ -1995,18 +2002,76 @@ export const outsideIn = (what) => (saysOutside(what) ? `outside ${worldPhrase(w
 // The places outside he can pick from, in his words (only the ones he knows the way to, when `open` says which).
 export const outsidePlaces = (open = null) => BUILD_PLACES.filter((p) => !p.needs || !open || open.includes(p.needs)).map((p) => p.name);
 const SIDE = [[/\bleft\b/i, [-1, 0]], [/\bright\b/i, [1, 0]], [/\b(behind|back of|north)\b/i, [0, -1]], [/\b(in front|front of|south)\b/i, [0, 1]]];
-// A place outside. A plain "outside" is his plot: the front row first (by the street, across from his door), then
-// further back. Anywhere else he names the place himself: the thing goes as close to it as it fits (within 10 m), on
-// the ground as it is there (on a hill he made it stands on the slope). When it does not fit he hears why, and what would.
+// ---- Where on a place. (Before: every thing went to the nearest free spot to ONE fixed point of the place, so his
+// things stood in a row at the edge of his land, shoulder to shoulder, and the rest of it stayed empty.)
+// A part of an open place, in his words: "the north side of my land", "the south-east corner", "the middle".
+// Returns [x, z] with -1, 0 or 1 each (west/east, north/south), or null when he named no part.
+// On his own land "front" is the side by the square (west) and "back" the far side (east).
+export function partOf(text, own = false) {
+  const t = String(text ?? '').toLowerCase();
+  let x = /\b(west|left)\b/.test(t) ? -1 : /\b(east|right)\b/.test(t) ? 1 : 0;
+  let z = /\bnorth\b/.test(t) ? -1 : /\bsouth\b/.test(t) ? 1 : 0;
+  if (own) { if (!x && /\bfront\b/.test(t)) x = -1; if (!x && /\b(back|far (side|end)|behind)\b/.test(t)) x = 1; }
+  else { if (!z && /\b(back|behind|far (side|end))\b/.test(t)) z = -1; if (!z && /\bfront\b/.test(t)) z = 1; }
+  if (!x && !z && !/\b(middle|centre|center|heart)\b/.test(t)) return null;
+  return [x, z];
+}
+export const partName = ([x, z]) => (!x && !z ? 'the middle' : x && z ? `the ${z < 0 ? 'north' : 'south'}-${x < 0 ? 'west' : 'east'} corner` : `the ${z < 0 ? 'north' : z > 0 ? 'south' : x < 0 ? 'west' : 'east'} side`);
+const PLOT_W = PLOT.x1 - PLOT.x0, PLOT_D = PLOT.z1 - PLOT.z0;
+// The part of his land a thing stands on ([x, z] as above).
+export const plotPartAt = (x, z) => [x < PLOT.x0 + PLOT_W / 3 ? -1 : x > PLOT.x1 - PLOT_W / 3 ? 1 : 0, z < PLOT.z0 + PLOT_D / 3 ? -1 : z > PLOT.z1 - PLOT_D / 3 ? 1 : 0];
+const onPlot = (o) => o.pos && o.pos[0] - TOWN_X > PLOT.x0 && o.pos[0] - TOWN_X < PLOT.x1 && o.pos[2] > PLOT.z0 && o.pos[2] < PLOT.z1;
+// What stands where on his land, and which parts are empty: one or two sentences for him (so he can pick a part).
+export function landNote(decor) {
+  const mine = outsideThings(decor ?? []).filter(onPlot);
+  const count = new Map();
+  for (const o of mine) { const k = partName(plotPartAt(o.pos[0] - TOWN_X, o.pos[2])); count.set(k, (count.get(k) ?? 0) + 1); }
+  const all = [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]].map(partName);
+  const empty = all.filter((k) => !count.has(k));
+  const short = (k) => k.replace(/^the /, '');
+  return `My land is ${PLOT_W} x ${PLOT_D} m. I can name a part of it: the middle, the north, south, east or west side, or a corner (like "outside on the north-east corner of my land"). West is the side by the square. ${mine.length ? `Now ${mine.length} thing${mine.length === 1 ? '' : 's'} of mine stand${mine.length === 1 ? 's' : ''} on it (${[...count].map(([k, n]) => `${n} on ${k}`).join(', ').replace(/on the middle/g, 'in the middle')})${empty.length ? `; still empty: ${empty.slice(0, 5).map(short).join(', ')}` : ''}.` : 'Nothing stands on it yet.'}`;
+}
+// How much free ground two things want between them: more for big things, never shoulder to shoulder.
+const airGap = (a, b) => Math.min(6, Math.max(1.5, 0.6 * (a + b)));
+const SEAT_OUT = /\b(bench|chair|seat|stool|sofa|couch|swing|hammock|deck ?chair)\b/i;
+const plainName = (t) => String(t ?? '').toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+const headOf = (name) => plainName(name).split(/\s(?:by|for|with|of|in|on|at|next|near|beside|from|under|over)\s/)[0]; // "small wooden bench by the pond" -> "small wooden bench"
+// A thing of his out there that these words name ("next to my skating loop", "by the observatory"), or null.
+export function ownOutsideNamed(mine, text) {
+  const t = plainName(text);
+  if (!t) return null;
+  const have = mine.filter((o) => o.pos);
+  const full = have.filter((o) => plainName(o.name).length > 3 && t.includes(plainName(o.name))).sort((a, b) => b.name.length - a.name.length)[0];
+  if (full) return full;
+  const m = /\b(?:next to|beside|by|near|at|for|behind|in front of|left of|right of|around|beneath|under)\s+(?:the |my |his )?([a-z][a-z ]{2,50})/.exec(t);
+  if (!m) return null;
+  const said = m[1].split(' ');
+  const hits = have.filter((o) => { const w = headOf(o.name).split(' ').filter((x) => x.length > 3); return w.length && said.includes(w.at(-1)); });
+  return hits.length === 1 ? hits[0] : null;
+}
+// What the name of a new thing says about its place: "a shelter by the skating loop", "a bench by the pond".
+const nameClue = (name) => /\b(?:next to|beside|by|near|at|for|behind|in front of|around)\s+(?:the |my |his )?[a-z][a-z ]{2,50}$/i.exec(plainName(name))?.[0] ?? '';
+// A place outside. A plain "outside" is his own land: the game finds a free place with air around it, small things
+// near the square (where everyone sees them) and big ones further back, so they do not hide each other. He can name a
+// part of his land, a place of his world (and a side or a part of it), or one of his own things to stand next to. The
+// thing goes as close to what he said as it fits, on the ground as it is there (on a hill he made it stands on the
+// slope), and never shoulder to shoulder in a row. When it does not fit he hears why, and what would.
 function placeOutside(decor, spec, parts, atMs, now, moving = false) {
   const mine = outsideThings(decor);
   if (mine.length >= MAX_OUTSIDE) return { failed: `there are ${mine.length} things of mine outside, and that is enough. I take one back inside or put one in my chest first`, hinted: true };
   const metres = Number(spec.metres) > 0 ? Math.min(Math.max(BUILD_MAX.w, BUILD_MAX.h), Math.max(0.3, Number(spec.metres))) : null; // how big he wants it: its longest side
-  const scale = fit(parts, 'outside', metres ? { metres } : {});
+  const scale = spec.keepScale && Number(spec.scale) > 0 ? spec.scale : fit(parts, 'outside', metres ? { metres } : {});
   const [hw, hd] = halfFoot(parts, scale);
-  const spot = buildPlace(spec.where);
+  let words = String(spec.where ?? '');
+  let spot = buildPlace(words);
+  // He named no real place ("outside", "on my field"), and the name of the new thing does: "a bench by the pond" goes to the pond.
+  const plain = !moving && (!spot || spot.key === 'plot') && !partOf(spot ? words.replace(spot.words, '') : words, true) && !ownOutsideNamed(mine, words);
+  const clue = plain ? nameClue(spec.name) : '';
+  let buddy = ownOutsideNamed(mine, words) ?? (clue ? ownOutsideNamed(mine, clue) : null);
+  if (!buddy && clue && buildPlace(clue) && worldWhere(clue)) { words = `outside ${clue}`; spot = buildPlace(clue); }
+  if (buddy) spot = BUILD_PLACES.find((p) => p.key === buddy.spot) ?? null;
   if (spot?.needs && Array.isArray(spec.worldOpen) && !spec.worldOpen.includes(spot.needs)) return { failed: `I do not know the way to that place yet (${spot.name}). I pick a place I know: ${outsidePlaces(spec.worldOpen).join(', ')}`, hinted: true };
-  const others = mine.filter((o) => o.pos).map((o) => ({ ...rectAt(footOf(o), o.pos[0] - TOWN_X, o.pos[2], o.rotY), name: o.name }));
+  const others = mine.filter((o) => o.pos).map((o) => ({ ...rectAt(footOf(o), o.pos[0] - TOWN_X, o.pos[2], o.rotY), name: o.name, id: o.id }));
   const inWay = (x, z, a = hw, b = hd) => buildProblem(x - a, x + a, z - b, z + b) ?? (() => { const o = others.find((r) => x - a < r.x1 + 0.6 && x + a + 0.6 > r.x0 && z - b < r.z1 + 0.6 && z + b + 0.6 > r.z0); return o ? `my ${o.name} stands there` : null; })();
   const entry = (x, z, label, rotY) => ({
     id: `d${now.toString(36)}${decor.length}${rid()}`, name: spec.name, why: spec.why, project: spec.project, song: spec.song ?? null,
@@ -2018,33 +2083,145 @@ function placeOutside(decor, spec, parts, atMs, now, moving = false) {
   });
   const pref = spec.prefer && Number.isFinite(spec.prefer.x) && Number.isFinite(spec.prefer.z) ? spec.prefer : null; // a new version of a thing that stood there: the same place when it fits
   if (pref && !inWay(pref.x, pref.z)) return { entry: { ...entry(pref.x, pref.z, pref.label ?? 'outside on my land, beside the square', pref.rotY ?? 0), ...(pref.spot ? { spot: pref.spot } : {}) } };
-  if (!spot || spot.key === 'plot') {
-    const spots = [];
-    for (let x = PLOT.x0 + hw + 0.6; x <= PLOT.x1 - hw - 0.6; x += 1) for (let z = PLOT.z0 + hd + 0.8; z <= PLOT.z1 - hd - 0.6; z += 1) spots.push([x, z, (x - PLOT.x0) * 1.6 + Math.abs(z - (PLOT.z0 + PLOT.z1) / 2) * 0.35]);
-    spots.sort((a, b) => a[2] - b[2]);
-    const free = spots.find(([x, z]) => !inWay(x, z));
-    if (!free) return { failed: `there is no room on my land for something about ${Math.round(hw * 20) / 10} x ${Math.round(hd * 20) / 10} m (my land is ${PLOT.x1 - PLOT.x0} x ${r3(PLOT.z1 - PLOT.z0)} m). I pick another place outside (${outsidePlaces(spec.worldOpen).slice(1, 6).join(', ')}), or make it smaller`, hinted: true };
-    return { entry: entry(free[0], free[1], 'outside on my land, beside the square', Math.PI) };
-  }
-  // the place he named: beside it when it is something that stands there (the pond, the library), on the side he said
-  const words = String(spec.where ?? '');
-  let side = SIDE.find(([re]) => re.test(words))?.[1] ?? (spot.half[0] ? spot.side ?? [0, 1] : [0, 0]);
-  if (!spot.half[0] && side[1] > 0) side = [0, 0]; // "in the street in front of my house" is that place itself, not a step further
-  const reach = (h, own) => (h ? h + own + 1 : 4 + own);
-  const tx = spot.at[0] + side[0] * reach(spot.half[0], hw);
-  const tz = spot.at[1] + side[1] * reach(spot.half[1], hd);
-  const near = (a, b, far = 10) => {
-    let best = null;
-    for (let dx = -far; dx <= far; dx += 0.5) for (let dz = -far; dz <= far; dz += 0.5) { const d = Math.hypot(dx, dz); if (d <= far && (!best || d < best[2]) && !inWay(tx + dx, tz + dz, a, b)) best = [tx + dx, tz + dz, d]; }
-    return best;
+  // Air around it: how much a place costs because other things of his stand close, or in one line with it.
+  const own = Math.max(hw, hd) * 2;
+  const gapTo = (x, z, r) => Math.hypot(Math.max(r.x0 - (x + hw), x - hw - r.x1, 0), Math.max(r.z0 - (z + hd), z - hd - r.z1, 0));
+  const seed = [...String(spec.name ?? '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
+  const jitter = (x, z) => (((Math.round(x * 2) * 73 + Math.round(z * 2) * 151 + seed) * 2654435761) % 1000 + 1000) % 1000 / 1000; // (always the same for the same thing and place)
+  const airy = (x, z, skip = null) => {
+    let c = jitter(x, z) * 1.2;
+    for (const r of others) {
+      if (r === skip) continue;
+      const g = gapTo(x, z, r);
+      const want = airGap(own, Math.max(r.x1 - r.x0, r.z1 - r.z0));
+      if (g < want) c += (want - g) * 3;
+      if (g < 14) c += Math.max(0, 1 - Math.min(Math.abs((r.x0 + r.x1) / 2 - x), Math.abs((r.z0 + r.z1) / 2 - z)) / 2) * 2; // in one line with it
+    }
+    return c;
   };
-  const free = near(hw, hd);
+  const best = (cands, cost) => { let hit = null; for (const [x, z] of cands) { if (inWay(x, z)) continue; const c = cost(x, z); if (!hit || c < hit[2]) hit = [x, z, c]; } return hit; };
+  const round = (tx, tz, far, step = 0.5) => { const out = []; for (let dx = -far; dx <= far; dx += step) for (let dz = -far; dz <= far; dz += step) if (Math.hypot(dx, dz) <= far) out.push([tx + dx, tz + dz]); return out; };
+  const sizeWords = `about ${Math.round(hw * 20) / 10} x ${Math.round(hd * 20) / 10} m`;
+  if (buddy) { // next to a thing of his own: close to it, on the side he said (or where there is room), not against it
+    const r = others.find((o) => o.id === buddy.id);
+    const [bx, bz] = [(r.x0 + r.x1) / 2, (r.z0 + r.z1) / 2];
+    const side = SIDE.find(([re]) => re.test(words.replace(new RegExp(plainName(buddy.name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '')))?.[1] ?? null;
+    const free = best(round(bx, bz, Math.max(r.x1 - r.x0, r.z1 - r.z0) / 2 + own / 2 + 4), (x, z) => { const g = gapTo(x, z, r); const d = Math.hypot(x - bx, z - bz) || 1; return Math.abs(g - 1.2) * 2 + airy(x, z, r) * 0.5 - (side ? ((x - bx) * side[0] + (z - bz) * side[1]) / d * 2.5 : 0); });
+    if (!free) return { failed: `there is no free ground next to my ${buddy.name} for something ${sizeWords}. I pick another place (${outsidePlaces(spec.worldOpen).slice(0, 5).join(', ')}), or make it smaller`, hinted: true };
+    return { entry: { ...entry(free[0], free[1], `outside, next to my ${buddy.name}`, buddy.rotY ?? 0), spot: buddy.spot ?? 'plot' } };
+  }
+  if (!spot || spot.key === 'plot') {
+    const part = partOf(spot ? words.replace(spot.words, '') : words, true);
+    const cands = [];
+    for (let x = PLOT.x0 + hw + 0.6; x <= PLOT.x1 - hw - 0.6; x += 1) for (let z = PLOT.z0 + hd + 0.8; z <= PLOT.z1 - hd - 0.6; z += 1) cands.push([x, z]);
+    // no part named: small things near the square, big ones further back, around the middle line of his land
+    const [tx, tz] = part ? [PLOT.x0 + PLOT_W * (0.5 + part[0] * 0.33), PLOT.z0 + PLOT_D * (0.5 + part[1] * 0.33)] : [PLOT.x0 + PLOT_W * (own < 1.6 ? 0.22 : own < 3.5 ? 0.45 : 0.68), (PLOT.z0 + PLOT.z1) / 2];
+    // (with no part named only how deep it stands counts, and a little that it is not right at the edge: the rest is air)
+    const free = best(cands, (x, z) => (part ? Math.hypot(x - tx, z - tz) * 0.7 : Math.abs(x - tx) * 0.35 + Math.max(0, Math.abs(z - tz) - PLOT_D * 0.3) * 0.6) + airy(x, z));
+    if (!free) return { failed: `there is no room on my land for something ${sizeWords} (my land is ${PLOT_W} x ${r3(PLOT_D)} m). I pick another place outside (${outsidePlaces(spec.worldOpen).slice(1, 6).join(', ')}), or make it smaller`, hinted: true };
+    return { entry: { ...entry(free[0], free[1], `outside on my land, ${part ? partName(plotPartAt(free[0], free[1])) : 'beside the square'}`, Math.PI), spot: 'plot' } };
+  }
+  // the place he named: beside it when it is something that stands there (the pond, the library), on the side he said;
+  // on open ground (a field, the meadow, the street) around its middle, or in the part of it he said
+  const rest = words.replace(spot.words, '');
+  const open = !spot.half[0];
+  let tx, tz;
+  if (open) { const part = partOf(rest) ?? [0, 0]; const reach = spot.key === 'street' ? 5 : 10; tx = spot.at[0] + part[0] * reach; tz = spot.at[1] + (spot.key === 'street' ? 0 : part[1] * reach); }
+  else {
+    const side = SIDE.find(([re]) => re.test(rest))?.[1] ?? spot.side ?? [0, 1];
+    tx = spot.at[0] + side[0] * (spot.half[0] + hw + 1);
+    tz = spot.at[1] + side[1] * (spot.half[1] + hd + 1);
+  }
+  const all = round(tx, tz, open ? 13 : 10);
+  const cost = (x, z) => Math.hypot(x - tx, z - tz) * (open ? 0.4 : 0.8) + airy(x, z);
+  // ("in front of my house" is the grass by his own front door, not the far end of the street: only what is too big for it goes further)
+  const free = (spot.key === 'street' ? best(all.filter(([x, z]) => Math.abs(x) <= 9 && z <= 6.5), cost) : null) ?? best(all, cost);
   if (!free) {
+    const near = (a, b, far) => round(tx, tz, far).some(([x, z]) => !inWay(x, z, a, b));
     const k = [0.75, 0.55, 0.4, 0.28, 0.18].find((f) => near(hw * f, hd * f, 8));
     const why = inWay(tx, tz) ?? 'there is not enough free ground';
-    return { failed: `it does not fit ${spot.name}: it is about ${Math.round(hw * 20) / 10} x ${Math.round(hd * 20) / 10} m, and ${why}. ${k ? `Something up to about ${Math.floor(Math.max(hw, hd) * 2 * k * 2) / 2} m wide fits there` : 'Nothing fits there'}. I pick another place (${outsidePlaces(spec.worldOpen).filter((n) => n !== spot.name).slice(0, 5).join(', ')}), or make it smaller`, hinted: true };
+    return { failed: `it does not fit ${spot.name}: it is ${sizeWords}, and ${why}. ${k ? `Something up to about ${Math.floor(Math.max(hw, hd) * 2 * k * 2) / 2} m wide fits there` : 'Nothing fits there'}. I pick another place (${outsidePlaces(spec.worldOpen).filter((n) => n !== spot.name).slice(0, 5).join(', ')}), or make it smaller`, hinted: true };
   }
-  return { entry: entry(free[0], free[1], `outside, ${spot.name}`, spot.key === 'lina' ? Math.PI : 0) };
+  // a seat by something to look at (the pond, the willow, the green stone, the square) is turned to face it
+  let rotY = spot.key === 'lina' ? Math.PI : 0;
+  if (SEAT_OUT.test(String(spec.name ?? '')) && ['pond', 'willow', 'stone', 'square'].includes(spot.key)) {
+    const [dx, dz] = [spot.at[0] - free[0], spot.at[1] - free[1]];
+    const turned = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Math.PI / 2 : -Math.PI / 2) : dz > 0 ? 0 : Math.PI;
+    if (Math.abs(Math.sin(turned)) < 0.5 || !inWay(free[0], free[1], hd, hw)) rotY = turned; // (a quarter turn swaps its sides: only when it still fits)
+  }
+  return { entry: entry(free[0], free[1], `outside, ${spot.name}`, rotY) };
+}
+// The things on his walls that hang in a tight heap get air: each goes to the nearest place on its wall with free wall
+// around it (the other wall when its own has none). A shelf that carries things stays. Returns [{ name, from, to }].
+export function arrangeWalls(decor, now = Date.now()) {
+  const moved = [];
+  const sideOfThing = (o) => o.side ?? ZONES[o.zone]?.side;
+  const carries = (o) => decor.some((x) => x.base === o.id || String(x.base ?? '').startsWith(`${o.id}#`));
+  for (const side of ['left', 'back']) {
+    const things = decor.filter((o) => o.kind === 'wall' && !o.image && o.parts?.length && o.pos && sideOfThing(o) === side);
+    const rect = (o) => { const [hw, hh] = halfWall(o.parts, o.scale || 1); const a = side === 'back' ? o.pos[0] : o.pos[2]; return { a0: a - hw, a1: a + hw, y0: o.pos[1] - hh, y1: o.pos[1] + hh }; };
+    const gap = (p, q) => Math.hypot(Math.max(q.a0 - p.a1, p.a0 - q.a1, 0), Math.max(q.y0 - p.y1, p.y0 - q.y1, 0));
+    const tight = things.filter((o) => things.some((x) => x !== o && gap(rect(o), rect(x)) < 0.2));
+    if (tight.length < 3) continue; // two things side by side is no heap
+    const area = (o) => { const r = rect(o); return (r.a1 - r.a0) * (r.y1 - r.y0); };
+    const loose = tight.filter((o) => !carries(o)).sort((a, b) => area(b) - area(a));
+    const kept = decor.filter((o) => !loose.includes(o));
+    for (const e of loose) {
+      const copy = () => e.parts.map((p) => ({ ...p, size: [...p.size], pos: [...p.pos], rot: [...p.rot] }));
+      const spec = { ...e, air: true, keepScale: true };
+      let r = placeWall(kept, spec, copy(), side, [side === 'back' ? e.pos[0] : e.pos[2], e.pos[1]], now, now, true);
+      if (r.failed) r = placeWall(kept, spec, copy(), side === 'back' ? 'left' : 'back', null, now, now, true);
+      if (!r.failed && Math.hypot(r.entry.pos[0] - e.pos[0], r.entry.pos[1] - e.pos[1], r.entry.pos[2] - e.pos[2]) > 0.1) {
+        moved.push({ name: e.name, from: e.label, to: r.entry.label });
+        Object.assign(e, { pos: r.entry.pos, label: r.entry.label, side: r.entry.side, rotY: r.entry.rotY, stand: r.entry.stand, zone: r.entry.zone, movedAt: new Date(now).toISOString(), updatedAt: new Date(now).toISOString() });
+      }
+      kept.push(e);
+    }
+  }
+  return moved;
+}
+// All his things outside, put in good places in one go (Bas asked for it once: they stood in rows at one edge).
+// Each keeps the place of his world he chose (his land, a field, the pond), and there it gets a free spot with air around
+// it. A thing whose name says where it belongs goes there ("a bench by the pond", "a shelter by the skating loop").
+// `special(e)` may give a where for one thing. Returns [{ name, from, to }] for what moved.
+export function arrangeOutside(decor, now = Date.now(), special = () => null) {
+  const mine = outsideThings(decor).filter((o) => o.pos && o.parts?.length && !o.image);
+  const size = (o) => Math.max(...footOf(o)) * 2;
+  const rectOfThing = (o) => rectAt(footOf(o), o.pos[0] - TOWN_X, o.pos[2], o.rotY);
+  const gapOf = (a, b) => { const p = rectOfThing(a), q = rectOfThing(b); return Math.hypot(Math.max(q.x0 - p.x1, p.x0 - q.x1, 0), Math.max(q.z0 - p.z1, p.z0 - q.z1, 0)); };
+  const buildProblemOf = (o) => { const r = rectOfThing(o); return buildProblem(r.x0, r.x1, r.z0, r.z1); };
+  const buddyOf = (o) => { const c = nameClue(o.name); return c ? ownOutsideNamed(mine.filter((x) => x !== o), c) : null; };
+  // big things first (the small ones find their place around them), and a thing that belongs to another one after it
+  const order = [...mine].sort((a, b) => size(b) - size(a));
+  for (const o of [...order]) { const b = buddyOf(o); if (b && order.indexOf(b) > order.indexOf(o)) { order.splice(order.indexOf(o), 1); order.splice(order.indexOf(b) + 1, 0, o); } }
+  // Which places need it: one where things stand too close, in a row, or where something must not stand. The others stay as they are.
+  const elsewhere = (e) => { const b = buddyOf(e); const c = nameClue(e.name); return Boolean((b && gapOf(e, b) > 4) || (!b && c && buildPlace(c) && worldWhere(c) && buildPlace(c).key !== e.spot)); };
+  const untidy = new Set();
+  for (const e of mine) {
+    const crowded = mine.some((o) => o !== e && gapOf(e, o) < airGap(size(e), size(o)) * 0.8);
+    const inRow = mine.filter((o) => o !== e && o.spot === e.spot && (Math.abs(o.pos[0] - e.pos[0]) < 1.2 || Math.abs(o.pos[2] - e.pos[2]) < 1.2) && gapOf(e, o) < 12).length >= 2;
+    if (crowded || inRow || special(e) || buildProblemOf(e) || (e.spot === 'street' && Math.abs(e.pos[0] - TOWN_X) > 8)) untidy.add(e.spot ?? 'plot');
+  }
+  const rest = decor.filter((o) => !mine.includes(o));
+  const placed = [];
+  const moved = [];
+  for (const e of order) {
+    const clue = nameClue(e.name);
+    const buddy = buddyOf(e);
+    const here = BUILD_PLACES.find((p) => p.key === e.spot);
+    const sp = special(e);
+    if (!sp && !untidy.has(e.spot ?? 'plot') && !elsewhere(e)) { placed.push(e); continue; } // it stands well where it is
+    const where = sp ?? (buddy && placed.includes(buddy) ? `outside next to my ${buddy.name}` : clue && buildPlace(clue) && worldWhere(clue) ? `outside ${clue}` : here && here.key !== 'plot' ? `outside ${here.name}` : 'outside');
+    const copy = e.parts.map((p) => ({ ...p, size: [...p.size], pos: [...p.pos], rot: [...p.rot] }));
+    let r = placeOutside([...rest, ...placed], { ...e, where, prefer: null, keepScale: true }, copy, now, now, true);
+    if (r.failed && where !== 'outside') r = placeOutside([...rest, ...placed], { ...e, where: 'outside', prefer: null, keepScale: true }, copy, now, now, true);
+    if (!r.failed && Math.hypot(r.entry.pos[0] - e.pos[0], r.entry.pos[2] - e.pos[2]) > 0.3) {
+      moved.push({ name: e.name, from: e.label, to: r.entry.label });
+      Object.assign(e, { pos: r.entry.pos, label: r.entry.label, ...(r.entry.spot !== e.spot ? { rotY: r.entry.rotY } : {}), spot: r.entry.spot, movedAt: new Date(now).toISOString(), updatedAt: new Date(now).toISOString() });
+    }
+    placed.push(e);
+  }
+  return moved;
 }
 function placeWhereRaw(decor, spec, parts, want, atMs, now) {
   if (want === 'outside' || isOutside(spec.where)) return placeOutside(decor, spec, parts, atMs, now); // before the room's own words: "outside in front of the library" is not the front of his room
