@@ -15660,3 +15660,9 @@ Let's check the north window.
 - do (look through my telescope at Polaris): Let's check the north window.
 - mood: energetic
 
+## 28/12/2026, 18:34:00
+I want to water my thirsty basil plant and then go out to the planetarium since I have not been there yet today.
+> I want to water my thirsty basil plant and then go out to the planetarium since I have not been there yet today.
+- water (basil): The basil needs water.
+- mood: curious
+
