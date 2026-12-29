@@ -15928,3 +15928,10 @@ I finished my project steps and want to judge how the mechanical bird turned out
 - do (look closely at my project Build a mechanical bird that only flies backwards): Let's see if this bird is actually any good.
 - mood: focused
 
+## 29/12/2026, 22:03:03
+Before I slept I looked back at my week. I spent half the week running outside and watering dirt that did not even want it. I missed sitting down to finish a proper build without getting distracted.
+For tomorrow: Tighten the gear wire on the mechanical bird so the left wing stops dragging.; Strap three scrap copper pipes together and hang them outside to hear what sound they make.; Plant a handful of dark seeds in the cold soil behind the workshop..
+
+## 29/12/2026, 22:03:03
+Good night. Pip went to sleep.
+
