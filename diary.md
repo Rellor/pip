@@ -15831,3 +15831,9 @@ I have been inside enough today and want to check the ice at the pond before it 
 - go_out (the pond): Go to the pond to see the ice hold.
 - mood: restless
 
+## 29/12/2026, 17:45:34
+My basil is dry and ready to harvest, and I want to water it before I do anything else.
+> My basil is dry and ready to harvest, and I want to water it before I do anything else.
+- water (basil): Water the dry basil plant.
+- mood: restless
+
