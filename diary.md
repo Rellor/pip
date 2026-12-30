@@ -16202,3 +16202,10 @@ I still need to plant those dark seeds in the cold soil, and my desk is too clut
 - do (stomp around the room once, then laugh at myself): That did not work out. I shake it off and stomp around the room once, then laugh at myself.
 - mood: focused
 
+## 30/12/2026, 22:06:36
+Before I slept I looked back at my week. I spent far too much time watering plants that bored me and stomping around outside. I completely forgot to work on my land or read anything worth reading.
+For tomorrow: Carve better wing joints for the crooked white moth so it actually flaps.; Walk up the north ridge to see how far the pipe bell sounds carry in the wind.; Turn over the cold dirt behind the workshop and put those dark seeds in the ground..
+
+## 30/12/2026, 22:06:36
+Good night. Pip went to sleep.
+
