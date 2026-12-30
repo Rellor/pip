@@ -16106,3 +16106,9 @@ The room feels too full, so I want to look through the telescope at the stars.
 - do (look through my telescope at Sadr): Let's check the stars through the west window.
 - mood: curious
 
+## 30/12/2026, 16:56:04
+I have been inside looking at stars long enough, so I will go out to the green stone where I have not been today.
+> I have been inside looking at stars long enough, so I will go out to the green stone where I have not been today.
+- go_out (the green stone): Go outside to the green stone.
+- mood: curious
+
