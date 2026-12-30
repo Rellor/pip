@@ -16147,3 +16147,9 @@ I have been outside all day and my head is full. I want a quiet moment by the wi
 - do (west window): Sit by the window and do nothing.
 - mood: quiet
 
+## 30/12/2026, 20:31:37
+I have been inside for hours and my head wants something different, so I will look through my telescope at the stars.
+> I have been inside for hours and my head wants something different, so I will look through my telescope at the stars.
+- do (look through my telescope at Thuban): Let's check Thuban through the north window.
+- mood: calm
+
