@@ -16037,3 +16037,9 @@ The mechanical bird project has stalled on the last step, so I will take a walk 
 - go_out (the library): Walking to the library to read about something else.
 - mood: restless
 
+## 30/12/2026, 13:35:28
+The desk is full and the bird project can wait, so I will go outside to hang up the copper pipes and hear what kind of noise they make.
+> The desk is full and the bird project can wait, so I will go outside to hang up the copper pipes and hear what kind of noise they make.
+- go_out (my field): copper pipes are waiting by the door
+- mood: restless
+
