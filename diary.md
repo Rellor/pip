@@ -16195,3 +16195,10 @@ I have been skating enough today and my room is full, so I will stay inside and 
 - do (look through my telescope at Almach): Let's check Almach through the west window.
 - mood: focused
 
+## 30/12/2026, 21:56:02
+I still need to plant those dark seeds in the cold soil, and my desk is too cluttered.
+> I still need to plant those dark seeds in the cold soil, and my desk is too cluttered.
+- plant: Plant the seeds outside in the cold soil.
+- do (stomp around the room once, then laugh at myself): That did not work out. I shake it off and stomp around the room once, then laugh at myself.
+- mood: focused
+
