@@ -16141,3 +16141,9 @@ My room is too full and I have been inside long enough. I will go outside to han
 - go_out (my field): Go outside to the north field
 - mood: curious
 
+## 30/12/2026, 20:23:30
+I have been outside all day and my head is full. I want a quiet moment by the window to listen to the house.
+> I have been outside all day and my head is full. I want a quiet moment by the window to listen to the house.
+- do (west window): Sit by the window and do nothing.
+- mood: quiet
+
