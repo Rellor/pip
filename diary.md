@@ -16345,3 +16345,9 @@ I want to stay in and work on my music since skating and the pond are getting a 
 - make_app (pebble-song-analyzer): I will rewrite one part of my best song to make it better.
 - mood: curious
 
+## 31/12/2026, 17:51:06
+My app looks mostly fine, but the ceiling limit line is a bit stiff so I will just sit quietly and listen to the house for a bit.
+> My app looks mostly fine, but the ceiling limit line is a bit stiff so I will just sit quietly and listen to the house for a bit.
+- do (by the window): sit and listen
+- mood: curious
+
