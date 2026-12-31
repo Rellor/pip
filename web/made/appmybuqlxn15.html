@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pebble Analyzer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #121216; color: #d0d0d8; font-family: monospace; text-align: center; margin: 0; padding: 12px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    #container { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 10px; }
+    h1 { font-size: 1.1rem; margin: 0; color: #d0c0a0; font-weight: normal; letter-spacing: 1px; }
+    canvas { background: #181820; border: 1px solid #333344; border-radius: 8px; width: 100%; height: 240px; display: block; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #1a1a22; padding: 10px; border-radius: 6px; border: 1px solid #2a2a36; text-align: left; }
+    label { font-size: 0.75rem; color: #aaa; display: flex; flex-direction: column; gap: 4px; }
+    input[type=range] { width: 100%; accent-color: #99aa88; cursor: pointer; }
+    .btn-group { display: flex; gap: 8px; justify-content: center; width: 100%; }
+    button { flex: 1; background: #262632; color: #e0e0e0; border: 1px solid #444455; padding: 10px; border-radius: 6px; font-family: monospace; font-size: 0.85rem; cursor: pointer; }
+    button:active { background: #3a3a4c; }
+    .status { font-size: 0.75rem; color: #777788; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>PEBBLE FREQUENCY ANALYZER</h1>
+    <canvas id="cv" width="400" height="240"></canvas>
+    <div class="btn-group">
+      <button id="startBtn">Start Tone</button>
+      <button id="songBtn">Play Test Melody</button>
+    </div>
+    <div class="controls">
+      <label>Frequency: <span id="freqVal">440</span> Hz
+        <input type="range" id="freq" min="60" max="1200" value="440">
+      </label>
+      <label>Loudness: <span id="gainVal">0.4</span>
+        <input type="range" id="gain" min="0" max="1" step="0.05" value="0.4">
+      </label>
+      <label>Ceiling Height: <span id="ceilVal">40</span>px
+        <input type="range" id="ceil" min="10" max="120" value="40">
+      </label>
+      <label>Pebble Gravity: <span id="gravVal">0.35</span>
+        <input type="range" id="grav" min="0.1" max="0.9" step="0.05" value="0.35">
+      </label>
+    </div>
+    <div class="status" id="status">Press Start or Spacebar to test sound.</div>
+  </div>
+
+  <script>
+    let ctx = null;
+    let osc = null;
+    let gainNode = null;
+    let analyser = null;
+    let isPlaying = false;
+    let isSongPlaying = false;
+    let songTimer = null;
+
+    const cv = document.getElementById('cv');
+    const cx = cv.getContext('2d');
+    const startBtn = document.getElementById('startBtn');
+    const songBtn = document.getElementById('songBtn');
+    const freqInput = document.getElementById('freq');
+    const gainInput = document.getElementById('gain');
+    const ceilInput = document.getElementById('ceil');
+    const gravInput = document.getElementById('grav');
+
+    const freqVal = document.getElementById('freqVal');
+    const gainVal = document.getElementById('gainVal');
+    const ceilVal = document.getElementById('ceilVal');
+    const gravVal = document.getElementById('gravVal');
+    const statusEl = document.getElementById('status');
+
+    const NUM_PEBBLES = 12;
+    let pebbles = [];
+
+    for (let i = 0; i < NUM_PEBBLES; i++) {
+      pebbles.push({
+        x: (cv.width / (NUM_PEBBLES + 1)) * (i + 1),
+        y: cv.height - 25,
+        vy: 0,
+        radius: 6 + (i % 3) * 2,
+        hit: 0
+      });
+    }
+
+    function initAudio() {
+      if (ctx) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      ctx = new AudioCtx();
+
+      analyser = ctx.createAnalyser();
+      analyser.fftSize = 32;
+
+      gainNode = ctx.createGain();
+      gainNode.gain.setValueAtTime(0, ctx.currentTime);
+
+      osc = ctx.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(parseFloat(freqInput.value), ctx.currentTime);
+      osc.start();
+
+      osc.connect(gainNode);
+      gainNode.connect(analyser);
+      analyser.connect(ctx.destination);
+    }
+
+    function toggleAudio() {
+      initAudio();
+      if (ctx.state === 'suspended') ctx.resume();
+      
+      if (isSongPlaying) stopSong();
+
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        gainNode.gain.setTargetAtTime(parseFloat(gainInput.value), ctx.currentTime, 0.05);
+        startBtn.textContent = 'Stop Tone';
+        statusEl.textContent = 'Playing single tone. Use sliders or arrow keys.';
+      } else {
+        gainNode.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+        startBtn.textContent = 'Start Tone';
+        statusEl.textContent = 'Tone stopped.';
+      }
+    }
+
+    function stopSong() {
+      isSongPlaying = false;
+      clearTimeout(songTimer);
+      songBtn.textContent = 'Play Test Melody';
+    }
+
+    startBtn.addEventListener('click', toggleAudio);
+
+    freqInput.addEventListener('input', (e) => {
+      freqVal.textContent = e.target.value;
+      if (osc && ctx) {
+        osc.frequency.setTargetAtTime(parseFloat(e.target.value), ctx.currentTime, 0.03);
+      }
+    });
+
+    gainInput.addEventListener('input', (e) => {
+      gainVal.textContent = e.target.value;
+      if (gainNode && ctx && isPlaying) {
+        gainNode.gain.setTargetAtTime(parseFloat(e.target.value), ctx.currentTime, 0.03);
+      }
+    });
+
+    ceilInput.addEventListener('input', (e) => ceilVal.textContent = e.target.value);
+    gravInput.addEventListener('input', (e) => gravVal.textContent = e.target.value);
+
+    const melody = [
+      { f: 130, d: 300 }, { f: 196, d: 300 }, { f: 261, d: 400 },
+      { f: 329, d: 300 }, { f: 440, d: 400 }, { f: 523, d: 500 },
+      { f: 392, d: 300 }, { f: 220, d: 600 }
+    ];
+    let noteIdx = 0;
+
+    songBtn.addEventListener('click', () => {
+      initAudio();
+      if (ctx.state === 'suspended') ctx.resume();
+      
+      if (isSongPlaying) {
+        stopSong();
+        if (!isPlaying) gainNode.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+        statusEl.textContent = 'Melody stopped.';
+        return;
+      }
+
+      isPlaying = false;
+      startBtn.textContent = 'Start Tone';
+      isSongPlaying = true;
+      songBtn.textContent = 'Stop Melody';
+      statusEl.textContent = 'Playing test melody sequence...';
+      noteIdx = 0;
+
+      function playNext() {
+        if (!isSongPlaying) return;
+        const n = melody[noteIdx];
+        freqInput.value = n.f;
+        freqVal.textContent = n.f;
+        osc.frequency.setTargetAtTime(n.f, ctx.currentTime, 0.02);
+        gainNode.gain.setTargetAtTime(parseFloat(gainInput.value), ctx.currentTime, 0.02);
+
+        noteIdx = (noteIdx + 1) % melody.length;
+        songTimer = setTimeout(() => {
+          if (isSongPlaying) playNext();
+        }, n.d);
+      }
+      playNext();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        toggleAudio();
+      } else if (e.code === 'ArrowUp') {
+        freqInput.value = Math.min(1200, parseInt(freqInput.value) + 25);
+        freqInput.dispatchEvent(new Event('input'));
+      } else if (e.code === 'ArrowDown') {
+        freqInput.value = Math.max(60, parseInt(freqInput.value) - 25);
+        freqInput.dispatchEvent(new Event('input'));
+      }
+    });
+
+    const dataArray = new Uint8Array(16);
+
+    function draw() {
+      requestAnimationFrame(draw);
+      cx.clearRect(0, 0, cv.width, cv.height);
+
+      const ceilingY = parseFloat(ceilInput.value);
+      const gravity = parseFloat(gravInput.value);
+
+      // Draw ceiling line
+      cx.strokeStyle = '#ff4444';
+      cx.setLineDash([4, 4]);
+      cx.lineWidth = 2;
+      cx.beginPath();
+      cx.moveTo(0, ceilingY);
+      cx.lineTo(cv.width, ceilingY);
+      cx.stroke();
+      cx.setLineDash([]);
+
+      cx.fillStyle = '#ff6666';
+      cx.font = '10px monospace';
+      cx.fillText('CEILING LIMIT', 10, Math.max(12, ceilingY - 6));
+
+      if (analyser) {
+        analyser.getByteFrequencyData(dataArray);
+      }
+
+      const floorY = cv.height - 25;
+
+      for (let i = 0; i < NUM_PEBBLES; i++) {
+        const p = pebbles[i];
+        const amp = analyser ? dataArray[i % dataArray.length] : 0;
+        
+        if (amp > 15) {
+          const force = (amp / 255) * 4.0;
+          p.vy -= force;
+        }
+
+        p.vy += gravity;
+        p.y += p.vy;
+
+        if (p.y > floorY) {
+          p.y = floorY;
+          p.vy *= -0.2;
+        }
+
+        if (p.y - p.radius <= ceilingY) {
+          p.y = ceilingY + p.radius;
+          p.vy = Math.abs(p.vy) * 0.5;
+          p.hit = 8;
+        }
+
+        // Vertical frequency stalk
+        cx.strokeStyle = '#2a3540';
+        cx.lineWidth = 1;
+        cx.beginPath();
+        cx.moveTo(p.x, cv.height);
+        cx.lineTo(p.x, p.y);
+        cx.stroke();
+
+        // Glow on ceiling hit
+        if (p.hit > 0) {
+          cx.beginPath();
+          cx.arc(p.x, p.y, p.radius + 5, 0, Math.PI * 2);
+          cx.fillStyle = 'rgba(255, 68, 68, 0.4)';
+          cx.fill();
+          p.hit--;
+        }
+
+        // Pebble body
+        cx.beginPath();
+        cx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        cx.fillStyle = p.hit > 0 ? '#ff8888' : '#88bba0';
+        cx.fill();
+        cx.strokeStyle = '#18241c';
+        cx.lineWidth = 1.5;
+        cx.stroke();
+
+        // Bin label
+        cx.fillStyle = '#555566';
+        cx.font = '9px monospace';
+        cx.fillText((i * 80 + 100) + 'H', p.x - 10, cv.height - 8);
+      }
+    }
+
+    draw();
+  </script>
+</body>
+</html>
