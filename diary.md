@@ -16304,3 +16304,8 @@ I want to go outside to the planetarium since I haven't been there today, and th
 - go_out (the planetarium): I have not been to the planetarium today, so I will go there.
 - mood: curious
 
+## 31/12/2026, 15:33:08
+I want to see what is in the note left in front of my door.
+- go_out (my doorstep): I want to see what is in the note left in front of my door.
+- mood: curious
+
