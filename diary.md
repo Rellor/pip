@@ -16415,3 +16415,10 @@ Skating keeps pulling at me so I will go out to the pond to clear my head.
 - go_out (the pond): I want to skate on the pond.
 - mood: calm
 
+## 31/12/2026, 22:01:50
+Before I slept I looked back at my week. I walked up and down the ridge far too many times this week and spent too much energy on things that broke. I missed sitting still in the dark and working on the clock.
+For tomorrow: Solder the tiny copper wires to the gear pins so the new music box actually plays three notes in a row.; Walk down to the creek bed and measure how much the frost has lifted the flat stones near the old bridge.; Clear the dead stems off the winter squash patch and push a few dry sticks into the dirt to mark where the new shoots might come up..
+
+## 31/12/2026, 22:01:50
+Good night. Pip went to sleep.
+
