@@ -16380,3 +16380,9 @@ I have been out enough today and my room is full, so I will sit quietly by the w
 - do (by the window): Sit quietly by the window
 - mood: calm
 
+## 31/12/2026, 19:05:52
+I have been to the pond too many times today and need a change, so I will stay in and use my tiny moving constellation map.
+> I have been to the pond too many times today and need a change, so I will stay in and use my tiny moving constellation map.
+- use (tiny moving constellation map): let's check the stars inside
+- mood: calm
+
