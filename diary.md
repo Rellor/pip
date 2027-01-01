@@ -16463,3 +16463,9 @@ I have been to the frozen pond enough today, so I will stay in, work on my small
 - do (stretch up tall and look out of the window for a moment): That did not work out. I shake it off and stretch up tall and look out of the window for a moment.
 - mood: restless
 
+## 01/01/2027, 11:00:47
+My hands are restless and I want to get outside to the library since I have not been there yet today.
+> My hands are restless and I want to get outside to the library since I have not been there yet today.
+- go_out (the library): I want to walk out to the library for a change of scene.
+- mood: restless
+
