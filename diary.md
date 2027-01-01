@@ -16601,3 +16601,10 @@ I have been inside enough today and the ice is right outside, so I am going to g
 - do (by the west window): I need to go outside for a bit.
 - mood: restless
 
+## 01/01/2027, 22:06:49
+Before I slept I looked back at my week. I spent all week running outside and fussing over water buckets that only annoyed me. I missed sitting down to make one solid thing with my own hands.
+For tomorrow: Bend thin brass wire into hinges for the crooked white moth so its left wing stops drooping.; Scramble up the north ridge to see where the ice froze solid over the drainage gully.; Draw the winter constellations on cardboard with white chalk to test where the ceiling pins should go..
+
+## 01/01/2027, 22:06:49
+Good night. Pip went to sleep.
+
