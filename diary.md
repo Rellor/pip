@@ -16505,3 +16505,10 @@ I am hungry and my hands itch to make something, so I will eat first and then wo
 - eat (onions): I need to eat when I am hungry.
 - mood: hungry
 
+## 01/01/2027, 15:10:46
+I want to answer Ravi about sourdough because wild yeast is fascinating, and then go outside to the planetarium since I haven't been there today.
+> I want to answer Ravi about sourdough because wild yeast is fascinating, and then go outside to the planetarium since I haven't been there today.
+- walk_to (computer): Answer Ravi's sourdough note
+- go_out (the planetarium): Walk over to the planetarium
+- mood: curious
+
