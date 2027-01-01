@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Beetle Timer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f111a;
+      color: #c0c7d0;
+      font-family: monospace, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 12px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #171a26;
+      border: 2px solid #2a2f45;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      color: #7ef29d;
+    }
+    canvas {
+      background: #0b0d14;
+      border: 1px solid #2a2f45;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+    button {
+      background: #2a2f45;
+      color: #7ef29d;
+      border: 1px solid #7ef29d;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active {
+      background: #7ef29d;
+      color: #0b0d14;
+    }
+    .info {
+      font-size: 0.8rem;
+      color: #7a8296;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BEETLE TIMER</h1>
+    <canvas id="cv" width="360" height="480"></canvas>
+    <div class="controls">
+      <button id="flipBtn">Flip Glass</button>
+      <button id="addBtn">+ Add Beetle</button>
+    </div>
+    <div class="info">Tap glass to shake beetles. Auto flips when full.</div>
+  </div>
+  <script>
+    const cv = document.getElementById('cv');
+    const ctx = cv.getContext('2d');
+    const flipBtn = document.getElementById('flipBtn');
+    const addBtn = document.getElementById('addBtn');
+
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playThump() {
+      try {
+        const ac = getAudio();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(130, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(30, ac.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.8, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ac.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function playTick() {
+      try {
+        const ac = getAudio();
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(500 + Math.random() * 300, ac.currentTime);
+        gain.gain.setValueAtTime(0.04, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.04);
+      } catch (e) {}
+    }
+
+    let rotation = 0;
+    let targetRotation = 0;
+    let gravityDir = 1;
+
+    const CX = 180;
+    const CY = 240;
+
+    class Beetle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.vx = (Math.random() - 0.5) * 1.5;
+        this.vy = Math.random() * 1;
+        this.r = 4;
+        this.color = '#7ef29d';
+      }
+
+      update(dt) {
+        this.vy += 220 * gravityDir * dt;
+        this.vx *= 0.96;
+        this.vy *= 0.98;
+
+        this.x += this.vx * dt * 60;
+        this.y += this.vy * dt * 60;
+
+        let lx = this.x - CX;
+        let ly = this.y - CY;
+        const neckH = 15;
+        const neckW = 12;
+
+        if (ly < -neckH) {
+          let maxDist = (Math.abs(ly) / 180) * 110 + neckW;
+          if (maxDist > 115) maxDist = 115;
+          if (Math.abs(lx) > maxDist - this.r) {
+            lx = Math.sign(lx) * (maxDist - this.r);
+            this.vx *= -0.3;
+            this.vx += (lx < 0 ? 0.2 : -0.2);
+          }
+          if (ly < -195 + this.r) {
+            ly = -195 + this.r;
+            this.vy *= -0.2;
+          }
+        } else if (ly > neckH) {
+          let maxDist = (Math.abs(ly) / 180) * 110 + neckW;
+          if (maxDist > 115) maxDist = 115;
+          if (Math.abs(lx) > maxDist - this.r) {
+            lx = Math.sign(lx) * (maxDist - this.r);
+            this.vx *= -0.3;
+          }
+          if (ly > 195 - this.r) {
+            ly = 195 - this.r;
+            this.vy *= -0.1;
+            this.vx *= 0.8;
+          }
+        } else {
+          if (Math.abs(lx) > neckW - this.r) {
+            lx = Math.sign(lx) * (neckW - this.r);
+            this.vx *= -0.2;
+          }
+        }
+
+        this.x = CX + lx;
+        this.y = CY + ly;
+      }
+    }
+
+    let beetles = [];
+    function initBeetles() {
+      beetles = [];
+      for (let i = 0; i < 60; i++) {
+        let lx = (Math.random() - 0.5) * 120;
+        let ly = -40 - Math.random() * 130;
+        beetles.push(new Beetle(CX + lx, CY + ly));
+      }
+    }
+    initBeetles();
+
+    function flipGlass() {
+      targetRotation += Math.PI;
+      gravityDir *= -1;
+      playThump();
+    }
+
+    let flipCooldown = 0;
+
+    flipBtn.addEventListener('click', () => {
+      getAudio();
+      flipGlass();
+    });
+
+    addBtn.addEventListener('click', () => {
+      getAudio();
+      beetles.push(new Beetle(CX + (Math.random() - 0.5) * 16, CY - 130 * gravityDir));
+      playTick();
+    });
+
+    cv.addEventListener('pointerdown', () => {
+      getAudio();
+      beetles.forEach(b => {
+        b.vx += (Math.random() - 0.5) * 9;
+        b.vy += (Math.random() - 0.5) * 9;
+      });
+      playTick();
+    });
+
+    let lastTime = performance.now();
+
+    function animate(now) {
+      let dt = (now - lastTime) / 1000;
+      if (dt > 0.05) dt = 0.05;
+      lastTime = now;
+
+      if (Math.abs(targetRotation - rotation) > 0.01) {
+        rotation += (targetRotation - rotation) * 8 * dt;
+      } else {
+        rotation = targetRotation;
+      }
+
+      ctx.fillStyle = 'rgba(11, 13, 20, 0.45)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+
+      ctx.save();
+      ctx.translate(CX, CY);
+      ctx.rotate(rotation);
+      ctx.translate(-CX, -CY);
+
+      ctx.strokeStyle = '#3a4260';
+      ctx.lineWidth = 4;
+      ctx.shadowColor = '#4a5580';
+      ctx.shadowBlur = 8;
+
+      ctx.beginPath();
+      ctx.moveTo(CX - 110, CY - 200);
+      ctx.lineTo(CX + 110, CY - 200);
+      ctx.lineTo(CX + 12, CY - 15);
+      ctx.lineTo(CX + 12, CY + 15);
+      ctx.lineTo(CX + 110, CY + 200);
+      ctx.lineTo(CX - 110, CY + 200);
+      ctx.lineTo(CX - 12, CY + 15);
+      ctx.lineTo(CX - 12, CY - 15);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      for (let i = 0; i < beetles.length; i++) {
+        beetles[i].update(dt);
+        for (let j = i + 1; j < beetles.length; j++) {
+          let b1 = beetles[i];
+          let b2 = beetles[j];
+          let dx = b2.x - b1.x;
+          let dy = b2.y - b1.y;
+          let dist = Math.hypot(dx, dy);
+          let minDist = b1.r + b2.r + 1;
+          if (dist < minDist && dist > 0) {
+            let overlap = (minDist - dist) * 0.5;
+            let nx = dx / dist;
+            let ny = dy / dist;
+            b1.x -= nx * overlap;
+            b1.y -= ny * overlap;
+            b2.x += nx * overlap;
+            b2.y += ny * overlap;
+          }
+        }
+      }
+
+      let currentBottom = 0;
+      beetles.forEach(b => {
+        let ly = b.y - CY;
+        if ((gravityDir === 1 && ly > 40) || (gravityDir === -1 && ly < -40)) {
+          currentBottom++;
+        }
+
+        ctx.fillStyle = b.color;
+        ctx.shadowColor = b.color;
+        ctx.shadowBlur = 6;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      });
+
+      flipCooldown -= dt;
+      if (beetles.length > 10 && currentBottom >= Math.floor(beetles.length * 0.82) && flipCooldown <= 0) {
+        flipGlass();
+        flipCooldown = 3.5;
+      }
+
+      ctx.restore();
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
