@@ -16444,3 +16444,9 @@ Going outside settles me.
 - go_out (the square): Going outside settles me.
 - mood: hungry
 
+## 01/01/2027, 08:47:07
+I have been inside and my desk is full, so I need to go out for some fresh air and ice skating.
+> I have been inside and my desk is full, so I need to go out for some fresh air and ice skating.
+- go_out (the pond): Going out to skate on the pond.
+- mood: restless
+
