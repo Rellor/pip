@@ -16518,3 +16518,9 @@ My room feels a bit too full and I need some fresh air, so I will head to my doo
 - go_out (my doorstep): Step outside for a bit of quiet.
 - mood: curious
 
+## 01/01/2027, 16:47:49
+My legs are tired of going out so I will stay in and have a quiet moment by the window.
+> My legs are tired of going out so I will stay in and have a quiet moment by the window.
+- do (by the north window): Sit by the window and watch the cold air outside.
+- mood: calm
+
