@@ -16595,3 +16595,9 @@ I have been to the pond too many times today and need to stay in and focus on so
 - record_song (walking song for the way to the pond): I want to revise a section of my walking song.
 - mood: restless
 
+## 01/01/2027, 21:58:23
+I have been inside enough today and the ice is right outside, so I am going to go out and skate.
+> I have been inside enough today and the ice is right outside, so I am going to go out and skate.
+- do (by the west window): I need to go outside for a bit.
+- mood: restless
+
