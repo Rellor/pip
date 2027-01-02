@@ -16632,3 +16632,8 @@ My room feels too full, so I will spend a quiet moment by the window, then draw 
 - do (by the window): Sit quietly by the window and watch the fog.
 - mood: restless
 
+## 02/01/2027, 09:37:07
+Draw the winter constellations on cardboard.
+- draw (Grey heron): Draw the winter constellations on cardboard.
+- mood: restless
+
